@@ -6,7 +6,7 @@ Estado em 20/12/2026. Ver a seção "Verificado" antes de confiar em qualquer pa
 
 | Parte | Caminho | Verificado |
 |---|---|---|
-| Regras do servidor (partida, cota, teto de IA, texto livre) | `packages/backend/src/service.ts` | 11 testes em `service.test.ts` (34 no total do `npm test`, com o motor) |
+| Regras do servidor (partida, cota, teto de IA, texto livre) | `packages/backend/src/service.ts` | 19 testes em `service.test.ts` (43 no total do `npm test`, com o motor) |
 | Portas de persistência (interfaces) | `packages/backend/src/store.ts` | tipos OK (`tsc`) |
 | Implementação em memória | `packages/backend/src/memoria.ts` | testes |
 | API HTTP local (node:http, sem framework) | `packages/backend/src/http.ts` | 5 testes de ponta a ponta (porta livre) |
@@ -58,7 +58,14 @@ Regras:
 
 ## Riscos conhecidos
 
-- **Crédito gasto e gravação perdida:** o motor consome o crédito antes de gravar. Se outra escolha chegar entre a leitura e a gravação, a gravação dá 409 e o crédito já saiu. Correção prevista: `refund_quota` (tarefa em `docs/TAREFAS.md`).
+- **Crédito gasto e gravação perdida (compensação parcial, não transação):** o motor consome o crédito antes de gravar. Se outra escolha chegar entre a leitura e a gravação, a gravação dá 409 e o crédito sairia.
+  - **Feito (`service.ts`, `textoLivre`):** o serviço conta o consumo feito pelo motor e chama `refund` (porta `QuotaRefund` em `store.ts`) quando a gravação dá 409 ou quando algo falha depois do consumo (ex.: cache). Testes em `service.test.ts`: 2 falham sem a correção (409 e falha do cache); os outros são guardas (IA com falha não gasta, gravação OK não devolve, erro que não é 409 não devolve, falha do refund não esconde o 409).
+  - **Não feito:**
+    1. O `QuotaService` do engine não tem `refund`. O `MemoryQuota` (usado por `main.ts` e pelos testes do `http.ts`) não devolve: no servidor local o 409 ainda gasta o crédito. Corrigir de verdade exige `refund` no engine (fora do escopo desta tarefa).
+    2. `refund_quota` no SQL (`supabase/migrations/0001_init.sql`) não existe; a parte SQL da tarefa 6 continua aberta.
+    3. Erro de gravação que não é 409 não devolve: pode ter gravado (resultado incerto). Vale o mesmo para timeout.
+    4. Não é atômico: se o refund falhar, o crédito fica gasto e só um `console.error` registra. Revisão manual.
+    5. O refund não sabe de qual saldo saiu o crédito: a implementação de teste devolve ao diário se houve uso hoje, senão ao bônus. Um refund com a cota já rolada para outro dia (UTC) pode devolver no dia errado. O `refund_quota` em SQL precisa registrar a origem do crédito.
 - **Teto de IA:** a reserva é atômica no store em memória (teste com 5 pedidos paralelos). A versão SQL (`insert … on conflict do update … where … returning`) ainda não existe: tarefa 5.
 - **Atomicidade do `consume_quota` não verificada:** é uma instrução `UPDATE … WHERE` só por leitura do SQL. Só a tarefa 4 (Postgres real) prova.
 - **Anúncio sem prova:** `/api/anuncio` concede bônus a qualquer chamada autenticada. Antes de produção: callback verificado do provedor de anúncio.

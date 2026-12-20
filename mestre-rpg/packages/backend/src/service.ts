@@ -21,7 +21,7 @@ import {
   type QuotaService,
 } from "../../engine/src/index.ts";
 import { campaigns } from "../../../content/index.ts";
-import type { AiUsageStore, SaveStore } from "./store.ts";
+import type { AiUsageStore, QuotaRefund, SaveStore } from "./store.ts";
 import { ConflictError } from "./store.ts";
 
 export class NotFoundError extends Error {}
@@ -36,7 +36,8 @@ export interface BackendConfig {
 
 export interface BackendDeps {
   saves: SaveStore;
-  quota: QuotaService;
+  /** `refund` é opcional: sem ele, a devolução de crédito após 409 não acontece (ver docs/BACKEND.md). */
+  quota: QuotaService & Partial<QuotaRefund>;
   cache: MestreCache;
   usage: AiUsageStore;
   provider: MestreProvider;
@@ -159,12 +160,48 @@ export function createBackend(deps: BackendDeps) {
             },
           };
 
-      const outcome = await handleFreeText(ctx, save.state, texto, {
-        provider,
-        quota: deps.quota,
-        cache: deps.cache,
-        userId,
-      });
+      // O motor consome a cota ANTES da gravação. Contamos o consumo para devolver se a partida não for gravada.
+      let consumidos = 0;
+      const quota: QuotaService = {
+        status: (u) => deps.quota.status(u),
+        consume: async (u) => {
+          const ok = await deps.quota.consume(u);
+          if (ok) consumidos++;
+          return ok;
+        },
+        grantAd: (u) => deps.quota.grantAd(u),
+        grantPurchase: (u, n) => deps.quota.grantPurchase(u, n),
+      };
+      const devolverCreditos = async () => {
+        const n = consumidos;
+        consumidos = 0;
+        const refund = deps.quota.refund?.bind(deps.quota);
+        if (!refund) {
+          console.error("[backend] crédito não devolvido: a cota não tem refund");
+          return;
+        }
+        for (let i = 0; i < n; i++) {
+          try {
+            await refund(userId);
+          } catch {
+            console.error("[backend] falha ao devolver crédito; revisar manualmente");
+          }
+        }
+      };
+
+      let outcome: FreeTextOutcome;
+      try {
+        outcome = await handleFreeText(ctx, save.state, texto, {
+          provider,
+          quota,
+          cache: deps.cache,
+          userId,
+        });
+      } catch (e) {
+        // Falhou depois do consumo (ex.: cache): nada foi gravado, então devolve.
+        await devolverCreditos();
+        throw e;
+      }
 
       if (outcome.kind === "recusado") {
         const message = flags.semCredito
@@ -175,7 +212,16 @@ export function createBackend(deps: BackendDeps) {
         return { kind: "recusado", message };
       }
 
-      const version = await deps.saves.write(userId, campaignId, save.version, outcome.result.state);
+      let version: number;
+      try {
+        version = await deps.saves.write(userId, campaignId, save.version, outcome.result.state);
+      } catch (e) {
+        // Só o conflito garante que a gravação NÃO aconteceu. Outros erros podem ter gravado
+        // (resultado incerto): nesses casos o crédito não é devolvido.
+        if (e instanceof ConflictError) await devolverCreditos();
+        throw e;
+      }
+      consumidos = 0; // gravou: o crédito fica gasto
       const save2 = { ...toView(ctx, campaignId, version, outcome.result.state), events: outcome.result.events };
       return { kind: outcome.kind, fromCache: outcome.kind === "mestre" ? outcome.fromCache : undefined, save: save2 };
     },

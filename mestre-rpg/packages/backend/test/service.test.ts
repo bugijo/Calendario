@@ -1,10 +1,20 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { createHero, fantasiaClassica, MemoryCache, MemoryQuota, newGame, type GameContext, type MestreProvider } from "../../engine/src/index.ts";
+import {
+  createHero,
+  fantasiaClassica,
+  MemoryCache,
+  MemoryQuota,
+  newGame,
+  type GameContext,
+  type MestreCache,
+  type MestreProvider,
+  type QuotaService,
+} from "../../engine/src/index.ts";
 import { campaigns } from "../../../content/index.ts";
 import { createBackend } from "../src/service.ts";
-import { MemoryAiUsage, MemorySaveStore } from "../src/memoria.ts";
-import { ConflictError } from "../src/store.ts";
+import { MemoryAiUsage, MemoryQuotaComDevolucao, MemorySaveStore } from "../src/memoria.ts";
+import { ConflictError, type QuotaRefund, type SaveStore } from "../src/store.ts";
 
 const CAMPANHA = "a-mina-silenciosa";
 const reply = (narracao: string) =>
@@ -21,14 +31,23 @@ class ContaProvider implements MestreProvider {
   }
 }
 
-function montar(opts: { provider?: MestreProvider; quota?: MemoryQuota; budgetCents?: number; custoCents?: number } = {}) {
+function montar(
+  opts: {
+    provider?: MestreProvider;
+    quota?: QuotaService & Partial<QuotaRefund>;
+    saves?: SaveStore;
+    cache?: MestreCache;
+    budgetCents?: number;
+    custoCents?: number;
+  } = {},
+) {
   const quota = opts.quota ?? new MemoryQuota();
   const usage = new MemoryAiUsage();
-  const saves = new MemorySaveStore();
+  const saves = opts.saves ?? new MemorySaveStore();
   const backend = createBackend({
     saves,
     quota,
-    cache: new MemoryCache(),
+    cache: opts.cache ?? new MemoryCache(),
     usage,
     provider: opts.provider ?? new ContaProvider(),
     config: { dailyAiBudgetCents: opts.budgetCents ?? 1000, costPerCallCents: opts.custoCents ?? 10 },
@@ -158,4 +177,124 @@ test("falha do provedor libera a reserva do teto", async () => {
   const r = await backend.textoLivre("u1", CAMPANHA, "pergunto sobre a cantoria estranha", 1);
   assert.equal(r.kind, "mestre", "a segunda tentativa do motor deve funcionar");
   assert.equal(await usage.spentToday("u1", "2026-12-20"), 10, "só a chamada que deu certo fica reservada");
+});
+
+// --- Devolução de crédito (tarefa 6): o motor consome a cota antes da gravação ---
+
+/** Store em que, na próxima gravação, "outro dispositivo" grava antes: a nossa dá 409. */
+function storeComConflito(inner: MemorySaveStore) {
+  let armado = false;
+  const store: SaveStore = {
+    load: (u, c) => inner.load(u, c),
+    async write(u, c, versao, state) {
+      if (armado) {
+        armado = false;
+        const atual = await inner.load(u, c);
+        await inner.write(u, c, versao, atual!.state);
+      }
+      return inner.write(u, c, versao, state);
+    },
+  };
+  return { store, armar: () => (armado = true) };
+}
+
+const TEXTO = "pergunto sobre a cantoria estranha";
+const HOJE = () => "2026-12-20";
+
+test("409 na gravação devolve o crédito consumido pelo motor", async () => {
+  const provider = new ContaProvider();
+  const quota = new MemoryQuotaComDevolucao(undefined, HOJE);
+  const inner = new MemorySaveStore();
+  const { store, armar } = storeComConflito(inner);
+  const { backend } = montar({ provider, quota, saves: store });
+  await criar(backend);
+  armar();
+  await assert.rejects(backend.textoLivre("u1", CAMPANHA, TEXTO, 1), ConflictError);
+  assert.equal(provider.calls, 1, "a IA foi chamada antes da gravação");
+  assert.equal((await quota.status("u1")).dailyLeft, 15, "409 não pode deixar crédito gasto");
+  assert.equal((await inner.load("u1", CAMPANHA))!.version, 2, "a partida do outro dispositivo fica intacta");
+});
+
+test("409 com cota sem refund: o 409 continua sendo o erro e o crédito fica gasto (limite documentado)", async () => {
+  const quota = new MemoryQuota();
+  const inner = new MemorySaveStore();
+  const { store, armar } = storeComConflito(inner);
+  const { backend } = montar({ quota, saves: store });
+  await criar(backend);
+  armar();
+  await assert.rejects(backend.textoLivre("u1", CAMPANHA, TEXTO, 1), ConflictError);
+  assert.equal((await quota.status("u1")).dailyLeft, 14);
+});
+
+test("falha da IA não gasta crédito e não grava", async () => {
+  const provider: MestreProvider = { name: "quebrado", async complete() { throw new Error("503"); } };
+  const quota = new MemoryQuotaComDevolucao(undefined, HOJE);
+  const { backend } = montar({ provider, quota });
+  await criar(backend);
+  const r = await backend.textoLivre("u1", CAMPANHA, TEXTO, 1);
+  assert.equal(r.kind, "recusado");
+  assert.equal((await quota.status("u1")).dailyLeft, 15);
+  assert.equal((await backend.obterPartida("u1", CAMPANHA)).version, 1);
+});
+
+test("falha depois do consumo (cache quebrado) devolve o crédito e propaga o erro", async () => {
+  const quota = new MemoryQuotaComDevolucao(undefined, HOJE);
+  const cache: MestreCache = {
+    async get() { return undefined; },
+    async set() { throw new Error("cache fora"); },
+  };
+  const { backend } = montar({ quota, cache });
+  await criar(backend);
+  await assert.rejects(backend.textoLivre("u1", CAMPANHA, TEXTO, 1), /cache fora/);
+  assert.equal((await quota.status("u1")).dailyLeft, 15);
+});
+
+test("erro de gravação que não é 409 não devolve crédito (resultado incerto)", async () => {
+  const inner = new MemorySaveStore();
+  const store: SaveStore = {
+    load: (u, c) => inner.load(u, c),
+    async write(u, c, v, st) {
+      if (v === 1) throw new Error("banco fora");
+      return inner.write(u, c, v, st);
+    },
+  };
+  const quota = new MemoryQuotaComDevolucao(undefined, HOJE);
+  const { backend } = montar({ quota, saves: store });
+  await criar(backend);
+  await assert.rejects(backend.textoLivre("u1", CAMPANHA, TEXTO, 1), /banco fora/);
+  assert.equal((await quota.status("u1")).dailyLeft, 14, "não se sabe se gravou: não devolve");
+});
+
+test("falha ao devolver não esconde o 409", async () => {
+  const quota = new MemoryQuotaComDevolucao(undefined, HOJE);
+  quota.refund = async () => { throw new Error("rede"); };
+  const inner = new MemorySaveStore();
+  const { store, armar } = storeComConflito(inner);
+  const { backend } = montar({ quota, saves: store });
+  await criar(backend);
+  armar();
+  await assert.rejects(backend.textoLivre("u1", CAMPANHA, TEXTO, 1), ConflictError);
+});
+
+test("gravação bem-sucedida não devolve crédito (crédito continua gasto)", async () => {
+  const quota = new MemoryQuotaComDevolucao(undefined, HOJE);
+  const { backend } = montar({ quota });
+  await criar(backend);
+  const r = await backend.textoLivre("u1", CAMPANHA, TEXTO, 1);
+  assert.equal(r.kind, "mestre");
+  assert.equal((await quota.status("u1")).dailyLeft, 14);
+});
+
+test("devolução é por usuário: o 409 de u1 não mexe na cota de u2", async () => {
+  const quota = new MemoryQuotaComDevolucao(undefined, HOJE);
+  const inner = new MemorySaveStore();
+  const { store, armar } = storeComConflito(inner);
+  const { backend } = montar({ quota, saves: store });
+  await criar(backend, "u1");
+  await criar(backend, "u2");
+  await quota.consume("u2");
+  armar();
+  await assert.rejects(backend.textoLivre("u1", CAMPANHA, TEXTO, 1), ConflictError);
+  assert.equal((await quota.status("u1")).dailyLeft, 15);
+  assert.equal((await quota.status("u2")).dailyLeft, 14, "u2 continua com o crédito que gastou");
 });
