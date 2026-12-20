@@ -26,13 +26,16 @@ Contexto: RPG de texto para celular com Mestre de IA (narrativa híbrida: roteir
 - Campanha grátis de exemplo: `content/campaigns/a-mina-silenciosa.json`.
 - Provedores de IA: OpenRouter (teste grátis), Gemini, Claude e simulado (`packages/engine/src/mestre/providers.ts`).
 
-## Próxima tarefa: escolher o estilo de arte
-1. Abrir o Gemini no navegador (conta do usuário, plano pago).
-2. Para cada estilo (A, B, C, E) da ficha, gerar os 3 temas: bloco de ESTILO + TEMA, uma imagem por mensagem.
-3. Baixar cada imagem (vai para a pasta Downloads) e mover para `content/art/teste-estilo/` com os nomes
-   `estilo-A-retrato.png`, `estilo-A-cena.png`, `estilo-A-criatura.png` etc.
-4. Montar uma página de comparação lado a lado (os 4 estilos × 3 temas) para o usuário escolher.
-5. Depois da escolha: fixar o guia de arte, a lista de imagens da campanha 1 e a organização das pastas (ver o fim da ficha).
+## Teste de estilo: imagens geradas (20/12/2026)
+- 12 imagens (estilos A, B, C, E × retrato/cena/criatura) em `content/art/teste-estilo/`, 1 tentativa cada.
+  O Gemini entrega JPEG (retrato 1728×2304, cenas 2688×1512), então os arquivos são `.jpg` (ex.: `estilo-A-retrato.jpg`).
+- Página de comparação: `content/art/teste-estilo/comparacao.html` (abrir direto no navegador). Tem notas 1–5 pelos
+  5 critérios da ficha, botão "Escolher este" (salvos no localStorage), modo "tamanho de celular" e modo "com narração".
+- As imagens (~40 MB) **não foram commitadas**: decidir se vão para o git, para o Git LFS ou ficam só locais.
+- Teste de consistência (critério 2: gerar o retrato 2 vezes) **ainda não foi feito**.
+
+## Próxima tarefa: usuário escolhe o estilo
+Depois da escolha: fixar o guia de arte, a lista de imagens da campanha 1 e a organização das pastas (ver o fim da ficha).
 
 ## Depois
 - Testar o Mestre com um modelo grátis do OpenRouter (pedir ao usuário que coloque a chave numa variável de ambiente, nunca no chat).

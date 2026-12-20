@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teste de estilo de arte · mestre-rpg</title>
+<style>
+  :root { --bg:#141414; --card:#1e1e1e; --line:#333; --txt:#e8e4dc; --mut:#9a958c; --ac:#d9a441; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--txt); font:15px/1.5 system-ui, sans-serif; }
+  header { padding:20px 24px 12px; border-bottom:1px solid var(--line); position:sticky; top:0; background:var(--bg); z-index:5; }
+  h1 { margin:0 0 4px; font-size:20px; }
+  .bar { display:flex; gap:16px; flex-wrap:wrap; align-items:center; color:var(--mut); font-size:13px; }
+  .bar label { display:flex; gap:6px; align-items:center; cursor:pointer; }
+  main { padding:16px 24px 60px; }
+  .heads, .row { display:grid; grid-template-columns: 230px repeat(3, 1fr); gap:12px; }
+  .heads div { color:var(--mut); font-size:12px; text-transform:uppercase; letter-spacing:.06em; padding:4px 0; }
+  .row { padding:14px 0; border-top:1px solid var(--line); align-items:start; }
+  .row.fav { outline:2px solid var(--ac); outline-offset:6px; border-radius:6px; }
+  .info h2 { margin:0 0 4px; font-size:17px; }
+  .info p { margin:4px 0; font-size:13px; color:var(--mut); }
+  .info .pro { color:#9fcf8a; } .info .con { color:#e39b8b; }
+  figure { margin:0; background:var(--card); border-radius:8px; overflow:hidden; }
+  figure img { width:100%; display:block; cursor:zoom-in; }
+  figure.ret img { aspect-ratio:3/4; object-fit:cover; max-height:420px; object-position:top; }
+  figure.wide img { aspect-ratio:16/9; object-fit:cover; }
+  /* modo celular: imagens do tamanho de um cabeçalho de tela de 360 px */
+  body.mini figure { max-width:180px; }
+  body.mini figure.wide { max-width:320px; }
+  /* modo texto: imagem em cima de um parágrafo de narração */
+  .narr { display:none; padding:10px 12px; font:15px/1.55 Georgia, serif; color:#d8d2c4; }
+  body.texto .narr { display:block; }
+  .nota { margin-top:10px; display:grid; grid-template-columns:1fr auto; gap:3px 8px; font-size:12px; }
+  .nota select { background:#222; color:var(--txt); border:1px solid var(--line); border-radius:4px; }
+  .total { font-weight:600; color:var(--ac); margin-top:6px; font-size:13px; }
+  .fav-btn { margin-top:8px; background:none; border:1px solid var(--ac); color:var(--ac); border-radius:4px; padding:4px 10px; cursor:pointer; }
+  #zoom { position:fixed; inset:0; background:rgba(0,0,0,.92); display:none; align-items:center; justify-content:center; z-index:10; cursor:zoom-out; }
+  #zoom img { max-width:96vw; max-height:96vh; }
+  @media (max-width: 900px) {
+    .heads { display:none; }
+    .row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Teste de estilo de arte: 4 estilos × 3 temas</h1>
+  <div class="bar">
+    <span>Gerado no Gemini em 20/12/2026, 1 tentativa por imagem. Clique numa imagem para ampliar.</span>
+    <label><input type="checkbox" id="mini"> Ver em tamanho de celular</label>
+    <label><input type="checkbox" id="texto"> Ver com parágrafo de narração</label>
+  </div>
+</header>
+<main>
+  <div class="heads"><div>Estilo</div><div>Retrato (3:4)</div><div>Cena (16:9)</div><div>Criatura (16:9)</div></div>
+  <div id="rows"></div>
+</main>
+<div id="zoom"><img alt=""></div>
+
+<script>
+const estilos = [
+  { id:'A', nome:'Pintura digital de fantasia sombria',
+    pro:'Parece premium; é o que o público de RPG espera.',
+    con:'Comum entre concorrentes; detalhe se perde pequeno; difícil manter o herói igual.' },
+  { id:'B', nome:'Tinta e aquarela de livro de histórias',
+    pro:'Combina com jogo de texto e interface de pergaminho; diferente dos concorrentes.',
+    con:'Menos "videogame"; combate perde impacto.' },
+  { id:'C', nome:'Gravura P&B com uma cor de destaque',
+    pro:'Visual único e consistente; a cor de destaque vira identidade.',
+    con:'Pode parecer sério ou austero demais.' },
+  { id:'E', nome:'Graphic novel com cel-shading (recomendado na ficha)',
+    pro:'Legível no celular; o mais fácil de manter consistente; serve para retrato por peças.',
+    con:'Menos "pintura de luxo" que o A.' },
+];
+const temas = [
+  { id:'retrato', cls:'ret', narr:'A anã cruza os braços. "Se vai descer à mina, desce comigo."' },
+  { id:'cena', cls:'wide', narr:'A taverneira torce o pano e baixa a voz: "Ninguém volta de lá desde a lua passada."' },
+  { id:'criatura', cls:'wide', narr:'O cristal pulsa. Atrás dele, algo enorme se desenrola na escuridão.' },
+];
+const criterios = ['Bonito pequeno', 'Consistente', 'Combina com texto', 'Serve p/ outros temas', 'Eu gosto'];
+const KEY = 'mestre-rpg-teste-estilo';
+const salvo = JSON.parse(localStorage.getItem(KEY) || '{"notas":{},"fav":null}');
+const guardar = () => localStorage.setItem(KEY, JSON.stringify(salvo));
+
+const rows = document.getElementById('rows');
+for (const e of estilos) {
+  const row = document.createElement('div');
+  row.className = 'row' + (salvo.fav === e.id ? ' fav' : '');
+  row.dataset.id = e.id;
+  const info = document.createElement('div');
+  info.className = 'info';
+  info.innerHTML = `<h2>${e.id} · ${e.nome}</h2><p class="pro">+ ${e.pro}</p><p class="con">− ${e.con}</p>`;
+  const nota = document.createElement('div');
+  nota.className = 'nota';
+  criterios.forEach((c, i) => {
+    const sel = document.createElement('select');
+    sel.innerHTML = '<option value="">–</option>' + [1,2,3,4,5].map(n => `<option>${n}</option>`).join('');
+    sel.value = (salvo.notas[e.id] || [])[i] || '';
+    sel.onchange = () => { (salvo.notas[e.id] ||= [])[i] = sel.value; guardar(); total(); };
+    const lb = document.createElement('span'); lb.textContent = c;
+    nota.append(lb, sel);
+  });
+  const tot = document.createElement('div'); tot.className = 'total';
+  const total = () => {
+    const v = (salvo.notas[e.id] || []).filter(Boolean).map(Number);
+    tot.textContent = v.length ? `Total: ${v.reduce((a,b)=>a+b,0)} / ${criterios.length*5}` : 'Total: –';
+  };
+  total();
+  const fav = document.createElement('button');
+  fav.className = 'fav-btn'; fav.textContent = 'Escolher este';
+  fav.onclick = () => {
+    salvo.fav = salvo.fav === e.id ? null : e.id; guardar();
+    document.querySelectorAll('.row').forEach(r => r.classList.toggle('fav', r.dataset.id === salvo.fav));
+  };
+  info.append(nota, tot, fav);
+  row.append(info);
+  for (const t of temas) {
+    const f = document.createElement('figure'); f.className = t.cls;
+    const src = `estilo-${e.id}-${t.id}.jpg`;
+    f.innerHTML = `<img src="${src}" alt="Estilo ${e.id}, ${t.id}" loading="lazy"><div class="narr">${t.narr}</div>`;
+    row.append(f);
+  }
+  rows.append(row);
+}
+const zoom = document.getElementById('zoom');
+document.addEventListener('click', ev => {
+  if (ev.target.matches('figure img')) { zoom.firstElementChild.src = ev.target.src; zoom.style.display = 'flex'; }
+  else if (ev.target.closest('#zoom')) zoom.style.display = 'none';
+});
+for (const id of ['mini', 'texto']) {
+  document.getElementById(id).onchange = ev => document.body.classList.toggle(id, ev.target.checked);
+}
+</script>
+</body>
+</html>
