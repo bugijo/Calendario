@@ -1,0 +1,176 @@
+{
+  "campanha": "a-mina-silenciosa",
+  "status": "PROPOSTA: escolha de cenas e formatos a confirmar pelo usuário",
+  "estilo": "A (pintura digital de fantasia sombria)",
+  "total": 21,
+  "imagens": [
+    {
+      "id": "capa",
+      "tipo": "capa",
+      "arquivo": "content/art/a-mina-silenciosa/capa/capa.jpg",
+      "formato": "3:4",
+      "tema": "Capa: a mina silenciosa, entrada escura na encosta e a vila ao fundo",
+      "status": "pendente"
+    },
+    {
+      "id": "taverna",
+      "tipo": "cena",
+      "arquivo": "content/art/a-mina-silenciosa/cenas/taverna.jpg",
+      "formato": "16:9",
+      "tema": "Taverna de Pedravale à noite, mulher de meia-idade atrás do balcão",
+      "status": "pendente"
+    },
+    {
+      "id": "vila",
+      "tipo": "cena",
+      "arquivo": "content/art/a-mina-silenciosa/cenas/vila.jpg",
+      "formato": "16:9",
+      "tema": "Rua de lama de Pedravale, casas de pedra, boca escura da mina na encosta",
+      "status": "pendente"
+    },
+    {
+      "id": "entrada-mina",
+      "tipo": "cena",
+      "arquivo": "content/art/a-mina-silenciosa/cenas/entrada-mina.jpg",
+      "formato": "16:9",
+      "tema": "Entrada da mina, pegadas pequenas na lama",
+      "status": "pendente"
+    },
+    {
+      "id": "tunel",
+      "tipo": "cena",
+      "arquivo": "content/art/a-mina-silenciosa/cenas/tunel.jpg",
+      "formato": "16:9",
+      "tema": "Túnel estreito de pedra com um brilho ao fundo",
+      "status": "pendente"
+    },
+    {
+      "id": "acampamento",
+      "tipo": "cena",
+      "arquivo": "content/art/a-mina-silenciosa/cenas/acampamento.jpg",
+      "formato": "16:9",
+      "tema": "Acampamento de noite na encosta, fogueira pequena",
+      "status": "pendente"
+    },
+    {
+      "id": "santuario",
+      "tipo": "cena",
+      "arquivo": "content/art/a-mina-silenciosa/cenas/santuario.jpg",
+      "formato": "16:9",
+      "tema": "Santuário subterrâneo com cristal azul",
+      "status": "pendente"
+    },
+    {
+      "id": "libertacao",
+      "tipo": "cena",
+      "arquivo": "content/art/a-mina-silenciosa/cenas/libertacao.jpg",
+      "formato": "16:9",
+      "tema": "Mineiro Tomé saindo da mina, ainda assustado",
+      "status": "pendente"
+    },
+    {
+      "id": "capturado",
+      "tipo": "cena",
+      "arquivo": "content/art/a-mina-silenciosa/cenas/capturado.jpg",
+      "formato": "16:9",
+      "tema": "Herói preso numa cela de pedra com goblins vigiando",
+      "status": "pendente"
+    },
+    {
+      "id": "marta",
+      "tipo": "npc",
+      "arquivo": "content/art/a-mina-silenciosa/npcs/marta.jpg",
+      "formato": "3:4",
+      "tema": "Marta, mulher de meia-idade, durona e preocupada",
+      "status": "pendente"
+    },
+    {
+      "id": "bruno",
+      "tipo": "npc",
+      "arquivo": "content/art/a-mina-silenciosa/npcs/bruno.jpg",
+      "formato": "3:4",
+      "tema": "Bruno, ferreiro com avental de couro",
+      "status": "pendente"
+    },
+    {
+      "id": "grakk",
+      "tipo": "npc",
+      "arquivo": "content/art/a-mina-silenciosa/npcs/grakk.jpg",
+      "formato": "3:4",
+      "tema": "Grakk, líder goblin astuto, de armadura improvisada",
+      "status": "pendente"
+    },
+    {
+      "id": "tome",
+      "tipo": "npc",
+      "arquivo": "content/art/a-mina-silenciosa/npcs/tome.jpg",
+      "formato": "3:4",
+      "tema": "Tomé, mineiro jovem, ferido e em choque",
+      "status": "pendente"
+    },
+    {
+      "id": "goblin-sentinela",
+      "tipo": "inimigo",
+      "arquivo": "content/art/a-mina-silenciosa/inimigos/goblin-sentinela.jpg",
+      "formato": "1:1",
+      "tema": "Goblin sentinela com lança e capacete de ferro",
+      "status": "pendente"
+    },
+    {
+      "id": "goblin",
+      "tipo": "inimigo",
+      "arquivo": "content/art/a-mina-silenciosa/inimigos/goblin.jpg",
+      "formato": "1:1",
+      "tema": "Goblin comum, magro e ágil",
+      "status": "pendente"
+    },
+    {
+      "id": "grakk",
+      "tipo": "inimigo",
+      "arquivo": "content/art/a-mina-silenciosa/inimigos/grakk.jpg",
+      "formato": "1:1",
+      "tema": "Grakk, chefe goblin, em pose de combate",
+      "status": "pendente"
+    },
+    {
+      "id": "rastejante",
+      "tipo": "inimigo",
+      "arquivo": "content/art/a-mina-silenciosa/inimigos/rastejante.jpg",
+      "formato": "1:1",
+      "tema": "Criatura rastejante da mina, muitas patas",
+      "status": "pendente"
+    },
+    {
+      "id": "final-heroico",
+      "tipo": "final",
+      "arquivo": "content/art/a-mina-silenciosa/finais/final-heroico.jpg",
+      "formato": "16:9",
+      "tema": "Herói de pé diante da mina, luz do dia",
+      "status": "pendente"
+    },
+    {
+      "id": "final-fuga",
+      "tipo": "final",
+      "arquivo": "content/art/a-mina-silenciosa/finais/final-fuga.jpg",
+      "formato": "16:9",
+      "tema": "Herói correndo para fora da mina, sombras atrás",
+      "status": "pendente"
+    },
+    {
+      "id": "final-sombrio",
+      "tipo": "final",
+      "arquivo": "content/art/a-mina-silenciosa/finais/final-sombrio.jpg",
+      "formato": "16:9",
+      "tema": "Mina fechada, a vila em silêncio",
+      "status": "pendente"
+    },
+    {
+      "id": "final-incompleto",
+      "tipo": "final",
+      "arquivo": "content/art/a-mina-silenciosa/finais/final-incompleto.jpg",
+      "formato": "16:9",
+      "tema": "Herói sentado na entrada, olhando a mina sem decidir",
+      "status": "pendente"
+    }
+  ]
+}

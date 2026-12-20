@@ -34,6 +34,12 @@ Contexto: RPG de texto para celular com Mestre de IA (narrativa híbrida: roteir
 - As imagens (~40 MB) **não foram commitadas**: decidir se vão para o git, para o Git LFS ou ficam só locais.
 - Teste de consistência (critério 2: gerar o retrato 2 vezes) **ainda não foi feito**.
 
+## Estado do backend (20/12/2026)
+- Backend local pronto e testado com memória: `packages/backend` (30 testes com `npm test`, tipos com `npx tsc --noEmit`).
+- API HTTP local: `npm run servidor` (porta 8787, só 127.0.0.1). Contrato em `docs/BACKEND.md`.
+- Esquema Postgres e funções atômicas de cota em `supabase/migrations/0001_init.sql`: **não executados** (sem Postgres).
+- Backlog e donos por tarefa: `docs/TAREFAS.md`. Bloqueios que pedem o seu "sim": projeto Supabase na nuvem, Docker/Postgres para validar o SQL, push.
+
 ## Estilo escolhido: A (pintura digital de fantasia sombria), decidido em 20/12/2026
 - Próximo passo: fixar o guia de arte com o bloco de estilo A, a lista de imagens da campanha 1 e as pastas.
 - Pendência: o teste de consistência do estilo A (gerar o retrato 2 vezes) ainda não foi feito. A ficha aponta que

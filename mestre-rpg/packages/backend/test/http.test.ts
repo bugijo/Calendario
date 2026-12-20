@@ -1,0 +1,97 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { MemoryCache, MemoryQuota, MockProvider } from "../../engine/src/index.ts";
+import { createBackend } from "../src/service.ts";
+import { MemoryAiUsage, MemorySaveStore } from "../src/memoria.ts";
+import { criarServidor } from "../src/http.ts";
+
+async function subir() {
+  const backend = createBackend({
+    saves: new MemorySaveStore(),
+    quota: new MemoryQuota(),
+    cache: new MemoryCache(),
+    usage: new MemoryAiUsage(),
+    provider: new MockProvider(),
+    config: { dailyAiBudgetCents: 1000, costPerCallCents: 10 },
+  });
+  const server = criarServidor(backend);
+  await new Promise<void>((r) => server.listen(0, "127.0.0.1", () => r()));
+  const base = `http://127.0.0.1:${(server.address() as { port: number }).port}`;
+  return { base, close: () => new Promise<void>((r) => server.close(() => r())) };
+}
+
+const pedir = (base: string, metodo: string, rota: string, user: string | null, corpo?: unknown) =>
+  fetch(base + rota, {
+    method: metodo,
+    headers: { "content-type": "application/json", ...(user ? { "x-user-id": user } : {}) },
+    body: corpo === undefined ? undefined : JSON.stringify(corpo),
+  });
+
+test("HTTP: sem identificação é 401; rota inexistente é 404", async () => {
+  const s = await subir();
+  try {
+    assert.equal((await pedir(s.base, "GET", "/api/quota", null)).status, 401);
+    assert.equal((await pedir(s.base, "GET", "/api/nada", "usuario1")).status, 404);
+  } finally {
+    await s.close();
+  }
+});
+
+test("HTTP: criar, jogar, conflito de versão e texto livre", async () => {
+  const s = await subir();
+  try {
+    const c = await pedir(s.base, "POST", "/api/partidas", "usuario1", { campaignId: "a-mina-silenciosa", name: "Lia", classId: "ladino", raceId: "elfo", seed: 7 });
+    assert.equal(c.status, 201);
+    const partida = (await c.json()) as { version: number; view: { options: { id: string; locked: boolean }[] } };
+    assert.equal(partida.version, 1);
+
+    const opcao = partida.view.options.find((o) => !o.locked)!.id;
+    const ok = await pedir(s.base, "POST", "/api/partidas/a-mina-silenciosa/escolha", "usuario1", { optionId: opcao, version: 1 });
+    assert.equal(ok.status, 200);
+
+    const velha = await pedir(s.base, "POST", "/api/partidas/a-mina-silenciosa/escolha", "usuario1", { optionId: opcao, version: 1 });
+    assert.equal(velha.status, 409);
+    assert.equal(((await velha.json()) as { versaoAtual: number }).versaoAtual, 2);
+
+    const longo = await pedir(s.base, "POST", "/api/partidas/a-mina-silenciosa/texto-livre", "usuario1", { texto: "x".repeat(401), version: 2 });
+    assert.equal(longo.status, 400);
+
+    const q = (await (await pedir(s.base, "GET", "/api/quota", "usuario1")).json()) as { dailyLeft: number };
+    assert.equal(q.dailyLeft, 15);
+  } finally {
+    await s.close();
+  }
+});
+
+test("HTTP: corpo inválido é 400 e partida de outro usuário é 404", async () => {
+  const s = await subir();
+  try {
+    const bad = await fetch(s.base + "/api/partidas", { method: "POST", headers: { "x-user-id": "usuario1" }, body: "{nao-json" });
+    assert.equal(bad.status, 400);
+    assert.equal((await pedir(s.base, "GET", "/api/partidas/a-mina-silenciosa", "usuario2")).status, 404);
+  } finally {
+    await s.close();
+  }
+});
+
+test("HTTP: corpo JSON que não é objeto vira 400, não 500", async () => {
+  const s = await subir();
+  try {
+    const r = await fetch(s.base + "/api/partidas", { method: "POST", headers: { "x-user-id": "usuario1" }, body: "null" });
+    assert.equal(r.status, 400);
+  } finally {
+    await s.close();
+  }
+});
+
+test("HTTP: resposta nunca traz o gerador de dados (rng)", async () => {
+  const s = await subir();
+  try {
+    const c = await pedir(s.base, "POST", "/api/partidas", "usuario1", { campaignId: "a-mina-silenciosa", name: "Lia", classId: "ladino", raceId: "elfo", seed: 1 });
+    const texto = await c.text();
+    assert.equal(c.status, 201);
+    assert.ok(!texto.includes('"rng"'), "rng não pode sair na resposta");
+  } finally {
+    await s.close();
+  }
+});

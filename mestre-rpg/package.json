@@ -7,8 +7,9 @@
   "scripts": {
     "jogar": "tsx cli/play.ts",
     "validar": "tsx cli/validate.ts",
-    "test": "tsx --test packages/engine/test/*.test.ts",
-    "typecheck": "tsc --noEmit"
+    "test": "tsx --test packages/engine/test/*.test.ts packages/backend/test/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "servidor": "tsx packages/backend/src/main.ts"
   },
   "devDependencies": {
     "@types/node": "^22.10.0",
