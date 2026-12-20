@@ -112,8 +112,51 @@ export class AnthropicProvider implements MestreProvider {
   }
 }
 
+// ───────────────────────── OpenRouter (vários modelos, inclusive grátis) ─────────────────────────
+
+/**
+ * OpenRouter: uma chave dá acesso a muitos modelos. Os gratuitos terminam em ":free".
+ * Atenção: modelos grátis têm limite de pedidos por minuto/dia, podem sair do ar
+ * sem aviso e alguns guardam os textos enviados. Bom para TESTE, não para produção.
+ * A lista atual de modelos grátis fica em openrouter.ai/models (filtro "free").
+ */
+export class OpenRouterProvider implements MestreProvider {
+  name = "openrouter";
+  constructor(
+    private apiKey: string,
+    private model = process.env.OPENROUTER_MODEL ?? "",
+  ) {
+    if (!this.model) {
+      throw new Error("Defina OPENROUTER_MODEL com o id de um modelo (ex.: um terminado em ':free' em openrouter.ai/models).");
+    }
+  }
+  async complete(prompt: MestrePrompt): Promise<string> {
+    const res = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+      method: "POST",
+      headers: {
+        "content-type": "application/json",
+        authorization: `Bearer ${this.apiKey}`,
+        "X-Title": "mestre-rpg (teste)",
+      },
+      body: JSON.stringify({
+        model: this.model,
+        max_tokens: 900,
+        temperature: 0.9,
+        messages: [
+          { role: "system", content: prompt.system },
+          { role: "user", content: prompt.user },
+        ],
+      }),
+    });
+    if (!res.ok) throw new Error(`OpenRouter ${res.status}: ${(await res.text()).slice(0, 200)}`);
+    const data = (await res.json()) as { choices?: { message?: { content?: string } }[] };
+    return data.choices?.[0]?.message?.content ?? "";
+  }
+}
+
 /** Escolhe o provedor pelas variáveis de ambiente; sem chave, usa o simulado. */
 export function providerFromEnv(): MestreProvider {
+  if (process.env.OPENROUTER_API_KEY) return new OpenRouterProvider(process.env.OPENROUTER_API_KEY);
   if (process.env.GEMINI_API_KEY) return new GeminiProvider(process.env.GEMINI_API_KEY);
   if (process.env.ANTHROPIC_API_KEY) return new AnthropicProvider(process.env.ANTHROPIC_API_KEY);
   return new MockProvider();
