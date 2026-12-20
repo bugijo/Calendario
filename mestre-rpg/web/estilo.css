@@ -1,0 +1,269 @@
+/*
+ * Estilo da versão de teste. Paleta escura e terrosa (docs/GUIA-ARTE.md, estilo A).
+ * Os valores são escolhas minhas dentro da paleta descrita no guia (o guia não traz hex).
+ * Sem animações. Sem imagens: os retratos e cenas são placeholders com a proporção do guia.
+ */
+:root {
+  --fundo: #1d1813;
+  --painel: #2b231c;
+  --painel-2: #3a2f25;
+  --entrada: #15110d;
+  --borda: #6b5238;
+  --texto: #efe5d0;
+  --texto-suave: #cdbd9f;
+  --destaque: #e0a44a;      /* ponto de cor quente */
+  --primario: #7a4f22;      /* botão principal, texto claro por cima */
+  --erro: #ffa592;
+  --ok: #c2d997;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+[hidden] { display: none !important; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 17px;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 12px;
+  display: grid;
+  gap: 16px;
+}
+
+h1, h2, h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--destaque);
+  margin: 0;
+  line-height: 1.25;
+}
+h1 { font-size: 1.6rem; }
+h2 { font-size: 1.35rem; }
+h3 { font-size: 1.1rem; margin-bottom: 8px; }
+
+.topo {
+  padding: 16px 12px 8px;
+  border-bottom: 1px solid var(--borda);
+  max-width: 720px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.ajuda {
+  color: var(--texto-suave);
+  font-size: 0.92rem;
+  margin: 6px 0;
+  overflow-wrap: anywhere;
+}
+
+.painel {
+  background: var(--painel);
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  padding: 14px;
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+
+.texto {
+  white-space: pre-line;     /* respeita os \n\n do roteiro; o conteúdo entra só com textContent */
+  overflow-wrap: anywhere;
+  margin: 0;
+}
+
+/* Formulários */
+label {
+  font-weight: 600;
+  color: var(--texto);
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  background: var(--entrada);
+  color: var(--texto);
+  border: 1px solid var(--borda);
+  border-radius: 6px;
+  font: inherit;
+  font-size: 16px;           /* evita zoom automático no iPhone */
+}
+
+textarea { resize: vertical; min-height: 88px; }
+
+/* Foco visível em tudo que é interativo */
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--destaque);
+  outline-offset: 2px;
+}
+
+/* Botões: alvo de toque >= 44 px */
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 10px 16px;
+  font: inherit;
+  font-weight: 600;
+  color: var(--texto);
+  background: var(--painel-2);
+  border: 1px solid var(--borda);
+  border-radius: 6px;
+  cursor: pointer;
+  text-align: center;
+}
+
+.botao.primario {
+  background: var(--primario);
+  border-color: var(--destaque);
+}
+
+.botao:hover:not(:disabled) { border-color: var(--destaque); }
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* Cena */
+.cena-figura { margin: 0; }
+
+.placeholder {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  text-align: center;
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  background:
+    radial-gradient(ellipse at 30% 20%, #5a3b22 0%, transparent 55%),
+    radial-gradient(ellipse at 80% 90%, #223a44 0%, transparent 50%),
+    linear-gradient(160deg, #2c231b 0%, #14100c 100%);
+}
+.placeholder[data-formato="3:4"] { aspect-ratio: 3 / 4; }
+.placeholder[data-formato="1:1"] { aspect-ratio: 1 / 1; }
+
+.placeholder-rotulo {
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+
+/* Opções */
+.acoes {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  display: grid;
+  gap: 16px;
+}
+
+#bloco-opcoes {
+  display: grid;
+  gap: 8px;
+}
+
+.opcoes {
+  display: grid;
+  gap: 8px;
+}
+
+.opcao {
+  width: 100%;
+  justify-content: flex-start;
+  text-align: left;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  overflow-wrap: anywhere;
+}
+
+.opcao-extra {
+  font-size: 0.9rem;
+  color: var(--texto-suave);
+  font-weight: 400;
+}
+
+.lista-simples {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.aviso {
+  margin: 0;
+  padding: 10px 12px;
+  background: var(--painel);
+  border: 1px solid var(--borda);
+  border-left: 4px solid var(--destaque);
+  border-radius: 6px;
+  color: var(--texto);
+  overflow-wrap: anywhere;
+}
+.aviso.erro { border-left-color: var(--erro); color: var(--texto); }
+
+/* Registro */
+.registro {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+  max-height: 260px;
+  overflow-y: auto;
+}
+.registro li {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--borda);
+  color: var(--texto-suave);
+  overflow-wrap: anywhere;
+}
+
+.rodape { display: grid; gap: 8px; }
+
+.linha-botoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.visualmente-oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (min-width: 720px) {
+  body { font-size: 18px; }
+  main { padding: 24px; }
+  .topo { padding: 24px 24px 12px; }
+}

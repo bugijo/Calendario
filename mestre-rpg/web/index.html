@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A Mina Silenciosa · Mestre RPG</title>
+  <meta name="description" content="Primeira versão jogável do Mestre RPG (teste de desenvolvimento).">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="estilo.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topo">
+    <h1>A Mina Silenciosa</h1>
+    <p class="ajuda">Versão de teste · desenvolvimento</p>
+  </header>
+
+  <main>
+    <p id="aviso" class="aviso" role="status" hidden></p>
+
+    <!-- Identificação (dev): só envia o cabeçalho x-user-id. Não é login. -->
+    <section id="sec-identificacao" aria-labelledby="titulo-identificacao" hidden>
+      <h2 id="titulo-identificacao">Identificação</h2>
+      <form id="form-identificacao" class="painel" novalidate>
+        <label for="usuario">Identificador de teste</label>
+        <input id="usuario" name="usuario" type="text" autocomplete="off" required
+               minlength="3" maxlength="64" pattern="[A-Za-z0-9_\-]{3,64}"
+               aria-describedby="ajuda-identificacao">
+        <p id="ajuda-identificacao" class="ajuda">De 3 a 64 caracteres: letras, números, _ ou -. Só para desenvolvimento: qualquer pessoa pode usar o mesmo identificador.</p>
+        <button class="botao primario" type="submit">Entrar</button>
+      </form>
+    </section>
+
+    <!-- Criação da partida -->
+    <section id="sec-criar" aria-labelledby="titulo-criar" hidden>
+      <h2 id="titulo-criar">Novo herói</h2>
+      <form id="form-criar" class="painel">
+        <label for="nome-heroi">Nome do herói</label>
+        <input id="nome-heroi" name="nome" type="text" required maxlength="40" autocomplete="off">
+
+        <label for="classe">Classe</label>
+        <select id="classe" name="classe"></select>
+
+        <label for="raca">Raça</label>
+        <select id="raca" name="raca"></select>
+
+        <button class="botao primario" type="submit">Começar partida</button>
+      </form>
+    </section>
+
+    <!-- Jogo -->
+    <section id="sec-jogo" aria-label="Partida" hidden>
+      <figure class="cena-figura">
+        <div id="imagem" class="placeholder" role="img" aria-label="Imagem pendente" data-formato="16:9">
+          <span id="imagem-rotulo" class="placeholder-rotulo"></span>
+        </div>
+      </figure>
+
+      <article class="painel">
+        <h2 id="cena-titulo">Cena</h2>
+        <p id="cena-texto" class="texto"></p>
+      </article>
+
+      <section id="combate" class="painel" aria-labelledby="titulo-combate" hidden>
+        <h3 id="titulo-combate">Combate</h3>
+        <ul id="inimigos" class="lista-simples"></ul>
+        <p id="combate-aviso" class="aviso erro"></p>
+      </section>
+
+      <section id="final" class="painel" aria-labelledby="final-titulo" hidden>
+        <h3 id="final-titulo"></h3>
+        <p class="ajuda">A partida terminou nesta versão de teste.</p>
+      </section>
+
+      <fieldset id="acoes" class="acoes">
+        <legend class="visualmente-oculto">Ações da cena</legend>
+
+        <div id="bloco-opcoes">
+          <h3>O que você faz?</h3>
+          <div id="opcoes" class="opcoes"></div>
+        </div>
+
+        <div id="bloco-livre" class="painel" hidden>
+          <h3>Ação livre</h3>
+          <form id="form-livre">
+            <label for="texto-livre">Descreva o que seu herói faz</label>
+            <textarea id="texto-livre" name="texto" rows="3" maxlength="400"
+                      aria-describedby="ajuda-livre"></textarea>
+            <p id="ajuda-livre" class="ajuda"></p>
+            <button id="botao-livre" class="botao primario" type="submit">Enviar ação</button>
+          </form>
+        </div>
+      </fieldset>
+
+      <section class="painel" aria-labelledby="titulo-registro">
+        <h3 id="titulo-registro">Registro</h3>
+        <ol id="registro" class="registro"></ol>
+      </section>
+
+      <footer class="rodape">
+        <p id="cota" class="ajuda" aria-live="polite"></p>
+        <div class="linha-botoes">
+          <button id="botao-recarregar" class="botao" type="button">Recarregar partida</button>
+          <button id="botao-trocar" class="botao" type="button">Trocar identificação</button>
+        </div>
+      </footer>
+    </section>
+  </main>
+</body>
+</html>
