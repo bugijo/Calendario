@@ -1,0 +1,20 @@
+# Hospedagem: Render (plano gratuito). Ver docs/HOSPEDAGEM.md.
+services:
+  - type: web
+    name: mestre-rpg-backend
+    runtime: node
+    plan: free
+    region: oregon
+    buildCommand: npm install
+    startCommand: npm run servidor
+    healthCheckPath: /api/saude
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: HOST
+        value: 0.0.0.0
+      - key: AI_BUDGET_DIARIO_CENTAVOS
+        value: "1000"
+      - key: AI_CUSTO_CHAMADA_CENTAVOS
+        value: "10"
+      # OPENROUTER_API_KEY: NÃO colocar aqui. Definir no painel do Render como segredo.

@@ -95,3 +95,14 @@ test("HTTP: resposta nunca traz o gerador de dados (rng)", async () => {
     await s.close();
   }
 });
+
+test("HTTP: /api/saude responde sem identificação", async () => {
+  const s = await subir();
+  try {
+    const r = await fetch(s.base + "/api/saude");
+    assert.equal(r.status, 200);
+    assert.deepEqual(await r.json(), { ok: true });
+  } finally {
+    await s.close();
+  }
+});

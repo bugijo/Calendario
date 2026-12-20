@@ -65,6 +65,8 @@ export function criarServidor(backend: Backend) {
     try {
       const url = new URL(req.url ?? "/", "http://local");
       const partes = url.pathname.split("/").filter(Boolean); // ["api", ...]
+      // Saúde: sem identificação, para a plataforma checar se o serviço está de pé.
+      if (req.method === "GET" && url.pathname === "/api/saude") return enviar(res, 200, { ok: true });
       const userId = req.headers["x-user-id"];
       if (partes[0] !== "api") throw new HttpError(404, "Rota inexistente.");
       if (typeof userId !== "string" || !/^[\w-]{3,64}$/.test(userId)) throw new HttpError(401, "Usuário não identificado.");

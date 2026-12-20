@@ -9,6 +9,8 @@ import { MemoryAiUsage, MemorySaveStore } from "./memoria.ts";
 import { criarServidor } from "./http.ts";
 
 const porta = Number(process.env.PORT ?? 8787);
+// Local: 127.0.0.1. Na hospedagem: HOST=0.0.0.0 (o proxy da plataforma precisa alcançar o processo).
+const host = process.env.HOST ?? "127.0.0.1";
 const backend = createBackend({
   saves: new MemorySaveStore(),
   quota: new MemoryQuota(),
@@ -22,6 +24,6 @@ const backend = createBackend({
   },
 });
 
-criarServidor(backend).listen(porta, "127.0.0.1", () => {
-  console.log(`mestre-rpg backend em http://127.0.0.1:${porta} (provedor: ${providerFromEnv().name})`);
+criarServidor(backend).listen(porta, host, () => {
+  console.log(`mestre-rpg backend em http://${host}:${porta} (provedor: ${providerFromEnv().name})`);
 });
