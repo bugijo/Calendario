@@ -34,7 +34,12 @@ Contexto: RPG de texto para celular com Mestre de IA (narrativa híbrida: roteir
 - As imagens (~40 MB) **não foram commitadas**: decidir se vão para o git, para o Git LFS ou ficam só locais.
 - Teste de consistência (critério 2: gerar o retrato 2 vezes) **ainda não foi feito**.
 
-## Próxima tarefa: usuário escolhe o estilo
+## Estilo escolhido: A (pintura digital de fantasia sombria), decidido em 20/12/2026
+- Próximo passo: fixar o guia de arte com o bloco de estilo A, a lista de imagens da campanha 1 e as pastas.
+- Pendência: o teste de consistência do estilo A (gerar o retrato 2 vezes) ainda não foi feito. A ficha aponta que
+  esse estilo é o mais difícil de manter igual entre imagens, então vale fazer antes de travar o guia.
+
+## Próxima tarefa (antiga): usuário escolhe o estilo
 Depois da escolha: fixar o guia de arte, a lista de imagens da campanha 1 e a organização das pastas (ver o fim da ficha).
 
 ## Depois
