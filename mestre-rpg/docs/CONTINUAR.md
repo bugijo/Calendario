@@ -1,0 +1,21 @@
+# Passagem de bastão (para a sessão local)
+
+Contexto: RPG de texto para celular com Mestre de IA (narrativa híbrida: roteiro pronto + texto livre limitado).
+Leia `docs/GDD.md` (design completo) e `docs/ARTE-teste-de-estilo.md` (teste de arte).
+
+## Estado atual
+- Motor em TypeScript pronto e testado (`npm install && npm test` → 18 testes; `npm run jogar` joga no terminal).
+- Campanha grátis de exemplo: `content/campaigns/a-mina-silenciosa.json`.
+- Provedores de IA: OpenRouter (teste grátis), Gemini, Claude e simulado (`packages/engine/src/mestre/providers.ts`).
+
+## Próxima tarefa: escolher o estilo de arte
+1. Abrir o Gemini no navegador (conta do usuário, plano pago).
+2. Para cada estilo (A, B, C, E) da ficha, gerar os 3 temas: bloco de ESTILO + TEMA, uma imagem por mensagem.
+3. Baixar cada imagem (vai para a pasta Downloads) e mover para `content/art/teste-estilo/` com os nomes
+   `estilo-A-retrato.png`, `estilo-A-cena.png`, `estilo-A-criatura.png` etc.
+4. Montar uma página de comparação lado a lado (os 4 estilos × 3 temas) para o usuário escolher.
+5. Depois da escolha: fixar o guia de arte, a lista de imagens da campanha 1 e a organização das pastas (ver o fim da ficha).
+
+## Depois
+- Testar o Mestre com um modelo grátis do OpenRouter (pedir ao usuário que coloque a chave numa variável de ambiente, nunca no chat).
+- Fase 1 do roadmap: app Expo jogável offline.
