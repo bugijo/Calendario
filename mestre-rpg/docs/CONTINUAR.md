@@ -1,7 +1,7 @@
 # Passagem de bastão (para a sessão local)
 
 Contexto: RPG de texto para celular com Mestre de IA (narrativa híbrida: roteiro pronto + texto livre limitado).
-Leia `docs/GDD.md` (design completo) e `docs/ARTE-teste-de-estilo.md` (teste de arte).
+**Leia primeiro `docs/HISTORICO.md`** (toda a conversa e as decisões desde o começo), depois `docs/GDD.md` (design completo) e `docs/ARTE-teste-de-estilo.md` (teste de arte).
 
 ## Decisões e preferências do usuário (combinadas no chat anterior)
 - Inspiração analisada: "Master of Dungeon: AI Text RPG" (Bitforge). Queixas dos jogadores que devemos resolver:

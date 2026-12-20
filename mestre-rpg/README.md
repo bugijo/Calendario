@@ -2,6 +2,7 @@
 
 RPG de texto com **Mestre de IA** e narrativa híbrida: campanhas escritas antes (botões ilimitados, sem custo de IA) + texto livre limitado, que a IA resolve e devolve para o roteiro.
 
+- 🧭 Comece por aqui: [`docs/HISTORICO.md`](docs/HISTORICO.md) e [`docs/CONTINUAR.md`](docs/CONTINUAR.md)
 - 📄 Documento de design: [`docs/GDD.md`](docs/GDD.md)
 - 🎲 Motor: [`packages/engine/src`](packages/engine/src)
 - 🗺️ Campanha de exemplo: [`content/campaigns/a-mina-silenciosa.json`](content/campaigns/a-mina-silenciosa.json)
