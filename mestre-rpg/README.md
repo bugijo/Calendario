@@ -1,0 +1,46 @@
+# mestre-rpg
+
+RPG de texto com **Mestre de IA** e narrativa híbrida: campanhas escritas antes (botões ilimitados, sem custo de IA) + texto livre limitado, que a IA resolve e devolve para o roteiro.
+
+- 📄 Documento de design: [`docs/GDD.md`](docs/GDD.md)
+- 🎲 Motor: [`packages/engine/src`](packages/engine/src)
+- 🗺️ Campanha de exemplo: [`content/campaigns/a-mina-silenciosa.json`](content/campaigns/a-mina-silenciosa.json)
+
+## Rodar
+
+```bash
+npm install
+npm run jogar                 # joga no terminal (Mestre simulado, sem custo)
+npm run jogar -- --desbloquear   # libera classes/raças premium para testar
+npm run jogar -- --continuar     # continua o último save
+npm run validar               # valida todas as campanhas
+npm test                      # testes (inclui estresse de 400 partidas)
+```
+
+Para usar uma IA de verdade no texto livre, defina **uma** das variáveis antes de jogar:
+
+```bash
+GEMINI_API_KEY=...    npm run jogar   # opcional: GEMINI_MODEL=<nome do modelo>
+ANTHROPIC_API_KEY=... npm run jogar   # opcional: ANTHROPIC_MODEL=<nome do modelo>
+```
+
+## Estrutura
+
+```
+packages/engine/src/
+  types.ts            formato de campanha, estado do jogo, regras
+  dice.ts             dados com semente (reproduzíveis)
+  hero.ts             criação de herói, perícias, níveis
+  engine.ts           cenas, opções, efeitos, testes, combate
+  validate.ts         validador de campanha
+  rules/              temas (fantasia-classica.ts; futuro: paranormal.ts)
+  mestre/
+    matcher.ts        degrau 1: encaixar texto livre numa opção
+    quota.ts          cota diária, anúncios, cache (degrau 2)
+    prompt.ts         prompt com o estado estruturado (memória)
+    protocol.ts       formato da resposta da IA + validação/limites
+    providers.ts      Gemini, Claude e simulado
+    freeText.ts       orquestra os 3 degraus
+content/              catálogo de temas e campanhas (JSON)
+cli/                  jogo no terminal e validador
+```

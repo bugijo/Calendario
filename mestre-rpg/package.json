@@ -1,0 +1,18 @@
+{
+  "name": "mestre-rpg",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "RPG de texto com Mestre de IA: motor de narrativa híbrida (roteiro + IA).",
+  "scripts": {
+    "jogar": "tsx cli/play.ts",
+    "validar": "tsx cli/validate.ts",
+    "test": "tsx --test packages/engine/test/*.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}

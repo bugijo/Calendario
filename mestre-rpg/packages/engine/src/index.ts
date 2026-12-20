@@ -1,0 +1,12 @@
+export * from "./types.ts";
+export * from "./dice.ts";
+export * from "./hero.ts";
+export * from "./engine.ts";
+export * from "./validate.ts";
+export * from "./mestre/matcher.ts";
+export * from "./mestre/protocol.ts";
+export * from "./mestre/prompt.ts";
+export * from "./mestre/providers.ts";
+export * from "./mestre/quota.ts";
+export * from "./mestre/freeText.ts";
+export { fantasiaClassica } from "./rules/fantasia-classica.ts";

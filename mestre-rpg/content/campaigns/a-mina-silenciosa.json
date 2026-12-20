@@ -1,0 +1,560 @@
+{
+  "id": "a-mina-silenciosa",
+  "title": "A Mina Silenciosa",
+  "rulesetId": "fantasia-classica",
+  "tier": "free",
+  "summary": "Os mineiros de Pedravale não voltam da mina há duas noites. Entre eles está Tomé, irmão da dona da taverna. Algo no fundo da montanha acordou.",
+  "estimatedMinutes": 25,
+  "start": "taverna",
+  "npcs": {
+    "marta": { "name": "Marta", "description": "Dona da taverna Caneca Rachada. Durona, mas desesperada pelo irmão Tomé." },
+    "bruno": { "name": "Bruno", "description": "Ferreiro da vila, grandalhão de poucas palavras. Vende poções que a esposa prepara." },
+    "grakk": { "name": "Grakk", "description": "Chefe de um bando de goblins. Esperto, covarde e apavorado com algo que vive no fundo da mina." },
+    "tome": { "name": "Tomé", "description": "Mineiro, irmão de Marta. Curioso demais para o próprio bem." }
+  },
+  "items": {
+    "pocao-cura": { "name": "Poção de cura", "description": "Recupera 2d4+2 PV. Pode ser usada em combate." },
+    "mapa-mina": { "name": "Mapa da mina", "description": "Desenho do capataz mostrando um túnel de ventilação esquecido." },
+    "amuleto-pedra": { "name": "Amuleto de pedra-viva", "description": "Fragmento do cristal do santuário, morno ao toque." }
+  },
+  "aiAllowedFlags": ["sabe_da_criatura", "goblins_alertados"],
+  "enemies": {
+    "goblin-sentinela": { "name": "Goblin sentinela", "hp": 7, "defense": 13, "attackBonus": 3, "damage": "1d6" },
+    "goblin": { "name": "Goblin", "hp": 7, "defense": 12, "attackBonus": 3, "damage": "1d6" },
+    "grakk": { "name": "Grakk, chefe goblin", "hp": 15, "defense": 14, "attackBonus": 4, "damage": "1d8" },
+    "rastejante": { "name": "Rastejante das Profundezas", "hp": 22, "defense": 12, "attackBonus": 4, "damage": "1d8+1" }
+  },
+  "scenes": {
+    "taverna": {
+      "text": "A Caneca Rachada está quase vazia. A lareira estala, mas ninguém ri. Marta, a dona, larga o pano no balcão e olha direto para você, {heroi}.\n\n— Você tem cara de quem sabe se virar. Os mineiros não voltam da mina há duas noites. Meu irmão, Tomé, está lá embaixo. Ninguém da vila tem coragem de descer.",
+      "options": [
+        {
+          "id": "aceitar",
+          "label": "Prometer trazer Tomé de volta",
+          "keywords": ["prometo", "ajudo", "aceito", "trazer", "irmao", "resgatar"],
+          "outcome": {
+            "text": "Os olhos de Marta se enchem d'água. Ela aperta sua mão com força. — Traga ele vivo. É tudo o que eu peço.",
+            "effects": [
+              { "type": "relation", "npc": "marta", "delta": 15 },
+              { "type": "agreement", "id": "trazer-tome", "npc": "marta", "text": "Trazer Tomé vivo da mina." }
+            ],
+            "goto": "vila"
+          }
+        },
+        {
+          "id": "cobrar",
+          "label": "Pedir pagamento adiantado",
+          "keywords": ["pagamento", "ouro", "cobrar", "recompensa", "dinheiro", "pagar"],
+          "check": {
+            "skill": "persuasao",
+            "dc": 12,
+            "success": {
+              "text": "Marta suspira, abre uma caixinha atrás do balcão e conta as moedas. — Metade agora. O resto quando Tomé passar por aquela porta.",
+              "effects": [
+                { "type": "gold", "amount": 15 },
+                { "type": "agreement", "id": "trazer-tome", "npc": "marta", "text": "Trazer Tomé vivo da mina (já recebeu metade do pagamento)." }
+              ],
+              "goto": "vila"
+            },
+            "failure": {
+              "text": "— Meu irmão pode estar morrendo e você quer ouro primeiro? — Ela cospe no chão. — Traga ele e eu pago. Ou suma da minha taverna.",
+              "effects": [
+                { "type": "relation", "npc": "marta", "delta": -15 },
+                { "type": "agreement", "id": "trazer-tome", "npc": "marta", "text": "Trazer Tomé vivo da mina; o pagamento só vem depois." }
+              ],
+              "goto": "vila"
+            }
+          }
+        },
+        {
+          "id": "abencoar",
+          "label": "Abençoar Marta e prometer ajuda",
+          "requires": { "any": [{ "classIs": "clerigo" }, { "classIs": "paladino" }] },
+          "outcome": {
+            "text": "Você pousa a mão sobre a cabeça dela e murmura uma prece. Um calor suave preenche o salão. Marta respira fundo pela primeira vez em dois dias. — Que os deuses guiem seus passos.",
+            "effects": [
+              { "type": "relation", "npc": "marta", "delta": 25 },
+              { "type": "hp", "amount": 5 },
+              { "type": "agreement", "id": "trazer-tome", "npc": "marta", "text": "Trazer Tomé vivo da mina." }
+            ],
+            "goto": "vila"
+          }
+        }
+      ],
+      "freeText": {
+        "dmNotes": "Marta sabe: os mineiros ouviram 'cantoria estranha' nas galerias fundas na semana passada; o capataz guardava um mapa em casa; o ferreiro Bruno vende poções. Ela não sabe nada dos goblins. Qualquer conversa deve terminar com o herói aceitando ou recusando a missão.",
+        "returnTo": ["vila"],
+        "maxDetour": 3
+      }
+    },
+
+    "vila": {
+      "text": "Pedravale é uma rua de lama, meia dúzia de casas de pedra e a boca escura da mina na encosta. O martelo do ferreiro Bruno soa ao longe. A casa do capataz está trancada, com a janela dos fundos entreaberta.",
+      "options": [
+        {
+          "id": "comprar-pocao",
+          "label": "Comprar uma poção com Bruno (10 de ouro)",
+          "keywords": ["comprar", "pocao", "ferreiro", "bruno", "loja"],
+          "requires": { "all": [{ "goldAtLeast": 10 }, { "notFlag": "comprou_pocao" }] },
+          "outcome": {
+            "text": "Bruno embrulha um frasco vermelho num pano. — Minha mulher que fez. Toma tudo de uma vez.",
+            "effects": [
+              { "type": "gold", "amount": -10 },
+              { "type": "item", "item": "pocao-cura" },
+              { "type": "flag", "flag": "comprou_pocao" },
+              { "type": "relation", "npc": "bruno", "delta": 5 }
+            ],
+            "goto": "vila"
+          }
+        },
+        {
+          "id": "casa-capataz",
+          "label": "Vasculhar a casa do capataz",
+          "keywords": ["casa", "capataz", "janela", "vasculhar", "procurar", "mapa"],
+          "requires": { "notFlag": "vasculhou_casa" },
+          "check": {
+            "skill": "investigacao",
+            "dc": 12,
+            "success": {
+              "text": "Sob uma tábua solta do assoalho você acha um pergaminho: um mapa da mina, com um túnel de ventilação marcado a carvão.",
+              "effects": [{ "type": "item", "item": "mapa-mina" }, { "type": "flag", "flag": "vasculhou_casa" }],
+              "goto": "vila"
+            },
+            "failure": {
+              "text": "Gavetas, armário, colchão... nada. Um vizinho te vê saindo pela janela e franze a testa.",
+              "effects": [{ "type": "flag", "flag": "vasculhou_casa" }],
+              "goto": "vila"
+            }
+          }
+        },
+        {
+          "id": "ir-mina",
+          "label": "Subir a encosta até a mina",
+          "keywords": ["mina", "subir", "ir", "entrada", "partir", "seguir"],
+          "outcome": { "goto": "entrada-mina" }
+        }
+      ],
+      "freeText": {
+        "dmNotes": "Moradores assustados, ninguém quer ir junto. Bruno, se perguntado, diz que viu pegadas pequenas e descalças perto da mina (goblins). Não dê equipamentos de graça.",
+        "returnTo": ["entrada-mina"],
+        "maxDetour": 3
+      }
+    },
+
+    "entrada-mina": {
+      "text": "Trilhos enferrujados somem na escuridão. Ao lado da entrada, sentado num caixote, um goblin cochila abraçado a uma lança, babando no próprio ombro.",
+      "options": [
+        {
+          "id": "esgueirar",
+          "label": "Passar de fininho pelo sentinela",
+          "keywords": ["esgueirar", "fininho", "silencio", "passar", "escondido"],
+          "check": {
+            "skill": "furtividade",
+            "dc": 12,
+            "success": {
+              "text": "Você passa a um palmo do goblin. Ele ronca, coça o nariz e continua dormindo.",
+              "effects": [{ "type": "flag", "flag": "entrou_escondido" }],
+              "goto": "tunel"
+            },
+            "failure": {
+              "text": "Uma pedrinha rola sob sua bota. O goblin acorda num pulo, guinchando.",
+              "effects": [{ "type": "flag", "flag": "goblins_alertados" }],
+              "goto": "combate-sentinela"
+            }
+          }
+        },
+        {
+          "id": "atacar-sentinela",
+          "label": "Atacar o sentinela",
+          "keywords": ["atacar", "matar", "golpear", "lutar"],
+          "outcome": { "goto": "combate-sentinela" }
+        },
+        {
+          "id": "intimidar",
+          "label": "Acordar o goblin e intimidá-lo",
+          "keywords": ["intimidar", "ameacar", "acordar", "assustar", "interrogar"],
+          "check": {
+            "skill": "intimidacao",
+            "dc": 13,
+            "success": {
+              "text": "O goblin derruba a lança e desata a falar: — Grakk manda cavar! Cavar pra cima! A Coisa lá do fundo come goblin! — E foge morro abaixo.",
+              "effects": [{ "type": "flag", "flag": "sabe_da_criatura" }],
+              "goto": "tunel"
+            },
+            "failure": {
+              "text": "O goblin ri da sua cara, pega a lança e grita por ajuda.",
+              "effects": [{ "type": "flag", "flag": "goblins_alertados" }],
+              "goto": "combate-sentinela"
+            }
+          }
+        },
+        {
+          "id": "ventilacao",
+          "label": "Usar o túnel de ventilação do mapa",
+          "requires": { "item": "mapa-mina" },
+          "hideIfLocked": true,
+          "outcome": {
+            "text": "Atrás de um arbusto, exatamente onde o mapa indica, há uma grade velha. Você se espreme por ela e desce, coberto de pó, direto para as galerias fundas.",
+            "effects": [{ "type": "xp", "amount": 15 }],
+            "goto": "santuario"
+          }
+        },
+        {
+          "id": "fresta",
+          "label": "Passar pela fresta entre as rochas",
+          "requires": { "raceIs": "halfling" },
+          "outcome": {
+            "text": "Uma fresta onde nenhum humano caberia. Para você, é praticamente uma porta. Você sai do outro lado sem que o goblin perceba nada.",
+            "effects": [{ "type": "flag", "flag": "entrou_escondido" }],
+            "goto": "tunel"
+          }
+        }
+      ],
+      "freeText": {
+        "dmNotes": "O sentinela é covarde e burro. Se subornado com comida ou ouro (pequena quantia), deixa passar e conta que o chefe Grakk mandou cavar para fugir de uma criatura do fundo (pode ligar a flag sabe_da_criatura). Barulho alto alerta os goblins.",
+        "returnTo": ["tunel", "combate-sentinela"],
+        "maxDetour": 2
+      }
+    },
+
+    "combate-sentinela": {
+      "text": "O goblin aponta a lança trêmula na sua direção.",
+      "combat": {
+        "enemies": ["goblin-sentinela"],
+        "intro": "⚔️ Combate! O sentinela avança gritando.",
+        "onWin": { "text": "O goblin tomba. Lá dentro, ecos de picaretas continuam, ninguém ouviu nada... ou ouviu?", "effects": [{ "type": "xp", "amount": 25 }], "goto": "tunel" },
+        "onLose": { "text": "Uma pancada na nuca e tudo escurece.", "goto": "capturado" },
+        "onFlee": { "text": "Você desce a encosta correndo, com o coração na boca. Melhor se preparar e tentar de novo.", "goto": "vila" }
+      }
+    },
+
+    "tunel": {
+      "text": "O túnel principal se divide. À esquerda, ecoam picaretas e vozes cansadas. À direita, o ar fica úmido e um brilho azulado pulsa ao longe, como uma respiração.",
+      "options": [
+        {
+          "id": "esquerda",
+          "label": "Seguir o som das picaretas (esquerda)",
+          "keywords": ["esquerda", "picaretas", "vozes", "mineiros", "som"],
+          "outcome": { "goto": "acampamento" }
+        },
+        {
+          "id": "direita",
+          "label": "Seguir o brilho azul (direita)",
+          "keywords": ["direita", "brilho", "azul", "luz", "umido"],
+          "outcome": { "goto": "santuario" }
+        },
+        {
+          "id": "escutar",
+          "label": "Parar e escutar com atenção",
+          "keywords": ["escutar", "ouvir", "atencao", "parar"],
+          "requires": { "notFlag": "escutou_tunel" },
+          "check": {
+            "skill": "percepcao",
+            "dc": 11,
+            "success": {
+              "text": "Entre as picaretas, vozes goblins sussurram com medo: 'a Coisa', 'o brilho', 'cavar pra cima'. Eles não estão atacando a vila. Estão fugindo de algo.",
+              "effects": [{ "type": "flag", "flag": "sabe_da_criatura" }, { "type": "flag", "flag": "escutou_tunel" }],
+              "goto": "tunel"
+            },
+            "failure": {
+              "text": "Só o pinga-pinga da água e o seu próprio coração.",
+              "effects": [{ "type": "flag", "flag": "escutou_tunel" }],
+              "goto": "tunel"
+            }
+          }
+        },
+        {
+          "id": "marcas-anas",
+          "label": "Ler as runas anãs na parede",
+          "requires": { "raceIs": "anao" },
+          "outcome": {
+            "text": "Runas do seu povo, antigas: 'AQUI DORME O GUARDIÃO DO CRISTAL. NÃO DESPERTE O QUE O CRISTAL ACALMA.' Uma seta aponta para a direita. Alguém acordou o guardião.",
+            "effects": [{ "type": "flag", "flag": "sabe_da_criatura" }, { "type": "flag", "flag": "sabe_do_cristal" }, { "type": "xp", "amount": 15 }],
+            "goto": "santuario"
+          }
+        }
+      ],
+      "freeText": {
+        "dmNotes": "Os goblins (esquerda) mantêm os mineiros cavando um túnel de fuga. O brilho (direita) vem de um santuário anão antigo com um cristal; Tomé foi lá por curiosidade e está em transe. A criatura do fundo é atraída pelo cristal.",
+        "returnTo": ["acampamento", "santuario"],
+        "maxDetour": 2
+      }
+    },
+
+    "acampamento": {
+      "text": "Uma galeria iluminada por tochas. Uma dúzia de mineiros cava, acorrentados pelos tornozelos, vigiados por goblins. Sobre um caixote, um goblin maior, de colar de dentes, bate o pé: Grakk.\n\n— Cava! Cava mais rápido! — Ele te vê e arregala os olhos. — Humano! Não chega perto!",
+      "onEnter": [{ "type": "flag", "flag": "viu_acampamento" }],
+      "options": [
+        {
+          "id": "atacar-grakk",
+          "label": "Atacar Grakk",
+          "keywords": ["atacar", "lutar", "matar", "grakk", "chefe"],
+          "outcome": { "goto": "combate-chefe" }
+        },
+        {
+          "id": "propor-acordo",
+          "label": "Propor: \"Eu mato a Coisa do fundo, vocês soltam os mineiros\"",
+          "keywords": ["coisa", "criatura", "matar", "acordo", "troca"],
+          "requires": { "flag": "sabe_da_criatura" },
+          "check": {
+            "skill": "persuasao",
+            "dc": 10,
+            "success": {
+              "text": "Grakk coça o queixo. — Você mata a Coisa... e Grakk solta humanos. Trato! Mas se mentir, goblins comem você.",
+              "effects": [{ "type": "relation", "npc": "grakk", "delta": 20 }],
+              "goto": "acordo-grakk"
+            },
+            "failure": {
+              "text": "— Ninguém mata a Coisa! Você é louco ou mentiroso! Pega ele!",
+              "goto": "combate-chefe"
+            }
+          }
+        },
+        {
+          "id": "negociar",
+          "label": "Exigir a libertação dos mineiros",
+          "keywords": ["soltar", "libertar", "negociar", "exigir", "conversar"],
+          "check": {
+            "skill": "persuasao",
+            "dc": 15,
+            "success": {
+              "text": "Grakk hesita, olha para os lados e grunhe: — Tá bom, tá bom! Leva os humanos. Goblins cavam sozinhos.",
+              "effects": [{ "type": "relation", "npc": "grakk", "delta": 5 }],
+              "goto": "libertacao"
+            },
+            "failure": { "text": "— Humanos são de Grakk! Goblins, ataquem!", "goto": "combate-chefe" }
+          }
+        },
+        {
+          "id": "enganar",
+          "label": "Blefar: \"O exército do barão está chegando!\"",
+          "keywords": ["blefar", "mentir", "enganar", "exercito", "barao"],
+          "check": {
+            "skill": "enganacao",
+            "dc": 13,
+            "success": {
+              "text": "O pânico se espalha. Goblins largam tudo e somem pelos túneis. Grakk é o primeiro a correr. As chaves das correntes ficam para trás.",
+              "effects": [{ "type": "relation", "npc": "grakk", "delta": -10 }],
+              "goto": "libertacao"
+            },
+            "failure": { "text": "Grakk gargalha. — Barão não liga pra mineiro! Pega ele!", "goto": "combate-chefe" }
+          }
+        },
+        {
+          "id": "cancao",
+          "label": "Cantar uma canção que acalma os goblins",
+          "requires": { "classIs": "bardo" },
+          "outcome": {
+            "text": "Sua voz enche a galeria. Um a um, os goblins baixam as armas, piscando sonolentos. Grakk boceja e entrega as chaves sem perceber o que faz.",
+            "effects": [{ "type": "xp", "amount": 20 }, { "type": "relation", "npc": "grakk", "delta": 10 }],
+            "goto": "libertacao"
+          }
+        }
+      ],
+      "freeText": {
+        "dmNotes": "Grakk é covarde, ganancioso e morre de medo da Coisa do fundo (a criatura). Ele mantém os mineiros para cavar uma saída nova. Aceita trocas que o livrem da criatura. Tomé NÃO está aqui: desceu até o brilho ontem e não voltou (os mineiros sabem disso). Ameaças sem força levam à luta.",
+        "returnTo": ["combate-chefe", "acordo-grakk"],
+        "maxDetour": 3
+      }
+    },
+
+    "combate-chefe": {
+      "text": "Grakk pula do caixote, gritando ordens, e um goblin se coloca entre vocês.",
+      "combat": {
+        "enemies": ["goblin", "grakk"],
+        "intro": "⚔️ Combate! Os mineiros se encolhem contra a parede.",
+        "onWin": {
+          "text": "O último goblin foge guinchando. Os mineiros comemoram enquanto você pega as chaves das correntes.",
+          "effects": [{ "type": "xp", "amount": 50 }, { "type": "gold", "amount": 20 }],
+          "goto": "libertacao"
+        },
+        "onLose": { "text": "São muitos. Uma rede cai sobre você.", "goto": "capturado" },
+        "onFlee": { "text": "Você recua pelo túnel, perseguido por pedras e xingamentos.", "goto": "tunel" }
+      }
+    },
+
+    "acordo-grakk": {
+      "text": "Grakk te leva até a beira de um poço que desce para a escuridão azulada. — A Coisa mora lá. Perto da pedra que brilha. Mata ela e os humanos são seus.",
+      "onEnter": [{ "type": "agreement", "id": "pacto-grakk", "npc": "grakk", "text": "Matar a Coisa do fundo; em troca, Grakk solta os mineiros." }],
+      "options": [
+        { "id": "descer", "label": "Descer pelo poço", "keywords": ["descer", "poco", "ir"], "outcome": { "goto": "santuario" } }
+      ]
+    },
+
+    "libertacao": {
+      "text": "As correntes caem. Os mineiros te abraçam, choram, agradecem. Mas você conta os rostos: Tomé não está entre eles.\n\n— Ele desceu atrás do brilho ontem — diz um velho mineiro. — Disse que ouvia alguém cantando lá embaixo. Não voltou.",
+      "onEnter": [{ "type": "flag", "flag": "mineiros_livres" }],
+      "options": [
+        { "id": "descer-tome", "label": "Descer atrás de Tomé", "keywords": ["descer", "tome", "brilho", "procurar"], "outcome": { "goto": "santuario" } },
+        {
+          "id": "voltar",
+          "label": "Levar os mineiros para fora e desistir de Tomé",
+          "keywords": ["voltar", "sair", "desistir", "levar"],
+          "outcome": { "goto": "final-incompleto" }
+        }
+      ]
+    },
+
+    "capturado": {
+      "text": "Você acorda amarrado, com a cabeça latejando, num canto da galeria dos goblins. Um goblin magricela vigia, entediado, girando suas coisas nas mãos.",
+      "options": [
+        {
+          "id": "cordas",
+          "label": "Soltar as cordas devagar",
+          "keywords": ["soltar", "cordas", "desamarrar", "fugir"],
+          "check": {
+            "skill": "acrobacia",
+            "dc": 12,
+            "success": { "text": "Os nós cedem. Você recupera suas coisas, abre as correntes dos mineiros e todos escapam enquanto o vigia cochila.", "goto": "libertacao" },
+            "failure": {
+              "text": "O vigia percebe e chama Grakk. — Esse aí vai de presente pra Coisa! — Você é arrastado túnel abaixo, rumo ao brilho azul.",
+              "effects": [{ "type": "hp", "amount": -2 }],
+              "goto": "santuario"
+            }
+          }
+        },
+        {
+          "id": "enrolar-vigia",
+          "label": "Convencer o vigia a te soltar",
+          "keywords": ["convencer", "vigia", "conversar", "subornar", "enganar"],
+          "check": {
+            "skill": "enganacao",
+            "dc": 12,
+            "success": { "text": "Você jura que Grakk mandou te soltar. O vigia, confuso, obedece. Em minutos, os mineiros estão livres.", "goto": "libertacao" },
+            "failure": {
+              "text": "O vigia ri e chama os outros. Você é arrastado túnel abaixo, rumo ao brilho azul, como oferenda.",
+              "effects": [{ "type": "hp", "amount": -2 }],
+              "goto": "santuario"
+            }
+          }
+        }
+      ],
+      "freeText": {
+        "dmNotes": "O herói está amarrado; ações físicas são limitadas. O vigia é preguiçoso e guloso. Uma falha grave leva o herói a ser oferecido à Coisa (santuário).",
+        "returnTo": ["libertacao", "santuario"],
+        "maxDetour": 2
+      }
+    },
+
+    "santuario": {
+      "text": "Uma caverna enorme, com colunas entalhadas por anões há séculos. No centro, um cristal do tamanho de um homem pulsa em azul. Diante dele, ajoelhado e de olhar vazio, está Tomé, cantarolando baixinho.\n\nAtrás do cristal, algo se mexe. Dezenas de patas estalam na pedra. Uma centopeia gigante ergue a cabeça, com mandíbulas do tamanho de foices.",
+      "options": [
+        {
+          "id": "lutar",
+          "label": "Enfrentar a criatura",
+          "keywords": ["atacar", "lutar", "enfrentar", "matar", "criatura"],
+          "outcome": { "goto": "combate-final" }
+        },
+        {
+          "id": "puxar-tome",
+          "label": "Agarrar Tomé e correr",
+          "keywords": ["agarrar", "tome", "correr", "fugir", "puxar", "carregar"],
+          "check": {
+            "skill": "atletismo",
+            "dc": 13,
+            "success": { "text": "Você joga Tomé no ombro e dispara. As mandíbulas fecham no ar, a um palmo das suas costas.", "goto": "final-fuga" },
+            "failure": { "text": "Tomé resiste, preso ao transe. A criatura bloqueia a saída. Não há escolha.", "goto": "combate-final" }
+          }
+        },
+        {
+          "id": "cristal-arcano",
+          "label": "Usar magia para acalmar o cristal",
+          "requires": { "any": [{ "classIs": "mago" }, { "classIs": "bruxo" }] },
+          "check": {
+            "skill": "arcanismo",
+            "dc": 13,
+            "success": {
+              "text": "Você entende o padrão: o cristal estava desafinado, e é isso que enlouquece a criatura. Com um gesto, você devolve o ritmo antigo. A luz fica suave. A centopeia recua para as profundezas e Tomé pisca, acordando.",
+              "effects": [{ "type": "item", "item": "amuleto-pedra" }],
+              "goto": "final-heroico"
+            },
+            "failure": { "text": "O cristal reage com um estalo. A criatura investe!", "goto": "combate-final" }
+          }
+        },
+        {
+          "id": "prece",
+          "label": "Erguer o símbolo sagrado e expulsar a criatura",
+          "requires": { "any": [{ "classIs": "clerigo" }, { "classIs": "paladino" }] },
+          "check": {
+            "skill": "religiao",
+            "dc": 13,
+            "success": {
+              "text": "Uma luz dourada se derrama do seu símbolo. A criatura sibila, cega, e foge pelas fendas. O transe de Tomé se desfaz.",
+              "effects": [{ "type": "item", "item": "amuleto-pedra" }],
+              "goto": "final-heroico"
+            },
+            "failure": { "text": "A luz tremula e apaga. A criatura avança!", "goto": "combate-final" }
+          }
+        },
+        {
+          "id": "runas-cristal",
+          "label": "Recitar a canção anã das runas",
+          "requires": { "flag": "sabe_do_cristal" },
+          "hideIfLocked": true,
+          "outcome": {
+            "text": "Você recita as palavras gravadas no túnel. O cristal responde, a luz se acalma, e a criatura volta a dormir enrolada nas profundezas. Tomé desaba nos seus braços, acordado.",
+            "effects": [{ "type": "item", "item": "amuleto-pedra" }, { "type": "xp", "amount": 20 }],
+            "goto": "final-heroico"
+          }
+        }
+      ],
+      "freeText": {
+        "dmNotes": "O cristal é um artefato anão que acalmava o Guardião (a centopeia). Uma rachadura nele o 'desafinou', enlouquecendo a criatura e enfeitiçando Tomé (que ouvia a canção). Barulho alto ou luz forte assustam a criatura por um instante. Acalmar o cristal (música, magia, conserto) resolve sem luta. Resolver tudo de graça não vale: exija teste ou leve à luta.",
+        "returnTo": ["combate-final", "final-fuga"],
+        "maxDetour": 3
+      }
+    },
+
+    "combate-final": {
+      "text": "O Rastejante das Profundezas avança, patas batendo como chuva de granizo.",
+      "combat": {
+        "enemies": ["rastejante"],
+        "intro": "⚔️ Combate final! Proteja Tomé!",
+        "onWin": { "text": "Com um último golpe, a criatura desaba e se contorce até parar. O cristal escurece. Tomé desperta, confuso, nos seus braços.", "effects": [{ "type": "xp", "amount": 40 }], "goto": "final-heroico" },
+        "onLose": { "text": "As mandíbulas te arremessam contra uma coluna. Tudo gira...", "goto": "final-sombrio" }
+      }
+    },
+
+    "final-heroico": {
+      "text": "A porta da Caneca Rachada se abre e Tomé entra apoiado no seu ombro. Marta derruba uma bandeja inteira e corre para abraçá-lo. A vila inteira vem ver. Naquela noite, a cerveja é de graça, e o seu nome é cantado até de madrugada.",
+      "onEnter": [
+        { "type": "resolveAgreement", "id": "trazer-tome", "status": "cumprido" },
+        { "type": "resolveAgreement", "id": "pacto-grakk", "status": "cumprido" },
+        { "type": "relation", "npc": "marta", "delta": 30 },
+        { "type": "xp", "amount": 60 },
+        { "type": "gold", "amount": 25 }
+      ],
+      "ending": { "kind": "vitoria", "title": "O herói de Pedravale" }
+    },
+
+    "final-fuga": {
+      "text": "Você e Tomé saem da mina sob a luz do amanhecer. Ele está vivo, mas a criatura continua lá embaixo, e a mina, agora, está fechada para sempre. Marta chora de alívio. — Você trouxe ele de volta. É o que importa.",
+      "onEnter": [
+        { "type": "resolveAgreement", "id": "trazer-tome", "status": "cumprido" },
+        { "type": "relation", "npc": "marta", "delta": 20 },
+        { "type": "xp", "amount": 50 },
+        { "type": "gold", "amount": 15 }
+      ],
+      "ending": { "kind": "vitoria", "title": "Vivos, por um fio" }
+    },
+
+    "final-sombrio": {
+      "text": "Você acorda na encosta, sob as estrelas. Tomé está ao seu lado, sangrando, mas vivo: foi ele quem te arrastou para fora quando o transe se quebrou. A criatura ainda reina lá embaixo. Pedravale vai precisar de mais heróis... e você vai voltar mais forte.",
+      "onEnter": [
+        { "type": "resolveAgreement", "id": "trazer-tome", "status": "cumprido" },
+        { "type": "xp", "amount": 30 }
+      ],
+      "ending": { "kind": "neutro", "title": "Salvo por quem você veio salvar" }
+    },
+
+    "final-incompleto": {
+      "text": "Você guia os mineiros para fora. A vila comemora... até Marta perceber quem falta. Ela não diz nada. Apenas fecha a porta da taverna. Às vezes, à noite, dizem que se ouve uma cantoria vinda do fundo da mina.",
+      "onEnter": [
+        { "type": "resolveAgreement", "id": "trazer-tome", "status": "quebrado" },
+        { "type": "relation", "npc": "marta", "delta": -40 },
+        { "type": "xp", "amount": 40 }
+      ],
+      "ending": { "kind": "neutro", "title": "A promessa quebrada" }
+    }
+  }
+}

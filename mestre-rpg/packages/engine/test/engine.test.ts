@@ -1,0 +1,150 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import {
+  chooseOption,
+  combatAction,
+  createHero,
+  fantasiaClassica,
+  getView,
+  newGame,
+  roll,
+  skillBonus,
+  validateCampaign,
+  type Campaign,
+  type GameContext,
+  type GameState,
+} from "../src/index.ts";
+import { campaigns } from "../../../content/index.ts";
+
+const campaign = campaigns["a-mina-silenciosa"]!;
+const ctx: GameContext = { campaign, ruleset: fantasiaClassica };
+const hero = (classId = "guerreiro", raceId = "humano") =>
+  createHero(fantasiaClassica, { name: "Teste", classId, raceId, unlocks: ["classe:bardo", "classe:paladino", "classe:bruxo", "classe:patrulheiro"] });
+
+test("dados com semente são reproduzíveis e respeitam limites", () => {
+  const a = { seed: 42, calls: 0 };
+  const b = { seed: 42, calls: 0 };
+  const ra = Array.from({ length: 200 }, () => roll(a, "1d20").total);
+  const rb = Array.from({ length: 200 }, () => roll(b, "1d20").total);
+  assert.deepEqual(ra, rb);
+  assert.ok(ra.every((n) => n >= 1 && n <= 20));
+  assert.ok(new Set(ra).size === 20, "todas as faces aparecem em 200 rolagens");
+  assert.equal(roll({ seed: 1, calls: 0 }, "2d6+3").rolls.length, 2);
+  assert.throws(() => roll(a, "abc"));
+});
+
+test("criação de herói: atributos, perícias e bloqueio premium", () => {
+  const h = hero("guerreiro", "anao");
+  assert.equal(h.attributes.FOR, 16); // 15 + 1 (anão)
+  assert.equal(h.attributes.CON, 16); // 14 + 2
+  assert.ok(h.skills.includes("historia"), "perícia racial do anão");
+  assert.equal(skillBonus(fantasiaClassica, h, "atletismo"), 3 + 2);
+  assert.throws(() => createHero(fantasiaClassica, { name: "X", classId: "bruxo", raceId: "humano" }), /desbloqueada/);
+  assert.throws(() => createHero(fantasiaClassica, { name: "X", classId: "guerreiro", raceId: "tiefling" }), /desbloqueada/);
+  assert.throws(() => createHero(fantasiaClassica, { name: "  ", classId: "guerreiro", raceId: "humano" }));
+});
+
+test("a campanha de exemplo passa no validador", () => {
+  const r = validateCampaign(campaign, fantasiaClassica);
+  assert.deepEqual(r.errors, []);
+  assert.deepEqual(r.warnings, []);
+  assert.equal(r.stats.endings, 4);
+});
+
+test("o validador pega erros que virariam bug", () => {
+  const broken: Campaign = {
+    ...structuredClone(campaign),
+    scenes: {
+      taverna: {
+        text: "x",
+        options: [
+          { id: "a", label: "a", requires: { flag: "nunca" }, outcome: { goto: "nao-existe" } },
+          { id: "b", label: "b", check: { skill: "voar", dc: 12, success: { goto: "taverna" }, failure: { goto: "taverna" } } },
+        ],
+      },
+    },
+  };
+  const r = validateCampaign(broken, fantasiaClassica);
+  const all = r.errors.join("\n");
+  assert.match(all, /cena inexistente "nao-existe"/);
+  assert.match(all, /perícia desconhecida "voar"/);
+  assert.match(all, /sem nenhum final/);
+  assert.match(all, /caminho até nenhum final/);
+});
+
+test("opções: vitrine premium com cadeado, opções escondidas, estado imutável", () => {
+  const { state } = newGame(ctx, hero("guerreiro"), 1);
+  const view = getView(ctx, state);
+  const bless = view.options.find((o) => o.id === "abencoar")!;
+  assert.equal(bless.locked, true);
+  assert.match(bless.lockReason!, /Clérigo ou Paladino/);
+  assert.throws(() => chooseOption(ctx, state, "abencoar"), /bloqueada/);
+
+  const before = JSON.stringify(state);
+  const r = chooseOption(ctx, state, "aceitar");
+  assert.equal(JSON.stringify(state), before, "o estado original não muda");
+  assert.equal(r.state.sceneId, "vila");
+  assert.equal(r.state.agreements[0]!.id, "trazer-tome");
+  assert.equal(r.state.relations.marta, 15);
+
+  // Mapa é opção escondida (hideIfLocked) até ter o item.
+  const atMine = { ...r.state, sceneId: "entrada-mina" } as GameState;
+  assert.ok(!getView(ctx, atMine).options.some((o) => o.id === "ventilacao"));
+  const withMap = structuredClone(atMine);
+  withMap.hero.inventory.push("mapa-mina");
+  assert.ok(getView(ctx, withMap).options.some((o) => o.id === "ventilacao"));
+});
+
+test("teste de perícia escolhe sucesso ou falha conforme o dado", () => {
+  const outcomes = new Set<string>();
+  for (let seed = 1; seed <= 60; seed++) {
+    const { state } = newGame(ctx, hero(), seed);
+    outcomes.add(chooseOption(ctx, state, "cobrar").state.hero.gold > 10 ? "sucesso" : "falha");
+  }
+  assert.deepEqual([...outcomes].sort(), ["falha", "sucesso"]);
+});
+
+test("combate sempre termina; derrota continua a história (não é game over)", () => {
+  for (let seed = 1; seed <= 40; seed++) {
+    let { state } = newGame(ctx, hero("mago", "halfling"), seed);
+    state = { ...state, sceneId: "santuario" };
+    state = chooseOption(ctx, state, "lutar").state;
+    let guard = 0;
+    while (state.combat && guard++ < 100) state = combatAction(ctx, state, "atacar").state;
+    assert.ok(!state.combat, "combate terminou");
+    assert.ok(state.hero.hp >= 1);
+    assert.ok(["final-heroico", "final-sombrio"].includes(state.sceneId));
+  }
+});
+
+test("ESTRESSE: 400 partidas aleatórias, todas as classes e raças, nunca travam", () => {
+  const classes = fantasiaClassica.classes.map((c) => c.id);
+  const races = fantasiaClassica.races.filter((r) => r.tier === "free").map((r) => r.id);
+  const endings = new Map<string, number>();
+  for (let i = 0; i < 400; i++) {
+    const h = createHero(fantasiaClassica, {
+      name: "Fuzz",
+      classId: classes[i % classes.length]!,
+      raceId: races[i % races.length]!,
+      unlocks: classes.map((c) => `classe:${c}`),
+    });
+    let { state } = newGame(ctx, h, 1000 + i);
+    let pick = (i * 7919) >>> 0;
+    let turns = 0;
+    while (!state.finished) {
+      assert.ok(++turns < 300, `partida ${i} não terminou (cena ${state.sceneId})`);
+      const view = getView(ctx, state);
+      if (view.combat) {
+        const actions = view.combat.actions;
+        state = combatAction(ctx, state, actions[pick++ % actions.length]!).state;
+        continue;
+      }
+      const open = view.options.filter((o) => !o.locked);
+      assert.ok(open.length > 0, `sem opção livre na cena ${state.sceneId}`);
+      state = chooseOption(ctx, state, open[(pick = (pick * 1103515245 + 12345) >>> 0) % open.length]!.id).state;
+    }
+    endings.set(state.finished.title, (endings.get(state.finished.title) ?? 0) + 1);
+    assert.ok(JSON.parse(JSON.stringify(state)), "estado continua serializável");
+  }
+  assert.equal(endings.size, 4, `todos os finais alcançados: ${[...endings.keys()].join(", ")}`);
+});
