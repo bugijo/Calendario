@@ -1,0 +1,15 @@
+node_modules
+.git
+.claude-backup
+.saves
+content/art
+docs
+web
+cli
+supabase
+render.yaml
+README.md
+**/*.jpg
+**/*.png
+**/*.wav
+**/*.txt
