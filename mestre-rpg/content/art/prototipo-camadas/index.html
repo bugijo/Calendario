@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Protótipo — personagem em camadas</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; font-family: system-ui, sans-serif; background: #15181e; color: #e8e6e1; }
+  main { display: flex; flex-wrap: wrap; gap: 24px; padding: 20px; justify-content: center; }
+  .palco { background: #22262e; border-radius: 12px; padding: 12px; }
+  canvas { display: block; height: min(80vh, 760px); width: auto; }
+  .painel { min-width: 260px; max-width: 340px; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  p.sub { margin: 0 0 16px; color: #a9a59c; font-size: 14px; }
+  fieldset { border: 1px solid #333944; border-radius: 10px; margin: 0 0 12px; padding: 10px 12px; }
+  legend { padding: 0 6px; color: #d9a441; font-weight: 600; }
+  .op { display: flex; flex-wrap: wrap; gap: 6px; }
+  button { background: #2c323c; color: inherit; border: 1px solid #3c4450; border-radius: 8px;
+           padding: 7px 11px; font-size: 14px; cursor: pointer; }
+  button.ativo { background: #d9a441; color: #15181e; border-color: #d9a441; font-weight: 600; }
+  .cor { width: 28px; height: 28px; padding: 0; border-radius: 50%; }
+  .cor.ativo { outline: 3px solid #fff; }
+  #sortear { width: 100%; padding: 11px; font-size: 16px; background: #3a6b4a; border-color: #3a6b4a; }
+  .nota { font-size: 12px; color: #8d897f; line-height: 1.4; }
+</style>
+</head>
+<body>
+<main>
+  <div class="palco"><canvas id="tela"></canvas></div>
+  <div class="painel">
+    <h1>Criador de personagem</h1>
+    <p class="sub">Protótipo de camadas — estilo graphic novel</p>
+    <fieldset><legend>Corpo</legend><div class="op" id="op-corpo"></div></fieldset>
+    <fieldset><legend>Armadura</legend><div class="op" id="op-armadura"></div></fieldset>
+    <fieldset><legend>Cabelo</legend><div class="op" id="op-cabelo"></div></fieldset>
+    <fieldset><legend>Cor do cabelo</legend><div class="op" id="op-cor"></div></fieldset>
+    <button id="sortear">🎲 Personagem aleatório</button>
+    <p class="nota">Cada peça é uma imagem separada com fundo transparente, ajustada a cada tipo de corpo.
+      A cor do cabelo é pintada por código: a mesma imagem vira várias cores.</p>
+  </div>
+</main>
+<script>
+const NOMES = {
+  magro: "Magro", medio: "Médio", forte: "Forte", gordo: "Gordo",
+  nenhum: "Nenhum", "armadura-couro": "Couro", "armadura-placas": "Placas",
+  "cabelo-curto": "Curto", "cabelo-trancas": "Tranças",
+};
+const CORES = [null, "#c0392b", "#e67e22", "#f1c40f", "#7b4a2a", "#2e2e2e", "#ecf0f1", "#8e44ad", "#2980b9", "#27ae60"];
+const ORDEM = ["corpo", "armadura", "cabelo"];
+
+const tela = document.getElementById("tela");
+const ctx = tela.getContext("2d");
+let dados, imagens = {};
+const escolha = { corpo: "medio", armadura: "armadura-couro", cabelo: "cabelo-trancas", cor: null };
+
+function carregar(src) {
+  return new Promise((ok, erro) => { const i = new Image(); i.onload = () => ok(i); i.onerror = erro; i.src = src; });
+}
+
+function pintar(img, cor) {
+  // mantém a luz e a sombra do desenho e troca só o tom
+  const c = document.createElement("canvas");
+  c.width = img.width; c.height = img.height;
+  const g = c.getContext("2d");
+  g.drawImage(img, 0, 0);
+  if (!cor) return c;
+  g.globalCompositeOperation = "color";
+  g.fillStyle = cor; g.fillRect(0, 0, c.width, c.height);
+  g.globalCompositeOperation = "destination-in";
+  g.drawImage(img, 0, 0);
+  return c;
+}
+
+function desenhar() {
+  const c = escolha.corpo;
+  ctx.clearRect(0, 0, tela.width, tela.height);
+  for (const tipo of ORDEM) {
+    const nome = tipo === "corpo" ? "corpo" : escolha[tipo];
+    if (!nome || nome === "nenhum") continue;
+    const img = imagens[`${c}/${nome}`];
+    const [x, y] = dados.posicoes[c][nome];
+    ctx.drawImage(tipo === "cabelo" ? pintar(img, escolha.cor) : img, x, y);
+  }
+  document.querySelectorAll("button[data-tipo]").forEach(b =>
+    b.classList.toggle("ativo", escolha[b.dataset.tipo] === (b.dataset.valor === "null" ? null : b.dataset.valor)));
+}
+
+function botoes(tipo, valores, rotulo) {
+  const caixa = document.getElementById(`op-${tipo}`);
+  for (const v of valores) {
+    const b = document.createElement("button");
+    b.dataset.tipo = tipo; b.dataset.valor = v;
+    if (tipo === "cor") {
+      b.className = "cor";
+      b.style.background = v !== "null" ? v : "conic-gradient(#c0392b,#f1c40f,#27ae60,#2980b9,#8e44ad,#c0392b)";
+      b.title = v !== "null" ? v : "Cor original";
+    } else b.textContent = rotulo(v);
+    b.onclick = () => { escolha[tipo] = v === "null" ? null : v; desenhar(); };
+    caixa.appendChild(b);
+  }
+}
+
+const sorteio = a => a[Math.floor(Math.random() * a.length)];
+
+(async () => {
+  dados = await (await fetch("camadas/camadas.json")).json();
+  tela.width = dados.largura; tela.height = dados.altura;
+  const promessas = [];
+  for (const c of dados.corpos)
+    for (const nome of Object.keys(dados.posicoes[c]))
+      promessas.push(carregar(`camadas/${c}/${nome}.webp`).then(i => imagens[`${c}/${nome}`] = i));
+  await Promise.all(promessas);
+
+  const nome = v => NOMES[v] || v;
+  botoes("corpo", dados.corpos, nome);
+  botoes("armadura", ["nenhum", ...dados.camadas.armadura], nome);
+  botoes("cabelo", ["nenhum", ...dados.camadas.cabelo], nome);
+  botoes("cor", CORES.map(String), nome);
+  document.getElementById("sortear").onclick = () => {
+    escolha.corpo = sorteio(dados.corpos);
+    escolha.armadura = sorteio(["nenhum", ...dados.camadas.armadura]);
+    escolha.cabelo = sorteio(dados.camadas.cabelo);
+    escolha.cor = sorteio(CORES);
+    desenhar();
+  };
+  desenhar();
+})();
+</script>
+</body>
+</html>

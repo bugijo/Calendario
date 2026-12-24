@@ -1,0 +1,153 @@
+{
+  "corpos": [
+    "magro",
+    "medio",
+    "forte",
+    "gordo"
+  ],
+  "largura": 680,
+  "altura": 1530,
+  "camadas": {
+    "corpo": [
+      "corpo"
+    ],
+    "armadura": [
+      "armadura-couro",
+      "armadura-placas"
+    ],
+    "cabelo": [
+      "cabelo-curto",
+      "cabelo-trancas"
+    ]
+  },
+  "posicoes": {
+    "magro": {
+      "corpo": [
+        186,
+        139,
+        607,
+        1459
+      ],
+      "armadura-couro": [
+        187,
+        350,
+        605,
+        1463
+      ],
+      "armadura-placas": [
+        175,
+        319,
+        617,
+        1462
+      ],
+      "cabelo-curto": [
+        285,
+        116,
+        503,
+        335
+      ],
+      "cabelo-trancas": [
+        308,
+        117,
+        483,
+        546
+      ]
+    },
+    "medio": {
+      "corpo": [
+        134,
+        138,
+        584,
+        1459
+      ],
+      "armadura-couro": [
+        135,
+        347,
+        583,
+        1463
+      ],
+      "armadura-placas": [
+        123,
+        317,
+        596,
+        1463
+      ],
+      "cabelo-curto": [
+        246,
+        115,
+        466,
+        335
+      ],
+      "cabelo-trancas": [
+        268,
+        115,
+        450,
+        546
+      ]
+    },
+    "forte": {
+      "corpo": [
+        85,
+        138,
+        557,
+        1459
+      ],
+      "armadura-couro": [
+        84,
+        343,
+        559,
+        1463
+      ],
+      "armadura-placas": [
+        70,
+        316,
+        573,
+        1463
+      ],
+      "cabelo-curto": [
+        206,
+        115,
+        430,
+        335
+      ],
+      "cabelo-trancas": [
+        226,
+        115,
+        416,
+        544
+      ]
+    },
+    "gordo": {
+      "corpo": [
+        19,
+        138,
+        548,
+        1460
+      ],
+      "armadura-couro": [
+        17,
+        337,
+        550,
+        1463
+      ],
+      "armadura-placas": [
+        6,
+        315,
+        560,
+        1463
+      ],
+      "cabelo-curto": [
+        163,
+        115,
+        399,
+        340
+      ],
+      "cabelo-trancas": [
+        176,
+        115,
+        391,
+        541
+      ]
+    }
+  }
+}
