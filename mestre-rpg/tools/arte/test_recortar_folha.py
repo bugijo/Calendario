@@ -87,6 +87,22 @@ def test_vao_de_fundo_entre_peca_e_corpo_sai_na_folha_de_roupa():
     assert m[120:280, 320:480].mean() > 0.9
 
 
+def test_roupa_com_cores_parecidas_com_a_base_sai_inteira():
+    """Malha cinza sobre regata cinza e dourado sobre pele ja sumiram do recorte (clerigo)."""
+    base = np.full((600, 800, 3), VERDE, np.uint8)
+    cv2.rectangle(base, (300, 60), (500, 590), PELE, -1)
+    cv2.rectangle(base, (300, 200), (500, 400), (150, 150, 150), -1)  # regata
+    cv2.rectangle(base, (300, 60), (500, 590), (0, 0, 0), 6)
+    f = base.copy()
+    cv2.rectangle(f, (300, 180), (500, 420), (152, 152, 154), -1)  # malha da cor da regata
+    cv2.rectangle(f, (300, 420), (500, 500), (222, 184, 100), -1)  # barra dourada sobre a pele
+    cv2.rectangle(f, (300, 180), (500, 500), (0, 0, 0), 6)
+    m = R.mascara_peca(base.astype(np.float32), f.astype(np.float32), "corpos")
+    assert m[190:410, 310:490].mean() > 0.99
+    assert m[430:490, 310:490].mean() > 0.99
+    assert m[80:165, 312:488].mean() < 0.01 and m[515:580, 312:488].mean() < 0.01  # pele fica no corpo
+
+
 if __name__ == "__main__":
     for nome, fn in list(globals().items()):
         if nome.startswith("test_"):

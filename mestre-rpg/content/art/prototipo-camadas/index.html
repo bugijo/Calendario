@@ -68,7 +68,7 @@
       <div class="op" id="op-olho"></div>
     </fieldset>
     <fieldset><legend>Cabelo</legend><div class="op" id="op-cabelo"></div><div class="op" id="op-cor"></div></fieldset>
-    <fieldset><legend>Armadura</legend><div class="op" id="op-armadura"></div><div class="op" id="op-metal"></div></fieldset>
+    <fieldset><legend>Roupa e armadura</legend><div class="op" id="op-armadura"></div><div class="op" id="op-metal"></div></fieldset>
     <fieldset><legend>Voz</legend>
       <div class="op" id="op-voz"></div>
       <label>Tom<input type="range" id="tom" min="0.6" max="1.7" step="0.01"></label>
@@ -76,7 +76,7 @@
       <button id="falar">Ouvir de novo</button>
       <p id="fala" aria-live="polite"></p>
     </fieldset>
-    <p class="nota">Protótipo. Cada armadura foi desenhada uma vez só, no corpo médio, e o código ajusta aos outros corpos.
+    <p class="nota">Protótipo. Cada roupa foi desenhada uma vez só, no corpo médio, e o código ajusta aos outros corpos.
       O rosto e as vozes são feitos inteiramente por código.</p>
   </div>
 </main>
@@ -93,14 +93,33 @@ const PELES = ["#f7d7bd", "#f0be96", "#d99c6c", "#b87748", "#8a5433", "#5b3621",
 const CORES = [null, "#a3301f", "#e0762a", "#e9bf55", "#7b4a2a", "#2b2624", "#dfe3e6", "#8e44ad", "#2f7fc0", "#2f9e5b"];
 const METAIS = [null, "#d9a83c", "#3b3f4a", "#8c2f2f", "#2f6d4a", "#3a5fa8", "#e8e4da"];
 const OLHOS = ["#6b4a2b", "#3b2a1e", "#4c8a55", "#3f7fb5", "#8a949e", "#c08a2a", "#b03030", "#8a55c0"];
-const NOMES = { nenhum: "Nenhum", "armadura-couro": "Couro", "armadura-placas": "Placas", "cabelo-curto": "Curto", "cabelo-trancas": "Tranças" };
+// Peças: todas desenhadas no corpo médio, no quadro de 680×1530. ganho = clareia antes de tingir; pelo = cor da sobrancelha e barba sem tintura.
+// cobre = a roupa só deixa ver cabeça, pescoço e mãos; o resto do corpo nem é desenhado (não vaza pele nas frestas).
+const NOVAS = "../camadas-gemini/";  // saída de tools/arte/recortar_folha.py
+const PRATA = { ganho: 1.25, pelo: "#8d8f94" };
+const ROUPAS = {
+  "armadura-couro": { nome: "Couro", pasta: "elastico/", ganho: 2.3, mistura: .8 },
+  "armadura-placas": { nome: "Placas", pasta: "elastico/", ganho: 1.55, mistura: .8 },
+  "roupa-patrulheiro": { nome: "Patrulheiro", pasta: NOVAS + "armaduras/", ganho: 2.3, mistura: .65, cobre: true },
+  "roupa-mago": { nome: "Mago", pasta: NOVAS + "armaduras/", ganho: 2.8, mistura: .65, cobre: true },
+  "roupa-ladino": { nome: "Ladino", pasta: NOVAS + "armaduras/", ganho: 3.2, mistura: .65, cobre: true },
+  "roupa-clerigo": { nome: "Clérigo", pasta: NOVAS + "armaduras/", ganho: 1.4, mistura: .65, cobre: true },
+};
+const CABELOS = {
+  "cabelo-curto": { nome: "Curto", pasta: "elastico/", ganho: 5, pelo: "#2b2624" },
+  "cabelo-trancas": { nome: "Tranças", pasta: "elastico/", ganho: 1.9, pelo: "#a8532a" },
+};
+for (const [id, nome] of [["longo-liso", "Longo liso"], ["curto-cacheado", "Cacheado"], ["rabo-alto", "Rabo alto"], ["coque-raspado", "Coque raspado"],
+  ["afro", "Afro"], ["medio-baguncado", "Bagunçado"], ["dreads", "Dreads"], ["curto-penteado", "Penteado"]])
+  CABELOS["cabelo-" + id] = { nome, pasta: NOVAS + "cabelos/", ...PRATA };
+const PECAS = { ...ROUPAS, ...CABELOS };
 const PADRAO = { peso: 0, musculo: 0, altura: 1, pele: PELES[1], olhoDist: 0, olhoY: 0, olhoTam: 1, sobrY: 0, narizY: 0, narizTam: 1,
-  bocaY: 0, bocaTam: 1, sobrancelha: 1, olhos: 1, nariz: 1, boca: 0, barba: 0, olho: OLHOS[0], cabelo: "cabelo-trancas", cor: null,
-  armadura: "armadura-couro", metal: null, voz: 0, tom: 1, ritmo: 1 };
+  bocaY: 0, bocaTam: 1, sobrancelha: 1, olhos: 1, nariz: 1, boca: 0, barba: 0, olho: OLHOS[0], cabelo: "cabelo-rabo-alto", cor: "#7b4a2a",
+  armadura: "roupa-patrulheiro", metal: null, voz: 0, tom: 1, ritmo: 1 };
 const FAIXAS = ["peso", "musculo", "altura", "olhoDist", "olhoY", "olhoTam", "sobrY", "narizY", "narizTam", "bocaY", "bocaTam", "tom", "ritmo"];
 const TROCAS = { sobrancelha: ["Sobrancelha", Rosto.SOBRANCELHAS], olhos: ["Olhos", Rosto.OLHOS], nariz: ["Nariz", Rosto.NARIZES],
   boca: ["Boca", Rosto.BOCAS], barba: ["Barba", Rosto.BARBAS] };
-let e = { ...PADRAO }, L, A, PASSO, marcas, fonte = {}, pecas, agendado = false;
+let e = { ...PADRAO }, L, A, PASSO, marcas, fonte = {}, agendado = false;
 
 const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
 const carregar = src => new Promise((ok, erro) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => erro(src); i.src = src; });
@@ -145,6 +164,18 @@ function esticar(img, de, para) {
   }
   return o;
 }
+function soCabecaEMaos(img, para) {
+  const d = img.data;
+  for (let y = 330; y < A; y++) {
+    const m = para[Math.min(Math.round(y / PASSO), para.length - 1)], maos = y > 740 && y < 960;
+    const e1 = (m[1] + m[2]) / 2, d1 = (m[5] + m[6]) / 2;
+    for (let x = 0; x < L; x++) {
+      if (y < 430 && Math.abs(x - L / 2) < 100 || maos && (x < e1 || x > d1)) continue;
+      d[(y * L + x) * 4 + 3] = 0;
+    }
+  }
+  return img;
+}
 /* ---------- cores ---------- */
 function pintarPele(img, cor) {
   const c = rgb(cor), d = img.data, m = [c[0] / 241, c[1] / 191, c[2] / 155];
@@ -174,15 +205,16 @@ function desenhar() {
   const w = pesos(), para = alvo(w), corpo = nova(L, A), g = corpo.getContext("2d"), tmp = nova(L, A), tg = tmp.getContext("2d");
   const por = img => { tg.putImageData(img, 0, 0); g.drawImage(tmp, 0, 0); };
   const base = Object.keys(w).reduce((a, b) => w[b] > w[a] ? b : a);
-  por(pintarPele(esticar(fonte["corpo-" + base], marcas[base], para), e.pele));
-  if (e.armadura !== "nenhum") por(tingir(esticar(fonte[e.armadura], marcas.medio, para), e.metal, e.armadura === "armadura-placas" ? 1.55 : 2.3, .8));
+  const pele = pintarPele(esticar(fonte["corpo-" + base], marcas[base], para), e.pele);
+  por(ROUPAS[e.armadura]?.cobre ? soCabecaEMaos(pele, para) : pele);
+  if (e.armadura !== "nenhum") por(tingir(esticar(fonte[e.armadura], marcas.medio, para), e.metal, ROUPAS[e.armadura].ganho, ROUPAS[e.armadura].mistura));
   let cabelo = null;
   if (e.cabelo !== "nenhum") {
     const f = fonte[e.cabelo];  // o cabelo acompanha a cabeça, que quase não muda
     cabelo = nova(L, A);
-    cabelo.getContext("2d").putImageData(tingir(new ImageData(f.data.slice(), L, A), e.cor, e.cabelo === "cabelo-curto" ? 5 : 1.9, .92), 0, 0);
+    cabelo.getContext("2d").putImageData(tingir(new ImageData(f.data.slice(), L, A), e.cor, CABELOS[e.cabelo].ganho, .92), 0, 0);
   }
-  const pelo = e.cor || (e.cabelo === "cabelo-trancas" ? "#a8532a" : "#2b2624");
+  const pelo = e.cor || CABELOS[e.cabelo]?.pelo || "#2b2624";
   const cabeca = (c, z) => {  // z: quantos pixels da tela por pixel do desenho
     c.save(); c.translate(L / 2, 236); Rosto.desenhar(c, e, pelo); c.restore();
     if (cabelo) c.drawImage(cabelo, 0, 0);
@@ -235,7 +267,7 @@ const um = a => a[Math.floor(Math.random() * a.length)], entre = (a, b) => a + M
 function sortear() {
   const p = um(PRESETS);
   e = { ...e, peso: p[1], musculo: p[2], altura: entre(.8, 1), pele: um(PELES.slice(0, 6)), olho: um(OLHOS.slice(0, 6)),
-    cabelo: um(["cabelo-curto", "cabelo-trancas"]), cor: um(CORES), armadura: um(["armadura-couro", "armadura-placas"]), metal: um([null, null, ...METAIS]),
+    cabelo: um(Object.keys(CABELOS)), cor: um(CORES), armadura: um(Object.keys(ROUPAS)), metal: um([null, null, ...METAIS]),
     olhoDist: entre(-3, 4), olhoY: entre(-3, 3), olhoTam: entre(.88, 1.2), sobrY: entre(-3, 2), narizY: entre(-3, 3), narizTam: entre(.8, 1.25),
     bocaY: entre(-3, 3), bocaTam: entre(.8, 1.2), voz: Math.floor(Math.random() * Vozes.LISTA.length), tom: entre(.8, 1.3), ritmo: entre(.85, 1.2) };
   for (const k in TROCAS) e[k] = Math.floor(Math.random() * TROCAS[k][1].length);
@@ -243,22 +275,26 @@ function sortear() {
   pedir();
 }
 async function iniciar(estado) {
-  if (estado && estado.pele) e = { ...PADRAO, ...estado };
+  if (estado && estado.pele) {
+    e = { ...PADRAO, ...estado };
+    if (!ROUPAS[e.armadura]) e.armadura = "nenhum";
+    if (!CABELOS[e.cabelo]) e.cabelo = "nenhum";
+  }
   const j = await (await fetch("elastico/marcas.json")).json();
   L = j.largura; A = j.altura; PASSO = j.passo; marcas = j.marcas;
   $("tela").width = L; $("tela").height = A; $("busto").width = 900; $("busto").height = 1008;
-  await Promise.all([...Object.keys(marcas).map(c => "corpo-" + c), ...j.pecas].map(async n => {
+  await Promise.all([...Object.keys(marcas).map(c => "corpo-" + c), ...Object.keys(PECAS)].map(async n => {
     const c = nova(L, A), g = c.getContext("2d", { willReadFrequently: true });
-    g.drawImage(await carregar(`elastico/${n}.webp`), 0, 0);
+    g.drawImage(await carregar(`${PECAS[n]?.pasta ?? "elastico/"}${n}.webp`), 0, 0);
     fonte[n] = g.getImageData(0, 0, L, A);
   }));
-  const nome = v => NOMES[v] || v;
+  const nome = v => PECAS[v]?.nome ?? "Nenhum";
   botoes("preset", PRESETS, v => v[0]);
   botoes("pele", PELES, null, "Pele");
   botoes("olho", OLHOS, null, "Cor dos olhos");
-  botoes("cabelo", ["nenhum", ...j.pecas.filter(p => p.startsWith("cabelo"))], nome);
+  botoes("cabelo", ["nenhum", ...Object.keys(CABELOS)], nome);
   botoes("cor", CORES, null, "Cor do cabelo");
-  botoes("armadura", ["nenhum", ...j.pecas.filter(p => p.startsWith("armadura"))], nome);
+  botoes("armadura", ["nenhum", ...Object.keys(ROUPAS)], nome);
   botoes("metal", METAIS, null, "Cor da armadura");
   botoes("voz", Vozes.LISTA.map((_, i) => i), i => Vozes.LISTA[i].nome);
   for (const k in TROCAS) {

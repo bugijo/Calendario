@@ -85,8 +85,29 @@ def tirar_pequenos(m, minimo):
     return np.isin(rot, 1 + np.flatnonzero(tam >= minimo))
 
 
+def mascara_roupa(base, folha):
+    """Roupa em fundo colorido: tudo que nao e fundo nem pele visivel.
+
+    Nao compara com a base, porque malha cinza parece a regata e dourado parece pele.
+    """
+    fundo = cor_fundo(folha)
+    frente = tirar_pequenos(np.abs(folha - fundo).max(axis=2) > 60, 600)
+    r, g, b = folha[..., 0], folha[..., 1], folha[..., 2]
+    # pele: rosada (dourado tem muito menos azul que verde; tecido creme e metal quase nao tem cor)
+    pele = (r > 165) & (g > 100) & (b > 65) & (g - b < 50) & (r - g > 28)
+    onde = ndimage.binary_dilation(eh_pele(base), iterations=12)
+    pele = tirar_pequenos(ndimage.binary_opening(pele & onde, iterations=1), 60)
+    pele = ndimage.binary_dilation(pele, iterations=2) & ~(eh_escuro(folha))
+    m = frente & ~pele
+    # sobram as linhas da cabeca e das maos: finas, somem na abertura; o contorno da roupa volta
+    nucleo = tirar_pequenos(ndimage.binary_opening(m, iterations=5), 600)
+    return tirar_pequenos(m & ndimage.binary_dilation(nucleo, iterations=8), 3000)  # orelhas e dedos soltos saem
+
+
 def mascara_peca(base, folha, tipo):
     fundo = cor_fundo(base)
+    if tipo == "corpos" and np.ptp(cor_fundo(folha)) > 40:
+        return mascara_roupa(base, folha)
     dif = np.abs(folha - base).max(axis=2)
     escuro_b = ndimage.binary_dilation(eh_escuro(base), iterations=3)
     novo_escuro = eh_escuro(folha) & ~escuro_b
