@@ -15,3 +15,15 @@ Trocar só a lista numerada para gerar as próximas quatro.
 - Ninguém mudou de lugar ou de tamanho; fundo continua cinza liso.
 - Traço nítido com zoom; arquivo com pelo menos 2000 pixels de largura.
 - Cada figura tem uma peça diferente e nada encosta na vizinha.
+
+## 2b. Oito cabelos sobre rosto em branco (anexar `base-8-cabecas-sem-rosto.png`) — preferido
+Base feita com `tools/arte/apagar_rosto.py` (apaga sobrancelhas, olhos, nariz e boca; mantém orelhas e contorno).
+> Edit this exact image. It shows the same faceless bald character eight times (2 rows of 4). The faces are intentionally BLANK: do NOT draw eyes, eyebrows, nose, mouth or any facial feature; the face area must stay plain flat skin exactly as it is. Give each one a DIFFERENT hairstyle: 1) long straight; 2) short curly; 3) high ponytail; 4) shaved sides with top knot; 5) big afro; 6) messy medium length; 7) dreadlocks; 8) short slicked back. ALL hair is the same light silver grey color with visible strands and clear black outlines, so it can be recolored later. Hair stays inside its own cell and does not touch the image edges. Keep EVERYTHING else pixel-identical: same blank faces, same ears, same positions, same size, same clothes, same flat light grey background. Style: modern graphic novel illustration, bold clean black ink outlines, hard cel shading. Widescreen 16:9, highest resolution, sharp crisp lines. No text, no watermark.
+
+Teste de 24/12/2026 (1 tentativa cada, medido com `tools/arte/comparar_recorte.py`, limiar 45):
+| Base | Saída | Área olhos→boca marcada como "mudou" |
+|---|---|---|
+| com rosto | 2688×1512 | 6,9% (o Gemini redesenha olhos, boca e sobrancelhas: vira sujeira no cabelo) |
+| sem rosto | 2620×1472 | 3,6% (o que sobra é franja de verdade e linha de contorno deslocada) |
+Visual: `recebidas/comparacao-recorte-cabelos.png` (em cima com rosto, embaixo sem rosto).
+Nos dois casos o cinza-claro do afro some na diferença por ficar parecido com o fundo: o recorte final precisa tratar isso.
