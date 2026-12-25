@@ -1,7 +1,7 @@
 # Pedidos prontos para o Gemini
 
 Como usar: abrir uma conversa nova, anexar a imagem indicada, colar o pedido, baixar em **tamanho original** (não tirar print) e entregar o arquivo sem editar.
-Estes pedidos ainda não foram testados no Gemini; ajustar conforme o resultado.
+Testados em 24/12/2026: os dois pedidos funcionaram na 1ª tentativa (Gemini Pro). Saída: JPEG 2688×1512, em `recebidas/` (`base-4-corpos.jpg`, `base-8-cabecas.jpg`).
 
 ## 1. Quatro armaduras numa imagem (anexar `base-4-corpos.png`)
 > Edit this exact image. It shows the same mannequin four times. Dress each one in a DIFFERENT full outfit, fitted to the body: 1) ranger: green hooded leather with cloth trousers and tall boots; 2) mage: long dark blue robe with silver trim and belt pouches; 3) rogue: black light leather with straps and gloves; 4) cleric: chainmail with a white and gold tabard. Keep EVERYTHING else pixel-identical: same poses, same positions, same size, same bald heads, same faces, same flat light grey background. No hair, no helmets, no weapons, no capes, no shadows on the floor. Hands stay in place. Style: modern graphic novel illustration, bold clean black ink outlines, flat colors, hard cel shading. Widescreen 16:9, highest resolution, sharp crisp lines. No text, no watermark.
