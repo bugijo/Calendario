@@ -1,0 +1,59 @@
+{
+  "tipo": "corpos",
+  "folha": "base-4-corpos-sem-rosto-verde.jpg",
+  "base": "base-4-corpos-sem-rosto-verde.png",
+  "alinhamento": [
+    [
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0
+    ]
+  ],
+  "quadro": [
+    680,
+    1530
+  ],
+  "pecas": {
+    "roupa-patrulheiro": {
+      "arquivo": "roupa-patrulheiro.webp",
+      "escala": 1.0,
+      "deslocamento": [
+        -19.0,
+        0.0
+      ],
+      "pixels": 275543
+    },
+    "roupa-mago": {
+      "arquivo": "roupa-mago.webp",
+      "escala": 1.0,
+      "deslocamento": [
+        -19.0,
+        0.0
+      ],
+      "pixels": 362881
+    },
+    "roupa-ladino": {
+      "arquivo": "roupa-ladino.webp",
+      "escala": 1.0,
+      "deslocamento": [
+        -19.0,
+        0.0
+      ],
+      "pixels": 266877
+    },
+    "roupa-clerigo": {
+      "arquivo": "roupa-clerigo.webp",
+      "escala": 1.0,
+      "deslocamento": [
+        -19.0,
+        0.0
+      ],
+      "pixels": 274826
+    }
+  }
+}

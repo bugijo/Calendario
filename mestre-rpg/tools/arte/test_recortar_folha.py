@@ -1,0 +1,94 @@
+"""Testes do recorte com imagens sinteticas.  Rodar: python3 tools/arte/test_recortar_folha.py  (ou pytest)."""
+import sys
+from pathlib import Path
+
+import cv2
+import numpy as np
+
+sys.path.insert(0, str(Path(__file__).parent))
+import recortar_folha as R  # noqa: E402
+
+VERDE = (0, 177, 64)
+CINZA = (203, 202, 202)
+PELE = (240, 192, 160)
+PRATA = (210, 210, 214)
+
+
+def cabeca(fundo, h=600, w=800):
+    """Fundo liso, pescoco e cabeca de pele com contorno preto."""
+    img = np.full((h, w, 3), fundo, np.uint8)
+    cv2.rectangle(img, (360, 380), (440, 600), PELE, -1)
+    cv2.rectangle(img, (360, 380), (440, 600), (0, 0, 0), 6)
+    cv2.ellipse(img, (400, 300), (110, 140), 0, 0, 360, PELE, -1)
+    cv2.ellipse(img, (400, 300), (110, 140), 0, 0, 360, (0, 0, 0), 6)
+    return img
+
+
+def com_cabelo(base, deslocar=3):
+    """Cabelo prateado (cor parecida com o fundo cinza) por cima da cabeca, com o desenho um pouco deslocado."""
+    f = base.copy()
+    cv2.ellipse(f, (400, 230), (170, 130), 0, 180, 360, PRATA, -1)
+    cv2.rectangle(f, (230, 230), (290, 470), PRATA, -1)  # mecha lateral comprida, encostada no pescoco
+    cv2.ellipse(f, (400, 230), (170, 130), 0, 180, 360, (0, 0, 0), 6)
+    cv2.line(f, (230, 230), (570, 230), (0, 0, 0), 6)
+    cv2.rectangle(f, (230, 230), (290, 470), (0, 0, 0), 6)
+    for x in range(260, 560, 30):  # fios
+        cv2.line(f, (x, 140), (x + 10, 225), (90, 90, 95), 2)
+    M = np.float32([[1, 0, deslocar], [0, 1, 0]])
+    f = cv2.warpAffine(f, M, (f.shape[1], f.shape[0]), borderMode=cv2.BORDER_REPLICATE)
+    ruido = np.random.default_rng(1).normal(0, 2, f.shape)
+    return np.clip(f + ruido, 0, 255).astype(np.float32)
+
+
+def area_cabelo(h=600, w=800):
+    m = np.zeros((h, w), np.uint8)
+    cv2.ellipse(m, (400, 230), (160, 120), 0, 180, 360, 1, -1)
+    cv2.rectangle(m, (240, 240), (280, 460), 1, -1)
+    return m.astype(bool)
+
+
+def area_rosto(h=600, w=800):
+    m = np.zeros((h, w), np.uint8)
+    cv2.ellipse(m, (400, 330), (90, 100), 0, 0, 360, 1, -1)
+    return m.astype(bool) & ~area_cabelo(h, w)
+
+
+def recorte(fundo):
+    base = cabeca(fundo).astype(np.float32)
+    folha, _ = R.alinhar(base, com_cabelo(base.astype(np.uint8)))
+    return R.mascara_peca(base, folha, "cabecas"), folha
+
+
+def test_cabelo_em_fundo_verde_sai_inteiro_sem_rosto_e_sem_verde():
+    m, folha = recorte(VERDE)
+    assert m[area_cabelo()].mean() > 0.9, m[area_cabelo()].mean()
+    assert m[area_rosto()].mean() < 0.05, m[area_rosto()].mean()
+    verde = np.abs(folha - np.array(VERDE)).max(axis=2) < 45
+    assert (m & verde).sum() == 0
+
+
+def test_alinhamento_corrige_deslocamento():
+    base = cabeca(VERDE).astype(np.float32)
+    f = cv2.warpAffine(base, np.float32([[1, 0, 6], [0, 1, 0]]), (800, 600), borderMode=cv2.BORDER_REPLICATE)
+    _, W = R.alinhar(base, f)
+    assert abs(W[0, 2] - 6) < 1.5 and abs(W[1, 2]) < 1.5, W
+
+
+def test_vao_de_fundo_entre_peca_e_corpo_sai_na_folha_de_roupa():
+    base = np.full((600, 800, 3), VERDE, np.uint8)
+    cv2.rectangle(base, (300, 100), (500, 590), (128, 128, 128), -1)  # tronco
+    cv2.rectangle(base, (300, 100), (500, 590), (0, 0, 0), 6)
+    f = base.copy()
+    cv2.rectangle(f, (240, 90), (560, 300), (40, 50, 90), -1)  # manga/capa larga com vao no meio
+    cv2.rectangle(f, (240, 90), (560, 300), (0, 0, 0), 6)
+    cv2.rectangle(f, (250, 150), (290, 250), VERDE, -1)  # vao de fundo preso dentro da roupa
+    m = R.mascara_peca(base.astype(np.float32), f.astype(np.float32), "corpos")
+    assert m[160:240, 260:280].mean() < 0.05
+    assert m[120:280, 320:480].mean() > 0.9
+
+
+if __name__ == "__main__":
+    for nome, fn in list(globals().items()):
+        if nome.startswith("test_"):
+            fn()
+            print("ok", nome)

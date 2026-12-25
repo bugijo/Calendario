@@ -16,7 +16,7 @@ O herói não é uma imagem só: é um corpo base com peças empilhadas. **Cada 
 - **Ordem das camadas (de trás para frente):** capa → corpo → roupa/armadura → botas → luvas → rosto → cabelo → elmo → arma. Hoje existem corpo, armadura, rosto e cabelo.
 
 **Como gerar peças novas:**
-1. Usar as folhas e os pedidos de `content/art/folhas-gemini/` (4 armaduras ou 8 cabelos por imagem). **Sempre com as bases sem rosto** (`*-sem-rosto.png`, pedidos 1b e 2b): com rosto, o Gemini redesenha olhos e boca e isso suja o recorte (medido: 8,5% e 6,9% do rosto contra 0,0% e 3,6% sem rosto). O recorte dessas folhas novas ainda será escrito, quando a primeira imagem chegar.
+1. Usar as folhas e os pedidos de `content/art/folhas-gemini/` (4 armaduras ou 8 cabelos por imagem). **Bases sem rosto e com fundo verde** (`*-sem-rosto-verde.png`). **Sempre com as bases sem rosto** (`*-sem-rosto.png`, pedidos 1b e 2b): com rosto, o Gemini redesenha olhos e boca e isso suja o recorte (medido: 8,5% e 6,9% do rosto contra 0,0% e 3,6% sem rosto). Recorte das folhas novas: `tools/arte/recortar_folha.py` (alinha a folha na base, tira pele redesenhada, contornos soltos, vãos e reflexo verde). Saída em `content/art/camadas-gemini/` no quadro do corpo médio.
 2. As folhas antigas (mesma peça nos 4 corpos) ficam em `content/art/prototipo-camadas/fonte/` como `<tipo>-<nome>.webp`.
 3. Rodar `python3 tools/arte/deformar.py content/art/prototipo-camadas/fonte content/art/prototipo-camadas/elastico` (precisa de numpy, scipy, Pillow e opencv-python-headless). Com `--comparar x.png` gera a comparação entre desenhado e esticado.
 4. Servir `content/art/prototipo-camadas/` por HTTP e conferir.

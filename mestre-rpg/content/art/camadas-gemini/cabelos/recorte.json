@@ -1,0 +1,215 @@
+{
+  "tipo": "cabecas",
+  "folha": "base-8-cabecas-sem-rosto-verde.jpg",
+  "base": "base-8-cabecas-sem-rosto-verde.png",
+  "alinhamento": [
+    [
+      1.0,
+      9.999999747378752e-05,
+      -0.27639999985694885
+    ],
+    [
+      9.999999747378752e-05,
+      1.0015000104904175,
+      -1.795699954032898
+    ]
+  ],
+  "quadro": [
+    680,
+    1530
+  ],
+  "pecas": {
+    "cabelo-longo-liso": {
+      "grande": {
+        "arquivo": "cabelo-longo-liso-grande.webp",
+        "caixa": [
+          138,
+          78,
+          568,
+          725
+        ],
+        "cabeca": {
+          "topo": 105,
+          "queixo": 477,
+          "cx": 351.5,
+          "largura": 237.0
+        }
+      },
+      "arquivo": "cabelo-longo-liso.webp",
+      "escala": 0.5021,
+      "deslocamento": [
+        163.0,
+        90.3
+      ],
+      "pixels": 100975
+    },
+    "cabelo-curto-cacheado": {
+      "grande": {
+        "arquivo": "cabelo-curto-cacheado-grande.webp",
+        "caixa": [
+          158,
+          58,
+          546,
+          454
+        ],
+        "cabeca": {
+          "topo": 105,
+          "queixo": 477,
+          "cx": 351.5,
+          "largura": 237.0
+        }
+      },
+      "arquivo": "cabelo-curto-cacheado.webp",
+      "escala": 0.5021,
+      "deslocamento": [
+        163.0,
+        90.3
+      ],
+      "pixels": 61602
+    },
+    "cabelo-rabo-alto": {
+      "grande": {
+        "arquivo": "cabelo-rabo-alto-grande.webp",
+        "caixa": [
+          214,
+          26,
+          602,
+          569
+        ],
+        "cabeca": {
+          "topo": 105,
+          "queixo": 477,
+          "cx": 351.5,
+          "largura": 237.0
+        }
+      },
+      "arquivo": "cabelo-rabo-alto.webp",
+      "escala": 0.5021,
+      "deslocamento": [
+        163.0,
+        90.3
+      ],
+      "pixels": 72005
+    },
+    "cabelo-coque-raspado": {
+      "grande": {
+        "arquivo": "cabelo-coque-raspado-grande.webp",
+        "caixa": [
+          227,
+          26,
+          478,
+          260
+        ],
+        "cabeca": {
+          "topo": 105,
+          "queixo": 477,
+          "cx": 351.5,
+          "largura": 237.0
+        }
+      },
+      "arquivo": "cabelo-coque-raspado.webp",
+      "escala": 0.5021,
+      "deslocamento": [
+        163.0,
+        90.3
+      ],
+      "pixels": 29783
+    },
+    "cabelo-afro": {
+      "grande": {
+        "arquivo": "cabelo-afro-grande.webp",
+        "caixa": [
+          109,
+          29,
+          592,
+          461
+        ],
+        "cabeca": {
+          "topo": 105,
+          "queixo": 477,
+          "cx": 351.5,
+          "largura": 237.0
+        }
+      },
+      "arquivo": "cabelo-afro.webp",
+      "escala": 0.5021,
+      "deslocamento": [
+        163.0,
+        90.3
+      ],
+      "pixels": 114417
+    },
+    "cabelo-medio-baguncado": {
+      "grande": {
+        "arquivo": "cabelo-medio-baguncado-grande.webp",
+        "caixa": [
+          143,
+          54,
+          553,
+          488
+        ],
+        "cabeca": {
+          "topo": 105,
+          "queixo": 477,
+          "cx": 351.5,
+          "largura": 237.0
+        }
+      },
+      "arquivo": "cabelo-medio-baguncado.webp",
+      "escala": 0.5021,
+      "deslocamento": [
+        163.0,
+        90.3
+      ],
+      "pixels": 77421
+    },
+    "cabelo-dreads": {
+      "grande": {
+        "arquivo": "cabelo-dreads-grande.webp",
+        "caixa": [
+          121,
+          67,
+          573,
+          573
+        ],
+        "cabeca": {
+          "topo": 105,
+          "queixo": 477,
+          "cx": 351.5,
+          "largura": 237.0
+        }
+      },
+      "arquivo": "cabelo-dreads.webp",
+      "escala": 0.5021,
+      "deslocamento": [
+        163.0,
+        90.3
+      ],
+      "pixels": 95674
+    },
+    "cabelo-curto-penteado": {
+      "grande": {
+        "arquivo": "cabelo-curto-penteado-grande.webp",
+        "caixa": [
+          205,
+          70,
+          499,
+          299
+        ],
+        "cabeca": {
+          "topo": 105,
+          "queixo": 477,
+          "cx": 351.5,
+          "largura": 237.0
+        }
+      },
+      "arquivo": "cabelo-curto-penteado.webp",
+      "escala": 0.5021,
+      "deslocamento": [
+        163.0,
+        90.3
+      ],
+      "pixels": 32239
+    }
+  }
+}
