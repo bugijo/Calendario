@@ -2,3 +2,4 @@ node_modules/
 .saves/
 .claude-backup/
 __pycache__/
+.claude-backup/
