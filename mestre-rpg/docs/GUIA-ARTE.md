@@ -8,30 +8,30 @@ Exemplos: `content/art/estilos-camadas/` (2-graphic-novel.jpg e 4-graphic-novel-
 > Style: modern graphic novel illustration, bold clean black ink outlines, flat colors with hard cel-shaded block shadows, one strong rim light, limited palette, very readable at small size. No text, no letters, no watermark.
 
 ## Personagem em camadas (boneco de papel)
-O herói não é uma imagem só: é um corpo base com peças empilhadas. Cada peça é desenhada para cada tipo de corpo.
+O herói não é uma imagem só: é um corpo base com peças empilhadas. **Cada peça é desenhada uma vez, no corpo médio, e o código estica para os outros corpos** (testado com couro e placas: ficou igual ou quase igual à versão desenhada para cada corpo).
 
-**Tipos de corpo (protótipo):** magro, médio, forte, gordo. Depois: mais raças (anão, elfo, halfling, meio-orc...) e masculino/feminino, cada um com seus tipos de corpo.
+- **Corpos:** 4 desenhados (magro, médio, forte, gordo). Misturando, saem 20 tipos prontos e controles livres de peso, músculos e altura.
+- **Rosto:** o corpo não tem rosto; `rosto.js` desenha sobrancelhas, olhos, nariz, boca e barba por código, com posição e tamanho livres.
+- **Vozes:** `vozes.js` balbucia as sílabas do texto com 8 vozes; tom e velocidade livres.
+- **Ordem das camadas (de trás para frente):** capa → corpo → roupa/armadura → botas → luvas → rosto → cabelo → elmo → arma. Hoje existem corpo, armadura, rosto e cabelo.
 
-**Ordem das camadas (de trás para frente):** capa (atrás) → corpo → roupa/armadura → botas → luvas → cabelo → elmo → arma.
-No protótipo existem só: corpo → armadura → cabelo.
+**Como gerar peças novas:**
+1. Usar as folhas e os pedidos de `content/art/folhas-gemini/` (4 armaduras ou 8 cabelos por imagem). O recorte dessas folhas novas ainda será escrito, quando a primeira imagem chegar.
+2. As folhas antigas (mesma peça nos 4 corpos) ficam em `content/art/prototipo-camadas/fonte/` como `<tipo>-<nome>.webp`.
+3. Rodar `python3 tools/arte/deformar.py content/art/prototipo-camadas/fonte content/art/prototipo-camadas/elastico` (precisa de numpy, scipy, Pillow e opencv-python-headless). Com `--comparar x.png` gera a comparação entre desenhado e esticado.
+4. Servir `content/art/prototipo-camadas/` por HTTP e conferir.
 
-**Como gerar uma peça nova (fluxo testado):**
-1. A folha de manequins (`content/art/prototipo-camadas/fonte/00-manequins.webp`) tem os 4 corpos carecas, de roupa de baixo, na mesma pose, sobre cinza liso #C8C8C8.
-2. Mandar essa folha como referência para o Nano Banana 3 (edição de imagem) e pedir: "Edit this exact image. Add/Dress all four women in the SAME ... fitted to each body type. Keep EVERYTHING else pixel-identical ...". Uma imagem gera a peça nos 4 corpos de uma vez.
-3. Salvar a folha em `fonte/` como `<tipo>-<nome>.webp` (sem perda). Ex.: `cabelo-trancas.webp`, `armadura-couro.webp`.
-4. Rodar `python3 tools/arte/extrair_camadas.py content/art/prototipo-camadas/fonte content/art/prototipo-camadas/camadas`.
-   O script compara com os manequins, recorta só o que mudou, tira o halo cinza, corta por corpo e grava WebP com fundo transparente + `camadas.json` (posições).
-5. Abrir `content/art/prototipo-camadas/index.html` (servido por HTTP) e conferir.
+**Limites conhecidos:** no retrato ampliado, corpo e cabelo ficam menos nítidos que o rosto (a cabeça tem só ~140 px); para retrato grande é preciso desenhar cabeças e cabelos maiores. O cabelo não se ajusta à largura da cabeça.
 
-**Cor por código:** o app pinta cabelo (e depois olhos, pele, tecidos) mantendo luz e sombra. Funciona bem em peças claras/médias; cabelo preto não clareia.
+**Cor por código:** o app pinta cabelo (e depois olhos, pele, tecidos) mantendo luz e sombra. Cabelo preto clareia só em parte.
 Regra para peças pintáveis: gerar em tom **claro e neutro** (cinza claro ou loiro claro) e deixar o app colorir.
 
-**Custo observado:** cada folha (4 corpos) = 1 imagem do Nano Banana 3 (2 créditos no Pollo / ~US$ 0,02–0,03).
+**Custo observado:** no Pollo, os 22 créditos grátis acabaram com 6 imagens (várias em 2K). O ElevenLabs grátis tem limite baixo de imagens. Caminho grátis atual: Gemini do plano do usuário.
 
 ## Formatos
 | Uso | Formato | Observação |
 |---|---|---|
-| Herói (camadas) | folha 16:9 com 4 corpos, 2K | vira 4 colunas de 680×1530 |
+| Herói (camadas) | folha 16:9 com 4 corpos médios, 2K | vira 4 colunas de 680×1530 |
 | Retrato de NPC | 3:4 vertical | busto, fundo liso escuro |
 | Cenas e finais | 16:9 horizontal | |
 | Inimigos | 1:1 | ícone de combate (confirmar) |

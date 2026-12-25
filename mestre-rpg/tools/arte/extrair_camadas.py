@@ -47,9 +47,24 @@ def alfa_suave(m):
     return np.clip(a * 255, 0, 255).astype(np.uint8)
 
 
+def sem_vaos(m, base, folha):
+    """Tira pedacos de fundo cinza presos dentro da peca (entre braco e tronco, dedos, mechas)."""
+    perto = lambda a: np.abs(a - np.median(a[:40].reshape(-1, 3), axis=0)).max(axis=2) < 15
+    vao = ndimage.binary_opening(perto(base) & perto(folha) & m, iterations=2)
+    rot, n = ndimage.label(vao)  # brilho de metal da manchas pequenas; vao de verdade e maior
+    if n:
+        tam = ndimage.sum(vao, rot, range(1, n + 1))
+        vao &= np.isin(rot, 1 + np.flatnonzero(tam >= 250))
+    return m & ~ndimage.binary_dilation(vao, iterations=2)
+
+
 def mascara_corpo(base):
-    dist = np.abs(base - FUNDO).max(axis=2)
-    return limpar(dist > 18, minimo=5000)
+    fundo = np.median(base[:40].reshape(-1, 3), axis=0)
+    m = ndimage.binary_opening(np.abs(base - fundo).max(axis=2) > 15, iterations=2)
+    rot, n = ndimage.label(m)
+    m = np.isin(rot, 1 + np.flatnonzero(ndimage.sum(m, rot, range(1, n + 1)) >= 5000))
+    rot, n = ndimage.label(~m)  # so tapa buraco pequeno; vao entre braco e tronco fica aberto
+    return m | np.isin(rot, 1 + np.flatnonzero(ndimage.sum(~m, rot, range(1, n + 1)) < 40))
 
 
 def mascara_peca(base, folha, corpo):
@@ -57,7 +72,7 @@ def mascara_peca(base, folha, corpo):
     m = dif > 40
     # a peca tem que estar sobre o corpo ou fora do fundo cinza da folha
     fora_do_fundo = np.abs(folha - FUNDO).max(axis=2) > 18
-    return limpar(m & fora_do_fundo)
+    return sem_vaos(limpar(m & fora_do_fundo), base, folha)
 
 
 def salvar(rgb, alfa, destino):

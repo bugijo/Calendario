@@ -4,129 +4,280 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Criador de personagem em camadas</title>
-<meta name="claude:search" content="Protótipo de criador de personagem de RPG de fantasia em estilo graphic novel. A pessoa escolhe tipo de corpo, armadura, cabelo e cor do cabelo e vê o boneco de papel mudar na hora, ou sorteia um personagem aleatório. Parecido com o editor de personagem de jogos de RPG.">
+<meta name="claude:search" content="Protótipo de criador de personagem de RPG de fantasia em estilo graphic novel. A pessoa ajusta peso e músculos do corpo, monta o rosto com controles de olhos, nariz e boca, troca armadura, cabelo e cores, ouve vozes balbuciadas e sorteia personagens. Parecido com o editor de personagem de jogos de RPG.">
 <style>
   :root { color-scheme: dark; }
-  body { margin: 0; font-family: system-ui, sans-serif; background: #15181e; color: #e8e6e1; }
-  main { display: flex; flex-wrap: wrap; gap: 24px; padding: 20px; justify-content: center; }
-  .palco { background: #22262e; border-radius: 12px; padding: 12px; }
-  canvas { display: block; height: min(80vh, 760px); width: auto; }
-  .painel { min-width: 260px; max-width: 340px; }
-  h1 { font-size: 20px; margin: 0 0 4px; }
-  p.sub { margin: 0 0 16px; color: #a9a59c; font-size: 14px; }
-  fieldset { border: 1px solid #333944; border-radius: 10px; margin: 0 0 12px; padding: 10px 12px; }
-  legend { padding: 0 6px; color: #d9a441; font-weight: 600; }
-  .op { display: flex; flex-wrap: wrap; gap: 6px; }
-  button { background: #2c323c; color: inherit; border: 1px solid #3c4450; border-radius: 8px;
-           padding: 7px 11px; font-size: 14px; cursor: pointer; }
-  button.ativo { background: #d9a441; color: #15181e; border-color: #d9a441; font-weight: 600; }
-  .cor { width: 28px; height: 28px; padding: 0; border-radius: 50%; }
-  .cor.ativo { outline: 3px solid #fff; }
-  #sortear { width: 100%; padding: 11px; font-size: 16px; background: #3a6b4a; border-color: #3a6b4a; }
-  .nota { font-size: 12px; color: #8d897f; line-height: 1.4; }
+  * { box-sizing: border-box; min-width: 0; }
+  body { margin: 0; font: 16px/1.45 system-ui, sans-serif; background: #15181e; color: #e8e6e1; }
+  main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 16px; max-width: 1100px; margin: auto; }
+  h1 { font-size: 24px; margin: 0; }
+  .palco { display: grid; grid-template-columns: 4fr 5fr; gap: 10px; align-items: center; position: sticky; top: 0; z-index: 2;
+           background: #22262e; border-radius: 12px; padding: 10px; }
+  canvas { display: block; width: 100%; height: auto; max-height: 44vh; object-fit: contain; }
+  #busto { border-radius: 10px; background: #2d3340; }
+  @media (min-width: 860px) {
+    main { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+    h1 { grid-column: 1 / -1; }
+    canvas { max-height: 78vh; }
+    .palco { top: 16px; }
+  }
+  fieldset { border: 1px solid #333944; border-radius: 10px; margin: 0 0 12px; padding: 8px 12px 12px; }
+  legend { padding: 0 6px; color: #e3b45c; font-weight: 600; }
+  .op { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+  button { background: #2c323c; color: inherit; border: 1px solid #4a5361; border-radius: 8px; min-height: 44px;
+           padding: 7px 12px; font: inherit; font-size: 15px; cursor: pointer; }
+  button[aria-pressed=true] { background: #e3b45c; color: #15181e; border-color: #e3b45c; font-weight: 600; }
+  button:focus-visible, input:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+  .cor { width: 44px; padding: 0; border-radius: 50%; }
+  button.cor[aria-pressed=true] { outline: 3px solid #fff; }
+  label { display: grid; grid-template-columns: 9.5em 1fr; align-items: center; min-height: 40px; font-size: 15px; }
+  input[type=range] { width: 100%; accent-color: #e3b45c; height: 32px; }
+  .troca { display: grid; grid-template-columns: 1fr 44px 5.5em 44px; align-items: center; font-size: 15px; margin-bottom: 6px; }
+  .troca output { text-align: center; }
+  .forte { width: 100%; background: #2f6b48; border-color: #2f6b48; font-weight: 600; margin-bottom: 12px; }
+  #fala { min-height: 3em; margin: 8px 0 0; }
+  .nota { font-size: 14px; color: #b3aea3; }
 </style>
 </head>
 <body>
 <main>
-  <div class="palco"><canvas id="tela"></canvas></div>
-  <div class="painel">
-    <h1>Criador de personagem</h1>
-    <p class="sub">Protótipo de camadas — estilo graphic novel</p>
-    <fieldset><legend>Corpo</legend><div class="op" id="op-corpo"></div></fieldset>
-    <fieldset><legend>Armadura</legend><div class="op" id="op-armadura"></div></fieldset>
-    <fieldset><legend>Cabelo</legend><div class="op" id="op-cabelo"></div></fieldset>
-    <fieldset><legend>Cor do cabelo</legend><div class="op" id="op-cor"></div></fieldset>
-    <button id="sortear">🎲 Personagem aleatório</button>
-    <p class="nota">Cada peça é uma imagem separada com fundo transparente, ajustada a cada tipo de corpo.
-      A cor do cabelo é pintada por código: a mesma imagem vira várias cores.</p>
+  <h1>Criador de personagem</h1>
+  <div class="palco">
+    <canvas id="tela" role="img" aria-label="Personagem de corpo inteiro"></canvas>
+    <canvas id="busto" role="img" aria-label="Rosto do personagem"></canvas>
+  </div>
+  <div>
+    <button id="sortear" class="forte">Sortear personagem</button>
+    <fieldset><legend>Corpo</legend>
+      <div class="op" id="op-preset"></div>
+      <label>Peso<input type="range" id="peso" min="-1.3" max="1.25" step="0.01"></label>
+      <label>Músculos<input type="range" id="musculo" min="0" max="1.3" step="0.01"></label>
+      <label>Altura<input type="range" id="altura" min="0.72" max="1" step="0.01"></label>
+      <div class="op" id="op-pele"></div>
+    </fieldset>
+    <fieldset><legend>Rosto</legend>
+      <div id="trocas"></div>
+      <label>Afastar olhos<input type="range" id="olhoDist" min="-5" max="6" step="0.1"></label>
+      <label>Altura dos olhos<input type="range" id="olhoY" min="-8" max="8" step="0.1"></label>
+      <label>Tamanho dos olhos<input type="range" id="olhoTam" min="0.75" max="1.35" step="0.01"></label>
+      <label>Sobrancelhas<input type="range" id="sobrY" min="-6" max="4" step="0.1"></label>
+      <label>Altura do nariz<input type="range" id="narizY" min="-7" max="7" step="0.1"></label>
+      <label>Tamanho do nariz<input type="range" id="narizTam" min="0.7" max="1.45" step="0.01"></label>
+      <label>Altura da boca<input type="range" id="bocaY" min="-6" max="8" step="0.1"></label>
+      <label>Largura da boca<input type="range" id="bocaTam" min="0.7" max="1.4" step="0.01"></label>
+      <div class="op" id="op-olho"></div>
+    </fieldset>
+    <fieldset><legend>Cabelo</legend><div class="op" id="op-cabelo"></div><div class="op" id="op-cor"></div></fieldset>
+    <fieldset><legend>Armadura</legend><div class="op" id="op-armadura"></div><div class="op" id="op-metal"></div></fieldset>
+    <fieldset><legend>Voz</legend>
+      <div class="op" id="op-voz"></div>
+      <label>Tom<input type="range" id="tom" min="0.6" max="1.7" step="0.01"></label>
+      <label>Velocidade<input type="range" id="ritmo" min="0.6" max="1.7" step="0.01"></label>
+      <button id="falar">Ouvir de novo</button>
+      <p id="fala" aria-live="polite"></p>
+    </fieldset>
+    <p class="nota">Protótipo. Cada armadura foi desenhada uma vez só, no corpo médio, e o código ajusta aos outros corpos.
+      O rosto e as vozes são feitos inteiramente por código.</p>
   </div>
 </main>
+<script src="vozes.js"></script>
+<script src="rosto.js"></script>
 <script>
-const NOMES = {
-  magro: "Magro", medio: "Médio", forte: "Forte", gordo: "Gordo",
-  nenhum: "Nenhum", "armadura-couro": "Couro", "armadura-placas": "Placas",
-  "cabelo-curto": "Curto", "cabelo-trancas": "Tranças",
-};
-const CORES = [null, "#c0392b", "#e67e22", "#f1c40f", "#7b4a2a", "#2e2e2e", "#ecf0f1", "#8e44ad", "#2980b9", "#27ae60"];
-const ORDEM = ["corpo", "armadura", "cabelo"];
+{
+const $ = id => document.getElementById(id);
+const PRESETS = [["Muito magro", -1.3, 0], ["Magro", -1, 0], ["Seco", -.6, .5], ["Esguio", -.5, 0], ["Leve", -.25, 0],
+  ["Médio", 0, 0], ["Tonificado", 0, .3], ["Atlético", 0, .6], ["Forte", 0, 1], ["Muito forte", 0, 1.3], ["Ágil", -.3, .4],
+  ["Cheinho", .25, 0], ["Encorpado", .5, 0], ["Robusto", .75, 0], ["Gordo", 1, 0], ["Muito gordo", 1.25, 0],
+  ["Troncudo", .3, .6], ["Parrudo", .5, .8], ["Pesado", .8, .5], ["Brutamontes", 1, 1.2]];
+const PELES = ["#f7d7bd", "#f0be96", "#d99c6c", "#b87748", "#8a5433", "#5b3621", "#7fa35a", "#9a8fc4", "#8fb3c9", "#c25a48"];
+const CORES = [null, "#a3301f", "#e0762a", "#e9bf55", "#7b4a2a", "#2b2624", "#dfe3e6", "#8e44ad", "#2f7fc0", "#2f9e5b"];
+const METAIS = [null, "#d9a83c", "#3b3f4a", "#8c2f2f", "#2f6d4a", "#3a5fa8", "#e8e4da"];
+const OLHOS = ["#6b4a2b", "#3b2a1e", "#4c8a55", "#3f7fb5", "#8a949e", "#c08a2a", "#b03030", "#8a55c0"];
+const NOMES = { nenhum: "Nenhum", "armadura-couro": "Couro", "armadura-placas": "Placas", "cabelo-curto": "Curto", "cabelo-trancas": "Tranças" };
+const PADRAO = { peso: 0, musculo: 0, altura: 1, pele: PELES[1], olhoDist: 0, olhoY: 0, olhoTam: 1, sobrY: 0, narizY: 0, narizTam: 1,
+  bocaY: 0, bocaTam: 1, sobrancelha: 1, olhos: 1, nariz: 1, boca: 0, barba: 0, olho: OLHOS[0], cabelo: "cabelo-trancas", cor: null,
+  armadura: "armadura-couro", metal: null, voz: 0, tom: 1, ritmo: 1 };
+const FAIXAS = ["peso", "musculo", "altura", "olhoDist", "olhoY", "olhoTam", "sobrY", "narizY", "narizTam", "bocaY", "bocaTam", "tom", "ritmo"];
+const TROCAS = { sobrancelha: ["Sobrancelha", Rosto.SOBRANCELHAS], olhos: ["Olhos", Rosto.OLHOS], nariz: ["Nariz", Rosto.NARIZES],
+  boca: ["Boca", Rosto.BOCAS], barba: ["Barba", Rosto.BARBAS] };
+let e = { ...PADRAO }, L, A, PASSO, marcas, fonte = {}, pecas, agendado = false;
 
-const tela = document.getElementById("tela");
-const ctx = tela.getContext("2d");
-let dados, imagens = {};
-const escolha = { corpo: "medio", armadura: "armadura-couro", cabelo: "cabelo-trancas", cor: null };
+const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const carregar = src => new Promise((ok, erro) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => erro(src); i.src = src; });
+const nova = (w, h) => Object.assign(document.createElement("canvas"), { width: w, height: h });
 
-function carregar(src) {
-  return new Promise((ok, erro) => { const i = new Image(); i.onload = () => ok(i); i.onerror = erro; i.src = src; });
+/* ---------- corpo: mistura as marcas dos 4 corpos e estica cada linha ---------- */
+function pesos() {
+  const p = e.peso, m = e.musculo * (1 - Math.min(Math.abs(p), 1) * .5);
+  const w = { magro: Math.max(-p, 0), gordo: Math.max(p, 0), forte: 0 };
+  w.magro *= 1 - m; w.gordo *= 1 - m * .4; w.forte = m;
+  w.medio = 1 - w.magro - w.gordo - w.forte;
+  return w;
 }
-
-function pintar(img, cor) {
-  // mantém a luz e a sombra do desenho e troca só o tom
-  const c = document.createElement("canvas");
-  c.width = img.width; c.height = img.height;
-  const g = c.getContext("2d");
-  g.drawImage(img, 0, 0);
-  if (!cor) return c;
-  g.globalCompositeOperation = "color";
-  g.fillStyle = cor; g.fillRect(0, 0, c.width, c.height);
-  g.globalCompositeOperation = "destination-in";
-  g.drawImage(img, 0, 0);
-  return c;
+function alvo(w) {
+  return marcas.medio.map((l, i) => {
+    const r = l.map((_, k) => marcas.magro[i][k] * w.magro + marcas.medio[i][k] * w.medio + marcas.forte[i][k] * w.forte + marcas.gordo[i][k] * w.gordo);
+    for (let k = 1; k < 8; k++) r[k] = Math.max(r[k], r[k - 1] + .5);
+    return r;
+  });
 }
-
-function desenhar() {
-  const c = escolha.corpo;
-  ctx.clearRect(0, 0, tela.width, tela.height);
-  for (const tipo of ORDEM) {
-    const nome = tipo === "corpo" ? "corpo" : escolha[tipo];
-    if (!nome || nome === "nenhum") continue;
-    const img = imagens[`${c}/${nome}`];
-    const [x, y] = dados.posicoes[c][nome];
-    ctx.drawImage(tipo === "cabelo" ? pintar(img, escolha.cor) : img, x, y);
+function esticar(img, de, para) {
+  const o = new ImageData(L, A), s = img.data, d = o.data, P = new Float64Array(10), O = new Float64Array(10);
+  for (let y = 0; y < A; y++) {
+    const f = y / PASSO, i = Math.min(Math.floor(f), de.length - 1), j = Math.min(i + 1, de.length - 1), t = f - i;
+    for (let k = 0; k < 8; k++) {
+      P[k + 1] = para[i][k] * (1 - t) + para[j][k] * t;
+      O[k + 1] = de[i][k] * (1 - t) + de[j][k] * t;
+      if (k) O[k + 1] = Math.max(O[k + 1], O[k] + .5);
+    }
+    P[0] = P[1] - 60; O[0] = O[1] - 60; P[9] = P[8] + 60; O[9] = O[8] + 60;
+    let k = 0;
+    for (let x = 0; x < L; x++) {
+      while (k < 8 && x > P[k + 1]) k++;
+      let u = x <= P[0] ? x + O[0] - P[0] : x >= P[9] ? x + O[9] - P[9] : O[k] + (x - P[k]) * (O[k + 1] - O[k]) / (P[k + 1] - P[k]);
+      if (u < 0 || u >= L - 1) continue;
+      const q = u | 0, v = u - q, a = (y * L + q) * 4, b = a + 4, n = (y * L + x) * 4;
+      const wa = s[a + 3] * (1 - v), wb = s[b + 3] * v, sm = wa + wb;
+      if (sm < 1) continue;
+      d[n] = (s[a] * wa + s[b] * wb) / sm; d[n + 1] = (s[a + 1] * wa + s[b + 1] * wb) / sm;
+      d[n + 2] = (s[a + 2] * wa + s[b + 2] * wb) / sm; d[n + 3] = sm;
+    }
   }
-  document.querySelectorAll("button[data-tipo]").forEach(b =>
-    b.classList.toggle("ativo", escolha[b.dataset.tipo] === (b.dataset.valor === "null" ? null : b.dataset.valor)));
+  return o;
 }
-
-function botoes(tipo, valores, rotulo) {
-  const caixa = document.getElementById(`op-${tipo}`);
+/* ---------- cores ---------- */
+function pintarPele(img, cor) {
+  const c = rgb(cor), d = img.data, m = [c[0] / 241, c[1] / 191, c[2] / 155];
+  for (let i = 0; i < d.length; i += 4) {
+    if (!d[i + 3]) continue;
+    const t = Math.min(Math.max((d[i] - d[i + 2] - 8) / 30, 0), 1);
+    for (let k = 0; k < 3; k++) d[i + k] *= 1 + (m[k] - 1) * t;
+  }
+  return img;
+}
+function tingir(img, cor, ganho, mistura) {
+  if (!cor) return img;
+  const c = rgb(cor), d = img.data;
+  for (let i = 0; i < d.length; i += 4) {
+    if (!d[i + 3]) continue;
+    const l = Math.min((d[i] * .3 + d[i + 1] * .59 + d[i + 2] * .11) / 255 * ganho, 1.5);
+    for (let k = 0; k < 3; k++) {
+      const v = l < 1 ? c[k] * l : c[k] + (255 - c[k]) * (l - 1);
+      d[i + k] += (v - d[i + k]) * mistura;
+    }
+  }
+  return img;
+}
+/* ---------- desenho ---------- */
+function desenhar() {
+  agendado = false;
+  const w = pesos(), para = alvo(w), corpo = nova(L, A), g = corpo.getContext("2d"), tmp = nova(L, A), tg = tmp.getContext("2d");
+  const por = img => { tg.putImageData(img, 0, 0); g.drawImage(tmp, 0, 0); };
+  const base = Object.keys(w).reduce((a, b) => w[b] > w[a] ? b : a);
+  por(pintarPele(esticar(fonte["corpo-" + base], marcas[base], para), e.pele));
+  if (e.armadura !== "nenhum") por(tingir(esticar(fonte[e.armadura], marcas.medio, para), e.metal, e.armadura === "armadura-placas" ? 1.55 : 2.3, .8));
+  let cabelo = null;
+  if (e.cabelo !== "nenhum") {
+    const f = fonte[e.cabelo];  // o cabelo acompanha a cabeça, que quase não muda
+    cabelo = nova(L, A);
+    cabelo.getContext("2d").putImageData(tingir(new ImageData(f.data.slice(), L, A), e.cor, e.cabelo === "cabelo-curto" ? 5 : 1.9, .92), 0, 0);
+  }
+  const pelo = e.cor || (e.cabelo === "cabelo-trancas" ? "#a8532a" : "#2b2624");
+  const cabeca = (c, z) => {  // z: quantos pixels da tela por pixel do desenho
+    c.save(); c.translate(L / 2, 236); Rosto.desenhar(c, e, pelo); c.restore();
+    if (cabelo) c.drawImage(cabelo, 0, 0);
+  };
+  const t = $("tela").getContext("2d");
+  t.setTransform(1, 0, 0, 1, 0, 0); t.clearRect(0, 0, L, A);
+  t.setTransform(e.altura ** .6, 0, 0, e.altura, L / 2 * (1 - e.altura ** .6), 1470 * (1 - e.altura));
+  t.drawImage(corpo, 0, 0); cabeca(t);
+  const b = $("busto"), h = b.getContext("2d"), z = b.width / 250;
+  h.setTransform(1, 0, 0, 1, 0, 0); h.clearRect(0, 0, b.width, b.height);
+  h.imageSmoothingQuality = "high";
+  h.setTransform(z, 0, 0, z, -(L / 2 - 125) * z, -100 * z);
+  h.drawImage(corpo, 0, 0); cabeca(h);
+  marcar();
+}
+const pedir = () => { if (!agendado) { agendado = true; requestAnimationFrame(desenhar); } };
+function marcar() {
+  document.querySelectorAll("button[data-tipo]").forEach(b => {
+    const v = JSON.parse(b.dataset.valor);
+    b.setAttribute("aria-pressed", b.dataset.tipo === "preset" ? e.peso === v[1] && e.musculo === v[2] : e[b.dataset.tipo] === v);
+  });
+  for (const f of FAIXAS) $(f).value = e[f];
+  for (const k in TROCAS) $("v-" + k).textContent = `${e[k] + 1} de ${TROCAS[k][1].length}`;
+}
+/* ---------- controles ---------- */
+function botoes(tipo, valores, rotulo, cor) {
   for (const v of valores) {
     const b = document.createElement("button");
-    b.dataset.tipo = tipo; b.dataset.valor = v;
-    if (tipo === "cor") {
-      b.className = "cor";
-      b.style.background = v !== "null" ? v : "conic-gradient(#c0392b,#f1c40f,#27ae60,#2980b9,#8e44ad,#c0392b)";
-      b.title = v !== "null" ? v : "Cor original";
+    b.dataset.tipo = tipo; b.dataset.valor = JSON.stringify(v);
+    if (cor) {
+      b.className = "cor"; b.setAttribute("aria-label", v ? `${cor} ${v}` : `${cor} original`);
+      b.style.background = v || "conic-gradient(#c0392b,#f1c40f,#27ae60,#2980b9,#8e44ad,#c0392b)";
     } else b.textContent = rotulo(v);
-    b.onclick = () => { escolha[tipo] = v === "null" ? null : v; desenhar(); };
-    caixa.appendChild(b);
+    b.onclick = () => {
+      if (tipo === "preset") { e.peso = v[1]; e.musculo = v[2]; } else e[tipo] = v;
+      pedir(); if (tipo === "voz") falar();
+    };
+    $("op-" + tipo).append(b);
   }
 }
-
-const sorteio = a => a[Math.floor(Math.random() * a.length)];
-
-(async () => {
-  dados = await (await fetch("camadas/camadas.json")).json();
-  tela.width = dados.largura; tela.height = dados.altura;
-  const promessas = [];
-  for (const c of dados.corpos)
-    for (const nome of Object.keys(dados.posicoes[c]))
-      promessas.push(carregar(`camadas/${c}/${nome}.webp`).then(i => imagens[`${c}/${nome}`] = i));
-  await Promise.all(promessas);
-
+const FRASES = ["Quem vem lá? Mostre as mãos, viajante!", "A mina está em silêncio há três noites...", "Tenho ouro, tenho pressa e tenho uma espada.", "Psiu! Ouviu isso atrás da porta?"];
+let nFrase = 0;
+function falar() {
+  const texto = FRASES[nFrase++ % FRASES.length];
+  $("fala").textContent = "";
+  Vozes.falar(texto, Vozes.LISTA[e.voz], e.tom, e.ritmo, n => { $("fala").textContent = texto.slice(0, n); })
+    .catch(() => { $("fala").textContent = "Este navegador não deixou tocar o som. Toque em Ouvir de novo."; });
+}
+const um = a => a[Math.floor(Math.random() * a.length)], entre = (a, b) => a + Math.random() * (b - a);
+function sortear() {
+  const p = um(PRESETS);
+  e = { ...e, peso: p[1], musculo: p[2], altura: entre(.8, 1), pele: um(PELES.slice(0, 6)), olho: um(OLHOS.slice(0, 6)),
+    cabelo: um(["cabelo-curto", "cabelo-trancas"]), cor: um(CORES), armadura: um(["armadura-couro", "armadura-placas"]), metal: um([null, null, ...METAIS]),
+    olhoDist: entre(-3, 4), olhoY: entre(-3, 3), olhoTam: entre(.88, 1.2), sobrY: entre(-3, 2), narizY: entre(-3, 3), narizTam: entre(.8, 1.25),
+    bocaY: entre(-3, 3), bocaTam: entre(.8, 1.2), voz: Math.floor(Math.random() * Vozes.LISTA.length), tom: entre(.8, 1.3), ritmo: entre(.85, 1.2) };
+  for (const k in TROCAS) e[k] = Math.floor(Math.random() * TROCAS[k][1].length);
+  if (Math.random() < .6) e.barba = 0;
+  pedir();
+}
+async function iniciar(estado) {
+  if (estado && estado.pele) e = { ...PADRAO, ...estado };
+  const j = await (await fetch("elastico/marcas.json")).json();
+  L = j.largura; A = j.altura; PASSO = j.passo; marcas = j.marcas;
+  $("tela").width = L; $("tela").height = A; $("busto").width = 900; $("busto").height = 1008;
+  await Promise.all([...Object.keys(marcas).map(c => "corpo-" + c), ...j.pecas].map(async n => {
+    const c = nova(L, A), g = c.getContext("2d", { willReadFrequently: true });
+    g.drawImage(await carregar(`elastico/${n}.webp`), 0, 0);
+    fonte[n] = g.getImageData(0, 0, L, A);
+  }));
   const nome = v => NOMES[v] || v;
-  botoes("corpo", dados.corpos, nome);
-  botoes("armadura", ["nenhum", ...dados.camadas.armadura], nome);
-  botoes("cabelo", ["nenhum", ...dados.camadas.cabelo], nome);
-  botoes("cor", CORES.map(String), nome);
-  document.getElementById("sortear").onclick = () => {
-    escolha.corpo = sorteio(dados.corpos);
-    escolha.armadura = sorteio(["nenhum", ...dados.camadas.armadura]);
-    escolha.cabelo = sorteio(dados.camadas.cabelo);
-    escolha.cor = sorteio(CORES);
-    desenhar();
-  };
+  botoes("preset", PRESETS, v => v[0]);
+  botoes("pele", PELES, null, "Pele");
+  botoes("olho", OLHOS, null, "Cor dos olhos");
+  botoes("cabelo", ["nenhum", ...j.pecas.filter(p => p.startsWith("cabelo"))], nome);
+  botoes("cor", CORES, null, "Cor do cabelo");
+  botoes("armadura", ["nenhum", ...j.pecas.filter(p => p.startsWith("armadura"))], nome);
+  botoes("metal", METAIS, null, "Cor da armadura");
+  botoes("voz", Vozes.LISTA.map((_, i) => i), i => Vozes.LISTA[i].nome);
+  for (const k in TROCAS) {
+    const d = document.createElement("div"); d.className = "troca";
+    const passo = n => { const b = document.createElement("button"); b.textContent = n < 0 ? "‹" : "›";
+      b.setAttribute("aria-label", `${TROCAS[k][0]}: ${n < 0 ? "anterior" : "próximo"}`);
+      b.onclick = () => { const t = TROCAS[k][1].length; e[k] = (e[k] + n + t) % t; pedir(); }; return b; };
+    const s = document.createElement("span"), o = document.createElement("output");
+    s.textContent = TROCAS[k][0]; o.id = "v-" + k; d.append(s, passo(-1), o, passo(1)); $("trocas").append(d);
+  }
+  for (const f of FAIXAS) $(f).oninput = ev => { e[f] = +ev.target.value; pedir(); };
+  $("sortear").onclick = sortear; $("falar").onclick = falar;
   desenhar();
-})();
+}
+const abrir = s => iniciar(s).catch(() => { $("fala").textContent = "Não consegui carregar as imagens. Recarregue a página."; });
+const hot = window.claude?.hot;
+hot?.snapshot(() => e);
+hot?.ready ? hot.ready(abrir) : abrir(hot?.data ?? {});
+}
 </script>
 </body>
 </html>
