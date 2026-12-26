@@ -27,6 +27,7 @@ const CHAVE_SOM = "mestre-rpg.som";
 const CHAVE_FOTO = "mestre-rpg.foto";
 const ACOES_COMBATE = { atacar: "Atacar", pocao: "Beber poção de cura", fugir: "Fugir" };
 const SOM_ATAQUE = { mago: "magia-fogo", clerigo: "impacto", bruxo: "magia-raio", patrulheiro: "flecha" }; // resto: espada
+const COR_TIRO = { mago: "#ff8a3c", bruxo: "#9a7cff", patrulheiro: "#e8d9a8" }; // quem ataca de longe; o resto vai até o inimigo
 
 const HUMANO = 1.75, OLHOS = 1.63; // metros: altura e linha dos olhos de um humano em pé
 const PALCO_COMUM = { horizonte: 34, heroi: [20, 95], inimigos: [[78, 93], [58, 91], [92, 90]], luz: ["esquerda", "#fff", "#b5aca6"] };
@@ -242,7 +243,7 @@ async function jogar(rota, corpo, fala) {
     const resposta = await api("POST", `/partidas/${CAMPANHA}/${rota}`, { ...corpo, version: estado.version });
     estado.version = resposta.version;
     registrar(resposta.events);
-    renderCena(resposta, resposta.events);
+    renderCena(resposta, resposta.events, await animarLances(resposta.events, resposta.state.hero.classId));
     aviso("");
   } catch (e) {
     tratarErro(e);
@@ -304,7 +305,7 @@ function semCredito() {
 
 // ───────── Renderização ─────────
 
-function renderCena({ view, state }, eventos = []) {
+function renderCena({ view, state }, eventos = [], animou = false) {
   const chegou = estado.cena !== view.sceneId;
   estado.cena = view.sceneId;
   el("cena-texto").textContent = view.text;
@@ -315,7 +316,7 @@ function renderCena({ view, state }, eventos = []) {
   renderImagem(view, state);
   estado.emCombate = !!view.combat;
   renderHeroi(state.hero, view.defense);
-  sonsDaJogada(view, state, eventos, chegou);
+  sonsDaJogada(view, state, animou ? eventos.filter((ev) => ev.kind !== "combate") : eventos, chegou, eventos.length > 0);
 
   const fim = !!view.ending;
   const emCombate = !!view.combat;
@@ -357,9 +358,13 @@ function vida(nome, hp, max) {
   const div = document.createElement("div");
   div.className = "vida";
   const texto = document.createElement("span");
-  texto.textContent = `${nome}: ${hp} de ${max}`;
   const barra = document.createElement("meter");
-  Object.assign(barra, { min: 0, max, low: max * 0.34, high: max * 0.67, optimum: max, value: hp });
+  Object.assign(barra, { min: 0, max, low: max * 0.34, high: max * 0.67, optimum: max });
+  div.mudar = (agora) => {
+    div.hp = barra.value = agora;
+    texto.textContent = `${nome}: ${agora} de ${max}`;
+  };
+  div.mudar(hp);
   barra.setAttribute("aria-hidden", "true");
   div.append(texto, barra);
   return div;
@@ -374,16 +379,15 @@ function renderImagem(view, state) {
   const { arte } = estado;
   estado.palco = arte.palcos?.[cena.imagem[1]] ?? PALCO_COMUM;
   el("cena-fundo").src = figura(cena.imagem);
-  posicionarHeroi();
   // Em combate aparecem os inimigos vivos, cada um no seu lugar; fora dele, quem a imagem não traz desenhado.
   const quem = state.combat ? state.combat.enemies : (cena.pessoas ?? []).map((id) => ({ id, hp: 1 }));
-  el("cena-pessoas").replaceChildren(
-    ...quem.flatMap(({ id, hp }, i) => {
-      if (hp <= 0) return [];
-      const lugares = estado.palco.inimigos ?? PALCO_COMUM.inimigos;
-      return [boneco(figura(arte.enemies[id] ?? arte.npcs[id]), arte.nomes[id], arte.metros?.[id] ?? HUMANO, lugares[i % lugares.length])];
-    }),
-  );
+  const lugares = estado.palco.inimigos ?? PALCO_COMUM.inimigos;
+  estado.pessoas = quem.flatMap(({ id, hp }, i) => {
+    if (hp <= 0) return [];
+    const ref = arte.enemies[id] ?? arte.npcs[id];
+    return [{ id: `${state.combat ? "inimigo" : id}-${i}`, molde: ref[1], src: figura(ref), nome: arte.nomes[id], metros: arte.metros?.[id] ?? HUMANO, em: lugares[i % lugares.length], inimigo: !!state.combat }];
+  });
+  montarCena();
   el("botao-mapa").hidden = !cena.mapa;
   if (cena.mapa) el("mapa-imagem").src = figura(["mapa", cena.mapa]);
 }
@@ -405,9 +409,82 @@ function boneco(src, alt, metros, [x, y]) {
   return div;
 }
 
-function posicionarHeroi() {
-  if (!estado.foto || !estado.palco || !estado.heroi) return;
-  el("cena-heroi").replaceChildren(boneco(estado.foto.corpo, estado.heroi.name, HUMANO * estado.foto.tamanho, estado.palco.heroi));
+/** Figuras da cena: animadas quando o navegador deixa, paradas quando não. */
+async function montarCena() {
+  const { palco, pessoas, foto, heroi } = estado;
+  if (!palco || !pessoas) return;
+  const anim = await animador();
+  if (palco !== estado.palco || pessoas !== estado.pessoas || foto !== estado.foto) return; // já tem cena mais nova
+  const noLugar = foto && heroi;
+  if (anim) {
+    try {
+      const eu = noLugar && { id: "heroi", nome: heroi.name, src: foto.animado.corpo, molde: foto.animado.molde, escudo: foto.animado.escudo, metros: HUMANO * foto.tamanho, em: palco.heroi };
+      await anim.cena(palco, eu ? [eu, ...pessoas] : pessoas);
+      return;
+    } catch (e) {
+      console.error("[animação]", e);
+      estado.animador = Promise.resolve(null);
+      el("cena-animada").hidden = true;
+    }
+  }
+  el("cena-heroi").replaceChildren(...(noLugar ? [boneco(foto.corpo, heroi.name, HUMANO * foto.tamanho, palco.heroi)] : []));
+  el("cena-pessoas").replaceChildren(...pessoas.map((p) => boneco(p.src, p.nome, p.metros, p.em)));
+}
+
+function animador() {
+  return (estado.animador ??= (async () => {
+    if (typeof Animador === "undefined") return null;
+    const tela = el("cena-animada");
+    tela.hidden = false;
+    try {
+      const anim = await Animador.abrir(tela, `${ARTE}animacoes/`);
+      if (anim) el("imagem").addEventListener("click", () => anim.pressa(estado.lutando));
+      tela.hidden = !anim;
+      return anim;
+    } catch (e) {
+      console.error("[animação]", e);
+      tela.hidden = true;
+      return null;
+    }
+  })());
+}
+
+/** Mostra os golpes da rodada, um por um, antes de escrever o resultado. Devolve false se não deu para animar. */
+async function animarLances(eventos, classe) {
+  const lances = eventos.flatMap((ev) => ev.lance ?? []);
+  const anim = lances.length ? await animador() : null;
+  if (!anim?.ativo) return false;
+  const quem = (q) => (q === "heroi" ? q : `inimigo-${q}`);
+  const barras = el("inimigos").children;
+  const barra = (q, hp) => barras[q === "heroi" ? barras.length - 1 : q]?.firstChild.mudar(hp);
+  estado.lutando = true;
+  try {
+    for (const l of lances) {
+      if (l.tipo === "cura") {
+        efeito("acao", "pocao", 0);
+        barra("heroi", l.hp);
+        await anim.agir("heroi", "cura", `+${l.quanto}`);
+      } else if (l.tipo === "fuga") {
+        if (l.ok) await anim.agir("heroi", "foge");
+      } else {
+        const alvo = estado.pessoas.find((p) => p.id === quem(l.em));
+        await anim.golpe({ ...l, de: quem(l.de), em: quem(l.em), caiu: l.hp === 0, magia: l.de === "heroi" ? COR_TIRO[classe] : undefined }, (som) => {
+          if (som === "ataque" && l.de === "heroi") efeito("acao", SOM_ATAQUE[classe] ?? "espada", 0);
+          if (som === "dano") { efeito("acao", "impacto", 0); barra(l.em, l.hp); }
+          if (som === "erro" && l.em === "heroi") efeito("acao", "bloqueio", 0);
+          if (som === "cai" && alvo) efeito("criatura", alvo.molde, 0);
+        });
+        if (l.hp === 0 && l.de === "heroi" && barras.length > 1 && [...barras].slice(0, -1).every((b) => b.firstChild.hp === 0)) await anim.agir("heroi", "vence");
+      }
+    }
+    return true;
+  } catch (e) {
+    console.error("[animação]", e);
+    return true;
+  } finally {
+    estado.lutando = false;
+    anim.pressa(false);
+  }
 }
 
 function renderHeroi(heroi, defesa) {
@@ -455,17 +532,19 @@ function guardarFoto(aparencia, fotos) {
 /** Mesma chave para o mesmo visual, em qualquer ordem de campos (o banco pode reordenar o JSON). */
 const chaveFoto = (a) => JSON.stringify(Object.entries(a).map(([k, v]) => [k, v && typeof v === "object" ? Object.entries(v).sort() : v]).sort());
 
+const fotoDe = (chave) => estado.foto?.chave === chave && !!estado.foto.animado; // foto guardada antes da animação é refeita
+
 async function mostrarFoto(heroi) {
   const aparencia = heroi.aparencia ?? { basico: true, especie: heroi.raceId, classe: heroi.classId };
   const chave = chaveFoto(aparencia);
-  if (estado.foto?.chave !== chave) {
+  if (!fotoDe(chave)) {
     try {
       estado.foto = JSON.parse(localStorage.getItem(CHAVE_FOTO));
     } catch {
       estado.foto = null;
     }
   }
-  if (estado.foto?.chave !== chave) {
+  if (!fotoDe(chave)) {
     if (estado.desenhando === chave) return;
     estado.desenhando = chave;
     try {
@@ -477,7 +556,7 @@ async function mostrarFoto(heroi) {
   }
   el("heroi-rosto").src = estado.foto.busto;
   el("heroi-rosto").alt = `Rosto de ${heroi.name}`;
-  posicionarHeroi();
+  montarCena();
 }
 
 // ───────── Guarda-roupa ─────────
@@ -633,11 +712,11 @@ function somDoEvento(ev, classe) {
   return regras[ev.kind]?.find(([r]) => r.test(ev.text))?.[1];
 }
 
-function sonsDaJogada(view, state, eventos, chegou) {
+function sonsDaJogada(view, state, eventos, chegou, jogou) {
   const cena = estado.arte?.scenes[view.sceneId];
   if (!cena || typeof Sons === "undefined") return;
   ambiente(cena.som ?? Sons.ambienteDe(cena.imagem[1]));
-  if (!eventos.length) return; // recarregou a página: só o ambiente
+  if (!jogou) return; // recarregou a página: só o ambiente
   let espera = 0;
   const tocar = (tipo, id, passo = 0.55) => { efeito(tipo, id, espera); espera += passo; };
   const bicho = (id) => { const ref = estado.arte.enemies[id]; if (ref) tocar("criatura", ref[1], 0.8); };

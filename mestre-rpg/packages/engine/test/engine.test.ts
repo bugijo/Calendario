@@ -117,6 +117,28 @@ test("combate sempre termina; derrota continua a história (não é game over)",
   }
 });
 
+test("cada golpe do combate vem também em dados (lance), batendo com a vida real", () => {
+  for (let seed = 1; seed <= 20; seed++) {
+    let { state } = newGame(ctx, hero("guerreiro", "humano"), seed);
+    state = chooseOption(ctx, { ...state, sceneId: "santuario" }, "lutar").state;
+    while (state.combat) {
+      const antes = { heroi: state.hero.hp, inimigos: state.combat.enemies.map((e) => e.hp) };
+      const r = combatAction(ctx, state, "atacar");
+      const lances = r.events.flatMap((e) => e.lance ?? []);
+      assert.equal(lances[0]?.tipo, "golpe");
+      for (const l of lances) {
+        if (l.tipo !== "golpe") continue;
+        const vida = l.em === "heroi" ? antes.heroi : antes.inimigos[l.em]!;
+        assert.equal(l.hp, Math.max(0, vida - l.dano));
+        assert.equal(l.acertou, l.dano > 0);
+        if (l.em === "heroi") antes.heroi = l.hp;
+        else antes.inimigos[l.em] = l.hp;
+      }
+      state = r.state;
+    }
+  }
+});
+
 test("ESTRESSE: 400 partidas aleatórias, todas as classes e raças, nunca travam", () => {
   const classes = fantasiaClassica.classes.map((c) => c.id);
   const races = fantasiaClassica.races.filter((r) => r.tier === "free").map((r) => r.id);

@@ -10,7 +10,7 @@ args = sys.argv[sys.argv.index("--") + 1:]
 PASTA, ARTE = Path(args[0]), AQUI.parents[2] / "content/art"
 bpy.ops.wm.read_factory_settings(use_empty=True)
 arte = json.loads((ARTE / "campanhas/a-mina-silenciosa.json").read_text())
-palco, moldes = arte["palcos"]["galeria-luta"], json.loads((AQUI / "bonecos.json").read_text())
+palco, moldes = arte["palcos"]["galeria-luta"], json.loads((ARTE / "animacoes/bonecos.json").read_text())
 chao = boneco.camera(1326, 738, palco["horizonte"])
 
 h = moldes["heroi"] | {"imagem": str(PASTA / "nu.png")}
@@ -18,7 +18,7 @@ h["presos"] = [
     {"nome": "espada", "imagem": str(ARTE / "biblioteca/arma/espada-longa.webp"), "osso": "arma", "pega": [.5, .88], "em": [313, 1035], "altura": 1.0, "giro": -14, "frente": 4},
     {"nome": "escudo", "imagem": str(ARTE / "biblioteca/escudo/escudo-heater.webp"), "osso": "mao-escudo", "pega": [.5, .5], "em": [690, 1000], "altura": .72, "frente": 6}]
 heroi = boneco.criar("heroi", h, palco["luz"])
-grakk = boneco.criar("grakk", moldes["grakk"] | {"imagem": str(PASTA / "grakk.png")}, palco["luz"])
+grakk = boneco.criar("grakk", moldes["goblin-chefe"] | {"imagem": str(PASTA / "grakk.png")}, palco["luz"])
 (hx, hy, _), (gx, gy, _) = chao(27, 91), chao(66, 90)
 
 # respiração: 2 s por ciclo, a cabeça e o cabelo atrasam em relação ao peito

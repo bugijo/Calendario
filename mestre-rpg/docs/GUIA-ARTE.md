@@ -91,3 +91,9 @@ Plano combinado: desenhar poucos modelos e multiplicar por cor e enfeite. O bás
 - `ganho` clareia a tinta em peça escura (couro preto ~3, prata ~1,3). `cobre: true` esconde a regata sob roupa fechada.
 - `id` nunca muda e opções do rosto (`rosto.js`) só entram no fim da lista: personagem salvo guarda essas referências.
 - Folhas de cabelo precisam ser prateadas: cor quente no cabelo é tratada como resto de pele.
+
+## Animação (content/art/animacoes)
+- `bonecos.json`: esqueleto por desenho (a chave é o nome do arquivo na biblioteca). `movimentos.json`: poses por tipo de corpo. `animador.js`: desenha ao vivo (WebGL2).
+- Monstro novo: abrir o desenho com uma grade, marcar juntas e recortes em pixels, escolher `movimentos` (`goblin` para quem anda em dois pés e bate com o braço da esquerda da imagem, `bicho` para muitas patas). Movimento só dele vai em `proprios`. Sem esqueleto, ele usa `simples` e já funciona.
+- Espécie ou roupa nova do herói não precisa de nada: o criador leva as juntas para o corpo.
+- Conferir em `/animacoes/` (porta 8791; `folha([...])` no console monta uma folha de quadros) e rodar `node tools/arte/test_animacoes.mjs`.

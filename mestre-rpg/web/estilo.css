@@ -170,6 +170,8 @@ button:disabled {
   background: var(--entrada);
 }
 .cena-fundo { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* Figuras animadas (animador.js) por cima do fundo; sem WebGL2 valem as .boneco paradas. */
+.cena-animada { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 /* Figura em pé na cena: posição, tamanho e cores da luz vêm do app.js (palcos da campanha). */
 .boneco { position: absolute; transform: translateX(-50%); isolation: isolate; }
 .boneco img { display: block; height: 100%; width: auto; max-width: none; }

@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="estilo.css">
   <script src="/arte/sons/sons.js" defer></script>
   <script src="/arte/prototipo-camadas/vozes.js" defer></script>
+  <script src="/arte/animacoes/animador.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
@@ -54,6 +55,7 @@
       <figure class="cena-figura">
         <div id="imagem" class="cena">
           <img id="cena-fundo" class="cena-fundo" alt="">
+          <canvas id="cena-animada" class="cena-animada" role="img" hidden></canvas>
           <div id="cena-pessoas"></div>
           <div id="cena-heroi"></div>
         </div>

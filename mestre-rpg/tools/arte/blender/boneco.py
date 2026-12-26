@@ -1,6 +1,6 @@
 """Dá esqueleto a um desenho 2D dentro do Blender (rodar só pelo Blender: importa bpy).
 
-Um boneco é um dicionário (veja bonecos.json); medidas em pixels do desenho, y para baixo:
+Um boneco é um dicionário (veja content/art/animacoes/bonecos.json, o mesmo que o jogo usa); medidas em pixels do desenho, y para baixo:
   imagem, pxm (pixels por metro), chao (y dos pés), eixo (x do meio)
   ossos:  nome -> [x0, y0, x1, y1, pai]            (o pai vem antes do filho)
   partes: [{nome, ossos, frente, so: poligono, menos: [poligonos], limite: {osso: poligono}}]

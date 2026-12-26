@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Provador de movimentos</title>
+<style>body{margin:0;padding:12px;background:#1c1815;color:#eee;font:16px system-ui}#cena{position:relative;aspect-ratio:16/9;max-width:1100px;overflow:hidden;background:#000}#cena>*{position:absolute;inset:0;width:100%;height:100%}#cena img{object-fit:cover}p{display:flex;flex-wrap:wrap;gap:8px}button,select{font:inherit;min-height:44px}iframe{position:fixed;left:-3000px;width:1200px;height:900px;border:0}</style>
+<div id="cena"><img id="fundo" alt=""><canvas id="tela" role="img"></canvas></div>
+<p><label>Espécie <select id="especie"></select></label><label>Classe <select id="classe"></select></label><label>Corpo <select id="corpo"><option>feminino<option>masculino</select></label><label>Inimigo <select id="inimigo"></select></label></p>
+<p><button id="ataca">Herói ataca</button><button id="revida">Inimigo ataca</button><button id="erra">Inimigo erra</button><button id="cura">Poção</button><button id="vence">Vence</button><button id="mata">Golpe final</button><button id="morre">Herói cai</button></p>
+<iframe id="quadro" src="../prototipo-camadas/?modo=foto" tabindex="-1" aria-hidden="true"></iframe>
+<script src="animador.js"></script>
+<script>
+const $ = id => document.getElementById(id), MAGIA = { mago: "#ff8a3c", bruxo: "#9a7cff", patrulheiro: "#e8d9a8" };
+const pronto = (async () => {
+  await new Promise(ok => $("quadro").contentWindow.Criador ? ok() : $("quadro").onload = ok);
+  const { Criador } = $("quadro").contentWindow; await Criador.pronto;
+  const arte = await (await fetch("../campanhas/a-mina-silenciosa.json")).json(), palco = arte.palcos["galeria-luta"], anim = await Animador.abrir($("tela"), "./");
+  $("fundo").src = "../biblioteca/palco/galeria-luta.webp";
+  const opcoes = (s, l) => s.append(...l.map(([v, t]) => new Option(t, v)));
+  opcoes($("especie"), Criador.catalogo.especies.map(x => [x.id, x.nome])); opcoes($("classe"), Criador.catalogo.classes.map(x => [x.id, x.nome])); opcoes($("inimigo"), Object.keys(arte.enemies).map(id => [id, arte.nomes[id]]));
+  async function trocar() {
+    await Criador.usar({ ...Criador.basico($("especie").value, $("classe").value), corpo: $("corpo").value });
+    const f = await Criador.fotos(), i = $("inimigo").value, [t, d] = arte.enemies[i];
+    await anim.cena(palco, [{ id: "heroi", nome: "Herói", src: f.animado.corpo, molde: f.animado.molde, escudo: f.animado.escudo, em: palco.heroi },
+      { id: "inimigo", nome: arte.nomes[i], src: `../biblioteca/${t}/${d}.webp`, molde: d, metros: arte.metros?.[i] ?? 1.75, em: [70, 90], inimigo: true }]);
+  }
+  for (const s of document.querySelectorAll("select")) s.onchange = trocar;
+  const g = (de, em, x = {}) => anim.golpe({ de, em, acertou: true, dano: 5, critico: false, magia: de === "heroi" ? MAGIA[$("classe").value] : undefined, ...x });
+  $("ataca").onclick = () => g("heroi", "inimigo"); $("revida").onclick = () => g("inimigo", "heroi"); $("erra").onclick = () => g("inimigo", "heroi", { acertou: false });
+  $("mata").onclick = () => g("heroi", "inimigo", { caiu: true, critico: true }); $("morre").onclick = () => g("inimigo", "heroi", { caiu: true });
+  $("cura").onclick = () => anim.agir("heroi", "cura", "+7"); $("vence").onclick = () => anim.agir("heroi", "vence");
+  await trocar();
+  /* folha de quadros para conferir: folha([[especie, classe, corpo]], [[quem, movimento, tempo, avanco]]) */
+  window.folha = async (herois, poses, inimigo, lado = 330) => {
+    const c = Object.assign(document.createElement("canvas"), { width: poses.length * lado, height: herois.length * lado * 9 / 16 * 1.3 }), k = c.getContext("2d"); let y = 0;
+    if (inimigo) $("inimigo").value = inimigo;
+    for (const [e, cl, co] of herois) {
+      $("especie").value = e; $("classe").value = cl; $("corpo").value = co; await trocar();
+      poses.forEach(([q, m, t, a], i) => { for (const f of anim.figuras) f.acoes = []; anim.congelar(q, m, t, a); const w = $("tela").width, h = $("tela").height, H = lado * 9 / 16 * 1.3, r = q === "heroi" ? 0 : .32; k.fillStyle = "#74879a"; k.fillRect(i * lado, y, lado - 2, H - 2); k.drawImage($("tela"), r * w, h * .12, w * .68, h * .88, i * lado, y, lado, H); });
+      y += c.height / herois.length;
+    }
+    c.style = "position:fixed;inset:0;width:100%;background:#000;z-index:9"; c.id = "folha"; $("folha")?.remove(); document.body.append(c); return [c.width, c.height];
+  };
+  return anim;
+})();
+</script></html>

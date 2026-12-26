@@ -6,6 +6,7 @@ import type {
   Effect,
   GameState,
   Hero,
+  Lance,
   LogEntry,
   Outcome,
   Ruleset,
@@ -143,10 +144,11 @@ export function combatAction(ctx: GameContext, current: GameState, action: strin
   const events: LogEntry[] = [];
   const hero = state.hero;
   const cls = ctx.ruleset.classes.find((c) => c.id === hero.classId)!;
-  const log = (text: string) => events.push({ turn: state.turn, kind: "combate", text });
+  const log = (text: string, lance?: Lance) => events.push({ turn: state.turn, kind: "combate", text, ...(lance && { lance }) });
 
   if (action === "atacar") {
     const target = combat.enemies.find((e) => e.hp > 0)!;
+    const lance = { tipo: "golpe", de: "heroi", em: combat.enemies.indexOf(target) } as const;
     const enemyDef = ctx.campaign.enemies[target.id]!;
     const attrMod = attributeModifier(hero.attributes[cls.attack.attribute] ?? 10);
     const bonus = attrMod + ctx.ruleset.proficiencyBonus;
@@ -157,24 +159,25 @@ export function combatAction(ctx: GameContext, current: GameState, action: strin
       const dmg = roll(state.rng, cls.attack.damage);
       const amount = Math.max(1, (d20 === 20 ? dmg.total * 2 : dmg.total) + attrMod);
       target.hp = Math.max(0, target.hp - amount);
-      log(`${cls.attack.name}: d20 ${d20}${formatModifier(bonus)} = ${total} → ACERTO${d20 === 20 ? " CRÍTICO" : ""}! ${amount} de dano em ${target.name}.`);
+      log(`${cls.attack.name}: d20 ${d20}${formatModifier(bonus)} = ${total} → ACERTO${d20 === 20 ? " CRÍTICO" : ""}! ${amount} de dano em ${target.name}.`, { ...lance, acertou: true, dano: amount, critico: d20 === 20, hp: target.hp });
       if (target.hp === 0) log(`${target.name} cai.`);
     } else {
-      log(`${cls.attack.name}: d20 ${d20}${formatModifier(bonus)} = ${total} → errou ${target.name}.`);
+      log(`${cls.attack.name}: d20 ${d20}${formatModifier(bonus)} = ${total} → errou ${target.name}.`, { ...lance, acertou: false, dano: 0, critico: false, hp: target.hp });
     }
   } else if (action === "pocao") {
     hero.inventory.splice(hero.inventory.indexOf("pocao-cura"), 1);
     const heal = roll(state.rng, "2d4+2").total;
     hero.hp = Math.min(hero.maxHp, hero.hp + heal);
-    log(`Você bebe a poção de cura e recupera ${heal} PV.`);
+    log(`Você bebe a poção de cura e recupera ${heal} PV.`, { tipo: "cura", quanto: heal, hp: hero.hp });
   } else if (action === "fugir") {
     const ok = performCheck(ctx, state, "acrobacia", 12, events);
     if (ok) {
+      log("Você escapa.", { tipo: "fuga", ok });
       state.combat = undefined;
       applyOutcome(ctx, state, def.onFlee!, events);
       return commit(state, events);
     }
-    log("Você não consegue escapar!");
+    log("Você não consegue escapar!", { tipo: "fuga", ok });
   }
 
   // Vitória?
@@ -188,14 +191,15 @@ export function combatAction(ctx: GameContext, current: GameState, action: strin
   const defesa = defesaTotal(ctx.campaign, hero);
   for (const enemy of combat.enemies.filter((e) => e.hp > 0)) {
     const edef = ctx.campaign.enemies[enemy.id]!;
+    const lance = { tipo: "golpe", de: combat.enemies.indexOf(enemy), em: "heroi" } as const;
     const d20 = rollDie(state.rng, 20);
     const total = d20 + edef.attackBonus;
     if (d20 === 20 || (d20 !== 1 && total >= defesa)) {
       const dmg = Math.max(1, roll(state.rng, edef.damage).total);
       hero.hp = Math.max(0, hero.hp - dmg);
-      log(`${enemy.name} ataca: ${total} contra sua Defesa ${defesa} → ${dmg} de dano. (PV ${hero.hp}/${hero.maxHp})`);
+      log(`${enemy.name} ataca: ${total} contra sua Defesa ${defesa} → ${dmg} de dano. (PV ${hero.hp}/${hero.maxHp})`, { ...lance, acertou: true, dano: dmg, critico: d20 === 20, hp: hero.hp });
     } else {
-      log(`${enemy.name} ataca: ${total} contra sua Defesa ${defesa} → você desvia.`);
+      log(`${enemy.name} ataca: ${total} contra sua Defesa ${defesa} → você desvia.`, { ...lance, acertou: false, dano: 0, critico: false, hp: hero.hp });
     }
     if (hero.hp === 0) break;
   }

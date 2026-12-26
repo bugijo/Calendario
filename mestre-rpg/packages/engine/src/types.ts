@@ -217,7 +217,14 @@ export interface CombatState {
   round: number;
 }
 
+/** O que aconteceu no combate, em dados, para a tela animar. "heroi" ou a posição do inimigo na lista. */
+export type Lance =
+  | { tipo: "golpe"; de: "heroi" | number; em: "heroi" | number; acertou: boolean; dano: number; critico: boolean; hp: number }
+  | { tipo: "cura"; quanto: number; hp: number }
+  | { tipo: "fuga"; ok: boolean };
+
 export interface LogEntry {
+  lance?: Lance;
   turn: number;
   kind: "cena" | "acao" | "rolagem" | "mestre" | "combate" | "sistema";
   text: string;

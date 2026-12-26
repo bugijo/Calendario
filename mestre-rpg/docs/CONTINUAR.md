@@ -29,7 +29,8 @@ Contexto: RPG de texto para celular com Mestre de IA (narrativa híbrida: roteir
 - Feito em 26/12/2026: 34 folhas da fila do Gemini (roupas, armaduras, armas na mão, itens, monstros, NPCs, cenas, cidades, mapas), página `content/art/biblioteca/` e sons por código. Contagem em `docs/GUIA-ARTE.md`.
 - Feito em 26/12/2026: criador, imagens, mapas e sons dentro do jogo (`npm run jogo`, detalhes em `web/README.md`) e rota de combate na API, sem a qual a partida parava na primeira luta.
 - Feito em 26/12/2026: 16 cenas da campanha com os personagens desenhados no lugar (`fila/6-palcos.txt`), herói e inimigos encaixados por perspectiva, luz e sombra; troca de roupa e 4 armaduras entregues na partida (`web/README.md`).
-- Teste em 26/12/2026: arte 2D animada com esqueleto no Blender (`tools/arte/blender/`, vídeo `content/art/animacoes/teste-luta-grakk.mp4`). Um esqueleto serve para as roupas do corpo humano (3 testadas). Se aprovado: levar esqueleto e poses para a tela do jogo, animando ao vivo, e fazer os esqueletos das outras espécies e dos monstros.
+- Teste em 26/12/2026: arte 2D animada com esqueleto no Blender (`tools/arte/blender/`, vídeo `content/art/animacoes/teste-luta-grakk.mp4`). Um esqueleto serve para as roupas do corpo humano (3 testadas).
+- Feito em 26/12/2026: animação ao vivo no jogo (`content/art/animacoes/`): respiração, golpe, magia, dano, defesa, desvio, cura, fuga, queda e vitória. O herói se ajusta sozinho às 7 espécies; os 4 inimigos da Mina têm esqueleto. Demonstração: `luta-no-jogo.mp4`; para experimentar, `/animacoes/` na porta 8791. Os outros monstros da biblioteca usam o conjunto `simples` (figura inteira) até ganharem esqueleto.
 - Falta: ouvir e ajustar os sons; publicar `web/` com a arte.
 
 ## Estado atual

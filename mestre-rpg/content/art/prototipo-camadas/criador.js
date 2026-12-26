@@ -160,7 +160,7 @@ async function montar() {
     if (p.grande) c.grande = await guardar(["g", p.id, cor].join(), async () => tela(pintar(copia(await pixels(p.grande.arquivo)), t, p)));
     camadas.push(c);
   }
-  return { camadas, naMao, gordo: w.gordo };
+  return { camadas, naMao, gordo: w.gordo, para };
 }
 function empilhar(c, { camadas }, nitido) {
   const cabelo = camadas.find(x => x.tipo?.id === "cabelo")?.peca, cab = camadas.find(x => x.tipo?.id === "cabeca");
@@ -178,10 +178,10 @@ function empilhar(c, { camadas }, nitido) {
   itens.sort((a, b) => a[0] - b[0]).forEach(i => i[1]());
 }
 /** Proporções: para cada linha do desenho, quanto ela estica na largura (x) e na altura (y). */
-function proporcao(gordo) {
-  const p = { cabeca: 1, largura: 1, ombros: 1, pernas: 1, ...esp().proporcao }, h = e.altura, w = h ** .6 * p.largura;
-  const c = h * p.cabeca * e.cabeca, cx = c * e.rostoLarg * (1 + gordo * .07), pn = h * p.pernas * e.pernas;
-  const X = [[0, cx], [325, cx], [410, (cx + w * e.ombros) / 2], [470, w * e.ombros * p.ombros], [640, w], [800, w * e.quadril], [1000, w], [1530, w]];
+function proporcao(gordo, q = e, s = esp()) {
+  const p = { cabeca: 1, largura: 1, ombros: 1, pernas: 1, ...s.proporcao }, h = q.altura, w = h ** .6 * p.largura;
+  const c = h * p.cabeca * q.cabeca, cx = c * q.rostoLarg * (1 + gordo * .07), pn = h * p.pernas * q.pernas;
+  const X = [[0, cx], [325, cx], [410, (cx + w * q.ombros) / 2], [470, w * q.ombros * p.ombros], [640, w], [800, w * q.quadril], [1000, w], [1530, w]];
   const Y = [[0, c], [325, c], [400, h], [860, h], [960, pn], [1380, pn], [1450, h], [1530, h]];
   const em = (T, y) => { let i = 1; while (i < T.length - 1 && y > T[i][0]) i++; const [a, u] = T[i - 1], [b, v] = T[i]; return u + (v - u) * limitar((y - a) / (b - a), 0, 1); };
   return { x: y => em(X, y), y: y => em(Y, y), cx };
@@ -203,15 +203,17 @@ async function desenhar() {
     linhas[y] = [src, k];
     linha(y);
   }
+  if (semArma) { semArma.getContext("2d").drawImage($("tela"), 0, 0); semArma.medidas = { ...m, pr, alt, topo }; semArma = null; }
   for (const m of m0.naMao) empunhar(t, m, linha, y => topo + alt[y], pr.x(MAO));
   const b = $("busto"), h = b.getContext("2d"), z = b.width / 290, lx = pr.cx / (e.altura * (esp().proporcao?.cabeca ?? 1) * e.cabeca);
   h.setTransform(1, 0, 0, 1, 0, 0); h.clearRect(0, 0, b.width, b.height); h.imageSmoothingQuality = "high";
   h.setTransform(z * lx, 0, 0, z, b.width / 2 - L / 2 * z * lx, -80 * z);
   b.escala = [z * lx, z]; empilhar(h, m, true);
 }
+const tamanhoArma = p => p.metros * METRO * e.altura ** .7;
 /** Arma ou escudo: entra reto (não estica com o corpo), com a pega no punho; depois a mão é redesenhada por cima. */
 function empunhar(t, { p, img, lado, x, fora, dentro }, linha, emY, k) {
-  const h = p.metros * METRO * e.altura ** .7, w = h * img.width / img.height, X = v => LT / 2 + (v - L / 2) * k;
+  const h = tamanhoArma(p), w = h * img.width / img.height, X = v => LT / 2 + (v - L / 2) * k;
   t.save(); t.translate(X(x), emY(MAO)); t.rotate(lado * (p.giro ?? 0) * Math.PI / 180);
   if (p.espelho) t.scale(-1, 1);  // corda do arco e lâmina da foice para fora, longe do rosto
   t.drawImage(img, -p.pega[0] * w, -p.pega[1] * h, w, h); t.restore();
@@ -429,6 +431,40 @@ function foto(cv, altura) {
   g.imageSmoothingQuality = "high"; g.drawImage(cv, x0, y0, w, h, 0, 0, c.width, c.height);
   return [c.toDataURL("image/webp", .85), h];
 }
+/* ---------- esqueleto (animacoes/) ---------- */
+let semArma = null, esqueleto = null;  // tela que recebe o próximo desenho antes das armas
+/** Desenho sem arma, armas soltas e o molde "heroi" com as juntas levadas para este corpo e esta espécie. */
+async function boneco() {
+  esqueleto ??= (await (await fetch(RAIZ + "animacoes/bonecos.json")).json()).heroi;
+  const alvoTela = nova(LT, A + MARGEM);
+  while (!alvoTela.medidas) { semArma = alvoTela; await desenhar(); }  // outra mudança no meio: desenha de novo
+  const { naMao, pr, alt, topo, para } = alvoTela.medidas;
+  // O molde foi marcado na humana média de altura 0,97: volta ao desenho sem proporção, vai ao corpo novo e estica de novo.
+  const de = conjuntos.feminino.medio, p0 = proporcao(0, { altura: .97, cabeca: 1, rostoLarg: 1, ombros: 1, quadril: 1, pernas: 1 }, {}), alt0 = [0];
+  for (let y = 0; y < A; y++) alt0.push(alt0[y] + p0.y(y));
+  const topo0 = A + MARGEM - 60 - alt0[1470];
+  const levar = ([x, y]) => {
+    let s = 0; while (s < A - 1 && alt0[s + 1] <= y - topo0) s++;
+    let u = L / 2 + (x - LT / 2) / p0.x(s);
+    if (s > 330) {
+      const i = Math.min(Math.round(s / PASSO), de.length - 1), a = [de[i][0] - 60, ...de[i], de[i][7] + 60], b = [para[i][0] - 60, ...para[i], para[i][7] + 60];
+      let k = 0; while (k < 8 && u > a[k + 1]) k++;
+      u = u <= a[0] ? u + b[0] - a[0] : u >= a[9] ? u + b[9] - a[9] : b[k] + (u - a[k]) * (b[k + 1] - b[k]) / Math.max(a[k + 1] - a[k], .5);
+    }
+    return [LT / 2 + (u - L / 2) * pr.x(s), topo + alt[s]].map(Math.round);
+  };
+  const m = structuredClone(esqueleto), lista = pol => pol.map(levar), escala = .4;
+  for (const o of Object.values(m.ossos)) [o[0], o[1], o[2], o[3]] = [...levar(o), ...levar(o.slice(2, 4))];
+  for (const p of m.partes) { if (p.so) p.so = lista(p.so); if (p.menos) p.menos = p.menos.map(lista); for (const k in p.limite) p.limite[k] = lista(p.limite[k]); }
+  m.chao = levar([0, m.chao])[1]; m.escala = escala;
+  const reduzir = (img, h) => { const c = nova(Math.max(1, Math.round(h * img.width / img.height)), Math.round(h)), g = c.getContext("2d"); g.imageSmoothingQuality = "high"; g.drawImage(img, 0, 0, c.width, c.height); return c.toDataURL("image/webp", .85); };
+  m.presos = naMao.map(({ p, img, lado, x }) => {
+    const em = [LT / 2 + (x - L / 2) * pr.x(MAO), topo + alt[MAO]], altura = tamanhoArma(p);
+    if (lado < 0) m.ossos.arma.splice(0, 4, em[0], em[1], em[0], em[1] - 100);
+    return { osso: lado < 0 ? "arma" : "mao-escudo", src: reduzir(img, Math.min(altura * escala, img.height)), altura, pega: p.pega, em, giro: lado * (p.giro ?? 0), espelho: p.espelho, frente: p.frente ? 6 : 4 };
+  });
+  return { corpo: reduzir(alvoTela, (A + MARGEM) * escala), molde: m, escudo: naMao.some(q => q.lado > 0 && q.p.tipo === "escudo") };
+}
 async function iniciar() {
   cat = await (await fetch(RAIZ + "catalogo/catalogo.json")).json();
   await Promise.all(cat.corpos.map(async c => { const j = await (await fetch(`${RAIZ}${c.pasta}marcas.json`)).json(); L = j.largura; A = j.altura; PASSO = j.passo; conjuntos[c.id] = j.marcas; }));
@@ -452,6 +488,6 @@ async function iniciar() {
 }
 const pronto = iniciar(); pronto.catch(falhou);
 // usado pelo jogo (web/app.js) e nos testes do navegador
-window.Criador = { pronto, fotos: async () => { await desenhar(); const [busto] = foto($("busto"), 360), [corpo, h] = foto($("tela"), 640); return { busto, corpo, tamanho: h / 1420 }; },
+window.Criador = { pronto, fotos: async () => { const animado = await boneco(), [busto] = foto($("busto"), 360), [corpo, h] = foto($("tela"), 640); return { busto, corpo, tamanho: h / 1420, animado }; },
   basico: (especie, classe) => vestir(padrao(especie), por("classes", classe)), get estado() { return e; }, usar: async s => { e = consertar(s); ultimo = JSON.stringify(e); passado = []; futuro = []; mudou(); await desenhar(); }, padrao, desenhar, get catalogo() { return cat; } };
 }
