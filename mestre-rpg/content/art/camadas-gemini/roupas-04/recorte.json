@@ -1,0 +1,59 @@
+{
+  "tipo": "corpos",
+  "folha": "roupas-04.jpg",
+  "base": "base-4-corpos-sem-rosto-verde.png",
+  "alinhamento": [
+    [
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0
+    ]
+  ],
+  "quadro": [
+    680,
+    1530
+  ],
+  "pecas": {
+    "roupa-bruxo-farrapos": {
+      "arquivo": "roupa-bruxo-farrapos.webp",
+      "escala": 1.0,
+      "deslocamento": [
+        -19.0,
+        0.0
+      ],
+      "pixels": 344883
+    },
+    "roupa-paladino-negro": {
+      "arquivo": "roupa-paladino-negro.webp",
+      "escala": 1.0,
+      "deslocamento": [
+        -19.0,
+        0.0
+      ],
+      "pixels": 307096
+    },
+    "roupa-patrulheiro-peles": {
+      "arquivo": "roupa-patrulheiro-peles.webp",
+      "escala": 1.0,
+      "deslocamento": [
+        -19.0,
+        0.0
+      ],
+      "pixels": 289453
+    },
+    "roupa-bardo-viajante": {
+      "arquivo": "roupa-bardo-viajante.webp",
+      "escala": 1.0,
+      "deslocamento": [
+        -19.0,
+        0.0
+      ],
+      "pixels": 287168
+    }
+  }
+}

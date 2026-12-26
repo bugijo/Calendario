@@ -51,11 +51,11 @@ Regra para peças pintáveis: gerar em tom **claro e neutro** (cinza claro ou lo
 | Item | Meta | Hoje |
 |---|---|---|
 | Tipos de corpo por raça | 20 | 20 formas prontas × 2 corpos × 7 raças, mais ajuste fino |
-| Cabelos | 50 | 18 (cada um com 13 cores) |
+| Cabelos | 50 | 50 (cada um com 13 cores) |
 | Olhos | 30 | 30 (desenhados por código) |
 | Narizes | 30 | 30 (idem) |
 | Bocas | 50 | 50 (idem) |
-| Roupas iniciais por classe | 50 | 1 modelo por classe (8), mais 2 armaduras gerais, com 7 cores |
+| Roupas iniciais por classe | 50 | 3 modelos por classe (24), mais 2 armaduras gerais, com 7 cores |
 | Roupas por raça | 50 | 0 próprias (as de classe servem em todas) |
 | Armaduras de campanha | 1.000 | 0 |
 | Itens, armas, NPCs, monstros, mapas | tudo que a campanha usa | 0 no catálogo |

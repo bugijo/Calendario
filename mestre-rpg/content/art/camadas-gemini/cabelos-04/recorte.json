@@ -1,0 +1,215 @@
+{
+  "tipo": "cabecas",
+  "folha": "cabelos-04.jpg",
+  "base": "base-8-cabecas-sem-rosto-verde.png",
+  "alinhamento": [
+    [
+      1.000100016593933,
+      -9.999999747378752e-05,
+      -0.226500004529953
+    ],
+    [
+      -9.999999747378752e-05,
+      1.0019999742507935,
+      -2.2399001121520996
+    ]
+  ],
+  "quadro": [
+    680,
+    1530
+  ],
+  "pecas": {
+    "cabelo-longo-cacheado": {
+      "grande": {
+        "arquivo": "cabelo-longo-cacheado-grande.webp",
+        "caixa": [
+          74,
+          80,
+          628,
+          728
+        ],
+        "cabeca": {
+          "topo": 105,
+          "queixo": 477,
+          "cx": 351.5,
+          "largura": 237.0
+        }
+      },
+      "arquivo": "cabelo-longo-cacheado.webp",
+      "escala": 0.5021,
+      "deslocamento": [
+        163.0,
+        90.3
+      ],
+      "pixels": 142165
+    },
+    "cabelo-tigela": {
+      "grande": {
+        "arquivo": "cabelo-tigela-grande.webp",
+        "caixa": [
+          184,
+          79,
+          520,
+          312
+        ],
+        "cabeca": {
+          "topo": 105,
+          "queixo": 477,
+          "cx": 351.5,
+          "largura": 237.0
+        }
+      },
+      "arquivo": "cabelo-tigela.webp",
+      "escala": 0.5021,
+      "deslocamento": [
+        163.0,
+        90.3
+      ],
+      "pixels": 52834
+    },
+    "cabelo-pixie": {
+      "grande": {
+        "arquivo": "cabelo-pixie-grande.webp",
+        "caixa": [
+          171,
+          66,
+          531,
+          331
+        ],
+        "cabeca": {
+          "topo": 105,
+          "queixo": 477,
+          "cx": 351.5,
+          "largura": 237.0
+        }
+      },
+      "arquivo": "cabelo-pixie.webp",
+      "escala": 0.5021,
+      "deslocamento": [
+        163.0,
+        90.3
+      ],
+      "pixels": 46903
+    },
+    "cabelo-longo-de-lado": {
+      "grande": {
+        "arquivo": "cabelo-longo-de-lado-grande.webp",
+        "caixa": [
+          115,
+          72,
+          539,
+          758
+        ],
+        "cabeca": {
+          "topo": 105,
+          "queixo": 477,
+          "cx": 351.5,
+          "largura": 237.0
+        }
+      },
+      "arquivo": "cabelo-longo-de-lado.webp",
+      "escala": 0.5021,
+      "deslocamento": [
+        163.0,
+        90.3
+      ],
+      "pixels": 100567
+    },
+    "cabelo-rabo-de-trancas": {
+      "grande": {
+        "arquivo": "cabelo-rabo-de-trancas-grande.webp",
+        "caixa": [
+          173,
+          35,
+          526,
+          561
+        ],
+        "cabeca": {
+          "topo": 105,
+          "queixo": 477,
+          "cx": 351.5,
+          "largura": 237.0
+        }
+      },
+      "arquivo": "cabelo-rabo-de-trancas.webp",
+      "escala": 0.5021,
+      "deslocamento": [
+        163.0,
+        90.3
+      ],
+      "pixels": 51091
+    },
+    "cabelo-curto-repartido": {
+      "grande": {
+        "arquivo": "cabelo-curto-repartido-grande.webp",
+        "caixa": [
+          200,
+          77,
+          505,
+          302
+        ],
+        "cabeca": {
+          "topo": 105,
+          "queixo": 477,
+          "cx": 351.5,
+          "largura": 237.0
+        }
+      },
+      "arquivo": "cabelo-curto-repartido.webp",
+      "escala": 0.5021,
+      "deslocamento": [
+        163.0,
+        90.3
+      ],
+      "pixels": 32536
+    },
+    "cabelo-tonsura": {
+      "grande": {
+        "arquivo": "cabelo-tonsura-grande.webp",
+        "caixa": [
+          196,
+          141,
+          508,
+          252
+        ],
+        "cabeca": {
+          "topo": 105,
+          "queixo": 477,
+          "cx": 351.5,
+          "largura": 237.0
+        }
+      },
+      "arquivo": "cabelo-tonsura.webp",
+      "escala": 0.5021,
+      "deslocamento": [
+        163.0,
+        90.3
+      ],
+      "pixels": 22003
+    },
+    "cabelo-dois-coques": {
+      "grande": {
+        "arquivo": "cabelo-dois-coques-grande.webp",
+        "caixa": [
+          154,
+          63,
+          550,
+          296
+        ],
+        "cabeca": {
+          "topo": 105,
+          "queixo": 477,
+          "cx": 351.5,
+          "largura": 237.0
+        }
+      },
+      "arquivo": "cabelo-dois-coques.webp",
+      "escala": 0.5021,
+      "deslocamento": [
+        163.0,
+        90.3
+      ],
+      "pixels": 47530
+    }
+  }
+}

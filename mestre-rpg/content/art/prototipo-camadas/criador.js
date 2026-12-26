@@ -325,7 +325,7 @@ function miniaturas(k, total) {
 }
 const tiposDa = a => cat.tipos.filter(t => t.aba === a).flatMap(t => {
   if (!doTipo(t.id).length) return [];
-  return [titulo(t.nome), pecas(t), ...(t.paleta ? [titulo(`Cor: ${t.nome.toLowerCase()}`), cores(t.nome, t.paleta, e.cores[t.id], c => { e.cores[t.id] = c; }, true)] : [])];
+  return [...(t.paleta ? [titulo(`Cor: ${t.nome.toLowerCase()}`), cores(t.nome, t.paleta, e.cores[t.id], c => { e.cores[t.id] = c; }, true)] : []), titulo(`${t.nome} (${doTipo(t.id).length})`), pecas(t)];
 });
 const marca = (texto, ligado, acao) => { const i = el("input", { type: "checkbox", checked: ligado }); i.onchange = () => acao(i.checked); return el("label", { className: "marca" }, i, texto); };
 const PAINEIS = {

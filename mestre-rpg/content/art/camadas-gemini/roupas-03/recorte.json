@@ -1,0 +1,59 @@
+{
+  "tipo": "corpos",
+  "folha": "roupas-03.jpg",
+  "base": "base-4-corpos-sem-rosto-verde.png",
+  "alinhamento": [
+    [
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0
+    ]
+  ],
+  "quadro": [
+    680,
+    1530
+  ],
+  "pecas": {
+    "roupa-guerreiro-malha": {
+      "arquivo": "roupa-guerreiro-malha.webp",
+      "escala": 1.0,
+      "deslocamento": [
+        -19.0,
+        0.0
+      ],
+      "pixels": 293344
+    },
+    "roupa-ladino-couro": {
+      "arquivo": "roupa-ladino-couro.webp",
+      "escala": 1.0,
+      "deslocamento": [
+        -19.0,
+        0.0
+      ],
+      "pixels": 278837
+    },
+    "roupa-mago-esmeralda": {
+      "arquivo": "roupa-mago-esmeralda.webp",
+      "escala": 1.0,
+      "deslocamento": [
+        -19.0,
+        0.0
+      ],
+      "pixels": 352393
+    },
+    "roupa-clerigo-sol": {
+      "arquivo": "roupa-clerigo-sol.webp",
+      "escala": 1.0,
+      "deslocamento": [
+        -19.0,
+        0.0
+      ],
+      "pixels": 296847
+    }
+  }
+}

@@ -1,0 +1,215 @@
+{
+  "tipo": "cabecas",
+  "folha": "cabelos-05.jpg",
+  "base": "base-8-cabecas-sem-rosto-verde.png",
+  "alinhamento": [
+    [
+      0.9998999834060669,
+      -9.999999747378752e-05,
+      0.02019999921321869
+    ],
+    [
+      -0.0003000000142492354,
+      1.0019999742507935,
+      -1.9342999458312988
+    ]
+  ],
+  "quadro": [
+    680,
+    1530
+  ],
+  "pecas": {
+    "cabelo-viking": {
+      "grande": {
+        "arquivo": "cabelo-viking-grande.webp",
+        "caixa": [
+          118,
+          73,
+          587,
+          753
+        ],
+        "cabeca": {
+          "topo": 105,
+          "queixo": 477,
+          "cx": 351.5,
+          "largura": 237.0
+        }
+      },
+      "arquivo": "cabelo-viking.webp",
+      "escala": 0.5021,
+      "deslocamento": [
+        163.0,
+        90.3
+      ],
+      "pixels": 92441
+    },
+    "cabelo-medio-ondulado": {
+      "grande": {
+        "arquivo": "cabelo-medio-ondulado-grande.webp",
+        "caixa": [
+          118,
+          77,
+          579,
+          565
+        ],
+        "cabeca": {
+          "topo": 105,
+          "queixo": 477,
+          "cx": 351.5,
+          "largura": 237.0
+        }
+      },
+      "arquivo": "cabelo-medio-ondulado.webp",
+      "escala": 0.5021,
+      "deslocamento": [
+        163.0,
+        90.3
+      ],
+      "pixels": 92555
+    },
+    "cabelo-crespo-curto": {
+      "grande": {
+        "arquivo": "cabelo-crespo-curto-grande.webp",
+        "caixa": [
+          155,
+          46,
+          546,
+          410
+        ],
+        "cabeca": {
+          "topo": 105,
+          "queixo": 477,
+          "cx": 351.5,
+          "largura": 237.0
+        }
+      },
+      "arquivo": "cabelo-crespo-curto.webp",
+      "escala": 0.5021,
+      "deslocamento": [
+        163.0,
+        90.3
+      ],
+      "pixels": 61653
+    },
+    "cabelo-rabo-lateral": {
+      "grande": {
+        "arquivo": "cabelo-rabo-lateral-grande.webp",
+        "caixa": [
+          147,
+          81,
+          508,
+          759
+        ],
+        "cabeca": {
+          "topo": 105,
+          "queixo": 477,
+          "cx": 351.5,
+          "largura": 237.0
+        }
+      },
+      "arquivo": "cabelo-rabo-lateral.webp",
+      "escala": 0.5021,
+      "deslocamento": [
+        163.0,
+        90.3
+      ],
+      "pixels": 69630
+    },
+    "cabelo-coroa-de-tranca": {
+      "grande": {
+        "arquivo": "cabelo-coroa-de-tranca-grande.webp",
+        "caixa": [
+          179,
+          71,
+          525,
+          312
+        ],
+        "cabeca": {
+          "topo": 105,
+          "queixo": 477,
+          "cx": 351.5,
+          "largura": 237.0
+        }
+      },
+      "arquivo": "cabelo-coroa-de-tranca.webp",
+      "escala": 0.5021,
+      "deslocamento": [
+        163.0,
+        90.3
+      ],
+      "pixels": 41812
+    },
+    "cabelo-moicano-curto": {
+      "grande": {
+        "arquivo": "cabelo-moicano-curto-grande.webp",
+        "caixa": [
+          215,
+          31,
+          489,
+          292
+        ],
+        "cabeca": {
+          "topo": 105,
+          "queixo": 477,
+          "cx": 351.5,
+          "largura": 237.0
+        }
+      },
+      "arquivo": "cabelo-moicano-curto.webp",
+      "escala": 0.5021,
+      "deslocamento": [
+        163.0,
+        90.3
+      ],
+      "pixels": 33050
+    },
+    "cabelo-longo-para-tras": {
+      "grande": {
+        "arquivo": "cabelo-longo-para-tras-grande.webp",
+        "caixa": [
+          161,
+          74,
+          542,
+          559
+        ],
+        "cabeca": {
+          "topo": 105,
+          "queixo": 477,
+          "cx": 351.5,
+          "largura": 237.0
+        }
+      },
+      "arquivo": "cabelo-longo-para-tras.webp",
+      "escala": 0.5021,
+      "deslocamento": [
+        163.0,
+        90.3
+      ],
+      "pixels": 58477
+    },
+    "cabelo-chanel-repicado": {
+      "grande": {
+        "arquivo": "cabelo-chanel-repicado-grande.webp",
+        "caixa": [
+          143,
+          73,
+          559,
+          488
+        ],
+        "cabeca": {
+          "topo": 105,
+          "queixo": 477,
+          "cx": 351.5,
+          "largura": 237.0
+        }
+      },
+      "arquivo": "cabelo-chanel-repicado.webp",
+      "escala": 0.5021,
+      "deslocamento": [
+        163.0,
+        90.3
+      ],
+      "pixels": 79713
+    }
+  }
+}

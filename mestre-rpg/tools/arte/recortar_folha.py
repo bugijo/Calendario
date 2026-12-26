@@ -86,18 +86,48 @@ def tirar_pequenos(m, minimo):
     return np.isin(rot, 1 + np.flatnonzero(tam >= minimo))
 
 
+def zona_de_pele(base):
+    """Cabeca, pescoco e maos de cada manequim: a pele visivel sempre encosta nessas zonas."""
+    rot, _ = ndimage.label(np.abs(base - cor_fundo(base)).max(axis=2) > 15)
+    zona = np.zeros(rot.shape, bool)
+    for i, (ys, xs) in enumerate(ndimage.find_objects(rot), 1):
+        c = rot[ys, xs] == i
+        if c.sum() < 3000:
+            continue
+        t, alt = ys.start, ys.stop - ys.start
+        cx = xs.start + np.flatnonzero(c[int(alt * .05)]).mean()
+        x0, x1 = max(xs.start - 40, 0), xs.stop + 40
+        dx = np.abs(np.arange(x0, min(x1, rot.shape[1])) - cx)
+        zona[t:t + int(alt * .175), x0:x1] |= dx < alt * .085
+        zona[t + int(alt * .43):t + int(alt * .64), x0:x1] |= dx > alt * .09
+    return zona
+
+
+def pele_grande(base, folha, pele):
+    """Perna, braco ou barriga de fora: area grande com o mesmo tom de pele da base."""
+    tom = np.median(base[eh_pele(base)], axis=0)
+    rot, n = ndimage.label(pele)
+    ok = [i for i, tam in enumerate(ndimage.sum(pele, rot, range(1, n + 1)), 1)
+          if tam > 2500 and np.abs(np.median(folha[rot == i], axis=0) - tom).max() < 18]
+    return np.isin(rot, ok)
+
+
 def mascara_roupa(base, folha):
     """Roupa em fundo colorido: tudo que nao e fundo nem pele visivel.
 
     Nao compara com a base, porque malha cinza parece a regata e dourado parece pele.
     """
     fundo = cor_fundo(folha)
-    frente = tirar_pequenos(np.abs(folha - fundo).max(axis=2) > 60, 600)
+    # fundo: parte do verde exato e cresce so por contato; tecido verde, cercado de contorno preto, fica
+    dist = np.abs(folha - fundo).max(axis=2)
+    verde = ndimage.binary_propagation(ndimage.binary_opening(dist < 22, iterations=2), mask=dist <= 60)
+    frente = tirar_pequenos(~verde, 600)
     r, g, b = folha[..., 0], folha[..., 1], folha[..., 2]
     # pele: rosada (dourado tem muito menos azul que verde; tecido creme e metal quase nao tem cor)
     pele = (r > 165) & (g > 100) & (b > 65) & (g - b < 50) & (r - g > 28)
     onde = ndimage.binary_dilation(eh_pele(base), iterations=12)
     pele = tirar_pequenos(ndimage.binary_opening(pele & onde, iterations=1), 60)
+    pele = tirar_pequenos(ndimage.binary_propagation(pele & zona_de_pele(base), mask=pele), 300) | pele_grande(base, folha, pele)  # brilho dourado solto nao e pele
     pele = ndimage.binary_dilation(pele, iterations=2) & ~(eh_escuro(folha))
     m = frente & ~pele
     # sobram as linhas da cabeca e das maos: finas, somem na abertura; o contorno da roupa volta
@@ -105,15 +135,20 @@ def mascara_roupa(base, folha):
     return tirar_pequenos(m & ndimage.binary_dilation(nucleo, iterations=8), 3000)  # orelhas e dedos soltos saem
 
 
-def cabelo_sobre_regata(base, folha):
-    """Mechas prateadas sobre a regata cinza: quase a mesma cor, a diferenca geral perde pedacos."""
+def cabelo_sobre_corpo(base, folha):
+    """Mechas prateadas sobre a regata cinza e o colo: quase a mesma cor, a diferenca geral perde pedacos.
+
+    Compara com o claro e o escuro da base numa vizinhanca, para o contorno deslocado nao contar.
+    """
     lb, lf = base.mean(axis=2), folha.mean(axis=2)
-    regata = (np.ptp(base, axis=2) < 22) & (lb > 100) & (lb < 205)
-    regata = ndimage.binary_dilation(tirar_pequenos(regata, 3000), iterations=6)
-    escuro_b = ndimage.binary_dilation(eh_escuro(base), iterations=5)
-    m = regata & ((lf - lb > 20) & ~escuro_b | eh_escuro(folha) & ~escuro_b)
-    m = ndimage.binary_fill_holes(ndimage.binary_closing(m, iterations=4))
-    return tirar_pequenos(ndimage.binary_opening(m, iterations=2), 200)
+    neutro = np.ptp(folha, axis=2) < 34
+    novo = (lf > ndimage.maximum_filter(lb, 9) + 9) | (lf < ndimage.minimum_filter(lb, 9) - 9)
+    rosada = ndimage.uniform_filter(np.ptp(base, axis=2), 9) > 45
+    corpo = np.abs(base - cor_fundo(base)).max(axis=2) > 15
+    m = corpo & neutro & (novo | rosada & ~ndimage.binary_dilation(eh_escuro(base), iterations=5))
+    m = ndimage.binary_closing(m, iterations=4)
+    m = ndimage.binary_fill_holes(tirar_pequenos(m, 60)) & (neutro | eh_escuro(folha))
+    return tirar_pequenos(ndimage.binary_opening(m, iterations=1), 60)
 
 
 def mascara_cabeca(base, folha):
@@ -223,7 +258,8 @@ def mascara_peca(base, folha, tipo):
         dist = np.abs(folha - fundo_f).max(axis=2)
         m &= ~ndimage.binary_dilation(dist < 45, iterations=1)
         if tipo == "cabecas":
-            m |= cabelo_sobre_regata(base, folha)
+            extra = cabelo_sobre_corpo(base, folha)
+            m |= ndimage.binary_propagation(extra & ndimage.binary_dilation(m, iterations=6), mask=extra)
             pele = (folha[..., 0] - folha[..., 2] > 45) & ~eh_escuro(folha)  # cabelo e prateado: cor quente e resto de pele
             m = tirar_pequenos(m & ~ndimage.binary_dilation(ndimage.binary_opening(pele), iterations=1), 150)
     return m

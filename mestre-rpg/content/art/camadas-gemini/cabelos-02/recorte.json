@@ -26,7 +26,7 @@
           99,
           84,
           599,
-          744
+          750
         ],
         "cabeca": {
           "topo": 105,
@@ -41,7 +41,7 @@
         163.0,
         90.3
       ],
-      "pixels": 116763
+      "pixels": 122460
     },
     "cabelo-moicano": {
       "grande": {
@@ -65,16 +65,16 @@
         163.0,
         90.3
       ],
-      "pixels": 23866
+      "pixels": 23975
     },
     "cabelo-duas-trancas": {
       "grande": {
         "arquivo": "cabelo-duas-trancas-grande.webp",
         "caixa": [
-          191,
+          190,
           86,
-          513,
-          758
+          515,
+          764
         ],
         "cabeca": {
           "topo": 105,
@@ -89,7 +89,7 @@
         163.0,
         90.3
       ],
-      "pixels": 65102
+      "pixels": 68947
     },
     "cabelo-chanel": {
       "grande": {
@@ -113,7 +113,7 @@
         163.0,
         90.3
       ],
-      "pixels": 82147
+      "pixels": 82178
     },
     "cabelo-raspado": {
       "grande": {
@@ -137,7 +137,7 @@
         163.0,
         90.3
       ],
-      "pixels": 23254
+      "pixels": 23281
     },
     "cabelo-elfico": {
       "grande": {
@@ -146,7 +146,7 @@
           131,
           81,
           573,
-          755
+          760
         ],
         "cabeca": {
           "topo": 105,
@@ -161,7 +161,7 @@
         163.0,
         90.3
       ],
-      "pixels": 98456
+      "pixels": 104154
     },
     "cabelo-espetado": {
       "grande": {
@@ -185,7 +185,7 @@
         163.0,
         90.3
       ],
-      "pixels": 63883
+      "pixels": 63958
     },
     "cabelo-coque-baixo": {
       "grande": {
@@ -209,7 +209,7 @@
         163.0,
         90.3
       ],
-      "pixels": 50709
+      "pixels": 50914
     }
   }
 }

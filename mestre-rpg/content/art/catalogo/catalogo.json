@@ -643,7 +643,7 @@
      212.71,
      132.48,
      251.05,
-     331.39
+     334.4
     ]
    }
   },
@@ -678,10 +678,10 @@
    "grande": {
     "arquivo": "camadas-gemini/cabelos-02/cabelo-duas-trancas-grande.webp",
     "caixa": [
-     258.9,
+     258.4,
      133.48,
-     161.68,
-     337.41
+     163.18,
+     340.42
     ]
    }
   },
@@ -738,7 +738,7 @@
      228.78,
      130.97,
      221.93,
-     338.42
+     340.93
     ]
    }
   },
@@ -960,6 +960,822 @@
      148.04,
      125.02,
      56.24
+    ]
+   }
+  },
+  {
+   "id": "roupa-guerreiro-malha",
+   "nome": "Cota de malha",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/roupas-03/roupa-guerreiro-malha.webp",
+   "classes": [
+    "guerreiro"
+   ],
+   "ganho": 1.6,
+   "cobre": true,
+   "pacote": "lote-03",
+   "mini": "catalogo/mini/roupa-guerreiro-malha.webp"
+  },
+  {
+   "id": "roupa-ladino-couro",
+   "nome": "Couro com bolsas",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/roupas-03/roupa-ladino-couro.webp",
+   "classes": [
+    "ladino"
+   ],
+   "ganho": 2.6,
+   "cobre": true,
+   "pacote": "lote-03",
+   "mini": "catalogo/mini/roupa-ladino-couro.webp"
+  },
+  {
+   "id": "roupa-mago-esmeralda",
+   "nome": "Manto esmeralda",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/roupas-03/roupa-mago-esmeralda.webp",
+   "classes": [
+    "mago"
+   ],
+   "ganho": 2,
+   "cobre": true,
+   "pacote": "lote-03",
+   "mini": "catalogo/mini/roupa-mago-esmeralda.webp"
+  },
+  {
+   "id": "roupa-clerigo-sol",
+   "nome": "Vestes do sol",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/roupas-03/roupa-clerigo-sol.webp",
+   "classes": [
+    "clerigo"
+   ],
+   "ganho": 1.15,
+   "cobre": true,
+   "pacote": "lote-03",
+   "mini": "catalogo/mini/roupa-clerigo-sol.webp"
+  },
+  {
+   "id": "roupa-bruxo-farrapos",
+   "nome": "Farrapos",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/roupas-04/roupa-bruxo-farrapos.webp",
+   "classes": [
+    "bruxo"
+   ],
+   "ganho": 3.2,
+   "cobre": true,
+   "pacote": "lote-03",
+   "mini": "catalogo/mini/roupa-bruxo-farrapos.webp"
+  },
+  {
+   "id": "roupa-paladino-negro",
+   "nome": "Aço negro",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/roupas-04/roupa-paladino-negro.webp",
+   "classes": [
+    "paladino"
+   ],
+   "ganho": 2,
+   "cobre": true,
+   "pacote": "lote-03",
+   "mini": "catalogo/mini/roupa-paladino-negro.webp"
+  },
+  {
+   "id": "roupa-patrulheiro-peles",
+   "nome": "Couro com peles",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/roupas-04/roupa-patrulheiro-peles.webp",
+   "classes": [
+    "patrulheiro"
+   ],
+   "ganho": 2.2,
+   "cobre": true,
+   "pacote": "lote-03",
+   "mini": "catalogo/mini/roupa-patrulheiro-peles.webp"
+  },
+  {
+   "id": "roupa-bardo-viajante",
+   "nome": "Casaco viajante",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/roupas-04/roupa-bardo-viajante.webp",
+   "classes": [
+    "bardo"
+   ],
+   "ganho": 1.9,
+   "cobre": true,
+   "pacote": "lote-03",
+   "mini": "catalogo/mini/roupa-bardo-viajante.webp"
+  },
+  {
+   "id": "roupa-guerreiro-lamelar",
+   "nome": "Lamelar de bronze",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/roupas-05/roupa-guerreiro-lamelar.webp",
+   "classes": [
+    "guerreiro"
+   ],
+   "ganho": 1.9,
+   "cobre": true,
+   "pacote": "lote-03",
+   "mini": "catalogo/mini/roupa-guerreiro-lamelar.webp"
+  },
+  {
+   "id": "roupa-ladino-sombra",
+   "nome": "Traje sombrio",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/roupas-05/roupa-ladino-sombra.webp",
+   "classes": [
+    "ladino"
+   ],
+   "ganho": 2.9,
+   "cobre": true,
+   "pacote": "lote-03",
+   "mini": "catalogo/mini/roupa-ladino-sombra.webp"
+  },
+  {
+   "id": "roupa-mago-erudito",
+   "nome": "Casaco erudito",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/roupas-05/roupa-mago-erudito.webp",
+   "classes": [
+    "mago"
+   ],
+   "ganho": 2.6,
+   "cobre": true,
+   "pacote": "lote-03",
+   "mini": "catalogo/mini/roupa-mago-erudito.webp"
+  },
+  {
+   "id": "roupa-clerigo-monge",
+   "nome": "Hábito de monge",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/roupas-05/roupa-clerigo-monge.webp",
+   "classes": [
+    "clerigo"
+   ],
+   "ganho": 1.4,
+   "cobre": true,
+   "pacote": "lote-03",
+   "mini": "catalogo/mini/roupa-clerigo-monge.webp"
+  },
+  {
+   "id": "roupa-bruxo-chamas",
+   "nome": "Casaco de chamas",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/roupas-06/roupa-bruxo-chamas.webp",
+   "classes": [
+    "bruxo"
+   ],
+   "ganho": 2.6,
+   "cobre": true,
+   "pacote": "lote-03",
+   "mini": "catalogo/mini/roupa-bruxo-chamas.webp"
+  },
+  {
+   "id": "roupa-paladino-alado",
+   "nome": "Meia-placa alada",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/roupas-06/roupa-paladino-alado.webp",
+   "classes": [
+    "paladino"
+   ],
+   "ganho": 1.4,
+   "cobre": true,
+   "pacote": "lote-03",
+   "mini": "catalogo/mini/roupa-paladino-alado.webp"
+  },
+  {
+   "id": "roupa-patrulheiro-folhas",
+   "nome": "Túnica de caça",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/roupas-06/roupa-patrulheiro-folhas.webp",
+   "classes": [
+    "patrulheiro"
+   ],
+   "ganho": 1.8,
+   "cobre": true,
+   "pacote": "lote-03",
+   "mini": "catalogo/mini/roupa-patrulheiro-folhas.webp"
+  },
+  {
+   "id": "roupa-bardo-arlequim",
+   "nome": "Arlequim",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/roupas-06/roupa-bardo-arlequim.webp",
+   "classes": [
+    "bardo"
+   ],
+   "ganho": 1.8,
+   "cobre": true,
+   "pacote": "lote-03",
+   "mini": "catalogo/mini/roupa-bardo-arlequim.webp"
+  },
+  {
+   "id": "cabelo-longo-franja",
+   "nome": "Longo com franja",
+   "tipo": "cabelo",
+   "arquivo": "camadas-gemini/cabelos-03/cabelo-longo-franja.webp",
+   "ganho": 1.25,
+   "pelo": "#8d8f94",
+   "pacote": "lote-03",
+   "mini": "catalogo/mini/cabelo-longo-franja.webp",
+   "grande": {
+    "arquivo": "camadas-gemini/cabelos-03/cabelo-longo-franja-grande.webp",
+    "caixa": [
+     237.81,
+     135.49,
+     204.86,
+     333.39
+    ]
+   }
+  },
+  {
+   "id": "cabelo-undercut",
+   "nome": "Undercut",
+   "tipo": "cabelo",
+   "arquivo": "camadas-gemini/cabelos-03/cabelo-undercut.webp",
+   "ganho": 1.25,
+   "pelo": "#8d8f94",
+   "pacote": "lote-03",
+   "mini": "catalogo/mini/cabelo-undercut.webp",
+   "grande": {
+    "arquivo": "camadas-gemini/cabelos-03/cabelo-undercut-grande.webp",
+    "caixa": [
+     266.93,
+     130.97,
+     143.1,
+     105.94
+    ]
+   }
+  },
+  {
+   "id": "cabelo-tranca-lateral",
+   "nome": "Trança lateral",
+   "tipo": "cabelo",
+   "arquivo": "camadas-gemini/cabelos-03/cabelo-tranca-lateral.webp",
+   "ganho": 1.25,
+   "pelo": "#8d8f94",
+   "pacote": "lote-03",
+   "mini": "catalogo/mini/cabelo-tranca-lateral.webp",
+   "grande": {
+    "arquivo": "camadas-gemini/cabelos-03/cabelo-tranca-lateral-grande.webp",
+    "caixa": [
+     249.86,
+     131.47,
+     168.71,
+     339.92
+    ]
+   }
+  },
+  {
+   "id": "cabelo-chanel-cacheado",
+   "nome": "Chanel cacheado",
+   "tipo": "cabelo",
+   "arquivo": "camadas-gemini/cabelos-03/cabelo-chanel-cacheado.webp",
+   "ganho": 1.25,
+   "pelo": "#8d8f94",
+   "pacote": "lote-03",
+   "mini": "catalogo/mini/cabelo-chanel-cacheado.webp",
+   "grande": {
+    "arquivo": "camadas-gemini/cabelos-03/cabelo-chanel-cacheado-grande.webp",
+    "caixa": [
+     222.25,
+     130.97,
+     232.47,
+     206.87
+    ]
+   }
+  },
+  {
+   "id": "cabelo-samurai",
+   "nome": "Samurai",
+   "tipo": "cabelo",
+   "arquivo": "camadas-gemini/cabelos-03/cabelo-samurai.webp",
+   "ganho": 1.25,
+   "pelo": "#8d8f94",
+   "pacote": "lote-03",
+   "mini": "catalogo/mini/cabelo-samurai.webp",
+   "grande": {
+    "arquivo": "camadas-gemini/cabelos-03/cabelo-samurai-grande.webp",
+    "caixa": [
+     271.45,
+     105.36,
+     137.07,
+     135.57
+    ]
+   }
+  },
+  {
+   "id": "cabelo-medio-liso",
+   "nome": "Médio liso",
+   "tipo": "cabelo",
+   "arquivo": "camadas-gemini/cabelos-03/cabelo-medio-liso.webp",
+   "ganho": 1.25,
+   "pelo": "#8d8f94",
+   "pacote": "lote-03",
+   "mini": "catalogo/mini/cabelo-medio-liso.webp",
+   "grande": {
+    "arquivo": "camadas-gemini/cabelos-03/cabelo-medio-liso-grande.webp",
+    "caixa": [
+     245.85,
+     130.97,
+     187.79,
+     241.51
+    ]
+   }
+  },
+  {
+   "id": "cabelo-nago",
+   "nome": "Trança nagô",
+   "tipo": "cabelo",
+   "arquivo": "camadas-gemini/cabelos-03/cabelo-nago.webp",
+   "ganho": 1.25,
+   "pelo": "#8d8f94",
+   "pacote": "lote-03",
+   "mini": "catalogo/mini/cabelo-nago.webp",
+   "grande": {
+    "arquivo": "camadas-gemini/cabelos-03/cabelo-nago-grande.webp",
+    "caixa": [
+     267.44,
+     133.48,
+     144.6,
+     229.96
+    ]
+   }
+  },
+  {
+   "id": "cabelo-maria-chiquinha",
+   "nome": "Maria-chiquinha",
+   "tipo": "cabelo",
+   "arquivo": "camadas-gemini/cabelos-03/cabelo-maria-chiquinha.webp",
+   "ganho": 1.25,
+   "pelo": "#8d8f94",
+   "pacote": "lote-03",
+   "mini": "catalogo/mini/cabelo-maria-chiquinha.webp",
+   "grande": {
+    "arquivo": "camadas-gemini/cabelos-03/cabelo-maria-chiquinha-grande.webp",
+    "caixa": [
+     200.66,
+     138.0,
+     276.66,
+     224.94
+    ]
+   }
+  },
+  {
+   "id": "cabelo-longo-cacheado",
+   "nome": "Longo cacheado",
+   "tipo": "cabelo",
+   "arquivo": "camadas-gemini/cabelos-04/cabelo-longo-cacheado.webp",
+   "ganho": 1.25,
+   "pelo": "#8d8f94",
+   "pacote": "lote-03",
+   "mini": "catalogo/mini/cabelo-longo-cacheado.webp",
+   "grande": {
+    "arquivo": "camadas-gemini/cabelos-04/cabelo-longo-cacheado-grande.webp",
+    "caixa": [
+     200.16,
+     130.47,
+     278.16,
+     325.36
+    ]
+   }
+  },
+  {
+   "id": "cabelo-tigela",
+   "nome": "Tigela",
+   "tipo": "cabelo",
+   "arquivo": "camadas-gemini/cabelos-04/cabelo-tigela.webp",
+   "ganho": 1.25,
+   "pelo": "#8d8f94",
+   "pacote": "lote-03",
+   "mini": "catalogo/mini/cabelo-tigela.webp",
+   "grande": {
+    "arquivo": "camadas-gemini/cabelos-04/cabelo-tigela-grande.webp",
+    "caixa": [
+     255.39,
+     129.97,
+     168.71,
+     116.99
+    ]
+   }
+  },
+  {
+   "id": "cabelo-pixie",
+   "nome": "Pixie",
+   "tipo": "cabelo",
+   "arquivo": "camadas-gemini/cabelos-04/cabelo-pixie.webp",
+   "ganho": 1.25,
+   "pelo": "#8d8f94",
+   "pacote": "lote-03",
+   "mini": "catalogo/mini/cabelo-pixie.webp",
+   "grande": {
+    "arquivo": "camadas-gemini/cabelos-04/cabelo-pixie-grande.webp",
+    "caixa": [
+     248.86,
+     123.44,
+     180.76,
+     133.06
+    ]
+   }
+  },
+  {
+   "id": "cabelo-longo-de-lado",
+   "nome": "Longo de lado",
+   "tipo": "cabelo",
+   "arquivo": "camadas-gemini/cabelos-04/cabelo-longo-de-lado.webp",
+   "ganho": 1.25,
+   "pelo": "#8d8f94",
+   "pacote": "lote-03",
+   "mini": "catalogo/mini/cabelo-longo-de-lado.webp",
+   "grande": {
+    "arquivo": "camadas-gemini/cabelos-04/cabelo-longo-de-lado-grande.webp",
+    "caixa": [
+     220.74,
+     126.45,
+     212.89,
+     344.44
+    ]
+   }
+  },
+  {
+   "id": "cabelo-rabo-de-trancas",
+   "nome": "Rabo de tranças",
+   "tipo": "cabelo",
+   "arquivo": "camadas-gemini/cabelos-04/cabelo-rabo-de-trancas.webp",
+   "ganho": 1.25,
+   "pelo": "#8d8f94",
+   "pacote": "lote-03",
+   "mini": "catalogo/mini/cabelo-rabo-de-trancas.webp",
+   "grande": {
+    "arquivo": "camadas-gemini/cabelos-04/cabelo-rabo-de-trancas-grande.webp",
+    "caixa": [
+     249.86,
+     107.87,
+     177.24,
+     264.1
+    ]
+   }
+  },
+  {
+   "id": "cabelo-curto-repartido",
+   "nome": "Repartido",
+   "tipo": "cabelo",
+   "arquivo": "camadas-gemini/cabelos-04/cabelo-curto-repartido.webp",
+   "ganho": 1.25,
+   "pelo": "#8d8f94",
+   "pacote": "lote-03",
+   "mini": "catalogo/mini/cabelo-curto-repartido.webp",
+   "grande": {
+    "arquivo": "camadas-gemini/cabelos-04/cabelo-curto-repartido-grande.webp",
+    "caixa": [
+     263.42,
+     128.96,
+     153.14,
+     112.97
+    ]
+   }
+  },
+  {
+   "id": "cabelo-tonsura",
+   "nome": "Tonsura",
+   "tipo": "cabelo",
+   "arquivo": "camadas-gemini/cabelos-04/cabelo-tonsura.webp",
+   "ganho": 1.25,
+   "pelo": "#8d8f94",
+   "pacote": "lote-03",
+   "mini": "catalogo/mini/cabelo-tonsura.webp",
+   "grande": {
+    "arquivo": "camadas-gemini/cabelos-04/cabelo-tonsura-grande.webp",
+    "caixa": [
+     261.41,
+     161.1,
+     156.66,
+     55.73
+    ]
+   }
+  },
+  {
+   "id": "cabelo-dois-coques",
+   "nome": "Dois coques",
+   "tipo": "cabelo",
+   "arquivo": "camadas-gemini/cabelos-04/cabelo-dois-coques.webp",
+   "ganho": 1.25,
+   "pelo": "#8d8f94",
+   "pacote": "lote-03",
+   "mini": "catalogo/mini/cabelo-dois-coques.webp",
+   "grande": {
+    "arquivo": "camadas-gemini/cabelos-04/cabelo-dois-coques-grande.webp",
+    "caixa": [
+     240.32,
+     121.93,
+     198.83,
+     116.99
+    ]
+   }
+  },
+  {
+   "id": "cabelo-viking",
+   "nome": "Viking",
+   "tipo": "cabelo",
+   "arquivo": "camadas-gemini/cabelos-05/cabelo-viking.webp",
+   "ganho": 1.25,
+   "pelo": "#8d8f94",
+   "pacote": "lote-03",
+   "mini": "catalogo/mini/cabelo-viking.webp",
+   "grande": {
+    "arquivo": "camadas-gemini/cabelos-05/cabelo-viking-grande.webp",
+    "caixa": [
+     222.25,
+     126.95,
+     235.48,
+     341.43
+    ]
+   }
+  },
+  {
+   "id": "cabelo-medio-ondulado",
+   "nome": "Médio ondulado",
+   "tipo": "cabelo",
+   "arquivo": "camadas-gemini/cabelos-05/cabelo-medio-ondulado.webp",
+   "ganho": 1.25,
+   "pelo": "#8d8f94",
+   "pacote": "lote-03",
+   "mini": "catalogo/mini/cabelo-medio-ondulado.webp",
+   "grande": {
+    "arquivo": "camadas-gemini/cabelos-05/cabelo-medio-ondulado-grande.webp",
+    "caixa": [
+     222.25,
+     128.96,
+     231.47,
+     245.02
+    ]
+   }
+  },
+  {
+   "id": "cabelo-crespo-curto",
+   "nome": "Crespo curto",
+   "tipo": "cabelo",
+   "arquivo": "camadas-gemini/cabelos-05/cabelo-crespo-curto.webp",
+   "ganho": 1.25,
+   "pelo": "#8d8f94",
+   "pacote": "lote-03",
+   "mini": "catalogo/mini/cabelo-crespo-curto.webp",
+   "grande": {
+    "arquivo": "camadas-gemini/cabelos-05/cabelo-crespo-curto-grande.webp",
+    "caixa": [
+     240.83,
+     113.4,
+     196.32,
+     182.76
+    ]
+   }
+  },
+  {
+   "id": "cabelo-rabo-lateral",
+   "nome": "Rabo lateral",
+   "tipo": "cabelo",
+   "arquivo": "camadas-gemini/cabelos-05/cabelo-rabo-lateral.webp",
+   "ganho": 1.25,
+   "pelo": "#8d8f94",
+   "pacote": "lote-03",
+   "mini": "catalogo/mini/cabelo-rabo-lateral.webp",
+   "grande": {
+    "arquivo": "camadas-gemini/cabelos-05/cabelo-rabo-lateral-grande.webp",
+    "caixa": [
+     236.81,
+     130.97,
+     181.26,
+     340.42
+    ]
+   }
+  },
+  {
+   "id": "cabelo-coroa-de-tranca",
+   "nome": "Coroa de trança",
+   "tipo": "cabelo",
+   "arquivo": "camadas-gemini/cabelos-05/cabelo-coroa-de-tranca.webp",
+   "ganho": 1.25,
+   "pelo": "#8d8f94",
+   "pacote": "lote-03",
+   "mini": "catalogo/mini/cabelo-coroa-de-tranca.webp",
+   "grande": {
+    "arquivo": "camadas-gemini/cabelos-05/cabelo-coroa-de-tranca-grande.webp",
+    "caixa": [
+     252.88,
+     125.95,
+     173.73,
+     121.01
+    ]
+   }
+  },
+  {
+   "id": "cabelo-moicano-curto",
+   "nome": "Moicano curto",
+   "tipo": "cabelo",
+   "arquivo": "camadas-gemini/cabelos-05/cabelo-moicano-curto.webp",
+   "ganho": 1.25,
+   "pelo": "#8d8f94",
+   "pacote": "lote-03",
+   "mini": "catalogo/mini/cabelo-moicano-curto.webp",
+   "grande": {
+    "arquivo": "camadas-gemini/cabelos-05/cabelo-moicano-curto-grande.webp",
+    "caixa": [
+     270.95,
+     105.87,
+     137.58,
+     131.05
+    ]
+   }
+  },
+  {
+   "id": "cabelo-longo-para-tras",
+   "nome": "Longo para trás",
+   "tipo": "cabelo",
+   "arquivo": "camadas-gemini/cabelos-05/cabelo-longo-para-tras.webp",
+   "ganho": 1.25,
+   "pelo": "#8d8f94",
+   "pacote": "lote-03",
+   "mini": "catalogo/mini/cabelo-longo-para-tras.webp",
+   "grande": {
+    "arquivo": "camadas-gemini/cabelos-05/cabelo-longo-para-tras-grande.webp",
+    "caixa": [
+     243.84,
+     127.46,
+     191.3,
+     243.52
+    ]
+   }
+  },
+  {
+   "id": "cabelo-chanel-repicado",
+   "nome": "Chanel repicado",
+   "tipo": "cabelo",
+   "arquivo": "camadas-gemini/cabelos-05/cabelo-chanel-repicado.webp",
+   "ganho": 1.25,
+   "pelo": "#8d8f94",
+   "pacote": "lote-03",
+   "mini": "catalogo/mini/cabelo-chanel-repicado.webp",
+   "grande": {
+    "arquivo": "camadas-gemini/cabelos-05/cabelo-chanel-repicado-grande.webp",
+    "caixa": [
+     234.8,
+     126.95,
+     208.87,
+     208.37
+    ]
+   }
+  },
+  {
+   "id": "cabelo-entradas",
+   "nome": "Com entradas",
+   "tipo": "cabelo",
+   "arquivo": "camadas-gemini/cabelos-06/cabelo-entradas.webp",
+   "ganho": 1.25,
+   "pelo": "#8d8f94",
+   "pacote": "lote-03",
+   "mini": "catalogo/mini/cabelo-entradas.webp",
+   "grande": {
+    "arquivo": "camadas-gemini/cabelos-06/cabelo-entradas-grande.webp",
+    "caixa": [
+     265.43,
+     134.99,
+     149.12,
+     116.49
+    ]
+   }
+  },
+  {
+   "id": "cabelo-dreads-coque",
+   "nome": "Dreads com coque",
+   "tipo": "cabelo",
+   "arquivo": "camadas-gemini/cabelos-06/cabelo-dreads-coque.webp",
+   "ganho": 1.25,
+   "pelo": "#8d8f94",
+   "pacote": "lote-03",
+   "mini": "catalogo/mini/cabelo-dreads-coque.webp",
+   "grande": {
+    "arquivo": "camadas-gemini/cabelos-06/cabelo-dreads-coque-grande.webp",
+    "caixa": [
+     233.8,
+     99.34,
+     212.89,
+     352.98
+    ]
+   }
+  },
+  {
+   "id": "cabelo-meio-raspado",
+   "nome": "Meio raspado",
+   "tipo": "cabelo",
+   "arquivo": "camadas-gemini/cabelos-06/cabelo-meio-raspado.webp",
+   "ganho": 1.25,
+   "pelo": "#8d8f94",
+   "pacote": "lote-03",
+   "mini": "catalogo/mini/cabelo-meio-raspado.webp",
+   "grande": {
+    "arquivo": "camadas-gemini/cabelos-06/cabelo-meio-raspado-grande.webp",
+    "caixa": [
+     221.24,
+     129.46,
+     158.16,
+     327.37
+    ]
+   }
+  },
+  {
+   "id": "cabelo-volumoso",
+   "nome": "Volumoso",
+   "tipo": "cabelo",
+   "arquivo": "camadas-gemini/cabelos-06/cabelo-volumoso.webp",
+   "ganho": 1.25,
+   "pelo": "#8d8f94",
+   "pacote": "lote-03",
+   "mini": "catalogo/mini/cabelo-volumoso.webp",
+   "grande": {
+    "arquivo": "camadas-gemini/cabelos-06/cabelo-volumoso-grande.webp",
+    "caixa": [
+     206.18,
+     119.92,
+     264.61,
+     304.27
+    ]
+   }
+  },
+  {
+   "id": "cabelo-cacheado-degrade",
+   "nome": "Cacheado degradê",
+   "tipo": "cabelo",
+   "arquivo": "camadas-gemini/cabelos-06/cabelo-cacheado-degrade.webp",
+   "ganho": 1.25,
+   "pelo": "#8d8f94",
+   "pacote": "lote-03",
+   "mini": "catalogo/mini/cabelo-cacheado-degrade.webp",
+   "grande": {
+    "arquivo": "camadas-gemini/cabelos-06/cabelo-cacheado-degrade-grande.webp",
+    "caixa": [
+     262.92,
+     118.42,
+     154.14,
+     96.4
+    ]
+   }
+  },
+  {
+   "id": "cabelo-trancinhas-frente",
+   "nome": "Trancinhas",
+   "tipo": "cabelo",
+   "arquivo": "camadas-gemini/cabelos-06/cabelo-trancinhas-frente.webp",
+   "ganho": 1.25,
+   "pelo": "#8d8f94",
+   "pacote": "lote-03",
+   "mini": "catalogo/mini/cabelo-trancinhas-frente.webp",
+   "grande": {
+    "arquivo": "camadas-gemini/cabelos-06/cabelo-trancinhas-frente-grande.webp",
+    "caixa": [
+     238.31,
+     132.98,
+     204.35,
+     330.88
+    ]
+   }
+  },
+  {
+   "id": "cabelo-mullet",
+   "nome": "Mullet",
+   "tipo": "cabelo",
+   "arquivo": "camadas-gemini/cabelos-06/cabelo-mullet.webp",
+   "ganho": 1.25,
+   "pelo": "#8d8f94",
+   "pacote": "lote-03",
+   "mini": "catalogo/mini/cabelo-mullet.webp",
+   "grande": {
+    "arquivo": "camadas-gemini/cabelos-06/cabelo-mullet-grande.webp",
+    "caixa": [
+     256.39,
+     120.93,
+     163.18,
+     234.48
+    ]
+   }
+  },
+  {
+   "id": "cabelo-coque-alto",
+   "nome": "Coque alto",
+   "tipo": "cabelo",
+   "arquivo": "camadas-gemini/cabelos-06/cabelo-coque-alto.webp",
+   "ganho": 1.25,
+   "pelo": "#8d8f94",
+   "pacote": "lote-03",
+   "mini": "catalogo/mini/cabelo-coque-alto.webp",
+   "grande": {
+    "arquivo": "camadas-gemini/cabelos-06/cabelo-coque-alto-grande.webp",
+    "caixa": [
+     266.93,
+     97.83,
+     145.11,
+     201.34
     ]
    }
   }

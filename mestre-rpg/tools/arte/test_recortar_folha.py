@@ -121,6 +121,33 @@ def test_cabeca_de_especie_leva_orelha_e_para_no_queixo():
     assert chifre[:, :w // 2].sum() > 5000 and chifre[:, w // 2:].sum() > 5000  # um de cada lado
 
 
+def _folha(nome, base):
+    import cv2
+    from pathlib import Path
+    pasta = Path(__file__).resolve().parents[2] / "content/art/folhas-gemini"
+    b = R.carregar_rgb(pasta / base)
+    f, _ = R.alinhar(b, R.carregar_rgb(pasta / "recebidas" / nome))
+    return b, f
+
+
+def test_tecido_verde_e_bronze_saem_sem_furos():
+    from scipy import ndimage
+    for nome, i in (("roupas-03.jpg", 2), ("roupas-05.jpg", 0)):  # manto esmeralda, lamelar de bronze
+        b, f = _folha(nome, "base-4-corpos-sem-rosto-verde.png")
+        w = b.shape[1] // 4
+        m = R.mascara_peca(b, f, "corpos")[:, i * w:(i + 1) * w]
+        peito = m[420:700, w // 2 - 70:w // 2 + 70]
+        assert peito.mean() > 0.995, (nome, peito.mean())
+
+
+def test_mecha_sobre_a_regata_sai_inteira():
+    b, f = _folha("cabelos-03.jpg", "base-8-cabecas-sem-rosto-verde.png")
+    h, w = b.shape[0] // 2, b.shape[1] // 4
+    m = R.mascara_peca(b, f, "cabecas")[:h, :w]
+    linhas = m[600:690, 180:270].sum(axis=1)  # mecha esquerda do cabelo longo com franja
+    assert linhas.min() > 25, linhas.min()
+
+
 if __name__ == "__main__":
     for nome, fn in list(globals().items()):
         if nome.startswith("test_"):

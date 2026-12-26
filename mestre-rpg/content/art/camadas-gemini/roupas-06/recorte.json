@@ -1,0 +1,59 @@
+{
+  "tipo": "corpos",
+  "folha": "roupas-06.jpg",
+  "base": "base-4-corpos-sem-rosto-verde.png",
+  "alinhamento": [
+    [
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0
+    ]
+  ],
+  "quadro": [
+    680,
+    1530
+  ],
+  "pecas": {
+    "roupa-bruxo-chamas": {
+      "arquivo": "roupa-bruxo-chamas.webp",
+      "escala": 1.0,
+      "deslocamento": [
+        -19.0,
+        0.0
+      ],
+      "pixels": 364231
+    },
+    "roupa-paladino-alado": {
+      "arquivo": "roupa-paladino-alado.webp",
+      "escala": 1.0,
+      "deslocamento": [
+        -19.0,
+        0.0
+      ],
+      "pixels": 308567
+    },
+    "roupa-patrulheiro-folhas": {
+      "arquivo": "roupa-patrulheiro-folhas.webp",
+      "escala": 1.0,
+      "deslocamento": [
+        -19.0,
+        0.0
+      ],
+      "pixels": 289490
+    },
+    "roupa-bardo-arlequim": {
+      "arquivo": "roupa-bardo-arlequim.webp",
+      "escala": 1.0,
+      "deslocamento": [
+        -19.0,
+        0.0
+      ],
+      "pixels": 289082
+    }
+  }
+}

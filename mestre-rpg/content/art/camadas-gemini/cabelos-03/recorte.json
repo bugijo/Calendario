@@ -1,0 +1,215 @@
+{
+  "tipo": "cabecas",
+  "folha": "cabelos-03.jpg",
+  "base": "base-8-cabecas-sem-rosto-verde.png",
+  "alinhamento": [
+    [
+      1.0,
+      -0.00019999999494757503,
+      -0.01510000042617321
+    ],
+    [
+      9.999999747378752e-05,
+      1.0026999711990356,
+      -2.9737000465393066
+    ]
+  ],
+  "quadro": [
+    680,
+    1530
+  ],
+  "pecas": {
+    "cabelo-longo-franja": {
+      "grande": {
+        "arquivo": "cabelo-longo-franja-grande.webp",
+        "caixa": [
+          149,
+          90,
+          557,
+          754
+        ],
+        "cabeca": {
+          "topo": 105,
+          "queixo": 477,
+          "cx": 351.5,
+          "largura": 237.0
+        }
+      },
+      "arquivo": "cabelo-longo-franja.webp",
+      "escala": 0.5021,
+      "deslocamento": [
+        163.0,
+        90.3
+      ],
+      "pixels": 113656
+    },
+    "cabelo-undercut": {
+      "grande": {
+        "arquivo": "cabelo-undercut-grande.webp",
+        "caixa": [
+          207,
+          81,
+          492,
+          292
+        ],
+        "cabeca": {
+          "topo": 105,
+          "queixo": 477,
+          "cx": 351.5,
+          "largura": 237.0
+        }
+      },
+      "arquivo": "cabelo-undercut.webp",
+      "escala": 0.5021,
+      "deslocamento": [
+        163.0,
+        90.3
+      ],
+      "pixels": 27416
+    },
+    "cabelo-tranca-lateral": {
+      "grande": {
+        "arquivo": "cabelo-tranca-lateral-grande.webp",
+        "caixa": [
+          173,
+          82,
+          509,
+          759
+        ],
+        "cabeca": {
+          "topo": 105,
+          "queixo": 477,
+          "cx": 351.5,
+          "largura": 237.0
+        }
+      },
+      "arquivo": "cabelo-tranca-lateral.webp",
+      "escala": 0.5021,
+      "deslocamento": [
+        163.0,
+        90.3
+      ],
+      "pixels": 58471
+    },
+    "cabelo-chanel-cacheado": {
+      "grande": {
+        "arquivo": "cabelo-chanel-cacheado-grande.webp",
+        "caixa": [
+          118,
+          81,
+          581,
+          493
+        ],
+        "cabeca": {
+          "topo": 105,
+          "queixo": 477,
+          "cx": 351.5,
+          "largura": 237.0
+        }
+      },
+      "arquivo": "cabelo-chanel-cacheado.webp",
+      "escala": 0.5021,
+      "deslocamento": [
+        163.0,
+        90.3
+      ],
+      "pixels": 87721
+    },
+    "cabelo-samurai": {
+      "grande": {
+        "arquivo": "cabelo-samurai-grande.webp",
+        "caixa": [
+          216,
+          30,
+          489,
+          300
+        ],
+        "cabeca": {
+          "topo": 105,
+          "queixo": 477,
+          "cx": 351.5,
+          "largura": 237.0
+        }
+      },
+      "arquivo": "cabelo-samurai.webp",
+      "escala": 0.5021,
+      "deslocamento": [
+        163.0,
+        90.3
+      ],
+      "pixels": 31839
+    },
+    "cabelo-medio-liso": {
+      "grande": {
+        "arquivo": "cabelo-medio-liso-grande.webp",
+        "caixa": [
+          165,
+          81,
+          539,
+          562
+        ],
+        "cabeca": {
+          "topo": 105,
+          "queixo": 477,
+          "cx": 351.5,
+          "largura": 237.0
+        }
+      },
+      "arquivo": "cabelo-medio-liso.webp",
+      "escala": 0.5021,
+      "deslocamento": [
+        163.0,
+        90.3
+      ],
+      "pixels": 66208
+    },
+    "cabelo-nago": {
+      "grande": {
+        "arquivo": "cabelo-nago-grande.webp",
+        "caixa": [
+          208,
+          86,
+          496,
+          544
+        ],
+        "cabeca": {
+          "topo": 105,
+          "queixo": 477,
+          "cx": 351.5,
+          "largura": 237.0
+        }
+      },
+      "arquivo": "cabelo-nago.webp",
+      "escala": 0.5021,
+      "deslocamento": [
+        163.0,
+        90.3
+      ],
+      "pixels": 28545
+    },
+    "cabelo-maria-chiquinha": {
+      "grande": {
+        "arquivo": "cabelo-maria-chiquinha-grande.webp",
+        "caixa": [
+          75,
+          95,
+          626,
+          543
+        ],
+        "cabeca": {
+          "topo": 105,
+          "queixo": 477,
+          "cx": 351.5,
+          "largura": 237.0
+        }
+      },
+      "arquivo": "cabelo-maria-chiquinha.webp",
+      "escala": 0.5021,
+      "deslocamento": [
+        163.0,
+        90.3
+      ],
+      "pixels": 107931
+    }
+  }
+}
