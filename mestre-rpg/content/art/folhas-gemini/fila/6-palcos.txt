@@ -1,0 +1,22 @@
+# Cenas da campanha com os personagens ja desenhados dentro do lugar e um chao livre a esquerda, onde o jogo encaixa o heroi.
+# Anexar base-elenco-mina.png (Marta, Bruno, Tome, goblin sentinela, goblin, Grakk, rastejante).
+@ palcos-01 | palco | 2x2 | nenhum
+taverna-marta | Taverna com Marta | cozy medieval tavern at night, fireplace on the far left wall; character A (Marta) stands BEHIND the bar counter on the right, seen from the waist up, cloth on the counter, worried look toward the left
+vila-bruno | Vila com Bruno | muddy street of a stone mountain village under grey sky, dark mine mouth on the far hillside; character B (Bruno) hammers at an anvil under a forge awning on the right, at middle distance
+entrada-sentinela | Entrada com sentinela dormindo | mine entrance with wooden beams and rusty rails; goblin D sleeps SITTING on a crate beside the entrance on the right, hugging its spear
+entrada-luta | Entrada da mina livre | the same mine entrance with wooden beams, rusty rails and an empty crate, nobody there, wide flat dirt clearing across the whole foreground
+@ palcos-02 | palco | 2x2 | nenhum
+tunel-divisao | Túnel dividido | mine tunnel that forks in two at middle distance: warm torch light in the left branch, wet rock with pulsing blue glow in the right branch, nobody there
+galeria-grakk | Galeria com Grakk | torch-lit mine gallery; goblin F (Grakk) stands on top of a crate on the right shouting orders; behind him, farther away and smaller, four human miners with chained ankles dig the rock wall
+galeria-luta | Galeria pronta para a luta | the same torch-lit mine gallery with the crate and tools pushed aside; four human miners huddle scared against the far back wall, small; wide flat empty ground across the whole foreground
+poco-grakk | Poço com Grakk | edge of a deep round pit inside a cave with blue light rising from below; goblin F (Grakk) stands at the edge on the right pointing down into the pit
+@ palcos-03 | palco | 2x2 | nenhum
+galeria-livres | Mineiros livres | the torch-lit mine gallery with broken chains on the ground; five human miners, men and women, cheer and hug each other on the right at middle distance
+canto-preso | Canto da galeria goblin | dark corner of a goblin cave with rope pieces and straw on the ground on the left; goblin E sits bored on a barrel on the right, playing with a stolen pouch
+santuario-tome | Santuário com Tomé | huge underground hall with carved dwarven columns and a man-sized glowing blue crystal in the center-right; character C (Tome) KNEELS in front of the crystal, entranced; behind the crystal creature G looms, very large, half in shadow
+santuario-luta | Santuário livre | the same underground hall with columns and glowing blue crystal far in the background; character C (Tome) lies unconscious, small, next to a column at the far left back; wide flat empty stone floor across the whole foreground
+@ palcos-04 | palco | 2x2 | nenhum
+festa-taverna | Festa na taverna | the tavern full of celebrating villagers with mugs in the background; in the center-right character A (Marta) tightly hugs character C (Tome)
+amanhecer-mina | Amanhecer na saída da mina | hillside outside a mine entrance closed with planks, golden sunrise over the valley; on the right character A (Marta) hugs character C (Tome), crying with relief
+encosta-noite | Encosta sob as estrelas | rocky hillside at night under many stars, dark mine mouth far behind; character C (Tome) sits exhausted on the ground on the right, bandaged arm, leaning on a rock
+porta-marta | A porta da taverna | village street at dusk in front of the tavern; character A (Marta), sad, stands in the half-closed doorway on the right holding the door; happy miners far away in the street

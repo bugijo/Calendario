@@ -3,16 +3,18 @@
 {
 const $ = id => document.getElementById(id);
 const RAIZ = "../";
-/* Dentro do jogo (web/): ?modo=jogo&especies=a,b&classes=c,d tranca o resto e esconde armaduras de campanha; ?modo=foto só desenha. */
-const ENDERECO = new URLSearchParams(location.search), MODO = ENDERECO.get("modo"), JOGO = MODO === "jogo";
-const livre = (campo, id) => !JOGO || ENDERECO.get(campo).split(",").includes(id);
+/* Dentro do jogo (web/): ?modo=jogo&especies=a,b&classes=c,d tranca o resto e esconde armaduras de campanha; ?modo=foto só desenha;
+   ?modo=roupa&armaduras=x,y é o guarda-roupa da partida: só roupa e armas, com as armaduras de campanha que o herói já ganhou. */
+const ENDERECO = new URLSearchParams(location.search), MODO = ENDERECO.get("modo"), SO_ROUPA = MODO === "roupa", JOGO = MODO === "jogo" || SO_ROUPA;
+const GANHAS = (ENDERECO.get("armaduras") ?? "").split(",").filter(Boolean);
+const livre = (campo, id) => !ENDERECO.has(campo) || ENDERECO.get(campo).split(",").includes(id);
 const CHAVE = "criador-personagem-v2" + (MODO ? "-" + MODO : "");
 const PRESETS = [["Muito magro", -1.3, 0], ["Magro", -1, 0], ["Seco", -.6, .5], ["Esguio", -.5, 0], ["Leve", -.25, 0],
   ["Médio", 0, 0], ["Tonificado", 0, .3], ["Atlético", 0, .6], ["Forte", 0, 1], ["Muito forte", 0, 1.3], ["Ágil", -.3, .4],
   ["Cheinho", .25, 0], ["Encorpado", .5, 0], ["Robusto", .75, 0], ["Gordo", 1, 0], ["Muito gordo", 1.25, 0],
   ["Troncudo", .3, .6], ["Parrudo", .5, .8], ["Pesado", .8, .5], ["Brutamontes", 1, 1.2]];
 const OLHOS = ["#6b4a2b", "#3b2a1e", "#4c8a55", "#3f7fb5", "#8a949e", "#c08a2a", "#e0b030", "#b03030", "#8a55c0"];
-const ABAS = [["origem", "Espécie e classe"], ["corpo", "Corpo"], ["rosto", "Rosto"], ["cabelo", "Cabelo"], ["roupa", "Roupa"], ["arma", "Armas"], ["voz", "Voz"]];
+const ABAS = [["origem", "Espécie e classe"], ["corpo", "Corpo"], ["rosto", "Rosto"], ["cabelo", "Cabelo"], ["roupa", "Roupa"], ["arma", "Armas"], ["voz", "Voz"]].filter(([id]) => !SO_ROUPA || id === "roupa" || id === "arma");
 // campo: [rótulo, mínimo, máximo, valor padrão]
 const FAIXAS = {
   altura: ["Altura", .5, 1.1, 1], peso: ["Peso", -1.3, 1.25, 0], musculo: ["Músculos", 0, 1.3, 0],
@@ -26,7 +28,7 @@ const PARTES = [ // parte do rosto, rótulo, opções, controles que aparecem ju
   ["nariz", "Nariz", Rosto.NARIZES, ["narizY", "narizTam"]], ["boca", "Boca", Rosto.BOCAS, ["bocaY", "bocaTam"]],
   ["presas", "Presas", Rosto.PRESAS, []], ["barba", "Barba", Rosto.BARBAS, []]];
 const MARGEM = 170, LT = 1000, MAO = 838, METRO = 760;  // folga em cima (altos e chifrudos) e largura da tela do corpo
-let cat, L, A, PASSO, conjuntos = {}, e, aba = "origem", filtroRoupa = "todas", agendado = false, quadro = 0, linhas = [];
+let cat, L, A, PASSO, conjuntos = {}, e, aba = ABAS[0][0], filtroRoupa = "todas", agendado = false, quadro = 0, linhas = [];
 let passado = [], futuro = [], ultimo = "";
 
 const por = (lista, id) => cat[lista].find(x => x.id === id);
@@ -34,7 +36,7 @@ const esp = () => por("especies", e.especie), peca = id => por("pecas", id);
 const FILTROS = { todas: () => true, classe: p => p.classes?.includes(e.classe), raca: p => p.racas?.includes(e.especie), campanha: p => p.campanha };
 const visiveis = t => doTipo(t.id).filter(t.id === "roupa" ? FILTROS[filtroRoupa] : FILTROS.todas);
 const serve = (p, s = esp()) => (!p.especies || p.especies.includes(s.id)) && !(s.semCabelo && p.tipo === "cabelo");
-const doTipo = t => cat.pecas.filter(p => p.tipo === t && serve(p) && !(JOGO && p.campanha));
+const doTipo = t => cat.pecas.filter(p => p.tipo === t && serve(p) && !(JOGO && p.campanha && !GANHAS.includes(p.id)));
 const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
 const carregar = src => new Promise((ok, erro) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => erro(src); i.src = RAIZ + src; });
 const nova = (w, h) => Object.assign(document.createElement("canvas"), { width: w, height: h });
@@ -374,7 +376,7 @@ const PAINEIS = {
   },
   cabelo: () => [...tiposDa("cabelo"), ...(esp().semCabelo ? [el("p", { className: "nota", textContent: "Esta espécie não tem cabelo. Chifres e barbatanas ficam na aba Rosto." })] :
     [marca("Orelhas por cima do cabelo", e.orelhas, v => { e.orelhas = v; registrar(); pedir(); })])],
-  roupa: () => [titulo("Mostrar"), el("div", { className: "op" }, ...[["todas", "Todas"], ["classe", por("classes", e.classe).nome], ["raca", esp().nome], ...(JOGO ? [] : [["campanha", "Armaduras de campanha"]])].map(([id, nome]) =>
+  roupa: () => [titulo("Mostrar"), el("div", { className: "op" }, ...[["todas", "Todas"], ["classe", por("classes", e.classe).nome], ["raca", esp().nome], ...(!JOGO ? [["campanha", "Armaduras de campanha"]] : GANHAS.length ? [["campanha", "Ganhas na campanha"]] : [])].map(([id, nome]) =>
     botao(nome, filtroRoupa === id, () => { filtroRoupa = id; painel(); }))), ...tiposDa("roupa")],
   arma: () => tiposDa("arma"),
   voz: () => [titulo("Voz"), el("div", { className: "op" }, ...Vozes.LISTA.map((v, i) => botao(v.nome, e.voz === i, () => { e.voz = i; mudou(); falar(); }))),
@@ -433,7 +435,7 @@ async function iniciar() {
   let salvo = null; try { salvo = JSON.parse(localStorage.getItem(CHAVE)); } catch { /* começa do zero */ }
   if (salvo && !(livre("especies", salvo.especie) && livre("classes", salvo.classe))) salvo = null;
   if (JOGO && salvo && peca(salvo.pecas?.roupa)?.campanha) salvo = null;
-  document.body.classList.toggle("no-jogo", JOGO);
+  document.body.classList.toggle("no-jogo", JOGO); document.body.classList.toggle("so-roupa", SO_ROUPA);
   e = consertar(salvo); ultimo = JSON.stringify(e);
   $("tela").width = LT; $("tela").height = A + MARGEM; $("busto").width = 900; $("busto").height = 1000;
   ABAS.forEach(([id, nome]) => { const b = el("button", { id: "aba-" + id, textContent: nome, onclick: () => { aba = id; painel(); } }); b.setAttribute("role", "tab"); b.setAttribute("aria-controls", "painel"); $("abas").append(b); });
@@ -444,12 +446,12 @@ async function iniciar() {
   $("sortear").onclick = () => { Object.values(sorteios).forEach(f => f()); mudou(); };
   $("sortear-aba").onclick = () => { sorteios[aba](); mudou(); };
   $("desfazer").onclick = () => voltar(passado, futuro); $("refazer").onclick = () => voltar(futuro, passado);
-  arrastavel($("busto"), NO_ROSTO, (x, y) => { const b = $("busto"); return [(x - b.width / 2) / b.escala[0], y / b.escala[1] + 80]; });
-  arrastavel($("tela"), NO_CORPO, (x, y) => { const l = linhas[Math.round(y)]; return l && Math.abs(x - LT / 2) < 330 * l[1] ? [(x - LT / 2) / l[1], l[0]] : null; });
+  if (!SO_ROUPA) arrastavel($("busto"), NO_ROSTO, (x, y) => { const b = $("busto"); return [(x - b.width / 2) / b.escala[0], y / b.escala[1] + 80]; });
+  if (!SO_ROUPA) arrastavel($("tela"), NO_CORPO, (x, y) => { const l = linhas[Math.round(y)]; return l && Math.abs(x - LT / 2) < 330 * l[1] ? [(x - LT / 2) / l[1], l[0]] : null; });
   registrar(); painel(); await desenhar();
 }
 const pronto = iniciar(); pronto.catch(falhou);
 // usado pelo jogo (web/app.js) e nos testes do navegador
 window.Criador = { pronto, fotos: async () => { await desenhar(); const [busto] = foto($("busto"), 360), [corpo, h] = foto($("tela"), 640); return { busto, corpo, tamanho: h / 1420 }; },
-  basico: (especie, classe) => vestir(padrao(especie), por("classes", classe)), get estado() { return e; }, usar: async s => { e = consertar(s); mudou(); await desenhar(); }, padrao, desenhar, get catalogo() { return cat; } };
+  basico: (especie, classe) => vestir(padrao(especie), por("classes", classe)), get estado() { return e; }, usar: async s => { e = consertar(s); ultimo = JSON.stringify(e); passado = []; futuro = []; mudou(); await desenhar(); }, padrao, desenhar, get catalogo() { return cat; } };
 }

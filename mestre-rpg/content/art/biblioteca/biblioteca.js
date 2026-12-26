@@ -1,7 +1,7 @@
 /* Le biblioteca.json: item novo na fila aparece aqui sozinho. */
 const $ = id => document.getElementById(id), simples = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-const TIPOS = [["arma", "Armas"], ["escudo", "Escudos e instrumentos"], ["armadura", "Armaduras de campanha"], ["roupa", "Roupas"], ["item", "Itens"], ["monstro", "Monstros"], ["npc", "NPCs"], ["cena", "Cenas"], ["cidade", "Cidades"], ["mapa", "Mapas"], ["som", "Sons"]];
-const LARGOS = ["cena", "cidade", "mapa"], TINGE = ["arma", "escudo", "armadura", "roupa"];
+const TIPOS = [["arma", "Armas"], ["escudo", "Escudos e instrumentos"], ["armadura", "Armaduras de campanha"], ["roupa", "Roupas"], ["item", "Itens"], ["monstro", "Monstros"], ["npc", "NPCs"], ["palco", "Cenas com personagens"], ["cena", "Cenas"], ["cidade", "Cidades"], ["mapa", "Mapas"], ["som", "Sons"]];
+const LARGOS = ["palco", "cena", "cidade", "mapa"], TINGE = ["arma", "escudo", "armadura", "roupa"];
 let dados, tipo = "monstro";
 const el = (tag, props = {}, ...filhos) => { const n = Object.assign(document.createElement(tag), props); n.append(...filhos); return n; };
 

@@ -141,10 +141,25 @@ test("ESTRESSE: 400 partidas aleatórias, todas as classes e raças, nunca trava
       }
       const open = view.options.filter((o) => !o.locked);
       assert.ok(open.length > 0, `sem opção livre na cena ${state.sceneId}`);
-      state = chooseOption(ctx, state, open[(pick = (pick * 1103515245 + 12345) >>> 0) % open.length]!.id).state;
+      // Bits altos: os baixos deste gerador só alternam par e ímpar e deixariam opções sem sortear.
+      pick = (Math.imul(pick, 1103515245) + 12345) >>> 0;
+      state = chooseOption(ctx, state, open[(pick >>> 16) % open.length]!.id).state;
     }
     endings.set(state.finished.title, (endings.get(state.finished.title) ?? 0) + 1);
     assert.ok(JSON.parse(JSON.stringify(state)), "estado continua serializável");
   }
   assert.equal(endings.size, 4, `todos os finais alcançados: ${[...endings.keys()].join(", ")}`);
+});
+
+test("armadura de campanha soma na Defesa só quando está no inventário e vestida", () => {
+  const nova = (roupa: string) =>
+    newGame(ctx, createHero(fantasiaClassica, { name: "Lia", classId: "ladino", raceId: "elfo", aparencia: { pecas: { roupa } } }), 7).state;
+  const semItem = nova("armadura-couro-batido");
+  const base = semItem.hero.defense;
+  assert.equal(getView(ctx, semItem).defense, base);
+  semItem.hero.inventory.push("couro-batido");
+  assert.equal(getView(ctx, semItem).defense, base + 1);
+  const comOutraRoupa = nova("roupa-ladino");
+  comOutraRoupa.hero.inventory.push("couro-batido");
+  assert.equal(getView(ctx, comOutraRoupa).defense, base);
 });

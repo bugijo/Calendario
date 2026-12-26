@@ -50,3 +50,11 @@ input[type=checkbox] { width: 20px; height: 20px; accent-color: var(--ouro); }
 }
 /* dentro do jogo: o nome e o botão de começar ficam na página de fora */
 .no-jogo .topo h1, .no-jogo .topo a { display: none; }
+/* guarda-roupa da partida: o corpo e o rosto não mudam */
+.so-roupa #dica, .so-roupa #sortear { display: none; }
+.so-roupa #tela, .so-roupa #busto { cursor: default; touch-action: auto; }
+@media (max-width: 899px) {
+  .so-roupa .palco { grid-template-columns: 1fr; }
+  .so-roupa #busto { display: none; }
+  .so-roupa #tela { max-height: 38vh; }
+}

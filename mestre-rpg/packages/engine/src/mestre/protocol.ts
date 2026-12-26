@@ -167,7 +167,8 @@ function convertEffects(
         break;
       }
       case "usar_item":
-        if (ctx.state.hero.inventory.includes(e.item)) out.push({ type: "item", item: e.item, remove: true });
+        // Armadura não se gasta: a IA não pode tirar.
+        if (ctx.state.hero.inventory.includes(e.item) && !ctx.campaign.items[e.item]?.veste) out.push({ type: "item", item: e.item, remove: true });
         break;
     }
   }

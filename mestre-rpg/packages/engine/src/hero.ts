@@ -1,5 +1,5 @@
 import { attributeModifier } from "./dice.ts";
-import type { Aparencia, Hero, Ruleset } from "./types.ts";
+import type { Aparencia, Campaign, Hero, Ruleset } from "./types.ts";
 
 /** Distribuição padrão de atributos (sem rolagem: nada de herói "azarado" na criação). */
 const STANDARD_ARRAY = [15, 14, 13, 12, 10, 8];
@@ -67,6 +67,20 @@ export function createHero(ruleset: Ruleset, input: HeroInput): Hero {
     inventory: [],
     ...(input.aparencia ? { aparencia: input.aparencia } : {}),
   };
+}
+
+/** Id da roupa que o herói está usando, se o visual disser. */
+export function roupaDe(aparencia: Aparencia | undefined): string | undefined {
+  const pecas = aparencia?.pecas;
+  const roupa = pecas && typeof pecas === "object" ? pecas.roupa : undefined;
+  return typeof roupa === "string" ? roupa : undefined;
+}
+
+/** Defesa com o bônus da armadura de campanha vestida (precisa estar no inventário). */
+export function defesaTotal(campaign: Campaign, hero: Hero): number {
+  const roupa = roupaDe(hero.aparencia);
+  const item = roupa && hero.inventory.map((i) => campaign.items[i]).find((d) => d?.veste === roupa);
+  return hero.defense + ((item && item.defesa) || 0);
 }
 
 /** Bônus total de uma perícia: modificador do atributo + proficiência (se treinada). */

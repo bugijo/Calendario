@@ -15,7 +15,11 @@
   "items": {
     "pocao-cura": { "name": "Poção de cura", "description": "Recupera 2d4+2 PV. Pode ser usada em combate." },
     "mapa-mina": { "name": "Mapa da mina", "description": "Desenho do capataz mostrando um túnel de ventilação esquecido." },
-    "amuleto-pedra": { "name": "Amuleto de pedra-viva", "description": "Fragmento do cristal do santuário, morno ao toque." }
+    "amuleto-pedra": { "name": "Amuleto de pedra-viva", "description": "Fragmento do cristal do santuário, morno ao toque." },
+    "couro-batido": { "name": "Couro batido", "description": "Armadura leve que Bruno curte e reforça com rebites.", "veste": "armadura-couro-batido", "defesa": 1 },
+    "sucata-goblin": { "name": "Armadura de sucata", "description": "Placas tortas de panela e pá, amarradas com corda. Era o orgulho de Grakk.", "veste": "arm-goblin", "defesa": 1 },
+    "traje-mineiro": { "name": "Traje do mineiro", "description": "Roupa grossa e capacete, presente dos mineiros libertados.", "veste": "arm-mineiro", "defesa": 1 },
+    "placas-santuario": { "name": "Armadura do santuário", "description": "Placas anãs antigas com veios de cristal azul.", "veste": "arm-santuario", "defesa": 2 }
   },
   "aiAllowedFlags": ["sabe_da_criatura", "goblins_alertados"],
   "enemies": {
@@ -102,6 +106,22 @@
               { "type": "gold", "amount": -10 },
               { "type": "item", "item": "pocao-cura" },
               { "type": "flag", "flag": "comprou_pocao" },
+              { "type": "relation", "npc": "bruno", "delta": 5 }
+            ],
+            "goto": "vila"
+          }
+        },
+        {
+          "id": "comprar-couro",
+          "label": "Comprar o couro batido de Bruno (10 de ouro)",
+          "keywords": ["couro", "armadura", "batido", "protecao"],
+          "requires": { "all": [{ "goldAtLeast": 10 }, { "notFlag": "comprou_couro" }] },
+          "outcome": {
+            "text": "Bruno mede seus ombros com os olhos e tira da parede um couro batido, cheio de rebites. — Aguenta uma lança de goblin. Duas, se tiver sorte.",
+            "effects": [
+              { "type": "gold", "amount": -10 },
+              { "type": "item", "item": "couro-batido" },
+              { "type": "flag", "flag": "comprou_couro" },
               { "type": "relation", "npc": "bruno", "delta": 5 }
             ],
             "goto": "vila"
@@ -364,8 +384,8 @@
         "enemies": ["goblin", "grakk"],
         "intro": "⚔️ Combate! Os mineiros se encolhem contra a parede.",
         "onWin": {
-          "text": "O último goblin foge guinchando. Os mineiros comemoram enquanto você pega as chaves das correntes.",
-          "effects": [{ "type": "xp", "amount": 50 }, { "type": "gold", "amount": 20 }],
+          "text": "O último goblin foge guinchando. Os mineiros comemoram enquanto você pega as chaves das correntes. No chão ficou a armadura de sucata que era de Grakk.",
+          "effects": [{ "type": "xp", "amount": 50 }, { "type": "gold", "amount": 20 }, { "type": "item", "item": "sucata-goblin" }],
           "goto": "libertacao"
         },
         "onLose": { "text": "São muitos. Uma rede cai sobre você.", "goto": "capturado" },
@@ -382,8 +402,8 @@
     },
 
     "libertacao": {
-      "text": "As correntes caem. Os mineiros te abraçam, choram, agradecem. Mas você conta os rostos: Tomé não está entre eles.\n\n— Ele desceu atrás do brilho ontem — diz um velho mineiro. — Disse que ouvia alguém cantando lá embaixo. Não voltou.",
-      "onEnter": [{ "type": "flag", "flag": "mineiros_livres" }],
+      "text": "As correntes caem. Os mineiros te abraçam, choram, agradecem. Um deles faz questão de te dar o próprio traje reforçado. Mas você conta os rostos: Tomé não está entre eles.\n\n— Ele desceu atrás do brilho ontem — diz um velho mineiro. — Disse que ouvia alguém cantando lá embaixo. Não voltou.",
+      "onEnter": [{ "type": "flag", "flag": "mineiros_livres" }, { "type": "item", "item": "traje-mineiro" }],
       "options": [
         { "id": "descer-tome", "label": "Descer atrás de Tomé", "keywords": ["descer", "tome", "brilho", "procurar"], "outcome": { "goto": "santuario" } },
         {
@@ -516,13 +536,14 @@
     },
 
     "final-heroico": {
-      "text": "A porta da Caneca Rachada se abre e Tomé entra apoiado no seu ombro. Marta derruba uma bandeja inteira e corre para abraçá-lo. A vila inteira vem ver. Naquela noite, a cerveja é de graça, e o seu nome é cantado até de madrugada.",
+      "text": "A porta da Caneca Rachada se abre e Tomé entra apoiado no seu ombro. Marta derruba uma bandeja inteira e corre para abraçá-lo. A vila inteira vem ver. Naquela noite, a cerveja é de graça, e o seu nome é cantado até de madrugada. Tomé te entrega um embrulho pesado: placas anãs que ele achou ao lado do cristal. — Isso esperou séculos por alguém como você.",
       "onEnter": [
         { "type": "resolveAgreement", "id": "trazer-tome", "status": "cumprido" },
         { "type": "resolveAgreement", "id": "pacto-grakk", "status": "cumprido" },
         { "type": "relation", "npc": "marta", "delta": 30 },
         { "type": "xp", "amount": 60 },
-        { "type": "gold", "amount": 25 }
+        { "type": "gold", "amount": 25 },
+        { "type": "item", "item": "placas-santuario" }
       ],
       "ending": { "kind": "vitoria", "title": "O herói de Pedravale" }
     },

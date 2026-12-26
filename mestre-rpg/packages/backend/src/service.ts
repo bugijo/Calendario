@@ -12,6 +12,7 @@ import {
   getView,
   handleFreeText,
   newGame,
+  roupaDe,
   type Aparencia,
   type FreeTextOutcome,
   type GameContext,
@@ -22,12 +23,17 @@ import {
   type MestrePrompt,
   type QuotaService,
 } from "../../engine/src/index.ts";
-import { campaigns } from "../../../content/index.ts";
+import { armadurasDeCampanha, campaigns } from "../../../content/index.ts";
 import type { AiUsageStore, QuotaRefund, SaveStore } from "./store.ts";
 import { ConflictError } from "./store.ts";
 
 export class NotFoundError extends Error {}
+/** Pedido que as regras não permitem: vira 400. */
+export class RegraError extends Error {}
 export class BudgetError extends Error {}
+
+/** Tipos de peça do criador que dá para trocar durante a partida. */
+const TROCAVEL = ["roupa", "arma", "escudo"];
 
 export interface BackendConfig {
   /** Teto de gasto de IA por usuário por dia, em centavos (GDD 7.2). */
@@ -117,6 +123,7 @@ export function createBackend(deps: BackendDeps) {
       const ctx = ctxOf(input.campaignId);
       const existente = await deps.saves.load(userId, input.campaignId);
       if (existente) throw new ConflictError(existente.version);
+      if (armadurasDeCampanha.has(roupaDe(input.aparencia) ?? "")) throw new RegraError("Essa armadura só se ganha na campanha.");
       const hero = createHero(ctx.ruleset, { name: input.name, classId: input.classId, raceId: input.raceId, aparencia: input.aparencia });
       const { state } = newGame(ctx, hero, input.seed);
       const version = await deps.saves.write(userId, input.campaignId, 0, state);
@@ -145,6 +152,34 @@ export function createBackend(deps: BackendDeps) {
       const { state, events } = combatAction(ctx, save.state, acao);
       const version = await deps.saves.write(userId, campaignId, save.version, state);
       return { ...toView(ctx, campaignId, version, state), events };
+    },
+
+    /**
+     * Troca roupa, arma e escudo (e as cores deles) no meio da partida. O corpo e o rosto ficam como estavam,
+     * e armadura de campanha só entra se o item estiver no inventário.
+     */
+    async vestir(userId: string, campaignId: string, visual: Aparencia, expectedVersion: number): Promise<SaveView> {
+      const ctx = ctxOf(campaignId);
+      const save = await mustLoad(userId, campaignId);
+      if (save.version !== expectedVersion) throw new ConflictError(save.version);
+      if (save.state.combat) throw new RegraError("Não dá para trocar de roupa no meio do combate.");
+      const { hero } = save.state;
+      const roupa = roupaDe(visual);
+      if (roupa && armadurasDeCampanha.has(roupa) && !hero.inventory.some((i) => ctx.campaign.items[i]?.veste === roupa)) {
+        throw new RegraError("Você ainda não tem essa armadura.");
+      }
+      // Partida antiga não tem visual guardado: aceita o que veio, com a espécie e a classe do herói.
+      const base = hero.aparencia ?? { ...visual, especie: hero.raceId, classe: hero.classId };
+      const aparencia: Aparencia = { ...base };
+      for (const grupo of ["pecas", "cores"]) {
+        const [antes, novo] = [base[grupo], visual[grupo]];
+        const junto = { ...(antes && typeof antes === "object" ? antes : {}) };
+        if (novo && typeof novo === "object") for (const tipo of TROCAVEL) if (tipo in novo) junto[tipo] = novo[tipo]!;
+        aparencia[grupo] = junto;
+      }
+      const state: GameState = { ...save.state, hero: { ...hero, aparencia } };
+      const version = await deps.saves.write(userId, campaignId, save.version, state);
+      return toView(ctx, campaignId, version, state);
     },
 
     /**

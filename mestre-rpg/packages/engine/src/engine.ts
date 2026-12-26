@@ -1,5 +1,5 @@
 import { attributeModifier, formatModifier, roll, rollDie } from "./dice.ts";
-import { levelForXp, skillBonus } from "./hero.ts";
+import { defesaTotal, levelForXp, skillBonus } from "./hero.ts";
 import type {
   Campaign,
   Condition,
@@ -69,6 +69,7 @@ export function getView(ctx: GameContext, state: GameState): SceneView {
     text: interpolate(ctx, state, scene.text),
     options: [],
     freeTextAvailable: !!scene.freeText && !state.combat && !state.finished,
+    defense: defesaTotal(ctx.campaign, state.hero),
   };
   if (state.finished) {
     view.ending = state.finished;
@@ -184,16 +185,17 @@ export function combatAction(ctx: GameContext, current: GameState, action: strin
   }
 
   // Turno dos inimigos.
+  const defesa = defesaTotal(ctx.campaign, hero);
   for (const enemy of combat.enemies.filter((e) => e.hp > 0)) {
     const edef = ctx.campaign.enemies[enemy.id]!;
     const d20 = rollDie(state.rng, 20);
     const total = d20 + edef.attackBonus;
-    if (d20 === 20 || (d20 !== 1 && total >= hero.defense)) {
+    if (d20 === 20 || (d20 !== 1 && total >= defesa)) {
       const dmg = Math.max(1, roll(state.rng, edef.damage).total);
       hero.hp = Math.max(0, hero.hp - dmg);
-      log(`${enemy.name} ataca: ${total} contra sua Defesa ${hero.defense} → ${dmg} de dano. (PV ${hero.hp}/${hero.maxHp})`);
+      log(`${enemy.name} ataca: ${total} contra sua Defesa ${defesa} → ${dmg} de dano. (PV ${hero.hp}/${hero.maxHp})`);
     } else {
-      log(`${enemy.name} ataca: ${total} contra sua Defesa ${hero.defense} → você desvia.`);
+      log(`${enemy.name} ataca: ${total} contra sua Defesa ${defesa} → você desvia.`);
     }
     if (hero.hp === 0) break;
   }

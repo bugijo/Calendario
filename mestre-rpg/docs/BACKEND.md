@@ -23,6 +23,7 @@ Estado em 20/12/2026. Ver a seção "Verificado" antes de confiar em qualquer pa
 | GET | `/api/partidas/:campanha` | — | 200 `{campaignId, version, state, view}` · 404 |
 | POST | `/api/partidas/:campanha/escolha` | `{optionId, version}` | 200 com `events` · 409 `{versaoAtual}` · 400 regra |
 | POST | `/api/partidas/:campanha/combate` | `{acao: atacar\|pocao\|fugir, version}` | igual a `escolha` |
+| POST | `/api/partidas/:campanha/roupa` | `{aparencia, version}` | partida; troca só roupa, arma, escudo e suas cores; 400 em combate ou sem a armadura |
 | POST | `/api/partidas/:campanha/texto-livre` | `{texto, version}` | 200 `{kind: encaixe\|mestre\|recusado, save?, message?}` |
 | GET | `/api/quota` | — | `{dailyLeft, bonus, adsLeft}` |
 | POST | `/api/anuncio` | — | `{concedido}` |

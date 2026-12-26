@@ -34,6 +34,7 @@ SOLTAS = {
 }
 CENAS = {
     "cena": "fantasy RPG background scenes, eye level, atmospheric lighting, no people",
+    "palco": "fantasy RPG story scenes from one same adventure",
     "cidade": "fantasy RPG city locations, wide establishing views, atmospheric lighting, no main characters",
     "mapa": "fantasy RPG maps, strictly TOP-DOWN view from directly above, readable for tabletop play, no characters, no grid lines",
 }
@@ -73,6 +74,13 @@ def pedido(f):
                 "Dress each one in a DIFFERENT full outfit with long sleeves, long trousers and boots, fitted to the body. " + lista +
                 " Keep EVERYTHING else pixel-identical: same poses, same positions, same size, same bald blank heads, same ears, same flat pure green background with no gradient "
                 "and no green reflections on the figures. No hair, no helmets, no hoods over the head, no weapons, no capes, no shadows on the floor. Hands stay bare and in place. " + ESTILO)
+    if f["tipo"] == "palco":
+        lista = ("The attached image is the CAST: use exactly these characters, same faces, clothes and colors. Top row from left: A Marta, B Bruno, C Tome, D goblin with spear. "
+                 "Bottom row from left: E goblin, F goblin chief Grakk, G crystal crawler. " + lista +
+                 " STAGING RULES for every panel: camera at adult eye level, so the horizon line is at about 45% of the panel height; the floor is visible and flat; "
+                 "the LEFT THIRD of the foreground floor is completely EMPTY, with no furniture, no objects and no people, because another character will be added there later; "
+                 "nothing stands between the camera and that empty floor. Goblins are about half the height of an adult human. Characters are drawn INSIDE the place, with correct perspective, "
+                 "feet on the floor, soft contact shadow, and the same light and color mood as the place. ")
     if f["tipo"] in CENAS:
         return (f"Create one image: a contact sheet of exactly {n} separate {CENAS[f['tipo']]}, arranged in a perfect grid of {c} equal columns and {l} equal rows. "
                 "Every panel is a full rectangle of identical size, separated only by a thin straight pure white line; no outer border. " + lista + " " + ESTILO)

@@ -26,4 +26,6 @@ O backend não envia cabeçalhos CORS, e o navegador bloqueia a chamada se a pá
 - **Criador:** a tela de criação abre `content/art/prototipo-camadas/?modo=jogo`. As armaduras de campanha ficam de fora.
 - **Visual do herói:** o servidor guarda só as escolhas (`hero.aparencia`); o navegador desenha e guarda a foto em cache. Partida antiga usa o visual básico da raça e classe.
 - **Cenas:** `content/art/campanhas/<campanha>.json` diz a imagem, o som, o mapa e as pessoas de cada cena. Mudar a arte de uma cena é mudar esse arquivo.
+- **Encaixe das figuras:** `palcos` (no mesmo arquivo) diz, por imagem, o horizonte, onde pisam o herói e os inimigos (em %) e as cores da luz. O tamanho sai da perspectiva e da altura real (`metros`); sombra e luz são CSS (`.boneco`). Cena sem `palcos` usa posições padrão.
+- **Armaduras de campanha:** item da campanha com `veste` (id da roupa no catálogo) e `defesa`. Quem tem o item pode vestir pelo botão ao lado dele ou em Trocar roupa (fora de combate). O servidor confere a posse por `content/armaduras-campanha.json`, gerado por `tools/arte/biblioteca.py`.
 - **Sons:** `content/art/sons/sons.js`. A tabela que liga cada acontecimento a um som está em `somDoEvento` no `app.js`.

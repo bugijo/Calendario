@@ -61,7 +61,7 @@ export interface Hero {
   defense: number;
   gold: number;
   inventory: string[];
-  /** Visual do criador (cosmético): o motor e a IA não leem. */
+  /** Visual do criador. A IA não lê; o motor só olha a roupa, para o bônus da armadura (defesaTotal). */
   aparencia?: Aparencia;
 }
 
@@ -69,6 +69,15 @@ type ValorVisual = string | number | boolean | null;
 export type Aparencia = Record<string, ValorVisual | Record<string, ValorVisual>>;
 
 // ───────────────────────── Campanha (grafo de cenas) ─────────────────────────
+
+export interface ItemDef {
+  name: string;
+  description: string;
+  /** Armadura: id da roupa de campanha no catálogo do criador. Só veste quem tem o item. */
+  veste?: string;
+  /** Armadura: soma na Defesa enquanto estiver vestida. */
+  defesa?: number;
+}
 
 export interface Campaign {
   id: string;
@@ -82,7 +91,7 @@ export interface Campaign {
   /** NPCs com nome e descrição, enviados ao Mestre de IA como contexto. */
   npcs: Record<string, { name: string; description: string }>;
   /** Itens possíveis nesta campanha (a IA só pode dar itens desta lista). */
-  items: Record<string, { name: string; description: string }>;
+  items: Record<string, ItemDef>;
   /** Flags que a IA tem permissão de ligar em desvios. */
   aiAllowedFlags?: string[];
   enemies: Record<string, EnemyDef>;
@@ -221,6 +230,8 @@ export interface SceneView {
   text: string;
   options: { id: string; label: string; locked: boolean; lockReason?: string; check?: string }[];
   freeTextAvailable: boolean;
+  /** Defesa do herói já com a armadura vestida. */
+  defense: number;
   combat?: { enemies: { name: string; hp: number; maxHp: number }[]; actions: string[] };
   ending?: { kind: string; title: string };
 }

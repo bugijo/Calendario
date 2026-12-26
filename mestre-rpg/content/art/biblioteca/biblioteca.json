@@ -3766,6 +3766,102 @@
    "nome": "Armadura do santuário",
    "tipo": "armadura",
    "arquivo": "camadas-gemini/fila/armaduras-c-4/arm-santuario.webp"
+  },
+  {
+   "id": "taverna-marta",
+   "nome": "Taverna com Marta",
+   "tipo": "palco",
+   "arquivo": "biblioteca/palco/taverna-marta.webp"
+  },
+  {
+   "id": "vila-bruno",
+   "nome": "Vila com Bruno",
+   "tipo": "palco",
+   "arquivo": "biblioteca/palco/vila-bruno.webp"
+  },
+  {
+   "id": "entrada-sentinela",
+   "nome": "Entrada com sentinela dormindo",
+   "tipo": "palco",
+   "arquivo": "biblioteca/palco/entrada-sentinela.webp"
+  },
+  {
+   "id": "entrada-luta",
+   "nome": "Entrada da mina livre",
+   "tipo": "palco",
+   "arquivo": "biblioteca/palco/entrada-luta.webp"
+  },
+  {
+   "id": "tunel-divisao",
+   "nome": "Túnel dividido",
+   "tipo": "palco",
+   "arquivo": "biblioteca/palco/tunel-divisao.webp"
+  },
+  {
+   "id": "galeria-grakk",
+   "nome": "Galeria com Grakk",
+   "tipo": "palco",
+   "arquivo": "biblioteca/palco/galeria-grakk.webp"
+  },
+  {
+   "id": "galeria-luta",
+   "nome": "Galeria pronta para a luta",
+   "tipo": "palco",
+   "arquivo": "biblioteca/palco/galeria-luta.webp"
+  },
+  {
+   "id": "poco-grakk",
+   "nome": "Poço com Grakk",
+   "tipo": "palco",
+   "arquivo": "biblioteca/palco/poco-grakk.webp"
+  },
+  {
+   "id": "galeria-livres",
+   "nome": "Mineiros livres",
+   "tipo": "palco",
+   "arquivo": "biblioteca/palco/galeria-livres.webp"
+  },
+  {
+   "id": "canto-preso",
+   "nome": "Canto da galeria goblin",
+   "tipo": "palco",
+   "arquivo": "biblioteca/palco/canto-preso.webp"
+  },
+  {
+   "id": "santuario-tome",
+   "nome": "Santuário com Tomé",
+   "tipo": "palco",
+   "arquivo": "biblioteca/palco/santuario-tome.webp"
+  },
+  {
+   "id": "santuario-luta",
+   "nome": "Santuário livre",
+   "tipo": "palco",
+   "arquivo": "biblioteca/palco/santuario-luta.webp"
+  },
+  {
+   "id": "festa-taverna",
+   "nome": "Festa na taverna",
+   "tipo": "palco",
+   "arquivo": "biblioteca/palco/festa-taverna.webp"
+  },
+  {
+   "id": "amanhecer-mina",
+   "nome": "Amanhecer na saída da mina",
+   "tipo": "palco",
+   "arquivo": "biblioteca/palco/amanhecer-mina.webp"
+  },
+  {
+   "id": "encosta-noite",
+   "nome": "Encosta sob as estrelas",
+   "tipo": "palco",
+   "arquivo": "biblioteca/palco/encosta-noite.webp"
+  },
+  {
+   "id": "porta-marta",
+   "nome": "A porta da taverna",
+   "tipo": "palco",
+   "arquivo": "biblioteca/palco/porta-marta.webp"
   }
  ]
 }

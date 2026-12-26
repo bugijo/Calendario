@@ -28,6 +28,9 @@ const CHAVE_FOTO = "mestre-rpg.foto";
 const ACOES_COMBATE = { atacar: "Atacar", pocao: "Beber poção de cura", fugir: "Fugir" };
 const SOM_ATAQUE = { mago: "magia-fogo", clerigo: "impacto", bruxo: "magia-raio", patrulheiro: "flecha" }; // resto: espada
 
+const HUMANO = 1.75, OLHOS = 1.63; // metros: altura e linha dos olhos de um humano em pé
+const PALCO_COMUM = { horizonte: 34, heroi: [20, 95], inimigos: [[78, 93], [58, 91], [92, 90]], luz: ["esquerda", "#fff", "#b5aca6"] };
+
 const el = (id) => document.getElementById(id);
 const estado = { userId: null, version: null, quota: null, registro: [], arte: null, heroi: null, ambiente: null };
 
@@ -106,6 +109,9 @@ function pedirIdentificacao(mensagem) {
 async function iniciar() {
   prepararSom();
   el("botao-mapa").addEventListener("click", () => el("mapa").showModal());
+  el("botao-roupa").addEventListener("click", abrirGuardaRoupa);
+  el("roupa-cancelar").addEventListener("click", () => el("guarda-roupa").close());
+  el("roupa-salvar").addEventListener("click", vestirDoGuardaRoupa);
   el("mapa-fechar").addEventListener("click", () => el("mapa").close());
   try {
     const r = await fetch(`${ARTE}campanhas/${CAMPANHA}.json`);
@@ -307,7 +313,8 @@ function renderCena({ view, state }, eventos = []) {
   el("jogada").textContent = jogada.join("\n");
   el("jogada").hidden = !jogada.length;
   renderImagem(view, state);
-  renderHeroi(state.hero);
+  estado.emCombate = !!view.combat;
+  renderHeroi(state.hero, view.defense);
   sonsDaJogada(view, state, eventos, chegou);
 
   const fim = !!view.ending;
@@ -358,42 +365,76 @@ function vida(nome, hp, max) {
   return div;
 }
 
-const figura = ([tipo, id]) => `${ARTE}biblioteca/${tipo}/${id}.webp`;
+// Armadura é peça do criador: a figura dela é a miniatura do catálogo.
+const figura = ([tipo, id]) => (tipo === "armadura" ? `${ARTE}catalogo/mini/${id}.webp` : `${ARTE}biblioteca/${tipo}/${id}.webp`);
 
 function renderImagem(view, state) {
   const cena = estado.arte?.scenes[view.sceneId];
   if (!cena) return;
   const { arte } = estado;
+  estado.palco = arte.palcos?.[cena.imagem[1]] ?? PALCO_COMUM;
   el("cena-fundo").src = figura(cena.imagem);
-  // Em combate aparecem os inimigos vivos; fora dele, quem está na cena.
-  const ids = state.combat ? state.combat.enemies.filter((i) => i.hp > 0).map((i) => i.id) : (cena.pessoas ?? []);
+  posicionarHeroi();
+  // Em combate aparecem os inimigos vivos, cada um no seu lugar; fora dele, quem a imagem não traz desenhado.
+  const quem = state.combat ? state.combat.enemies : (cena.pessoas ?? []).map((id) => ({ id, hp: 1 }));
   el("cena-pessoas").replaceChildren(
-    ...ids.map((id) => {
-      const ref = arte.enemies[id] ?? arte.npcs[id];
-      const img = new Image();
-      img.src = figura(ref);
-      img.alt = arte.nomes[id];
-      img.className = `pessoa ${ref[0]}`;
-      return img;
+    ...quem.flatMap(({ id, hp }, i) => {
+      if (hp <= 0) return [];
+      const lugares = estado.palco.inimigos ?? PALCO_COMUM.inimigos;
+      return [boneco(figura(arte.enemies[id] ?? arte.npcs[id]), arte.nomes[id], arte.metros?.[id] ?? HUMANO, lugares[i % lugares.length])];
     }),
   );
   el("botao-mapa").hidden = !cena.mapa;
   if (cena.mapa) el("mapa-imagem").src = figura(["mapa", cena.mapa]);
 }
 
-function renderHeroi(heroi) {
+/**
+ * Põe uma figura em pé no chão da cena. Pela perspectiva, a cabeça de quem tem altura de humano fica
+ * sempre perto do horizonte: por isso o tamanho sai da distância entre os pés e ele.
+ * A luz do lugar tinge a figura e a sombra cai para o lado oposto.
+ */
+function boneco(src, alt, metros, [x, y]) {
+  const { horizonte, luz: [lado, claro, escuro] } = estado.palco;
+  const div = document.createElement("div");
+  div.className = `boneco ${lado}`;
+  Object.assign(div.style, { left: `${x}%`, bottom: `${100 - y}%`, height: `${((y - horizonte) * metros) / OLHOS}%`, zIndex: Math.round(y) });
+  div.style.setProperty("--figura", `url("${src}")`);
+  div.style.setProperty("--claro", claro);
+  div.style.setProperty("--escuro", escuro);
+  div.append(Object.assign(new Image(), { src, alt }));
+  return div;
+}
+
+function posicionarHeroi() {
+  if (!estado.foto || !estado.palco || !estado.heroi) return;
+  el("cena-heroi").replaceChildren(boneco(estado.foto.corpo, estado.heroi.name, HUMANO * estado.foto.tamanho, estado.palco.heroi));
+}
+
+function renderHeroi(heroi, defesa) {
   estado.heroi = heroi;
   const nome = (lista, id) => lista.find(([x]) => x === id)?.[1] ?? id;
   el("heroi-nome").textContent = heroi.name;
   el("heroi-tipo").textContent = `${nome(RACAS, heroi.raceId)} · ${nome(CLASSES, heroi.classId)} · nível ${heroi.level}`;
   el("heroi-vida").replaceChildren(vida("Vida", heroi.hp, heroi.maxHp));
   el("heroi-ouro").textContent = `Ouro: ${heroi.gold}`;
+  const bonus = defesa - heroi.defense;
+  el("heroi-defesa").textContent = `Defesa: ${defesa}${bonus ? ` (+${bonus} da armadura)` : ""}`;
+  el("botao-roupa").disabled = estado.emCombate;
   el("heroi-itens").replaceChildren(
     ...heroi.inventory.map((id) => {
       const li = document.createElement("li");
       const ref = estado.arte?.items[id];
       if (ref) li.append(Object.assign(new Image(), { src: figura(ref), alt: "" }));
       li.append(estado.arte?.nomes[id] ?? id);
+      if (ref?.[0] === "armadura") {
+        const vestida = heroi.aparencia?.pecas?.roupa === ref[1];
+        const botao = Object.assign(document.createElement("button"), {
+          type: "button", className: "botao", textContent: vestida ? "Vestida" : "Vestir", disabled: vestida || estado.emCombate,
+        });
+        botao.setAttribute("aria-label", `${botao.textContent}: ${estado.arte.nomes[id]}`);
+        botao.addEventListener("click", () => vestirArmadura(ref[1]));
+        li.append(botao);
+      }
       return li;
     }),
   );
@@ -436,10 +477,84 @@ async function mostrarFoto(heroi) {
   }
   el("heroi-rosto").src = estado.foto.busto;
   el("heroi-rosto").alt = `Rosto de ${heroi.name}`;
-  el("cena-heroi").src = estado.foto.corpo;
-  el("cena-heroi").style.height = `${Math.min(80 * estado.foto.tamanho, 96)}%`; // anão e halfling ficam menores que humano
-  el("cena-heroi").alt = heroi.name;
-  el("cena-heroi").hidden = false;
+  posicionarHeroi();
+}
+
+// ───────── Guarda-roupa ─────────
+
+const armadurasGanhas = () => estado.heroi.inventory.map((id) => estado.arte?.items[id]).filter((ref) => ref?.[0] === "armadura").map((ref) => ref[1]);
+const visualDe = (Criador, heroi) => heroi.aparencia ?? Criador.basico(heroi.raceId, heroi.classId);
+
+async function abrirGuardaRoupa() {
+  const quadro = el("roupeiro");
+  el("roupa-aviso").hidden = true;
+  el("roupa-salvar").disabled = true;
+  el("guarda-roupa").showModal();
+  try {
+    const Criador = await abrirCriador(quadro, `modo=roupa&armaduras=${armadurasGanhas().join(",")}`);
+    await Criador.usar(visualDe(Criador, estado.heroi));
+    el("roupa-salvar").disabled = false;
+  } catch (e) {
+    console.error("[guarda-roupa]", e);
+    erroNaRoupa("O guarda-roupa não abriu. Feche e tente de novo.");
+  }
+}
+
+function erroNaRoupa(texto) {
+  el("roupa-aviso").textContent = texto;
+  el("roupa-aviso").hidden = false;
+}
+
+async function vestirDoGuardaRoupa() {
+  const { Criador } = el("roupeiro").contentWindow;
+  el("roupa-salvar").disabled = true;
+  try {
+    const partida = await salvarRoupa(JSON.parse(JSON.stringify(Criador.estado)));
+    guardarFoto(partida.state.hero.aparencia, await Criador.fotos());
+    mostrarRoupa(partida);
+    el("guarda-roupa").close();
+  } catch (e) {
+    if (e.status === 401 || e.status === 409) {
+      el("guarda-roupa").close();
+      tratarErro(e);
+    } else erroNaRoupa(e.message);
+  } finally {
+    el("roupa-salvar").disabled = false;
+  }
+}
+
+/** Botão ao lado do item: veste direto, com a cor original da armadura. */
+async function vestirArmadura(roupa) {
+  const { aparencia } = estado.heroi;
+  if (!aparencia) return abrirGuardaRoupa(); // partida antiga: o visual nasce no guarda-roupa
+  ocupado(true);
+  try {
+    mostrarRoupa(await salvarRoupa({ pecas: { roupa }, cores: { roupa: null } }));
+  } catch (e) {
+    tratarErro(e);
+  } finally {
+    ocupado(false);
+  }
+}
+
+const salvarRoupa = (aparencia) => api("POST", `/partidas/${CAMPANHA}/roupa`, { aparencia, version: estado.version });
+
+function mostrarRoupa({ version, state, view }) {
+  estado.version = version;
+  renderHeroi(state.hero, view.defense);
+  efeito("acao", "bau", 0);
+}
+
+/** Carrega a página do criador num iframe e devolve o Criador pronto. */
+async function abrirCriador(quadro, busca) {
+  const carregou = new Promise((ok) => quadro.addEventListener("load", ok, { once: true }));
+  quadro.src = `${ARTE}prototipo-camadas/?${busca}`;
+  if (!quadro.isConnected) document.body.append(quadro);
+  await carregou;
+  const { Criador } = quadro.contentWindow;
+  if (!Criador) throw new Error("criador não abriu");
+  await Criador.pronto;
+  return Criador;
 }
 
 /** Abre o criador fora da tela só para desenhar (outro aparelho, ou partida antiga sem visual). */
@@ -448,14 +563,8 @@ async function desenharHeroi(aparencia) {
   quadro.className = "fora-da-tela";
   quadro.setAttribute("aria-hidden", "true");
   quadro.tabIndex = -1;
-  quadro.src = `${ARTE}prototipo-camadas/?modo=foto`;
-  const carregou = new Promise((ok) => quadro.addEventListener("load", ok, { once: true }));
-  document.body.append(quadro);
   try {
-    await carregou;
-    const { Criador } = quadro.contentWindow;
-    if (!Criador) throw new Error("criador não abriu");
-    await Criador.pronto;
+    const Criador = await abrirCriador(quadro, "modo=foto");
     await Criador.usar(aparencia.basico ? Criador.basico(aparencia.especie, aparencia.classe) : aparencia);
     return await Criador.fotos();
   } finally {

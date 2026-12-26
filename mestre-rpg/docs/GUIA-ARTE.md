@@ -70,6 +70,7 @@ As combinações são o mesmo desenho em outra cor, não desenhos novos.
 
 ## Biblioteca geral e campanhas
 - `content/art/biblioteca/` (abrir `biblioteca/` no servidor local): tudo com busca, acabamentos e sons. A lista é `biblioteca.json`.
+- Cenas de campanha nova: folha do tipo `palco` na fila (2x2), com uma imagem do elenco em anexo (exemplo: `folhas-gemini/base-elenco-mina.png`). NPCs vão desenhados no cenário e o terço esquerdo do chão fica livre para o herói; cena de luta vai sem inimigos.
 - `content/art/campanhas/<campanha>.json` liga NPCs, inimigos, itens e cenas da campanha às imagens e ao ambiente sonoro.
 - `content/art/sons/sons.js`: monstro novo = uma linha em `CRIATURAS`; lugar novo cai no ambiente pelo começo do id, em `LUGARES`.
 

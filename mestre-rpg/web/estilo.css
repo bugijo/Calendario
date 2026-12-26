@@ -170,13 +170,16 @@ button:disabled {
   background: var(--entrada);
 }
 .cena-fundo { width: 100%; height: 100%; object-fit: cover; display: block; }
-.cena-heroi,
-.pessoa { filter: drop-shadow(0 4px 6px rgb(0 0 0 / .6)); }
-.cena-heroi { position: absolute; left: 5%; bottom: 2%; height: 84%; max-width: 45%; object-fit: contain; object-position: bottom; }
-.cena-pessoas { position: absolute; right: 4%; bottom: 2%; height: 96%; width: 50%; display: flex; justify-content: flex-end; align-items: flex-end; gap: 2%; }
-.pessoa { min-width: 0; max-width: 100%; object-fit: contain; object-position: bottom; }
-.pessoa.npc { height: 80%; }
-.pessoa.monstro { height: 66%; }
+/* Figura em pé na cena: posição, tamanho e cores da luz vêm do app.js (palcos da campanha). */
+.boneco { position: absolute; transform: translateX(-50%); isolation: isolate; }
+.boneco img { display: block; height: 100%; width: auto; max-width: none; }
+.boneco::before, .boneco::after { content: ""; position: absolute; inset: 0; -webkit-mask: var(--figura) 0 0 / 100% 100%; mask: var(--figura) 0 0 / 100% 100%; }
+/* luz do lugar, só por cima da figura */
+.boneco::after { background: linear-gradient(to right, var(--claro) 25%, var(--escuro) 85%); mix-blend-mode: multiply; }
+.boneco.direita::after { background: linear-gradient(to left, var(--claro) 25%, var(--escuro) 85%); }
+/* sombra deitada no chão, para longe da luz */
+.boneco::before { z-index: -1; background: #0b0806; opacity: .5; filter: blur(3px); transform-origin: 50% 98%; transform: skewX(-58deg) scaleY(.22); }
+.boneco.direita::before { transform: skewX(58deg) scaleY(.22); }
 
 .capa { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; margin-bottom: 12px; }
 
@@ -198,6 +201,10 @@ button:disabled {
 #criador { display: block; width: 100%; height: calc(100dvh - 84px); min-height: 520px; border: 1px solid var(--borda); border-radius: 8px; background: #15181e; }
 .fora-da-tela { position: fixed; left: -9999px; width: 900px; height: 900px; border: 0; }
 
+.itens .botao { padding: 4px 10px; }
+#guarda-roupa { width: min(1240px, 98vw); max-width: none; max-height: 98dvh; padding: 8px; background: var(--painel); color: var(--texto); border: 1px solid var(--borda); border-radius: 8px; }
+#guarda-roupa::backdrop { background: rgb(0 0 0 / .7); }
+#roupeiro { display: block; width: 100%; height: calc(98dvh - 90px); border: 0; border-radius: 6px; background: #15181e; margin-bottom: 8px; }
 #mapa { max-width: min(960px, 96vw); padding: 12px; background: var(--painel); color: var(--texto); border: 1px solid var(--borda); border-radius: 8px; }
 #mapa::backdrop { background: rgb(0 0 0 / .7); }
 #mapa img { display: block; width: 100%; max-height: 78vh; object-fit: contain; margin-bottom: 8px; }

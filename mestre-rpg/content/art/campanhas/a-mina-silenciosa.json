@@ -1,219 +1,105 @@
 {
  "campanha": "a-mina-silenciosa",
- "nota": "Liga os ids da campanha a biblioteca de arte. Cada cena: imagem [tipo, id], som (ambiente), mapa e pessoas (ids de npcs ou enemies) em pe na imagem.",
- "capa": [
-  "cena",
-  "entrada-mina"
- ],
- "mapas": [
-  "mapa-vila",
-  "mapa-taverna",
-  "mapa-mina-entrada",
-  "mapa-mina-tuneis",
-  "mapa-toca-goblin",
-  "mapa-santuario"
- ],
+ "nota": "Liga os ids da campanha a biblioteca de arte. Cada cena: imagem [tipo, id], som (ambiente), mapa e pessoas (ids de npcs ou enemies, so quando a imagem nao os traz desenhados). palcos diz onde pisar em cada imagem, em % (x da esquerda, y do topo): horizonte = altura dos olhos de quem esta de pe no lugar (o tamanho sai da distancia ate ele), heroi e inimigos = pes, luz = [lado, cor no lado claro, cor no lado escuro]. metros = altura da figura de cada inimigo ou npc.",
+ "capa": ["cena", "entrada-mina"],
+ "mapas": ["mapa-vila", "mapa-taverna", "mapa-mina-entrada", "mapa-mina-tuneis", "mapa-toca-goblin", "mapa-santuario"],
  "npcs": {
-  "marta": [
-   "npc",
-   "marta"
-  ],
-  "bruno": [
-   "npc",
-   "bruno"
-  ],
-  "grakk": [
-   "monstro",
-   "goblin-chefe"
-  ],
-  "tome": [
-   "npc",
-   "tome"
-  ]
+  "marta": ["npc", "marta"],
+  "bruno": ["npc", "bruno"],
+  "grakk": ["monstro", "goblin-chefe"],
+  "tome": ["npc", "tome"]
  },
  "enemies": {
-  "goblin-sentinela": [
-   "monstro",
-   "goblin-sentinela"
-  ],
-  "goblin": [
-   "monstro",
-   "goblin"
-  ],
-  "grakk": [
-   "monstro",
-   "goblin-chefe"
-  ],
-  "rastejante": [
-   "monstro",
-   "rastejante"
-  ]
+  "goblin-sentinela": ["monstro", "goblin-sentinela"],
+  "goblin": ["monstro", "goblin"],
+  "grakk": ["monstro", "goblin-chefe"],
+  "rastejante": ["monstro", "rastejante"]
  },
  "items": {
-  "pocao-cura": [
-   "item",
-   "pocao-cura"
-  ],
-  "mapa-mina": [
-   "item",
-   "mapa-mina"
-  ],
-  "amuleto-pedra": [
-   "item",
-   "amuleto-pedra"
-  ]
+  "pocao-cura": ["item", "pocao-cura"],
+  "mapa-mina": ["item", "mapa-mina"],
+  "amuleto-pedra": ["item", "amuleto-pedra"],
+  "couro-batido": ["armadura", "armadura-couro-batido"],
+  "sucata-goblin": ["armadura", "arm-goblin"],
+  "traje-mineiro": ["armadura", "arm-mineiro"],
+  "placas-santuario": ["armadura", "arm-santuario"]
  },
  "scenes": {
   "taverna": {
-   "imagem": [
-    "cena",
-    "taverna"
-   ],
+   "imagem": ["palco", "taverna-marta"],
    "mapa": "mapa-taverna",
-   "pessoas": [
-    "marta"
-   ]
+   "som": "taverna"
   },
   "vila": {
-   "imagem": [
-    "cena",
-    "vila"
-   ],
+   "imagem": ["palco", "vila-bruno"],
    "mapa": "mapa-vila",
-   "pessoas": [
-    "bruno"
-   ]
+   "som": "cidade"
   },
   "entrada-mina": {
-   "imagem": [
-    "cena",
-    "entrada-mina"
-   ],
+   "imagem": ["palco", "entrada-sentinela"],
    "mapa": "mapa-mina-entrada",
-   "pessoas": [
-    "goblin-sentinela"
-   ]
+   "som": "mina"
   },
   "combate-sentinela": {
-   "imagem": [
-    "cena",
-    "entrada-mina"
-   ],
+   "imagem": ["palco", "entrada-luta"],
    "som": "batalha",
    "mapa": "mapa-mina-entrada"
   },
   "tunel": {
-   "imagem": [
-    "cena",
-    "tunel"
-   ],
-   "mapa": "mapa-mina-tuneis"
+   "imagem": ["palco", "tunel-divisao"],
+   "mapa": "mapa-mina-tuneis",
+   "som": "mina"
   },
   "acampamento": {
-   "imagem": [
-    "cena",
-    "camara-goblin"
-   ],
+   "imagem": ["palco", "galeria-grakk"],
    "mapa": "mapa-toca-goblin",
-   "pessoas": [
-    "grakk"
-   ]
+   "som": "caverna"
   },
   "combate-chefe": {
-   "imagem": [
-    "cena",
-    "camara-goblin"
-   ],
+   "imagem": ["palco", "galeria-luta"],
    "som": "batalha",
    "mapa": "mapa-toca-goblin"
   },
   "acordo-grakk": {
-   "imagem": [
-    "cena",
-    "ponte-abismo"
-   ],
+   "imagem": ["palco", "poco-grakk"],
    "mapa": "mapa-mina-tuneis",
-   "pessoas": [
-    "grakk"
-   ]
+   "som": "mina"
   },
   "libertacao": {
-   "imagem": [
-    "cena",
-    "camara-goblin"
-   ],
+   "imagem": ["palco", "galeria-livres"],
    "som": "mina",
    "mapa": "mapa-toca-goblin"
   },
   "capturado": {
-   "imagem": [
-    "cena",
-    "masmorra"
-   ],
+   "imagem": ["palco", "canto-preso"],
    "som": "masmorra",
-   "mapa": "mapa-toca-goblin",
-   "pessoas": [
-    "goblin"
-   ]
+   "mapa": "mapa-toca-goblin"
   },
   "santuario": {
-   "imagem": [
-    "cena",
-    "santuario"
-   ],
+   "imagem": ["palco", "santuario-tome"],
    "mapa": "mapa-santuario",
-   "pessoas": [
-    "tome"
-   ]
+   "som": "magico"
   },
   "combate-final": {
-   "imagem": [
-    "cena",
-    "santuario"
-   ],
+   "imagem": ["palco", "santuario-luta"],
    "som": "caverna",
    "mapa": "mapa-santuario"
   },
   "final-heroico": {
-   "imagem": [
-    "cena",
-    "taverna"
-   ],
-   "som": "taverna",
-   "pessoas": [
-    "tome",
-    "marta"
-   ]
+   "imagem": ["palco", "festa-taverna"],
+   "som": "taverna"
   },
   "final-fuga": {
-   "imagem": [
-    "cena",
-    "saida-mina"
-   ],
-   "pessoas": [
-    "tome",
-    "marta"
-   ]
+   "imagem": ["palco", "amanhecer-mina"],
+   "som": "mina"
   },
   "final-sombrio": {
-   "imagem": [
-    "cena",
-    "acampamento"
-   ],
-   "som": "acampamento",
-   "pessoas": [
-    "tome"
-   ]
+   "imagem": ["palco", "encosta-noite"],
+   "som": "acampamento"
   },
   "final-incompleto": {
-   "imagem": [
-    "cena",
-    "vila"
-   ],
-   "som": "noite",
-   "pessoas": [
-    "marta"
-   ]
+   "imagem": ["palco", "porta-marta"],
+   "som": "noite"
   }
  },
  "nomes": {
@@ -226,6 +112,104 @@
   "rastejante": "Rastejante das Profundezas",
   "pocao-cura": "Poção de cura",
   "mapa-mina": "Mapa da mina",
-  "amuleto-pedra": "Amuleto de pedra-viva"
+  "amuleto-pedra": "Amuleto de pedra-viva",
+  "couro-batido": "Couro batido",
+  "sucata-goblin": "Armadura de sucata",
+  "traje-mineiro": "Traje do mineiro",
+  "placas-santuario": "Armadura do santuário"
+ },
+ "metros": {
+  "goblin-sentinela": 1.25,
+  "goblin": 1.3,
+  "grakk": 1.6,
+  "rastejante": 2.1,
+  "marta": 1.65,
+  "bruno": 1.85,
+  "tome": 1.7
+ },
+ "palcos": {
+  "taverna-marta": {
+   "horizonte": 26,
+   "heroi": [36, 95],
+   "luz": ["esquerda", "#ffe9c8", "#a5907e"]
+  },
+  "vila-bruno": {
+   "horizonte": 37,
+   "heroi": [27, 93],
+   "luz": ["esquerda", "#e9ebee", "#b3b3b8"]
+  },
+  "entrada-sentinela": {
+   "horizonte": 32,
+   "heroi": [20, 93],
+   "luz": ["esquerda", "#fdf6e8", "#bdb0a0"]
+  },
+  "entrada-luta": {
+   "horizonte": 32,
+   "heroi": [20, 93],
+   "inimigos": [[66, 92]],
+   "luz": ["esquerda", "#fdf6e8", "#bdb0a0"]
+  },
+  "tunel-divisao": {
+   "horizonte": 34,
+   "heroi": [40, 92],
+   "luz": ["esquerda", "#ffe3b8", "#7f8794"]
+  },
+  "galeria-grakk": {
+   "horizonte": 36,
+   "heroi": [24, 93],
+   "luz": ["esquerda", "#ffe3b8", "#93806f"]
+  },
+  "galeria-luta": {
+   "horizonte": 33,
+   "heroi": [24, 93],
+   "inimigos": [[55, 88], [76, 86]],
+   "luz": ["esquerda", "#ffe3b8", "#93806f"]
+  },
+  "poco-grakk": {
+   "horizonte": 30,
+   "heroi": [31, 95],
+   "luz": ["direita", "#c6ecff", "#6d7a8c"]
+  },
+  "galeria-livres": {
+   "horizonte": 40,
+   "heroi": [47, 92],
+   "luz": ["esquerda", "#ffe3b8", "#7f8794"]
+  },
+  "canto-preso": {
+   "horizonte": 27,
+   "heroi": [38, 95],
+   "luz": ["esquerda", "#ffe3b8", "#8a7868"]
+  },
+  "santuario-tome": {
+   "horizonte": 42,
+   "heroi": [24, 95],
+   "luz": ["direita", "#c6ecff", "#66738a"]
+  },
+  "santuario-luta": {
+   "horizonte": 42,
+   "heroi": [36, 95],
+   "inimigos": [[72, 94]],
+   "luz": ["direita", "#c6ecff", "#66738a"]
+  },
+  "festa-taverna": {
+   "horizonte": 28,
+   "heroi": [40, 95],
+   "luz": ["esquerda", "#ffe9c8", "#a5907e"]
+  },
+  "amanhecer-mina": {
+   "horizonte": 36,
+   "heroi": [42, 94],
+   "luz": ["esquerda", "#fff0c4", "#b59a7c"]
+  },
+  "encosta-noite": {
+   "horizonte": 36,
+   "heroi": [38, 93],
+   "luz": ["direita", "#c9cfe6", "#57648a"]
+  },
+  "porta-marta": {
+   "horizonte": 37,
+   "heroi": [45, 93],
+   "luz": ["direita", "#f4e2d8", "#9d94a0"]
+  }
  }
 }

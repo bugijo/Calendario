@@ -130,7 +130,7 @@ const Sons = (() => {
     arena: { nome: "Arena", fundo: [[.16, "bandpass", 800, .3]], pontos: { torcida: 9, fala: 40, espadas: 9 } },
   };
   /* lugar da biblioteca -> ambiente; o primeiro inicio de id que casar vale */
-  const LUGARES = [["mapa-taverna|taverna", "taverna"], ["mapa-mina|entrada-mina|tunel|saida-mina|ponte-abismo", "mina"], ["mapa-toca|camara-goblin", "caverna"], ["acampamento|mapa-acampamento", "acampamento"], ["santuario|mapa-santuario|loja-magia|laboratorio|biblioteca|cidade-voadora|caverna-lago|mapa-subterraneo", "magico"],
+  const LUGARES = [["mapa-taverna|taverna|festa-taverna", "taverna"], ["mapa-mina|entrada-|tunel|galeria|poco|amanhecer-mina|saida-mina|ponte-abismo", "mina"], ["mapa-toca|camara-goblin|canto-preso", "caverna"], ["acampamento|encosta-noite|mapa-acampamento", "acampamento"], ["santuario|mapa-santuario|loja-magia|laboratorio|biblioteca|cidade-voadora|caverna-lago|mapa-subterraneo", "magico"],
     ["floresta-sombria", "sombria"], ["floresta|cidade-elfica|mapa-estrada|mapa-clareira|mapa-ponte|mapa-floresta|templo-ruinas", "floresta"], ["pantano|mapa-pantano", "pantano"], ["montanha-neve", "neve"], ["deserto|cidade-deserto", "deserto"], ["praia|mapa-ilhas", "praia"],
     ["vulcao|covil-dragao|mapa-covil|cidade-draconata", "vulcao"], ["campo-batalha|fortaleza-orc|mapa-forte", "batalha"], ["cripta|mapa-cripta", "cripta"], ["masmorra|mapa-masmorra|castelo|mapa-castelo|mapa-ruinas", "masmorra"], ["templo|mapa-templo", "templo"], ["navio|mapa-navio", "navio"],
     ["cidade-porto|porto-noite|mapa-porto", "porto"], ["mercado", "mercado"], ["ferraria|cidade-anao", "ferraria"], ["arena", "arena"], ["bairro-tiefling|favela", "noite"], ["", "cidade"]];

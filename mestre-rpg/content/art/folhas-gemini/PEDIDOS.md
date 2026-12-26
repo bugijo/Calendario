@@ -107,4 +107,4 @@ No catálogo, `racas` marca o estilo da raça, mas qualquer personagem pode vest
 
 ## Fila de folhas (26/12/2026)
 
-Os 34 pedidos em grade (várias peças por imagem) estão em `fila/*.txt`; `python3 tools/arte/fila.py estado` mostra o que já foi feito e `fila.py pedido <folha>` remonta o texto exato enviado ao Gemini. A harpia de `monstros-04` foi descartada e refeita em `monstros-06`.
+Os 38 pedidos em grade (várias peças por imagem) estão em `fila/*.txt`; `python3 tools/arte/fila.py estado` mostra o que já foi feito e `fila.py pedido <folha>` remonta o texto exato enviado ao Gemini. A harpia de `monstros-04` foi descartada e refeita em `monstros-06`.

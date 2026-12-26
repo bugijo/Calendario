@@ -7,7 +7,7 @@
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
 import { randomInt } from "node:crypto";
 import { GameError, type Aparencia } from "../../engine/src/index.ts";
-import { NotFoundError, type Backend } from "./service.ts";
+import { NotFoundError, RegraError, type Backend } from "./service.ts";
 import { ConflictError } from "./store.ts";
 
 const MAX_BODY = 16 * 1024;
@@ -113,6 +113,13 @@ export function criarServidor(backend: Backend) {
         const b = (await lerCorpo(req)) as Record<string, unknown>;
         return enviar(res, 200, publico(await backend.combater(userId, partes[2]!, str(b.acao, "acao", 30), num(b.version, "version"))));
       }
+      // POST /api/partidas/:campanha/roupa   { aparencia, version }
+      if (m === "POST" && partes.length === 4 && partes[1] === "partidas" && partes[3] === "roupa") {
+        const b = (await lerCorpo(req)) as Record<string, unknown>;
+        const visual = lerAparencia(b.aparencia);
+        if (!visual) throw new HttpError(400, "aparencia inválida.");
+        return enviar(res, 200, publico(await backend.vestir(userId, partes[2]!, visual, num(b.version, "version"))));
+      }
       // POST /api/partidas/:campanha/texto-livre   { texto, version }
       if (m === "POST" && partes.length === 4 && partes[1] === "partidas" && partes[3] === "texto-livre") {
         const b = (await lerCorpo(req)) as Record<string, unknown>;
@@ -131,7 +138,7 @@ export function criarServidor(backend: Backend) {
       if (e instanceof HttpError) return enviar(res, e.status, { erro: e.message });
       if (e instanceof ConflictError) return enviar(res, 409, { erro: e.message, versaoAtual: e.currentVersion });
       if (e instanceof NotFoundError) return enviar(res, 404, { erro: e.message });
-      if (e instanceof GameError) return enviar(res, 400, { erro: e.message });
+      if (e instanceof GameError || e instanceof RegraError) return enviar(res, 400, { erro: e.message });
       console.error("[backend]", e);
       return enviar(res, 500, { erro: "Erro interno." });
     }

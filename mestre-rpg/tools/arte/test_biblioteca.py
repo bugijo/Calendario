@@ -33,6 +33,16 @@ def test_campanha_aponta_para_arte_que_existe():
         for s in d["scenes"].values():
             assert all(p in d["npcs"] or p in d["enemies"] for p in s.get("pessoas", []))
             assert "mapa" not in s or s["mapa"] in d["mapas"]
+            if s["imagem"][0] == "palco":  # lugar de cada um em pe
+                p = d["palcos"][s["imagem"][1]]
+                assert all(0 < x < 100 and p["horizonte"] < y <= 100 for x, y in [p["heroi"], *p.get("inimigos", [])]), s["imagem"]
+                assert p["luz"][0] in ("esquerda", "direita") and len(p["luz"]) == 3
+        assert set(d.get("metros", {})) <= set(d["npcs"]) | set(d["enemies"])
+        # item que veste: a arte aponta para a mesma roupa, e ela e de campanha
+        so_campanha = set(json.loads((ARTE.parent / "armaduras-campanha.json").read_text()))
+        for i, v in jogo["items"].items():
+            assert (d["items"][i][0] == "armadura") == ("veste" in v), i
+            assert "veste" not in v or (d["items"][i][1] == v["veste"] and v["veste"] in so_campanha), i
         refs = [d["capa"], *d["npcs"].values(), *d["enemies"].values(), *d["items"].values(),
                 *(s["imagem"] for s in d["scenes"].values()), *(["mapa", m] for m in d["mapas"])]
         assert not [r for r in refs if tuple(r) not in tem]

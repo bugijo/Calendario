@@ -146,3 +146,27 @@ test("HTTP: combate anda até acabar e recusa ação fora de hora", async () => 
     await s.close();
   }
 });
+
+test("HTTP: troca de roupa só com o que é do herói, e sem mexer no corpo", async () => {
+  const s = await subir();
+  const rota = "/api/partidas/a-mina-silenciosa";
+  type Partida = { version: number; state: { hero: { gold: number; aparencia: Record<string, unknown> } }; view: { defense: number } };
+  const mandar = (caminho: string, corpo: unknown) => pedir(s.base, "POST", rota + caminho, "usuario1", corpo);
+  try {
+    const novo = { campaignId: "a-mina-silenciosa", name: "Lia", classId: "guerreiro", raceId: "anao" };
+    const visual = (roupa: string) => ({ especie: "anao", altura: 0.7, pecas: { roupa, cabelo: "c1", arma: "a1" }, cores: { cabelo: "#111111" } });
+    assert.equal((await pedir(s.base, "POST", "/api/partidas", "usuario1", { ...novo, aparencia: visual("arm-dragao-azul") })).status, 400, "não começa com armadura de campanha");
+    let p = (await (await pedir(s.base, "POST", "/api/partidas", "usuario1", { ...novo, aparencia: visual("roupa-guerreiro") })).json()) as Partida;
+    const defesa = p.view.defense;
+    assert.equal((await mandar("/roupa", { aparencia: visual("armadura-couro-batido"), version: p.version })).status, 400, "ainda não comprou");
+    assert.equal((await mandar("/roupa", { version: p.version })).status, 400);
+    assert.equal((await mandar("/roupa", { aparencia: visual("roupa-guerreiro"), version: 99 })).status, 409);
+
+    const mexido = { ...visual("roupa-anao"), especie: "elfo", altura: 1.1, pecas: { roupa: "roupa-anao", cabelo: "c2", arma: null }, cores: { roupa: "#222222", cabelo: "#999999" } };
+    p = (await (await mandar("/roupa", { aparencia: mexido, version: p.version })).json()) as Partida;
+    assert.deepEqual(p.state.hero.aparencia, { especie: "anao", altura: 0.7, pecas: { roupa: "roupa-anao", cabelo: "c1", arma: null }, cores: { roupa: "#222222", cabelo: "#111111" } });
+    assert.equal(p.view.defense, defesa);
+  } finally {
+    await s.close();
+  }
+});

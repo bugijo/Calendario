@@ -54,8 +54,8 @@
       <figure class="cena-figura">
         <div id="imagem" class="cena">
           <img id="cena-fundo" class="cena-fundo" alt="">
-          <img id="cena-heroi" class="cena-heroi" alt="" hidden>
-          <div id="cena-pessoas" class="cena-pessoas"></div>
+          <div id="cena-pessoas"></div>
+          <div id="cena-heroi"></div>
         </div>
         <button id="botao-mapa" class="botao" type="button">Ver mapa</button>
       </figure>
@@ -103,6 +103,8 @@
           <p id="heroi-tipo" class="ajuda"></p>
           <div id="heroi-vida"></div>
           <p id="heroi-ouro" class="ajuda"></p>
+          <p id="heroi-defesa" class="ajuda"></p>
+          <button id="botao-roupa" class="botao" type="button">Trocar roupa</button>
           <ul id="heroi-itens" class="itens" aria-label="Itens"></ul>
         </div>
       </section>
@@ -122,6 +124,15 @@
       </footer>
     </section>
   </main>
+  <dialog id="guarda-roupa" aria-label="Guarda-roupa">
+    <!-- O criador de novo, em modo roupa: só peças e cores. -->
+    <iframe id="roupeiro" title="Guarda-roupa"></iframe>
+    <p id="roupa-aviso" class="aviso erro" role="alert" hidden></p>
+    <div class="linha-botoes">
+      <button id="roupa-salvar" class="botao primario" type="button">Vestir</button>
+      <button id="roupa-cancelar" class="botao" type="button">Cancelar</button>
+    </div>
+  </dialog>
   <dialog id="mapa" aria-label="Mapa">
     <img id="mapa-imagem" alt="">
     <button id="mapa-fechar" class="botao" type="button">Fechar</button>

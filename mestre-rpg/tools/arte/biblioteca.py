@@ -2,6 +2,7 @@
 
 Gera:
   catalogo/pacotes/05-fila.json   roupas, armaduras, armas e objetos de mao para o criador de personagem
+  ../armaduras-campanha.json      ids das armaduras que so a campanha entrega (o servidor confere)
   biblioteca/biblioteca.json      lista geral (armas, itens, monstros, NPCs, lugares, mapas, sons) para as campanhas
 
 Uso: python3 tools/arte/biblioteca.py   (precisa de numpy, scipy e Pillow)
@@ -113,6 +114,8 @@ def main():
     assert not falta, falta
     (ARTE / "catalogo/pacotes/05-fila.json").write_text(json.dumps(pac, ensure_ascii=False, indent=1) + "\n")
     (ARTE / "biblioteca/biblioteca.json").write_text(json.dumps(ger, ensure_ascii=False, indent=1) + "\n")
+    # o servidor usa esta lista para so deixar vestir armadura de campanha quem a ganhou
+    (ARTE.parent / "armaduras-campanha.json").write_text(json.dumps([p["id"] for p in pac["pecas"] if p.get("campanha")], indent=1) + "\n")
     conta = {}
     for i in ger["itens"]:
         conta[i["tipo"]] = conta.get(i["tipo"], 0) + 1
