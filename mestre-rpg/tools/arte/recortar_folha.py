@@ -15,6 +15,7 @@ Saida (pasta destino):
 
 Uso:
   python3 recortar_folha.py corpos  <base.png> <folha.jpg> <destino> --nomes a,b,c,d [--corpo corpo-medio.webp]
+  python3 recortar_folha.py especies <base.png> <folha.jpg> <destino> --nomes cabeca-elfo,...,chifre-carneiro,... (8)
   python3 recortar_folha.py cabecas <base.png> <folha.jpg> <destino> --nomes a,b,c,d,e,f,g,h [--corpo ...]
 Precisa de numpy, scipy, Pillow e opencv-python-headless.
 """
@@ -104,6 +105,63 @@ def mascara_roupa(base, folha):
     return tirar_pequenos(m & ndimage.binary_dilation(nucleo, iterations=8), 3000)  # orelhas e dedos soltos saem
 
 
+def cabelo_sobre_regata(base, folha):
+    """Mechas prateadas sobre a regata cinza: quase a mesma cor, a diferenca geral perde pedacos."""
+    lb, lf = base.mean(axis=2), folha.mean(axis=2)
+    regata = (np.ptp(base, axis=2) < 22) & (lb > 100) & (lb < 205)
+    regata = ndimage.binary_dilation(tirar_pequenos(regata, 3000), iterations=6)
+    escuro_b = ndimage.binary_dilation(eh_escuro(base), iterations=5)
+    m = regata & ((lf - lb > 20) & ~escuro_b | eh_escuro(folha) & ~escuro_b)
+    m = ndimage.binary_fill_holes(ndimage.binary_closing(m, iterations=4))
+    return tirar_pequenos(ndimage.binary_opening(m, iterations=2), 200)
+
+
+def mascara_cabeca(base, folha):
+    """Cabeca inteira de uma celula (pele, orelhas, focinho), cortada na linha do queixo."""
+    fundo = cor_fundo(folha)
+    frente = tirar_pequenos(np.abs(folha - fundo).max(axis=2) > 60, 600)
+    q = medir_cabeca(base, cor_fundo(base))["queixo"]
+    escuro, h, w = eh_escuro(folha), *folha.shape[:2]
+    pescoco = np.flatnonzero(frente[q + 32])  # so o pescoco fica embaixo do queixo
+    corte = np.full(w, float(q + 8))
+    x0, x1 = pescoco[0], pescoco[-1]
+    corte[x0:x1 + 1] = np.nan
+    for x in range(x0 + 10, x1 - 9):
+        ys = np.flatnonzero(escuro[q - 70:q + 28, x]) + q - 70
+        if len(ys):
+            ini = ys[-1]
+            while escuro[ini - 1, x]:
+                ini -= 1
+            if ys[-1] - ini < 26:
+                corte[x] = ys[-1] + 1
+    ok = ~np.isnan(corte)
+    corte = np.interp(np.arange(w), np.flatnonzero(ok), corte[ok])
+    # nas laterais do pescoco segue a linha do maxilar, sem levar o contorno do pescoco
+    for lado in (range(x0 - 1, x0 + 11), range(x1 - 10, x1 + 2)):
+        for x in lado:
+            corte[x] = min(corte[x], corte[x0 + 11] if x < w // 2 else corte[x1 - 11])
+    return tirar_pequenos(frente & (np.arange(h)[:, None] <= corte), 600)
+
+
+def mascara_chifre(base, folha):
+    """Chifres e outras pecas claras presas na cabeca: tudo que nao e fundo nem pele nem corpo antigo."""
+    fundo = cor_fundo(folha)
+    frente = np.abs(folha - fundo).max(axis=2) > 60
+    rg = folha[..., 0] - folha[..., 1]  # pele e rosada (vermelho bem acima do verde); osso, metal e pano claro nao
+    mudou = ndimage.binary_closing(np.abs(folha - base).max(axis=2) > 12, iterations=4)
+    osso = frente & (rg < 34) & ~eh_escuro(folha) & mudou
+    osso = tirar_pequenos(ndimage.binary_opening(osso, iterations=1), 60)
+    junto = ndimage.binary_closing(np.pad(osso, 20), iterations=9)[20:-20, 20:-20]  # as estrias pretas separam o chifre em gomos
+    grande = tirar_pequenos(junto, 2500)
+    m = grande & frente & ((rg < 34) | eh_escuro(folha))
+    m |= ndimage.binary_dilation(grande, iterations=8) & eh_escuro(folha) & frente  # contorno
+    m = ndimage.binary_opening(m, iterations=2)
+    rot, n = ndimage.label(~m)  # furinhos dentro da peca voltam
+    if n:
+        m |= np.isin(rot, 1 + np.flatnonzero(ndimage.sum(~m, rot, range(1, n + 1)) < 300)) & frente
+    return tirar_pequenos(m, 1500)
+
+
 def mascara_peca(base, folha, tipo):
     fundo = cor_fundo(base)
     if tipo == "corpos" and np.ptp(cor_fundo(folha)) > 40:
@@ -164,6 +222,10 @@ def mascara_peca(base, folha, tipo):
         # fundo colorido (chroma): nenhuma cor de fundo fica na peca (vaos pequenos entre braco e tronco, mechas)
         dist = np.abs(folha - fundo_f).max(axis=2)
         m &= ~ndimage.binary_dilation(dist < 45, iterations=1)
+        if tipo == "cabecas":
+            m |= cabelo_sobre_regata(base, folha)
+            pele = (folha[..., 0] - folha[..., 2] > 45) & ~eh_escuro(folha)  # cabelo e prateado: cor quente e resto de pele
+            m = tirar_pequenos(m & ~ndimage.binary_dilation(ndimage.binary_opening(pele), iterations=1), 150)
     return m
 
 
@@ -234,8 +296,8 @@ def recortar(tipo, base_p, folha_p, destino, nomes, corpo_p=CORPO_PADRAO):
     base = carregar_rgb(base_p)
     folha, W = alinhar(base, carregar_rgb(folha_p))
     fundo = cor_fundo(base)
-    m = mascara_peca(base, folha, tipo)
     h, w, _ = base.shape
+    m = np.zeros((h, w), bool) if tipo == "especies" else mascara_peca(base, folha, tipo)
     corpo_rgba, corpo_rgb = corpo_medio(corpo_p, fundo)
     cab_corpo = medir_cabeca(corpo_rgb, fundo)
     celulas = [(0, h, i * w // 4, (i + 1) * w // 4) for i in range(4)] if tipo == "corpos" else \
@@ -247,6 +309,8 @@ def recortar(tipo, base_p, folha_p, destino, nomes, corpo_p=CORPO_PADRAO):
     previas = []
     for nome, (y0, y1, x0, x1) in zip(nomes, celulas):
         rgb, mm = folha[y0:y1, x0:x1], m[y0:y1, x0:x1]
+        if tipo == "especies":  # o nome diz o que recortar: cabeca-* (cabeca toda) ou chifre-*
+            mm = (mascara_cabeca if nome.startswith("cabeca-") else mascara_chifre)(base[y0:y1, x0:x1], rgb)
         rgba = np.dstack([np.clip(rgb, 0, 255), alfa_suave(mm)]).astype(np.uint8)
         if np.ptp(fundo) > 40:  # fundo colorido (chroma): tira o reflexo na borda
             rgba = tirar_reflexo(rgba, fundo)
@@ -283,7 +347,7 @@ def recortar(tipo, base_p, folha_p, destino, nomes, corpo_p=CORPO_PADRAO):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("tipo", choices=["corpos", "cabecas"])
+    ap.add_argument("tipo", choices=["corpos", "cabecas", "especies"])
     ap.add_argument("base")
     ap.add_argument("folha")
     ap.add_argument("destino")

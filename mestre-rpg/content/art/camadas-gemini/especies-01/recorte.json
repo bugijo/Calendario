@@ -1,0 +1,215 @@
+{
+  "tipo": "especies",
+  "folha": "especies-01.jpg",
+  "base": "base-8-cabecas-sem-rosto-verde.png",
+  "alinhamento": [
+    [
+      1.0,
+      -9.999999747378752e-05,
+      -0.0731000006198883
+    ],
+    [
+      0.00039999998989515007,
+      1.000499963760376,
+      -0.6837000250816345
+    ]
+  ],
+  "quadro": [
+    680,
+    1530
+  ],
+  "pecas": {
+    "cabeca-elfo": {
+      "grande": {
+        "arquivo": "cabeca-elfo-grande.webp",
+        "caixa": [
+          152,
+          98,
+          554,
+          490
+        ],
+        "cabeca": {
+          "topo": 105,
+          "queixo": 477,
+          "cx": 351.5,
+          "largura": 237.0
+        }
+      },
+      "arquivo": "cabeca-elfo.webp",
+      "escala": 0.5021,
+      "deslocamento": [
+        163.0,
+        90.3
+      ],
+      "pixels": 92863
+    },
+    "cabeca-halfling": {
+      "grande": {
+        "arquivo": "cabeca-halfling-grande.webp",
+        "caixa": [
+          182,
+          98,
+          523,
+          490
+        ],
+        "cabeca": {
+          "topo": 105,
+          "queixo": 477,
+          "cx": 351.5,
+          "largura": 237.0
+        }
+      },
+      "arquivo": "cabeca-halfling.webp",
+      "escala": 0.5021,
+      "deslocamento": [
+        163.0,
+        90.3
+      ],
+      "pixels": 88540
+    },
+    "cabeca-meio-orc": {
+      "grande": {
+        "arquivo": "cabeca-meio-orc-grande.webp",
+        "caixa": [
+          169,
+          98,
+          535,
+          490
+        ],
+        "cabeca": {
+          "topo": 105,
+          "queixo": 477,
+          "cx": 351.5,
+          "largura": 237.0
+        }
+      },
+      "arquivo": "cabeca-meio-orc.webp",
+      "escala": 0.5021,
+      "deslocamento": [
+        163.0,
+        90.3
+      ],
+      "pixels": 91289
+    },
+    "chifre-carneiro": {
+      "grande": {
+        "arquivo": "chifre-carneiro-grande.webp",
+        "caixa": [
+          92,
+          96,
+          614,
+          398
+        ],
+        "cabeca": {
+          "topo": 105,
+          "queixo": 477,
+          "cx": 351.5,
+          "largura": 237.0
+        }
+      },
+      "arquivo": "chifre-carneiro.webp",
+      "escala": 0.5021,
+      "deslocamento": [
+        163.0,
+        90.3
+      ],
+      "pixels": 74015
+    },
+    "chifre-alto": {
+      "grande": {
+        "arquivo": "chifre-alto-grande.webp",
+        "caixa": [
+          207,
+          22,
+          499,
+          239
+        ],
+        "cabeca": {
+          "topo": 105,
+          "queixo": 477,
+          "cx": 351.5,
+          "largura": 237.0
+        }
+      },
+      "arquivo": "chifre-alto.webp",
+      "escala": 0.5021,
+      "deslocamento": [
+        163.0,
+        90.3
+      ],
+      "pixels": 21539
+    },
+    "chifre-curto": {
+      "grande": {
+        "arquivo": "chifre-curto-grande.webp",
+        "caixa": [
+          228,
+          115,
+          477,
+          227
+        ],
+        "cabeca": {
+          "topo": 105,
+          "queixo": 477,
+          "cx": 351.5,
+          "largura": 237.0
+        }
+      },
+      "arquivo": "chifre-curto.webp",
+      "escala": 0.5021,
+      "deslocamento": [
+        163.0,
+        90.3
+      ],
+      "pixels": 9350
+    },
+    "cabeca-dragao-chifres": {
+      "grande": {
+        "arquivo": "cabeca-dragao-chifres-grande.webp",
+        "caixa": [
+          160,
+          41,
+          545,
+          502
+        ],
+        "cabeca": {
+          "topo": 105,
+          "queixo": 477,
+          "cx": 351.5,
+          "largura": 237.0
+        }
+      },
+      "arquivo": "cabeca-dragao-chifres.webp",
+      "escala": 0.5021,
+      "deslocamento": [
+        163.0,
+        90.3
+      ],
+      "pixels": 108132
+    },
+    "cabeca-dragao-barbatana": {
+      "grande": {
+        "arquivo": "cabeca-dragao-barbatana-grande.webp",
+        "caixa": [
+          132,
+          88,
+          575,
+          502
+        ],
+        "cabeca": {
+          "topo": 105,
+          "queixo": 477,
+          "cx": 351.5,
+          "largura": 237.0
+        }
+      },
+      "arquivo": "cabeca-dragao-barbatana.webp",
+      "escala": 0.5021,
+      "deslocamento": [
+        163.0,
+        90.3
+      ],
+      "pixels": 111685
+    }
+  }
+}

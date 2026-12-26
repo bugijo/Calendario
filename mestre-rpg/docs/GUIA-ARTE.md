@@ -46,3 +46,30 @@ Regra para peças pintáveis: gerar em tom **claro e neutro** (cinza claro ou lo
 2. Separar mais as peças (peito, pernas, botas, luvas) em vez de roupa inteira.
 3. Gerar cabelos em tom claro para a cor por código funcionar em todos.
 4. Rever `content/art/manifesto.json` (21 imagens) com o estilo novo.
+
+## Quantidades pedidas pelo usuário (25/12/2026) e o que já existe
+| Item | Meta | Hoje |
+|---|---|---|
+| Tipos de corpo por raça | 20 | 20 formas prontas × 2 corpos × 7 raças, mais ajuste fino |
+| Cabelos | 50 | 18 (cada um com 13 cores) |
+| Olhos | 30 | 30 (desenhados por código) |
+| Narizes | 30 | 30 (idem) |
+| Bocas | 50 | 50 (idem) |
+| Roupas iniciais por classe | 50 | 1 modelo por classe (8), mais 2 armaduras gerais, com 7 cores |
+| Roupas por raça | 50 | 0 próprias (as de classe servem em todas) |
+| Armaduras de campanha | 1.000 | 0 |
+| Itens, armas, NPCs, monstros, mapas | tudo que a campanha usa | 0 no catálogo |
+| Vozes balbuciadas | algumas | 8 (com tom e velocidade) |
+| Sons de monstros e cidades | sim | 0 |
+
+Plano combinado: desenhar poucos modelos e multiplicar por cor e enfeite. O básico vem no app e o resto desce com cada campanha.
+
+## Como incluir peças novas (sem mexer no código)
+1. Gerar a folha (PEDIDOS.md) e recortar com `tools/arte/recortar_folha.py`.
+2. Criar `content/art/catalogo/pacotes/<nome>.json` (um por lote ou campanha) com uma linha por peça:
+   `{"id", "nome", "tipo", "arquivo", "classes"?, "especies"?, "ganho"?, "cobre"?}`. O pacote também pode trazer `tipos` (camada nova,
+   como capa ou capacete), `classes`, `especies` e `corpos`.
+3. Rodar `python3 tools/arte/catalogar.py`: confere tudo, faz as miniaturas e gera `catalogo.json`. A peça aparece no criador.
+- `ganho` clareia a tinta em peça escura (couro preto ~3, prata ~1,3). `cobre: true` esconde a regata sob roupa fechada.
+- `id` nunca muda e opções do rosto (`rosto.js`) só entram no fim da lista: personagem salvo guarda essas referências.
+- Folhas de cabelo precisam ser prateadas: cor quente no cabelo é tratada como resto de pele.

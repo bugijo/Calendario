@@ -103,6 +103,24 @@ def test_roupa_com_cores_parecidas_com_a_base_sai_inteira():
     assert m[80:165, 312:488].mean() < 0.01 and m[515:580, 312:488].mean() < 0.01  # pele fica no corpo
 
 
+def test_cabeca_de_especie_leva_orelha_e_para_no_queixo():
+    from pathlib import Path
+    from recortar_folha import carregar_rgb, mascara_cabeca, mascara_chifre
+    pasta = Path(__file__).resolve().parents[2] / "content/art/folhas-gemini"
+    base = carregar_rgb(pasta / "base-8-cabecas-sem-rosto-verde.png")
+    folha = carregar_rgb(pasta / "recebidas/especies-01.jpg")
+    if base.shape != folha.shape:
+        import cv2
+        folha = cv2.resize(folha, (base.shape[1], base.shape[0]), interpolation=cv2.INTER_AREA)
+    h, w = base.shape[0] // 2, base.shape[1] // 4
+    humano, elfo = mascara_cabeca(base[:h, :w], base[:h, :w]), mascara_cabeca(base[:h, :w], folha[:h, :w])
+    larg = lambda m: np.ptp(np.flatnonzero(m.any(axis=0)))
+    assert larg(elfo) > larg(humano) * 1.15               # orelhas compridas entraram
+    assert abs(np.flatnonzero(elfo.any(axis=1))[-1] - np.flatnonzero(humano.any(axis=1))[-1]) < 12  # sem pescoco
+    chifre = mascara_chifre(base[:h, 3 * w:], folha[:h, 3 * w:])
+    assert chifre[:, :w // 2].sum() > 5000 and chifre[:, w // 2:].sum() > 5000  # um de cada lado
+
+
 if __name__ == "__main__":
     for nome, fn in list(globals().items()):
         if nome.startswith("test_"):

@@ -1,0 +1,26 @@
+{
+  "id": "lote-02",
+  "nome": "Lote 2 (25/12/2026)",
+  "pecas": [
+    {"id": "roupa-guerreiro", "nome": "Guerreiro", "tipo": "roupa", "arquivo": "camadas-gemini/roupas-02/roupa-guerreiro.webp", "classes": ["guerreiro"], "ganho": 1.7, "cobre": true},
+    {"id": "roupa-paladino", "nome": "Paladino", "tipo": "roupa", "arquivo": "camadas-gemini/roupas-02/roupa-paladino.webp", "classes": ["paladino"], "ganho": 1.3, "cobre": true},
+    {"id": "roupa-bruxo", "nome": "Bruxo", "tipo": "roupa", "arquivo": "camadas-gemini/roupas-02/roupa-bruxo.webp", "classes": ["bruxo"], "ganho": 3, "cobre": true},
+    {"id": "roupa-bardo", "nome": "Bardo", "tipo": "roupa", "arquivo": "camadas-gemini/roupas-02/roupa-bardo.webp", "classes": ["bardo"], "ganho": 2.4, "cobre": true},
+    {"id": "cabelo-ondulado", "nome": "Ondulado", "tipo": "cabelo", "arquivo": "camadas-gemini/cabelos-02/cabelo-ondulado.webp", "ganho": 1.25, "pelo": "#8d8f94"},
+    {"id": "cabelo-moicano", "nome": "Moicano", "tipo": "cabelo", "arquivo": "camadas-gemini/cabelos-02/cabelo-moicano.webp", "ganho": 1.25, "pelo": "#8d8f94"},
+    {"id": "cabelo-duas-trancas", "nome": "Duas tranças", "tipo": "cabelo", "arquivo": "camadas-gemini/cabelos-02/cabelo-duas-trancas.webp", "ganho": 1.25, "pelo": "#8d8f94"},
+    {"id": "cabelo-chanel", "nome": "Chanel", "tipo": "cabelo", "arquivo": "camadas-gemini/cabelos-02/cabelo-chanel.webp", "ganho": 1.25, "pelo": "#8d8f94"},
+    {"id": "cabelo-raspado", "nome": "Raspado", "tipo": "cabelo", "arquivo": "camadas-gemini/cabelos-02/cabelo-raspado.webp", "ganho": 1.25, "pelo": "#8d8f94"},
+    {"id": "cabelo-elfico", "nome": "Élfico", "tipo": "cabelo", "arquivo": "camadas-gemini/cabelos-02/cabelo-elfico.webp", "ganho": 1.25, "pelo": "#8d8f94"},
+    {"id": "cabelo-espetado", "nome": "Espetado", "tipo": "cabelo", "arquivo": "camadas-gemini/cabelos-02/cabelo-espetado.webp", "ganho": 1.25, "pelo": "#8d8f94"},
+    {"id": "cabelo-coque-baixo", "nome": "Coque baixo", "tipo": "cabelo", "arquivo": "camadas-gemini/cabelos-02/cabelo-coque-baixo.webp", "ganho": 1.25, "pelo": "#8d8f94"},
+    {"id": "cabeca-elfo", "nome": "Orelhas longas", "tipo": "cabeca", "arquivo": "camadas-gemini/especies-01/cabeca-elfo.webp", "especies": ["elfo", "tiefling"]},
+    {"id": "cabeca-halfling", "nome": "Orelhas curtas", "tipo": "cabeca", "arquivo": "camadas-gemini/especies-01/cabeca-halfling.webp", "especies": ["halfling", "elfo", "meio-orc", "tiefling"]},
+    {"id": "cabeca-meio-orc", "nome": "Orelhas largas", "tipo": "cabeca", "arquivo": "camadas-gemini/especies-01/cabeca-meio-orc.webp", "especies": ["meio-orc"]},
+    {"id": "cabeca-dragao-chifres", "nome": "Dragão com chifres", "tipo": "cabeca", "arquivo": "camadas-gemini/especies-01/cabeca-dragao-chifres.webp", "especies": ["draconato"], "rosto": {"partes": ["olhos"], "olhoDist": 12, "olhoY": 0}, "osso": true},
+    {"id": "cabeca-dragao-barbatana", "nome": "Dragão com barbatana", "tipo": "cabeca", "arquivo": "camadas-gemini/especies-01/cabeca-dragao-barbatana.webp", "especies": ["draconato"], "rosto": {"partes": ["olhos"], "olhoDist": 12, "olhoY": 0}, "osso": true},
+    {"id": "chifre-carneiro", "nome": "Carneiro", "tipo": "chifre", "arquivo": "camadas-gemini/especies-01/chifre-carneiro.webp", "especies": ["tiefling"], "ganho": 1.3},
+    {"id": "chifre-alto", "nome": "Altos", "tipo": "chifre", "arquivo": "camadas-gemini/especies-01/chifre-alto.webp", "especies": ["tiefling"], "ganho": 1.3},
+    {"id": "chifre-curto", "nome": "Curtos", "tipo": "chifre", "arquivo": "camadas-gemini/especies-01/chifre-curto.webp", "especies": ["tiefling"], "ganho": 1.3}
+  ]
+}

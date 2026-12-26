@@ -1,0 +1,47 @@
+{
+  "tipo": "especies",
+  "folha": "base-8-cabecas-sem-rosto-verde.png",
+  "base": "base-8-cabecas-sem-rosto-verde.png",
+  "alinhamento": [
+    [
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0
+    ]
+  ],
+  "quadro": [
+    680,
+    1530
+  ],
+  "pecas": {
+    "cabeca-humano": {
+      "grande": {
+        "arquivo": "cabeca-humano-grande.webp",
+        "caixa": [
+          201,
+          97,
+          503,
+          490
+        ],
+        "cabeca": {
+          "topo": 105,
+          "queixo": 477,
+          "cx": 351.5,
+          "largura": 237.0
+        }
+      },
+      "arquivo": "cabeca-humano.webp",
+      "escala": 0.5021,
+      "deslocamento": [
+        163.0,
+        90.3
+      ],
+      "pixels": 85887
+    }
+  }
+}

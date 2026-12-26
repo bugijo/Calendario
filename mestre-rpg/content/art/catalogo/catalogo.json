@@ -1,0 +1,967 @@
+{
+ "versao": 1,
+ "tipos": [
+  {
+   "id": "roupa",
+   "nome": "Roupa",
+   "aba": "roupa",
+   "ordem": 10,
+   "ajuste": "corpo",
+   "mistura": 0.65,
+   "opcional": true,
+   "paleta": [
+    "#d9a83c",
+    "#3b3f4a",
+    "#8c2f2f",
+    "#2f6d4a",
+    "#3a5fa8",
+    "#6a3f8c",
+    "#e8e4da"
+   ]
+  },
+  {
+   "id": "cabeca",
+   "nome": "Formato da cabeça",
+   "aba": "rosto",
+   "ordem": 20,
+   "ajuste": "cabeca",
+   "pele": true
+  },
+  {
+   "id": "cabelo",
+   "nome": "Cabelo",
+   "aba": "cabelo",
+   "ordem": 40,
+   "ajuste": "cabeca",
+   "mistura": 0.92,
+   "opcional": true,
+   "paleta": [
+    "#a3301f",
+    "#e0762a",
+    "#e9bf55",
+    "#c79a62",
+    "#7b4a2a",
+    "#4a2f20",
+    "#2b2624",
+    "#8f959c",
+    "#dfe3e6",
+    "#8e44ad",
+    "#2f7fc0",
+    "#2f9e5b",
+    "#d1608f"
+   ]
+  },
+  {
+   "id": "chifre",
+   "nome": "Chifres",
+   "aba": "cabelo",
+   "ordem": 50,
+   "ajuste": "cabeca",
+   "mistura": 0.85,
+   "opcional": true,
+   "paleta": [
+    "#2b2624",
+    "#5a4636",
+    "#8c2f2f",
+    "#d9a83c",
+    "#f2ede2"
+   ]
+  }
+ ],
+ "corpos": [
+  {
+   "id": "feminino",
+   "nome": "Feminino",
+   "pasta": "prototipo-camadas/elastico/"
+  },
+  {
+   "id": "masculino",
+   "nome": "Masculino",
+   "pasta": "camadas-gemini/corpos-masculinos/"
+  }
+ ],
+ "classes": [
+  {
+   "id": "guerreiro",
+   "nome": "Guerreiro"
+  },
+  {
+   "id": "ladino",
+   "nome": "Ladino"
+  },
+  {
+   "id": "mago",
+   "nome": "Mago"
+  },
+  {
+   "id": "clerigo",
+   "nome": "Clérigo"
+  },
+  {
+   "id": "bruxo",
+   "nome": "Bruxo"
+  },
+  {
+   "id": "paladino",
+   "nome": "Paladino"
+  },
+  {
+   "id": "patrulheiro",
+   "nome": "Patrulheiro"
+  },
+  {
+   "id": "bardo",
+   "nome": "Bardo"
+  }
+ ],
+ "especies": [
+  {
+   "id": "humano",
+   "nome": "Humano",
+   "altura": [
+    0.86,
+    1.02,
+    0.97
+   ],
+   "peles": [
+    "#f7d7bd",
+    "#f0be96",
+    "#d99c6c",
+    "#b87748",
+    "#8a5433",
+    "#5b3621"
+   ],
+   "padrao": {
+    "cabeca": "cabeca-humano"
+   }
+  },
+  {
+   "id": "anao",
+   "nome": "Anão",
+   "altura": [
+    0.62,
+    0.76,
+    0.7
+   ],
+   "peles": [
+    "#f7d7bd",
+    "#f0be96",
+    "#d99c6c",
+    "#b87748",
+    "#8a5433",
+    "#5b3621"
+   ],
+   "proporcao": {
+    "cabeca": 1.18,
+    "largura": 1.2,
+    "pernas": 0.86
+   },
+   "padrao": {
+    "cabeca": "cabeca-humano",
+    "peso": 0.35,
+    "musculo": 0.6,
+    "barba": 5,
+    "nariz": 4,
+    "narizTam": 1.2
+   }
+  },
+  {
+   "id": "elfo",
+   "nome": "Elfo",
+   "altura": [
+    0.92,
+    1.07,
+    1.02
+   ],
+   "peles": [
+    "#fbe6d4",
+    "#f7d7bd",
+    "#e2b48c",
+    "#b87748",
+    "#c9d3dd",
+    "#8f86b8",
+    "#6d8f7c"
+   ],
+   "proporcao": {
+    "largura": 0.95,
+    "pernas": 1.03
+   },
+   "padrao": {
+    "cabeca": "cabeca-elfo",
+    "peso": -0.4,
+    "olhos": 5,
+    "orelhas": true
+   }
+  },
+  {
+   "id": "halfling",
+   "nome": "Halfling",
+   "altura": [
+    0.56,
+    0.68,
+    0.62
+   ],
+   "peles": [
+    "#f7d7bd",
+    "#f0be96",
+    "#d99c6c",
+    "#b87748",
+    "#8a5433",
+    "#5b3621"
+   ],
+   "proporcao": {
+    "cabeca": 1.3,
+    "largura": 1.12,
+    "pernas": 0.92
+   },
+   "padrao": {
+    "cabeca": "cabeca-halfling",
+    "peso": 0.2,
+    "olhos": 3,
+    "olhoTam": 1.12,
+    "orelhas": true
+   }
+  },
+  {
+   "id": "draconato",
+   "nome": "Draconato",
+   "altura": [
+    0.98,
+    1.1,
+    1.05
+   ],
+   "peles": [
+    "#c25a48",
+    "#b8862f",
+    "#8a6a4a",
+    "#5f8f4a",
+    "#3f7fa5",
+    "#54555f",
+    "#d8dce2",
+    "#c98a5a"
+   ],
+   "proporcao": {
+    "largura": 1.06,
+    "cabeca": 1.08
+   },
+   "semCabelo": true,
+   "padrao": {
+    "cabeca": "cabeca-dragao-chifres",
+    "musculo": 0.7,
+    "olho": "#e0b030"
+   }
+  },
+  {
+   "id": "tiefling",
+   "nome": "Tiefling",
+   "altura": [
+    0.88,
+    1.04,
+    0.99
+   ],
+   "peles": [
+    "#c25a48",
+    "#9c3b3b",
+    "#d98a86",
+    "#9a6fb0",
+    "#6a5a9c",
+    "#5f7fb0",
+    "#f0be96",
+    "#8a5433"
+   ],
+   "padrao": {
+    "cabeca": "cabeca-elfo",
+    "chifre": "chifre-carneiro",
+    "olho": "#e0b030",
+    "orelhas": true
+   }
+  },
+  {
+   "id": "meio-orc",
+   "nome": "Meio-Orc",
+   "altura": [
+    0.96,
+    1.1,
+    1.05
+   ],
+   "peles": [
+    "#7fa35a",
+    "#5f8450",
+    "#93a878",
+    "#6d7f78",
+    "#a08a5c",
+    "#8a5433"
+   ],
+   "proporcao": {
+    "largura": 1.1,
+    "ombros": 1.05
+   },
+   "partes": [
+    "presas"
+   ],
+   "padrao": {
+    "cabeca": "cabeca-meio-orc",
+    "musculo": 0.9,
+    "presas": 2,
+    "sobrancelha": 3,
+    "nariz": 5,
+    "orelhas": true
+   }
+  }
+ ],
+ "pecas": [
+  {
+   "id": "armadura-couro",
+   "nome": "Couro",
+   "tipo": "roupa",
+   "arquivo": "prototipo-camadas/elastico/armadura-couro.webp",
+   "ganho": 2.3,
+   "mistura": 0.8,
+   "pacote": "base",
+   "mini": "catalogo/mini/armadura-couro.webp"
+  },
+  {
+   "id": "armadura-placas",
+   "nome": "Placas",
+   "tipo": "roupa",
+   "arquivo": "prototipo-camadas/elastico/armadura-placas.webp",
+   "ganho": 1.55,
+   "mistura": 0.8,
+   "pacote": "base",
+   "mini": "catalogo/mini/armadura-placas.webp"
+  },
+  {
+   "id": "roupa-patrulheiro",
+   "nome": "Patrulheiro",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/armaduras/roupa-patrulheiro.webp",
+   "classes": [
+    "patrulheiro"
+   ],
+   "ganho": 2.3,
+   "cobre": true,
+   "pacote": "base",
+   "mini": "catalogo/mini/roupa-patrulheiro.webp"
+  },
+  {
+   "id": "roupa-mago",
+   "nome": "Mago",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/armaduras/roupa-mago.webp",
+   "classes": [
+    "mago"
+   ],
+   "ganho": 2.8,
+   "cobre": true,
+   "pacote": "base",
+   "mini": "catalogo/mini/roupa-mago.webp"
+  },
+  {
+   "id": "roupa-ladino",
+   "nome": "Ladino",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/armaduras/roupa-ladino.webp",
+   "classes": [
+    "ladino"
+   ],
+   "ganho": 3.2,
+   "cobre": true,
+   "pacote": "base",
+   "mini": "catalogo/mini/roupa-ladino.webp"
+  },
+  {
+   "id": "roupa-clerigo",
+   "nome": "Clérigo",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/armaduras/roupa-clerigo.webp",
+   "classes": [
+    "clerigo"
+   ],
+   "ganho": 1.4,
+   "cobre": true,
+   "pacote": "base",
+   "mini": "catalogo/mini/roupa-clerigo.webp"
+  },
+  {
+   "id": "cabelo-curto",
+   "nome": "Curto",
+   "tipo": "cabelo",
+   "arquivo": "prototipo-camadas/elastico/cabelo-curto.webp",
+   "ganho": 5,
+   "pelo": "#2b2624",
+   "pacote": "base",
+   "mini": "catalogo/mini/cabelo-curto.webp"
+  },
+  {
+   "id": "cabelo-trancas",
+   "nome": "Tranças",
+   "tipo": "cabelo",
+   "arquivo": "prototipo-camadas/elastico/cabelo-trancas.webp",
+   "ganho": 1.9,
+   "pelo": "#a8532a",
+   "pacote": "base",
+   "mini": "catalogo/mini/cabelo-trancas.webp"
+  },
+  {
+   "id": "cabelo-longo-liso",
+   "nome": "Longo liso",
+   "tipo": "cabelo",
+   "arquivo": "camadas-gemini/cabelos/cabelo-longo-liso.webp",
+   "ganho": 1.25,
+   "pelo": "#8d8f94",
+   "pacote": "base",
+   "mini": "catalogo/mini/cabelo-longo-liso.webp",
+   "grande": {
+    "arquivo": "camadas-gemini/cabelos/cabelo-longo-liso-grande.webp",
+    "caixa": [
+     232.29,
+     129.46,
+     215.9,
+     324.86
+    ]
+   }
+  },
+  {
+   "id": "cabelo-curto-cacheado",
+   "nome": "Cacheado",
+   "tipo": "cabelo",
+   "arquivo": "camadas-gemini/cabelos/cabelo-curto-cacheado.webp",
+   "ganho": 1.25,
+   "pelo": "#8d8f94",
+   "pacote": "base",
+   "mini": "catalogo/mini/cabelo-curto-cacheado.webp",
+   "grande": {
+    "arquivo": "camadas-gemini/cabelos/cabelo-curto-cacheado-grande.webp",
+    "caixa": [
+     242.33,
+     119.42,
+     194.81,
+     198.83
+    ]
+   }
+  },
+  {
+   "id": "cabelo-rabo-alto",
+   "nome": "Rabo alto",
+   "tipo": "cabelo",
+   "arquivo": "camadas-gemini/cabelos/cabelo-rabo-alto.webp",
+   "ganho": 1.25,
+   "pelo": "#8d8f94",
+   "pacote": "base",
+   "mini": "catalogo/mini/cabelo-rabo-alto.webp",
+   "grande": {
+    "arquivo": "camadas-gemini/cabelos/cabelo-rabo-alto-grande.webp",
+    "caixa": [
+     270.45,
+     103.35,
+     194.81,
+     272.64
+    ]
+   }
+  },
+  {
+   "id": "cabelo-coque-raspado",
+   "nome": "Coque raspado",
+   "tipo": "cabelo",
+   "arquivo": "camadas-gemini/cabelos/cabelo-coque-raspado.webp",
+   "ganho": 1.25,
+   "pelo": "#8d8f94",
+   "pacote": "base",
+   "mini": "catalogo/mini/cabelo-coque-raspado.webp",
+   "grande": {
+    "arquivo": "camadas-gemini/cabelos/cabelo-coque-raspado-grande.webp",
+    "caixa": [
+     276.98,
+     103.35,
+     126.03,
+     117.49
+    ]
+   }
+  },
+  {
+   "id": "cabelo-afro",
+   "nome": "Afro",
+   "tipo": "cabelo",
+   "arquivo": "camadas-gemini/cabelos/cabelo-afro.webp",
+   "ganho": 1.25,
+   "pelo": "#8d8f94",
+   "pacote": "base",
+   "mini": "catalogo/mini/cabelo-afro.webp",
+   "grande": {
+    "arquivo": "camadas-gemini/cabelos/cabelo-afro-grande.webp",
+    "caixa": [
+     217.73,
+     104.86,
+     242.51,
+     216.91
+    ]
+   }
+  },
+  {
+   "id": "cabelo-medio-baguncado",
+   "nome": "Bagunçado",
+   "tipo": "cabelo",
+   "arquivo": "camadas-gemini/cabelos/cabelo-medio-baguncado.webp",
+   "ganho": 1.25,
+   "pelo": "#8d8f94",
+   "pacote": "base",
+   "mini": "catalogo/mini/cabelo-medio-baguncado.webp",
+   "grande": {
+    "arquivo": "camadas-gemini/cabelos/cabelo-medio-baguncado-grande.webp",
+    "caixa": [
+     234.8,
+     117.41,
+     205.86,
+     217.91
+    ]
+   }
+  },
+  {
+   "id": "cabelo-dreads",
+   "nome": "Dreads",
+   "tipo": "cabelo",
+   "arquivo": "camadas-gemini/cabelos/cabelo-dreads.webp",
+   "ganho": 1.25,
+   "pelo": "#8d8f94",
+   "pacote": "base",
+   "mini": "catalogo/mini/cabelo-dreads.webp",
+   "grande": {
+    "arquivo": "camadas-gemini/cabelos/cabelo-dreads-grande.webp",
+    "caixa": [
+     223.75,
+     123.94,
+     226.95,
+     254.06
+    ]
+   }
+  },
+  {
+   "id": "cabelo-curto-penteado",
+   "nome": "Penteado",
+   "tipo": "cabelo",
+   "arquivo": "camadas-gemini/cabelos/cabelo-curto-penteado.webp",
+   "ganho": 1.25,
+   "pelo": "#8d8f94",
+   "pacote": "base",
+   "mini": "catalogo/mini/cabelo-curto-penteado.webp",
+   "grande": {
+    "arquivo": "camadas-gemini/cabelos/cabelo-curto-penteado-grande.webp",
+    "caixa": [
+     265.93,
+     125.45,
+     147.62,
+     114.98
+    ]
+   }
+  },
+  {
+   "id": "cabeca-humano",
+   "nome": "Orelhas redondas",
+   "tipo": "cabeca",
+   "arquivo": "camadas-gemini/cabeca-base/cabeca-humano.webp",
+   "especies": [
+    "humano",
+    "anao",
+    "tiefling"
+   ],
+   "pacote": "base",
+   "mini": "catalogo/mini/cabeca-humano.webp",
+   "grande": {
+    "arquivo": "camadas-gemini/cabeca-base/cabeca-humano-grande.webp",
+    "caixa": [
+     263.92,
+     139.0,
+     151.63,
+     197.33
+    ]
+   }
+  },
+  {
+   "id": "roupa-guerreiro",
+   "nome": "Guerreiro",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/roupas-02/roupa-guerreiro.webp",
+   "classes": [
+    "guerreiro"
+   ],
+   "ganho": 1.7,
+   "cobre": true,
+   "pacote": "lote-02",
+   "mini": "catalogo/mini/roupa-guerreiro.webp"
+  },
+  {
+   "id": "roupa-paladino",
+   "nome": "Paladino",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/roupas-02/roupa-paladino.webp",
+   "classes": [
+    "paladino"
+   ],
+   "ganho": 1.3,
+   "cobre": true,
+   "pacote": "lote-02",
+   "mini": "catalogo/mini/roupa-paladino.webp"
+  },
+  {
+   "id": "roupa-bruxo",
+   "nome": "Bruxo",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/roupas-02/roupa-bruxo.webp",
+   "classes": [
+    "bruxo"
+   ],
+   "ganho": 3,
+   "cobre": true,
+   "pacote": "lote-02",
+   "mini": "catalogo/mini/roupa-bruxo.webp"
+  },
+  {
+   "id": "roupa-bardo",
+   "nome": "Bardo",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/roupas-02/roupa-bardo.webp",
+   "classes": [
+    "bardo"
+   ],
+   "ganho": 2.4,
+   "cobre": true,
+   "pacote": "lote-02",
+   "mini": "catalogo/mini/roupa-bardo.webp"
+  },
+  {
+   "id": "cabelo-ondulado",
+   "nome": "Ondulado",
+   "tipo": "cabelo",
+   "arquivo": "camadas-gemini/cabelos-02/cabelo-ondulado.webp",
+   "ganho": 1.25,
+   "pelo": "#8d8f94",
+   "pacote": "lote-02",
+   "mini": "catalogo/mini/cabelo-ondulado.webp",
+   "grande": {
+    "arquivo": "camadas-gemini/cabelos-02/cabelo-ondulado-grande.webp",
+    "caixa": [
+     212.71,
+     132.48,
+     251.05,
+     331.39
+    ]
+   }
+  },
+  {
+   "id": "cabelo-moicano",
+   "nome": "Moicano",
+   "tipo": "cabelo",
+   "arquivo": "camadas-gemini/cabelos-02/cabelo-moicano.webp",
+   "ganho": 1.25,
+   "pelo": "#8d8f94",
+   "pacote": "lote-02",
+   "mini": "catalogo/mini/cabelo-moicano.webp",
+   "grande": {
+    "arquivo": "camadas-gemini/cabelos-02/cabelo-moicano-grande.webp",
+    "caixa": [
+     276.47,
+     100.84,
+     125.52,
+     126.03
+    ]
+   }
+  },
+  {
+   "id": "cabelo-duas-trancas",
+   "nome": "Duas tranças",
+   "tipo": "cabelo",
+   "arquivo": "camadas-gemini/cabelos-02/cabelo-duas-trancas.webp",
+   "ganho": 1.25,
+   "pelo": "#8d8f94",
+   "pacote": "lote-02",
+   "mini": "catalogo/mini/cabelo-duas-trancas.webp",
+   "grande": {
+    "arquivo": "camadas-gemini/cabelos-02/cabelo-duas-trancas-grande.webp",
+    "caixa": [
+     258.9,
+     133.48,
+     161.68,
+     337.41
+    ]
+   }
+  },
+  {
+   "id": "cabelo-chanel",
+   "nome": "Chanel",
+   "tipo": "cabelo",
+   "arquivo": "camadas-gemini/cabelos-02/cabelo-chanel.webp",
+   "ganho": 1.25,
+   "pelo": "#8d8f94",
+   "pacote": "lote-02",
+   "mini": "catalogo/mini/cabelo-chanel.webp",
+   "grande": {
+    "arquivo": "camadas-gemini/cabelos-02/cabelo-chanel-grande.webp",
+    "caixa": [
+     239.82,
+     131.47,
+     199.84,
+     206.87
+    ]
+   }
+  },
+  {
+   "id": "cabelo-raspado",
+   "nome": "Raspado",
+   "tipo": "cabelo",
+   "arquivo": "camadas-gemini/cabelos-02/cabelo-raspado.webp",
+   "ganho": 1.25,
+   "pelo": "#8d8f94",
+   "pacote": "lote-02",
+   "mini": "catalogo/mini/cabelo-raspado.webp",
+   "grande": {
+    "arquivo": "camadas-gemini/cabelos-02/cabelo-raspado-grande.webp",
+    "caixa": [
+     270.95,
+     135.99,
+     138.08,
+     102.93
+    ]
+   }
+  },
+  {
+   "id": "cabelo-elfico",
+   "nome": "Élfico",
+   "tipo": "cabelo",
+   "arquivo": "camadas-gemini/cabelos-02/cabelo-elfico.webp",
+   "ganho": 1.25,
+   "pelo": "#8d8f94",
+   "pacote": "lote-02",
+   "mini": "catalogo/mini/cabelo-elfico.webp",
+   "grande": {
+    "arquivo": "camadas-gemini/cabelos-02/cabelo-elfico-grande.webp",
+    "caixa": [
+     228.78,
+     130.97,
+     221.93,
+     338.42
+    ]
+   }
+  },
+  {
+   "id": "cabelo-espetado",
+   "nome": "Espetado",
+   "tipo": "cabelo",
+   "arquivo": "camadas-gemini/cabelos-02/cabelo-espetado.webp",
+   "ganho": 1.25,
+   "pelo": "#8d8f94",
+   "pacote": "lote-02",
+   "mini": "catalogo/mini/cabelo-espetado.webp",
+   "grande": {
+    "arquivo": "camadas-gemini/cabelos-02/cabelo-espetado-grande.webp",
+    "caixa": [
+     236.31,
+     110.38,
+     203.35,
+     208.87
+    ]
+   }
+  },
+  {
+   "id": "cabelo-coque-baixo",
+   "nome": "Coque baixo",
+   "tipo": "cabelo",
+   "arquivo": "camadas-gemini/cabelos-02/cabelo-coque-baixo.webp",
+   "ganho": 1.25,
+   "pelo": "#8d8f94",
+   "pacote": "lote-02",
+   "mini": "catalogo/mini/cabelo-coque-baixo.webp",
+   "grande": {
+    "arquivo": "camadas-gemini/cabelos-02/cabelo-coque-baixo-grande.webp",
+    "caixa": [
+     252.37,
+     130.47,
+     175.23,
+     207.87
+    ]
+   }
+  },
+  {
+   "id": "cabeca-elfo",
+   "nome": "Orelhas longas",
+   "tipo": "cabeca",
+   "arquivo": "camadas-gemini/especies-01/cabeca-elfo.webp",
+   "especies": [
+    "elfo",
+    "tiefling"
+   ],
+   "pacote": "lote-02",
+   "mini": "catalogo/mini/cabeca-elfo.webp",
+   "grande": {
+    "arquivo": "camadas-gemini/especies-01/cabeca-elfo-grande.webp",
+    "caixa": [
+     239.32,
+     139.51,
+     201.84,
+     196.82
+    ]
+   }
+  },
+  {
+   "id": "cabeca-halfling",
+   "nome": "Orelhas curtas",
+   "tipo": "cabeca",
+   "arquivo": "camadas-gemini/especies-01/cabeca-halfling.webp",
+   "especies": [
+    "halfling",
+    "elfo",
+    "meio-orc",
+    "tiefling"
+   ],
+   "pacote": "lote-02",
+   "mini": "catalogo/mini/cabeca-halfling.webp",
+   "grande": {
+    "arquivo": "camadas-gemini/especies-01/cabeca-halfling-grande.webp",
+    "caixa": [
+     254.38,
+     139.51,
+     171.22,
+     196.82
+    ]
+   }
+  },
+  {
+   "id": "cabeca-meio-orc",
+   "nome": "Orelhas largas",
+   "tipo": "cabeca",
+   "arquivo": "camadas-gemini/especies-01/cabeca-meio-orc.webp",
+   "especies": [
+    "meio-orc"
+   ],
+   "pacote": "lote-02",
+   "mini": "catalogo/mini/cabeca-meio-orc.webp",
+   "grande": {
+    "arquivo": "camadas-gemini/especies-01/cabeca-meio-orc-grande.webp",
+    "caixa": [
+     247.85,
+     139.51,
+     183.77,
+     196.82
+    ]
+   }
+  },
+  {
+   "id": "cabeca-dragao-chifres",
+   "nome": "Dragão com chifres",
+   "tipo": "cabeca",
+   "arquivo": "camadas-gemini/especies-01/cabeca-dragao-chifres.webp",
+   "especies": [
+    "draconato"
+   ],
+   "rosto": {
+    "partes": [
+     "olhos"
+    ],
+    "olhoDist": 12,
+    "olhoY": 0
+   },
+   "osso": true,
+   "pacote": "lote-02",
+   "mini": "catalogo/mini/cabeca-dragao-chifres.webp",
+   "grande": {
+    "arquivo": "camadas-gemini/especies-01/cabeca-dragao-chifres-grande.webp",
+    "caixa": [
+     243.34,
+     110.89,
+     193.31,
+     231.47
+    ]
+   }
+  },
+  {
+   "id": "cabeca-dragao-barbatana",
+   "nome": "Dragão com barbatana",
+   "tipo": "cabeca",
+   "arquivo": "camadas-gemini/especies-01/cabeca-dragao-barbatana.webp",
+   "especies": [
+    "draconato"
+   ],
+   "rosto": {
+    "partes": [
+     "olhos"
+    ],
+    "olhoDist": 12,
+    "olhoY": 0
+   },
+   "osso": true,
+   "pacote": "lote-02",
+   "mini": "catalogo/mini/cabeca-dragao-barbatana.webp",
+   "grande": {
+    "arquivo": "camadas-gemini/especies-01/cabeca-dragao-barbatana-grande.webp",
+    "caixa": [
+     229.28,
+     134.48,
+     222.43,
+     207.87
+    ]
+   }
+  },
+  {
+   "id": "chifre-carneiro",
+   "nome": "Carneiro",
+   "tipo": "chifre",
+   "arquivo": "camadas-gemini/especies-01/chifre-carneiro.webp",
+   "especies": [
+    "tiefling"
+   ],
+   "ganho": 1.3,
+   "pacote": "lote-02",
+   "mini": "catalogo/mini/chifre-carneiro.webp",
+   "grande": {
+    "arquivo": "camadas-gemini/especies-01/chifre-carneiro-grande.webp",
+    "caixa": [
+     209.19,
+     138.5,
+     262.1,
+     151.63
+    ]
+   }
+  },
+  {
+   "id": "chifre-alto",
+   "nome": "Altos",
+   "tipo": "chifre",
+   "arquivo": "camadas-gemini/especies-01/chifre-alto.webp",
+   "especies": [
+    "tiefling"
+   ],
+   "ganho": 1.3,
+   "pacote": "lote-02",
+   "mini": "catalogo/mini/chifre-alto.webp",
+   "grande": {
+    "arquivo": "camadas-gemini/especies-01/chifre-alto-grande.webp",
+    "caixa": [
+     266.93,
+     101.35,
+     146.61,
+     108.96
+    ]
+   }
+  },
+  {
+   "id": "chifre-curto",
+   "nome": "Curtos",
+   "tipo": "chifre",
+   "arquivo": "camadas-gemini/especies-01/chifre-curto.webp",
+   "especies": [
+    "tiefling"
+   ],
+   "ganho": 1.3,
+   "pacote": "lote-02",
+   "mini": "catalogo/mini/chifre-curto.webp",
+   "grande": {
+    "arquivo": "camadas-gemini/especies-01/chifre-curto-grande.webp",
+    "caixa": [
+     277.48,
+     148.04,
+     125.02,
+     56.24
+    ]
+   }
+  }
+ ]
+}

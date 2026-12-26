@@ -1,0 +1,59 @@
+{
+  "tipo": "corpos",
+  "folha": "roupas-02.jpg",
+  "base": "base-4-corpos-sem-rosto-verde.png",
+  "alinhamento": [
+    [
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0
+    ]
+  ],
+  "quadro": [
+    680,
+    1530
+  ],
+  "pecas": {
+    "roupa-guerreiro": {
+      "arquivo": "roupa-guerreiro.webp",
+      "escala": 1.0,
+      "deslocamento": [
+        -19.0,
+        0.0
+      ],
+      "pixels": 293890
+    },
+    "roupa-paladino": {
+      "arquivo": "roupa-paladino.webp",
+      "escala": 1.0,
+      "deslocamento": [
+        -19.0,
+        0.0
+      ],
+      "pixels": 312847
+    },
+    "roupa-bruxo": {
+      "arquivo": "roupa-bruxo.webp",
+      "escala": 1.0,
+      "deslocamento": [
+        -19.0,
+        0.0
+      ],
+      "pixels": 353821
+    },
+    "roupa-bardo": {
+      "arquivo": "roupa-bardo.webp",
+      "escala": 1.0,
+      "deslocamento": [
+        -19.0,
+        0.0
+      ],
+      "pixels": 281821
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "id": "base",
+  "nome": "Base do jogo",
+  "tipos": [
+    {"id": "roupa", "nome": "Roupa", "aba": "roupa", "ordem": 10, "ajuste": "corpo", "mistura": 0.65, "opcional": true, "paleta": ["#d9a83c", "#3b3f4a", "#8c2f2f", "#2f6d4a", "#3a5fa8", "#6a3f8c", "#e8e4da"]},
+    {"id": "cabeca", "nome": "Formato da cabeça", "aba": "rosto", "ordem": 20, "ajuste": "cabeca", "pele": true},
+    {"id": "cabelo", "nome": "Cabelo", "aba": "cabelo", "ordem": 40, "ajuste": "cabeca", "mistura": 0.92, "opcional": true, "paleta": ["#a3301f", "#e0762a", "#e9bf55", "#c79a62", "#7b4a2a", "#4a2f20", "#2b2624", "#8f959c", "#dfe3e6", "#8e44ad", "#2f7fc0", "#2f9e5b", "#d1608f"]},
+    {"id": "chifre", "nome": "Chifres", "aba": "cabelo", "ordem": 50, "ajuste": "cabeca", "mistura": 0.85, "opcional": true, "paleta": ["#2b2624", "#5a4636", "#8c2f2f", "#d9a83c", "#f2ede2"]}
+  ],
+  "corpos": [
+    {"id": "feminino", "nome": "Feminino", "pasta": "prototipo-camadas/elastico/"},
+    {"id": "masculino", "nome": "Masculino", "pasta": "camadas-gemini/corpos-masculinos/"}
+  ],
+  "classes": [
+    {"id": "guerreiro", "nome": "Guerreiro"},
+    {"id": "ladino", "nome": "Ladino"},
+    {"id": "mago", "nome": "Mago"},
+    {"id": "clerigo", "nome": "Clérigo"},
+    {"id": "bruxo", "nome": "Bruxo"},
+    {"id": "paladino", "nome": "Paladino"},
+    {"id": "patrulheiro", "nome": "Patrulheiro"},
+    {"id": "bardo", "nome": "Bardo"}
+  ],
+  "especies": [
+    {"id": "humano", "nome": "Humano", "altura": [0.86, 1.02, 0.97], "peles": ["#f7d7bd", "#f0be96", "#d99c6c", "#b87748", "#8a5433", "#5b3621"], "padrao": {"cabeca": "cabeca-humano"}},
+    {"id": "anao", "nome": "Anão", "altura": [0.62, 0.76, 0.7], "peles": ["#f7d7bd", "#f0be96", "#d99c6c", "#b87748", "#8a5433", "#5b3621"], "proporcao": {"cabeca": 1.18, "largura": 1.2, "pernas": 0.86}, "padrao": {"cabeca": "cabeca-humano", "peso": 0.35, "musculo": 0.6, "barba": 5, "nariz": 4, "narizTam": 1.2}},
+    {"id": "elfo", "nome": "Elfo", "altura": [0.92, 1.07, 1.02], "peles": ["#fbe6d4", "#f7d7bd", "#e2b48c", "#b87748", "#c9d3dd", "#8f86b8", "#6d8f7c"], "proporcao": {"largura": 0.95, "pernas": 1.03}, "padrao": {"cabeca": "cabeca-elfo", "peso": -0.4, "olhos": 5, "orelhas": true}},
+    {"id": "halfling", "nome": "Halfling", "altura": [0.56, 0.68, 0.62], "peles": ["#f7d7bd", "#f0be96", "#d99c6c", "#b87748", "#8a5433", "#5b3621"], "proporcao": {"cabeca": 1.3, "largura": 1.12, "pernas": 0.92}, "padrao": {"cabeca": "cabeca-halfling", "peso": 0.2, "olhos": 3, "olhoTam": 1.12, "orelhas": true}},
+    {"id": "draconato", "nome": "Draconato", "altura": [0.98, 1.1, 1.05], "peles": ["#c25a48", "#b8862f", "#8a6a4a", "#5f8f4a", "#3f7fa5", "#54555f", "#d8dce2", "#c98a5a"], "proporcao": {"largura": 1.06, "cabeca": 1.08}, "semCabelo": true, "padrao": {"cabeca": "cabeca-dragao-chifres", "musculo": 0.7, "olho": "#e0b030"}},
+    {"id": "tiefling", "nome": "Tiefling", "altura": [0.88, 1.04, 0.99], "peles": ["#c25a48", "#9c3b3b", "#d98a86", "#9a6fb0", "#6a5a9c", "#5f7fb0", "#f0be96", "#8a5433"], "padrao": {"cabeca": "cabeca-elfo", "chifre": "chifre-carneiro", "olho": "#e0b030", "orelhas": true}},
+    {"id": "meio-orc", "nome": "Meio-Orc", "altura": [0.96, 1.1, 1.05], "peles": ["#7fa35a", "#5f8450", "#93a878", "#6d7f78", "#a08a5c", "#8a5433"], "proporcao": {"largura": 1.1, "ombros": 1.05}, "partes": ["presas"], "padrao": {"cabeca": "cabeca-meio-orc", "musculo": 0.9, "presas": 2, "sobrancelha": 3, "nariz": 5, "orelhas": true}}
+  ],
+  "pecas": [
+    {"id": "armadura-couro", "nome": "Couro", "tipo": "roupa", "arquivo": "prototipo-camadas/elastico/armadura-couro.webp", "ganho": 2.3, "mistura": 0.8},
+    {"id": "armadura-placas", "nome": "Placas", "tipo": "roupa", "arquivo": "prototipo-camadas/elastico/armadura-placas.webp", "ganho": 1.55, "mistura": 0.8},
+    {"id": "roupa-patrulheiro", "nome": "Patrulheiro", "tipo": "roupa", "arquivo": "camadas-gemini/armaduras/roupa-patrulheiro.webp", "classes": ["patrulheiro"], "ganho": 2.3, "cobre": true},
+    {"id": "roupa-mago", "nome": "Mago", "tipo": "roupa", "arquivo": "camadas-gemini/armaduras/roupa-mago.webp", "classes": ["mago"], "ganho": 2.8, "cobre": true},
+    {"id": "roupa-ladino", "nome": "Ladino", "tipo": "roupa", "arquivo": "camadas-gemini/armaduras/roupa-ladino.webp", "classes": ["ladino"], "ganho": 3.2, "cobre": true},
+    {"id": "roupa-clerigo", "nome": "Clérigo", "tipo": "roupa", "arquivo": "camadas-gemini/armaduras/roupa-clerigo.webp", "classes": ["clerigo"], "ganho": 1.4, "cobre": true},
+    {"id": "cabelo-curto", "nome": "Curto", "tipo": "cabelo", "arquivo": "prototipo-camadas/elastico/cabelo-curto.webp", "ganho": 5, "pelo": "#2b2624"},
+    {"id": "cabelo-trancas", "nome": "Tranças", "tipo": "cabelo", "arquivo": "prototipo-camadas/elastico/cabelo-trancas.webp", "ganho": 1.9, "pelo": "#a8532a"},
+    {"id": "cabelo-longo-liso", "nome": "Longo liso", "tipo": "cabelo", "arquivo": "camadas-gemini/cabelos/cabelo-longo-liso.webp", "ganho": 1.25, "pelo": "#8d8f94"},
+    {"id": "cabelo-curto-cacheado", "nome": "Cacheado", "tipo": "cabelo", "arquivo": "camadas-gemini/cabelos/cabelo-curto-cacheado.webp", "ganho": 1.25, "pelo": "#8d8f94"},
+    {"id": "cabelo-rabo-alto", "nome": "Rabo alto", "tipo": "cabelo", "arquivo": "camadas-gemini/cabelos/cabelo-rabo-alto.webp", "ganho": 1.25, "pelo": "#8d8f94"},
+    {"id": "cabelo-coque-raspado", "nome": "Coque raspado", "tipo": "cabelo", "arquivo": "camadas-gemini/cabelos/cabelo-coque-raspado.webp", "ganho": 1.25, "pelo": "#8d8f94"},
+    {"id": "cabelo-afro", "nome": "Afro", "tipo": "cabelo", "arquivo": "camadas-gemini/cabelos/cabelo-afro.webp", "ganho": 1.25, "pelo": "#8d8f94"},
+    {"id": "cabelo-medio-baguncado", "nome": "Bagunçado", "tipo": "cabelo", "arquivo": "camadas-gemini/cabelos/cabelo-medio-baguncado.webp", "ganho": 1.25, "pelo": "#8d8f94"},
+    {"id": "cabelo-dreads", "nome": "Dreads", "tipo": "cabelo", "arquivo": "camadas-gemini/cabelos/cabelo-dreads.webp", "ganho": 1.25, "pelo": "#8d8f94"},
+    {"id": "cabelo-curto-penteado", "nome": "Penteado", "tipo": "cabelo", "arquivo": "camadas-gemini/cabelos/cabelo-curto-penteado.webp", "ganho": 1.25, "pelo": "#8d8f94"},
+    {"id": "cabeca-humano", "nome": "Orelhas redondas", "tipo": "cabeca", "arquivo": "camadas-gemini/cabeca-base/cabeca-humano.webp", "especies": ["humano", "anao", "tiefling"]}
+  ]
+}

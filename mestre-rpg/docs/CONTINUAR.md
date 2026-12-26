@@ -21,6 +21,13 @@ Contexto: RPG de texto para celular com Mestre de IA (narrativa híbrida: roteir
   produzir em massa. Recomendação anterior: estilo E (graphic novel com cel-shading); a decisão é do usuário.
 - O usuário escreve em português, de forma rápida e informal; responder em português do Brasil, simples e direto.
 
+## Criador de personagem (25/12/2026)
+- `content/art/prototipo-camadas/` (servir `content/art` por HTTP: `python3 -m http.server 8791` nessa pasta): criador no estilo The Sims,
+  com 7 espécies, 8 classes, 2 corpos, abas com miniaturas, arrastar no rosto e no corpo, desfazer/refazer e sorteio.
+- Tudo vem de `content/art/catalogo/`; metas e como incluir peças em `docs/GUIA-ARTE.md`.
+- Testes: `python3 tools/arte/test_catalogar.py` e `test_recortar_folha.py` (precisam de numpy, scipy, Pillow, opencv).
+- Falta: mais folhas (cabelos e roupas primeiro), roupas próprias por raça, itens/monstros/mapas, levar o criador ao app.
+
 ## Estado atual
 - Motor em TypeScript pronto e testado (`npm install && npm test` → 18 testes; `npm run jogar` joga no terminal).
 - Campanha grátis de exemplo: `content/campaigns/a-mina-silenciosa.json`.
