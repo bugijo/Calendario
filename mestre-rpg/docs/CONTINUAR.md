@@ -64,3 +64,15 @@ Depois da escolha: fixar o guia de arte, a lista de imagens da campanha 1 e a or
 ## Depois
 - Testar o Mestre com um modelo grátis do OpenRouter (pedir ao usuário que coloque a chave numa variável de ambiente, nunca no chat).
 - Fase 1 do roadmap: app Expo jogável offline.
+
+## Em andamento: dar vida ao jogo inteiro (pedido de 26/12/2026, nada disto está no código ainda)
+Pedido: herói e NPC com gestos fora da luta; braços, cabeça e boca nas falas; monstros mexendo pernas, ombros e presas; gente de fundo em loop simples (bêbados conversando na taverna) ou jogo de luz; vídeos; teste fácil de abrir por fora.
+Levantamento: 107 monstros (4 com esqueleto) e 54 NPCs vistos. Nos 16 palcos, Marta, Bruno, Tomé, Grakk e as pessoas de fundo estão pintados no próprio cenário.
+Plano:
+1. Cenário: desenhar o palco no mesmo WebGL do `animador.js`, com regiões em `animacoes/cenarios.json` (elipse, pivô, giro, fase) que deformam a imagem de leve; fogo e cristal com luz variando; poeira, faísca e estrela.
+2. Falas: boca e piscar de olhos por cima do rosto, na cabeça da figura; texto com travessão faz o NPC da cena falar.
+3. Gestos do herói fora da luta em `movimentos.json` (olhar, coçar a cabeça, trocar o peso, acenar), sorteados de tempos em tempos.
+4. Monstros: malha única, com peso medido por dentro da silhueta (sem recorte à mão); juntas em décimos da imagem; tipos humanoide, quadrúpede, alado, serpente, tentáculos e muitas patas. Começar por esqueleto, lobo, orc e aranha.
+5. Taverna: a mesa do fundo de `festa-taverna` cai no mesmo lugar em `taverna-marta`; aproveitar dois fregueses dela, sem riso (o texto diz que ninguém ri).
+6. Testar no jogo, gravar vídeos, documentar.
+Acesso por fora (só aparelhos do Tailscale), com `npm run jogo` rodando: `HOST=$(tailscale ip -4) python3 web/dev-proxy.py`, porta 8788; provador em `/arte/animacoes/`.
