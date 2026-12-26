@@ -84,6 +84,12 @@
  ],
  "itens": [
   {
+   "id": "taverna-bebados",
+   "nome": "Taverna da Marta com fregueses",
+   "tipo": "palco",
+   "arquivo": "biblioteca/palco/taverna-bebados.webp"
+  },
+  {
    "id": "adaga",
    "nome": "Adaga",
    "tipo": "arma",

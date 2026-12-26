@@ -458,6 +458,11 @@ async function boneco() {
   for (const p of m.partes) { if (p.so) p.so = lista(p.so); if (p.menos) p.menos = p.menos.map(lista); for (const k in p.limite) p.limite[k] = lista(p.limite[k]); }
   m.chao = levar([0, m.chao])[1]; m.escala = escala;
   const reduzir = (img, h) => { const c = nova(Math.max(1, Math.round(h * img.width / img.height)), Math.round(h)), g = c.getContext("2d"); g.imageSmoothingQuality = "high"; g.drawImage(img, 0, 0, c.width, c.height); return c.toDataURL("image/webp", .85); };
+  // Boca e pálpebras: mesma conta de Rosto.desenhar, levada para o desenho pronto.
+  const r = peca(e.pecas.cabeca)?.rosto, partes = r?.partes, naTela = (x, y) => [LT / 2 + x * pr.x(Math.round(y)), topo + alt[Math.round(y)]];
+  const f = r ? { ...e, olhoDist: e.olhoDist * .5 + (r.olhoDist || 0), olhoY: e.olhoY * .5 + (r.olhoY || 0) } : e;
+  const [xo, yo] = [25 + f.olhoDist, 236 + f.olhoY], cresce = pr.x(236), O = [naTela(-xo, yo), naTela(xo, yo)];
+  m.rosto = { pele: e.pele, olhos: [...O[0], ...O[1], 27 * e.olhoTam * cresce], boca: partes && !partes.includes("boca") ? undefined : [...naTela(0, 297 + e.bocaY), 30 * e.bocaTam * cresce] };
   m.presos = naMao.map(({ p, img, lado, x }) => {
     const em = [LT / 2 + (x - L / 2) * pr.x(MAO), topo + alt[MAO]], altura = tamanhoArma(p);
     m.ossos[lado < 0 ? "arma" : "escudo"].splice(0, 4, em[0], em[1], em[0], em[1] - 100);

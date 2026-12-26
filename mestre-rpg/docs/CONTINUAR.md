@@ -30,7 +30,7 @@ Contexto: RPG de texto para celular com Mestre de IA (narrativa híbrida: roteir
 - Feito em 26/12/2026: criador, imagens, mapas e sons dentro do jogo (`npm run jogo`, detalhes em `web/README.md`) e rota de combate na API, sem a qual a partida parava na primeira luta.
 - Feito em 26/12/2026: 16 cenas da campanha com os personagens desenhados no lugar (`fila/6-palcos.txt`), herói e inimigos encaixados por perspectiva, luz e sombra; troca de roupa e 4 armaduras entregues na partida (`web/README.md`).
 - Teste em 26/12/2026: arte 2D animada com esqueleto no Blender (`tools/arte/blender/`, vídeo `content/art/animacoes/teste-luta-grakk.mp4`). Um esqueleto serve para as roupas do corpo humano (3 testadas).
-- Feito em 26/12/2026: animação ao vivo no jogo (`content/art/animacoes/`): respiração, golpe, magia, dano, defesa, desvio, cura, fuga, queda e vitória. O herói se ajusta sozinho às 7 espécies; os 4 inimigos da Mina têm esqueleto. Demonstração: `luta-no-jogo.mp4`; para experimentar, `/animacoes/` na porta 8791. Os outros monstros da biblioteca usam o conjunto `simples` (figura inteira) até ganharem esqueleto.
+- Feito em 26/12/2026: animação ao vivo no jogo (`content/art/animacoes/`): respiração, golpe, magia, dano, defesa, desvio, cura, fuga, queda e vitória. O herói se ajusta sozinho às 7 espécies; os 4 inimigos da Mina têm esqueleto. Demonstração: `luta-no-jogo.mp4`; para experimentar, `/animacoes/` na porta 8791.
 - Ajuste em 26/12/2026: golpes do herói refeitos (braço, escudo, arco, fuga) e herói virado para o inimigo na luta.
 - Falta: ouvir e ajustar os sons; publicar `web/` com a arte.
 
@@ -65,14 +65,10 @@ Depois da escolha: fixar o guia de arte, a lista de imagens da campanha 1 e a or
 - Testar o Mestre com um modelo grátis do OpenRouter (pedir ao usuário que coloque a chave numa variável de ambiente, nunca no chat).
 - Fase 1 do roadmap: app Expo jogável offline.
 
-## Em andamento: dar vida ao jogo inteiro (pedido de 26/12/2026, nada disto está no código ainda)
-Pedido: herói e NPC com gestos fora da luta; braços, cabeça e boca nas falas; monstros mexendo pernas, ombros e presas; gente de fundo em loop simples (bêbados conversando na taverna) ou jogo de luz; vídeos; teste fácil de abrir por fora.
-Levantamento: 107 monstros (4 com esqueleto) e 54 NPCs vistos. Nos 16 palcos, Marta, Bruno, Tomé, Grakk e as pessoas de fundo estão pintados no próprio cenário.
-Plano:
-1. Cenário: desenhar o palco no mesmo WebGL do `animador.js`, com regiões em `animacoes/cenarios.json` (elipse, pivô, giro, fase) que deformam a imagem de leve; fogo e cristal com luz variando; poeira, faísca e estrela.
-2. Falas: boca e piscar de olhos por cima do rosto, na cabeça da figura; texto com travessão faz o NPC da cena falar.
-3. Gestos do herói fora da luta em `movimentos.json` (olhar, coçar a cabeça, trocar o peso, acenar), sorteados de tempos em tempos.
-4. Monstros: malha única, com peso medido por dentro da silhueta (sem recorte à mão); juntas em décimos da imagem; tipos humanoide, quadrúpede, alado, serpente, tentáculos e muitas patas. Começar por esqueleto, lobo, orc e aranha.
-5. Taverna: a mesa do fundo de `festa-taverna` cai no mesmo lugar em `taverna-marta`; aproveitar dois fregueses dela, sem riso (o texto diz que ninguém ri).
-6. Testar no jogo, gravar vídeos, documentar.
-Acesso por fora (só aparelhos do Tailscale), com `npm run jogo` rodando: `HOST=$(tailscale ip -4) python3 web/dev-proxy.py`, porta 8788; provador em `/arte/animacoes/`.
+## Vida e proporção no jogo inteiro (feito em 26/12/2026)
+- Todo monstro (107) e NPC (54) tem altura em metros, esqueleto e tipo de corpo em `animacoes/figuras.json`; a câmera recua quando o bicho é grande.
+- Fora da luta: gestos sorteados, piscar e respiração. Texto com travessão faz o NPC da cena falar; escolher uma ação faz o herói falar.
+- 44 fundos vivos (`cenario.js` + `cenarios.json`): fogo, luz, poeira, neve, chuva e gente pintada que se mexe. Taverna com três fregueses (`tools/arte/bebados.py`).
+- Vídeos: `animacoes/vida-cenarios.mp4`, `vida-monstros.mp4`, `vida-alturas-conversas.mp4` (sem som).
+- Limites: desenho de frente não vira de lado; a corda do arco não estica; letras da roupa ficam espelhadas na luta; franja de cor em `tigre-dente-sabre`, `dragao-esqueleto`, `elemental-ar`; o texto da taverna diz "ninguém ri" e um freguês ri.
+- Acesso por fora (só aparelhos do Tailscale), com `npm run jogo` rodando: `HOST=$(tailscale ip -4) python3 web/dev-proxy.py`, porta 8788; provador em `/arte/animacoes/`.

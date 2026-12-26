@@ -93,8 +93,12 @@ def pacote(folhas):
     return {"id": "fila", "nome": "Roupas, armaduras e armas da fila", "pecas": pecas}
 
 
+# feitas a partir de outras imagens, fora da fila: quem cria e o script ao lado
+MONTADAS = [{"id": "taverna-bebados", "nome": "Taverna da Marta com fregueses", "tipo": "palco", "arquivo": "biblioteca/palco/taverna-bebados.webp"}]  # bebados.py
+
+
 def geral(folhas):
-    itens = []
+    itens = list(MONTADAS)
     for f in folhas:
         for i, p in enumerate(f["pecas"]):
             if p.get("refazer"):

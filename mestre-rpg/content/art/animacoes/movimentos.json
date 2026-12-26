@@ -1,262 +1,106 @@
 {
- "nota": "Um conjunto por tipo de corpo. respira: osso -> [graus, atrasa (0/1), estica]. guarda: postura parada, em graus. Cada movimento: dura (s), toque (s em que acerta ou apanha), poses [[s, {osso: graus ou [graus, sobe em metros, estica]}]], anda [[s, avanço, pulo em metros]] (avanço 1 = até o alcance no golpe; metros nos outros), some [[s, opacidade]], fica (não volta à pose parada), vira (dá as costas ao inimigo). quadril: altura do quadril (m) para a qual as poses foram feitas; corpo menor desce menos. Graus positivos giram no anti-horário. guarda vale só em luta. Todos os desenhos lutam virados para a esquerda; o herói é espelhado na tela durante a luta, para ficar com a arma do lado do inimigo. anda positivo é para a frente no golpe e para longe nas reações.",
+ "nota": "Um conjunto por tipo de corpo. respira: osso -> [graus, atrasa (0/1), estica, sobe]. ondas: balanço de caudas, panos, asas, presas e pescoços [graus, segundos]. paira: quanto flutua. gesto-*: o que a figura faz sozinha, de tempos em tempos, quando está parada. Nomes que não são ossos: boca (0 a 1, abre boca, mandíbula e presas), mira-a e mira-b (1 = braço apontado para o inimigo), asas, passos, patas-frente, altura. guarda: postura parada, em graus. Cada movimento: dura (s), toque (s em que acerta ou apanha), poses [[s, {osso: graus ou [graus, sobe em metros, estica]}]], anda [[s, avanço, pulo em metros]] (avanço 1 = até o alcance no golpe; metros nos outros), some [[s, opacidade]], fica (não volta à pose parada), vira (dá as costas ao inimigo). quadril: altura do quadril (m) para a qual as poses foram feitas; corpo menor desce menos. Graus positivos giram no anti-horário. guarda vale só em luta. Todos os desenhos lutam virados para a esquerda; o herói é espelhado na tela durante a luta, para ficar com a arma do lado do inimigo. anda positivo é para a frente no golpe e para longe nas reações.",
  "heroi": {
   "quadril": 0.725,
   "alcance": 1.35,
-  "guarda": {"braco-arma": 6, "mao-arma": -52, "braco-escudo": -6, "mao-escudo": -26, "escudo": 26, "arma": 52, "coxa-e": -5, "perna-e": 4, "coxa-d": 6, "perna-d": -3},
-  "respira": {"tronco": [0.6, 0, 0.012], "cabeca": [1, 0], "braco-arma": [1.6, 1], "mao-arma": [-2.4, 1], "arma": [1.6, 1], "braco-escudo": [-1.4, 1], "mao-escudo": [-1.6, 1], "escudo": [2, 1], "rabo": [4, 1]},
+  "guarda": {
+   "braco-arma": 6,
+   "mao-arma": -52,
+   "braco-escudo": -6,
+   "mao-escudo": -26,
+   "escudo": 26,
+   "arma": 52,
+   "coxa-e": -5,
+   "perna-e": 4,
+   "coxa-d": 6,
+   "perna-d": -3
+  },
+  "respira": {
+   "tronco": [0.6, 0, 0.012],
+   "cabeca": [1, 0],
+   "braco-arma": [1.6, 1],
+   "mao-arma": [-2.4, 1],
+   "arma": [1.6, 1],
+   "braco-escudo": [-1.4, 1],
+   "mao-escudo": [-1.6, 1],
+   "escudo": [2, 1],
+   "rabo": [4, 1]
+  },
   "golpe": {
    "dura": 1.3,
    "toque": 0.58,
-   "poses": [
-    [
-     0.2,
-     {"raiz": [-4, -0.03], "tronco": -5, "cabeca": 3, "rabo": 4, "braco-arma": -66, "mao-arma": -26, "arma": 66, "braco-escudo": 4, "mao-escudo": 6, "escudo": -2, "coxa-e": 3, "perna-e": 4, "coxa-d": 6, "perna-d": -11}
-    ],
-    [
-     0.36,
-     {"raiz": [-6, -0.04], "tronco": -10, "cabeca": 8, "rabo": 8, "braco-arma": -118, "mao-arma": -20, "arma": 84, "braco-escudo": 10, "mao-escudo": 12, "escudo": -12, "coxa-e": 3, "perna-e": 4, "coxa-d": 6, "perna-d": -11}
-    ],
-    [
-     0.47,
-     {"raiz": [-6, -0.04], "tronco": -11, "cabeca": 9, "rabo": 10, "braco-arma": -124, "mao-arma": -22, "arma": 82, "braco-escudo": 12, "mao-escudo": 12, "escudo": -14, "coxa-e": 3, "perna-e": 4, "coxa-d": 6, "perna-d": -11}
-    ],
-    [
-     0.53,
-     {"raiz": [2, -0.05], "tronco": 2, "cabeca": -1, "rabo": 14, "braco-arma": -110, "mao-arma": 12, "arma": 102, "braco-escudo": 2, "mao-escudo": 2, "escudo": 2, "coxa-e": -19, "perna-e": 12, "coxa-d": 14, "perna-d": -5}
-    ],
-    [
-     0.58,
-     {"raiz": [5, -0.06], "tronco": 10, "cabeca": -7, "rabo": 20, "braco-arma": -86, "mao-arma": 38, "arma": 114, "braco-escudo": -8, "mao-escudo": -4, "escudo": 14, "coxa-e": -19, "perna-e": 12, "coxa-d": 14, "perna-d": -5}
-    ],
-    [
-     0.68,
-     {"raiz": [6, -0.07], "tronco": 14, "cabeca": -9, "rabo": -14, "braco-arma": -52, "mao-arma": 44, "arma": 114, "braco-escudo": -10, "mao-escudo": -6, "escudo": 18, "coxa-e": -19, "perna-e": 12, "coxa-d": 14, "perna-d": -5}
-    ],
-    [
-     0.86,
-     {"raiz": [4, -0.05], "tronco": 9, "cabeca": -5, "rabo": -6, "braco-arma": -40, "mao-arma": 36, "arma": 98, "braco-escudo": -6, "mao-escudo": -4, "escudo": 14, "coxa-e": -19, "perna-e": 12, "coxa-d": 14, "perna-d": -5}
-    ],
-    [
-     1.1,
-     {"raiz": [0, -0.01], "tronco": 1, "rabo": 4, "braco-arma": -10, "mao-arma": 8, "arma": 12}
-    ]
-   ],
-   "anda": [
-    [0, 0, 0],
-    [0.42, -0.1, 0],
-    [0.51, 0.5, 0.05],
-    [0.58, 1, 0],
-    [0.86, 1, 0],
-    [1.0, 0.45, 0.04],
-    [1.2, 0, 0]
-   ]
+   "poses": [[0.2, {"raiz": [-4, -0.03], "tronco": -5, "cabeca": 3, "rabo": 4, "braco-arma": -66, "mao-arma": -26, "arma": 66, "braco-escudo": 4, "mao-escudo": 6, "escudo": -2, "coxa-e": 3, "perna-e": 4, "coxa-d": 6, "perna-d": -11}], [0.36, {"raiz": [-6, -0.04], "tronco": -10, "cabeca": 8, "rabo": 8, "braco-arma": -118, "mao-arma": -20, "arma": 84, "braco-escudo": 10, "mao-escudo": 12, "escudo": -12, "coxa-e": 3, "perna-e": 4, "coxa-d": 6, "perna-d": -11}], [0.47, {"raiz": [-6, -0.04], "tronco": -11, "cabeca": 9, "rabo": 10, "braco-arma": -124, "mao-arma": -22, "arma": 82, "braco-escudo": 12, "mao-escudo": 12, "escudo": -14, "coxa-e": 3, "perna-e": 4, "coxa-d": 6, "perna-d": -11}], [0.53, {"raiz": [2, -0.05], "tronco": 2, "cabeca": -1, "rabo": 14, "braco-arma": -110, "mao-arma": 12, "arma": 102, "braco-escudo": 2, "mao-escudo": 2, "escudo": 2, "coxa-e": -19, "perna-e": 12, "coxa-d": 14, "perna-d": -5}], [0.58, {"raiz": [5, -0.06], "tronco": 10, "cabeca": -7, "rabo": 20, "braco-arma": -86, "mao-arma": 38, "arma": 114, "braco-escudo": -8, "mao-escudo": -4, "escudo": 14, "coxa-e": -19, "perna-e": 12, "coxa-d": 14, "perna-d": -5}], [0.68, {"raiz": [6, -0.07], "tronco": 14, "cabeca": -9, "rabo": -14, "braco-arma": -52, "mao-arma": 44, "arma": 114, "braco-escudo": -10, "mao-escudo": -6, "escudo": 18, "coxa-e": -19, "perna-e": 12, "coxa-d": 14, "perna-d": -5}], [0.86, {"raiz": [4, -0.05], "tronco": 9, "cabeca": -5, "rabo": -6, "braco-arma": -40, "mao-arma": 36, "arma": 98, "braco-escudo": -6, "mao-escudo": -4, "escudo": 14, "coxa-e": -19, "perna-e": 12, "coxa-d": 14, "perna-d": -5}], [1.1, {"raiz": [0, -0.01], "tronco": 1, "rabo": 4, "braco-arma": -10, "mao-arma": 8, "arma": 12}]],
+   "anda": [[0, 0, 0], [0.42, -0.1, 0], [0.51, 0.5, 0.05], [0.58, 1, 0], [0.86, 1, 0], [1.0, 0.45, 0.04], [1.2, 0, 0]]
   },
   "magia": {
    "dura": 1.4,
    "toque": 0.6,
-   "poses": [
-    [
-     0.34,
-     {"raiz": [-5, -0.03], "tronco": -8, "cabeca": 6, "rabo": 8, "braco-arma": -76, "mao-arma": -36, "arma": 82, "braco-escudo": -18, "mao-escudo": 6, "escudo": 18, "coxa-e": 3, "perna-e": 4, "coxa-d": 6, "perna-d": -11}
-    ],
-    [
-     0.48,
-     {"raiz": [-5, -0.03], "tronco": -9, "cabeca": 7, "rabo": 10, "braco-arma": -80, "mao-arma": -40, "arma": 84, "braco-escudo": -20, "mao-escudo": 4, "escudo": 22, "coxa-e": 3, "perna-e": 4, "coxa-d": 6, "perna-d": -11}
-    ],
-    [
-     0.6,
-     {"raiz": [4, -0.05], "tronco": 8, "cabeca": -5, "rabo": 18, "braco-arma": -84, "mao-arma": 42, "arma": 88, "braco-escudo": 20, "mao-escudo": 16, "escudo": -30, "coxa-e": -19, "perna-e": 12, "coxa-d": 14, "perna-d": -5}
-    ],
-    [
-     0.95,
-     {"raiz": [3, -0.04], "tronco": 7, "cabeca": -4, "rabo": -6, "braco-arma": -82, "mao-arma": 40, "arma": 84, "braco-escudo": 18, "mao-escudo": 16, "escudo": -28, "coxa-e": -19, "perna-e": 12, "coxa-d": 14, "perna-d": -5}
-    ]
-   ],
-   "anda": [
-    [0, 0, 0],
-    [0.48, -0.05, 0],
-    [0.6, 0.14, 0],
-    [0.95, 0.14, 0],
-    [1.35, 0, 0]
-   ]
+   "poses": [[0.34, {"raiz": [-5, -0.03], "tronco": -8, "cabeca": 6, "rabo": 8, "braco-arma": -76, "mao-arma": -36, "arma": 82, "braco-escudo": -18, "mao-escudo": 6, "escudo": 18, "coxa-e": 3, "perna-e": 4, "coxa-d": 6, "perna-d": -11}], [0.48, {"raiz": [-5, -0.03], "tronco": -9, "cabeca": 7, "rabo": 10, "braco-arma": -80, "mao-arma": -40, "arma": 84, "braco-escudo": -20, "mao-escudo": 4, "escudo": 22, "coxa-e": 3, "perna-e": 4, "coxa-d": 6, "perna-d": -11}], [0.6, {"raiz": [4, -0.05], "tronco": 8, "cabeca": -5, "rabo": 18, "braco-arma": -84, "mao-arma": 42, "arma": 88, "braco-escudo": 20, "mao-escudo": 16, "escudo": -30, "coxa-e": -19, "perna-e": 12, "coxa-d": 14, "perna-d": -5}], [0.95, {"raiz": [3, -0.04], "tronco": 7, "cabeca": -4, "rabo": -6, "braco-arma": -82, "mao-arma": 40, "arma": 84, "braco-escudo": 18, "mao-escudo": 16, "escudo": -28, "coxa-e": -19, "perna-e": 12, "coxa-d": 14, "perna-d": -5}]],
+   "anda": [[0, 0, 0], [0.48, -0.05, 0], [0.6, 0.14, 0], [0.95, 0.14, 0], [1.35, 0, 0]]
   },
   "tiro": {
    "dura": 1.5,
    "toque": 0.72,
-   "poses": [
-    [
-     0.32,
-     {"raiz": [-2, -0.02], "tronco": -3, "cabeca": 2, "rabo": 4, "braco-arma": -80, "mao-arma": 40, "arma": 34, "braco-escudo": -28, "mao-escudo": -26, "escudo": 60, "coxa-e": 3, "perna-e": 4, "coxa-d": 6, "perna-d": -11}
-    ],
-    [
-     0.66,
-     {"raiz": [-3, -0.03], "tronco": -5, "cabeca": 3, "rabo": 5, "braco-arma": -84, "mao-arma": 42, "arma": 36, "braco-escudo": -14, "mao-escudo": -62, "escudo": 82, "coxa-e": 3, "perna-e": 4, "coxa-d": 6, "perna-d": -11}
-    ],
-    [
-     0.74,
-     {"raiz": [-3, -0.03], "tronco": -3, "cabeca": 3, "rabo": 10, "braco-arma": -86, "mao-arma": 42, "arma": 42, "braco-escudo": 20, "mao-escudo": -34, "escudo": 20, "coxa-e": 3, "perna-e": 4, "coxa-d": 6, "perna-d": -11}
-    ],
-    [
-     1.05,
-     {"raiz": [-2, -0.02], "tronco": -2, "cabeca": 2, "braco-arma": -82, "mao-arma": 40, "arma": 38, "braco-escudo": 14, "mao-escudo": -24, "escudo": 16, "coxa-e": 3, "perna-e": 4, "coxa-d": 6, "perna-d": -11}
-    ]
-   ]
+   "poses": [[0.32, {"raiz": [-2, -0.02], "tronco": -3, "cabeca": 2, "rabo": 4, "braco-arma": -80, "mao-arma": 40, "arma": 34, "braco-escudo": -28, "mao-escudo": -26, "escudo": 60, "coxa-e": 3, "perna-e": 4, "coxa-d": 6, "perna-d": -11}], [0.66, {"raiz": [-3, -0.03], "tronco": -5, "cabeca": 3, "rabo": 5, "braco-arma": -84, "mao-arma": 42, "arma": 36, "braco-escudo": -14, "mao-escudo": -62, "escudo": 82, "coxa-e": 3, "perna-e": 4, "coxa-d": 6, "perna-d": -11}], [0.74, {"raiz": [-3, -0.03], "tronco": -3, "cabeca": 3, "rabo": 10, "braco-arma": -86, "mao-arma": 42, "arma": 42, "braco-escudo": 20, "mao-escudo": -34, "escudo": 20, "coxa-e": 3, "perna-e": 4, "coxa-d": 6, "perna-d": -11}], [1.05, {"raiz": [-2, -0.02], "tronco": -2, "cabeca": 2, "braco-arma": -82, "mao-arma": 40, "arma": 38, "braco-escudo": 14, "mao-escudo": -24, "escudo": 16, "coxa-e": 3, "perna-e": 4, "coxa-d": 6, "perna-d": -11}]]
   },
   "dano": {
    "dura": 0.85,
    "toque": 0.05,
-   "poses": [
-    [
-     0.05,
-     {"raiz": 0}
-    ],
-    [
-     0.16,
-     {"raiz": [-7, -0.07], "tronco": -12, "cabeca": -12, "rabo": -22, "braco-arma": -36, "mao-arma": 8, "arma": -2, "braco-escudo": 18, "mao-escudo": 16, "escudo": -18, "coxa-e": 3, "perna-e": 4, "coxa-d": 6, "perna-d": -11}
-    ],
-    [
-     0.45,
-     {"raiz": [-3, -0.03], "tronco": -5, "cabeca": -3, "rabo": 8, "braco-arma": -12, "mao-arma": 2, "arma": -2, "braco-escudo": 6, "mao-escudo": 4, "escudo": -2}
-    ]
-   ],
-   "anda": [
-    [0, 0, 0],
-    [0.05, 0, 0],
-    [0.2, 0.18, 0],
-    [0.85, 0, 0]
-   ]
+   "poses": [[0.05, {"raiz": 0}], [0.16, {"raiz": [-7, -0.07], "tronco": -12, "cabeca": -12, "rabo": -22, "braco-arma": -36, "mao-arma": 8, "arma": -2, "braco-escudo": 18, "mao-escudo": 16, "escudo": -18, "coxa-e": 3, "perna-e": 4, "coxa-d": 6, "perna-d": -11}], [0.45, {"raiz": [-3, -0.03], "tronco": -5, "cabeca": -3, "rabo": 8, "braco-arma": -12, "mao-arma": 2, "arma": -2, "braco-escudo": 6, "mao-escudo": 4, "escudo": -2}]],
+   "anda": [[0, 0, 0], [0.05, 0, 0], [0.2, 0.18, 0], [0.85, 0, 0]]
   },
   "defende": {
    "dura": 1,
    "toque": 0.38,
-   "poses": [
-    [
-     0.24,
-     {"raiz": [2, -0.05], "tronco": 3, "cabeca": -2, "braco-arma": 8, "mao-arma": 12, "arma": -46, "braco-escudo": -38, "mao-escudo": -40, "escudo": 88, "coxa-e": -9, "perna-e": 10, "coxa-d": 8, "perna-d": -5}
-    ],
-    [
-     0.38,
-     {"raiz": [3, -0.06], "tronco": 4, "cabeca": -3, "braco-arma": 10, "mao-arma": 12, "arma": -50, "braco-escudo": -42, "mao-escudo": -44, "escudo": 96, "coxa-e": -9, "perna-e": 10, "coxa-d": 8, "perna-d": -5}
-    ],
-    [
-     0.48,
-     {"raiz": [-4, -0.08], "tronco": -5, "cabeca": -5, "rabo": -18, "braco-arma": 12, "mao-arma": 14, "arma": -58, "braco-escudo": -32, "mao-escudo": -36, "escudo": 66, "coxa-e": 3, "perna-e": 4, "coxa-d": 6, "perna-d": -11}
-    ],
-    [
-     0.74,
-     {"raiz": [-1, -0.02], "tronco": -1, "rabo": 6, "braco-arma": 2, "mao-arma": 2, "arma": -12, "braco-escudo": -12, "mao-escudo": -14, "escudo": 32}
-    ]
-   ],
-   "anda": [
-    [0, 0, 0],
-    [0.38, 0, 0],
-    [0.5, 0.14, 0],
-    [1, 0, 0]
-   ]
+   "poses": [[0.24, {"raiz": [2, -0.05], "tronco": 3, "cabeca": -2, "braco-arma": 8, "mao-arma": 12, "arma": -46, "braco-escudo": -38, "mao-escudo": -40, "escudo": 88, "coxa-e": -9, "perna-e": 10, "coxa-d": 8, "perna-d": -5}], [0.38, {"raiz": [3, -0.06], "tronco": 4, "cabeca": -3, "braco-arma": 10, "mao-arma": 12, "arma": -50, "braco-escudo": -42, "mao-escudo": -44, "escudo": 96, "coxa-e": -9, "perna-e": 10, "coxa-d": 8, "perna-d": -5}], [0.48, {"raiz": [-4, -0.08], "tronco": -5, "cabeca": -5, "rabo": -18, "braco-arma": 12, "mao-arma": 14, "arma": -58, "braco-escudo": -32, "mao-escudo": -36, "escudo": 66, "coxa-e": 3, "perna-e": 4, "coxa-d": 6, "perna-d": -11}], [0.74, {"raiz": [-1, -0.02], "tronco": -1, "rabo": 6, "braco-arma": 2, "mao-arma": 2, "arma": -12, "braco-escudo": -12, "mao-escudo": -14, "escudo": 32}]],
+   "anda": [[0, 0, 0], [0.38, 0, 0], [0.5, 0.14, 0], [1, 0, 0]]
   },
   "desvia": {
    "dura": 0.95,
    "toque": 0.34,
-   "poses": [
-    [
-     0.28,
-     {"raiz": [-11, -0.07], "tronco": -10, "cabeca": 9, "rabo": 14, "braco-arma": -16, "mao-arma": -8, "arma": 2, "braco-escudo": 20, "mao-escudo": 16, "escudo": -22, "coxa-e": -9, "perna-e": 6, "coxa-d": 14, "perna-d": -11}
-    ],
-    [
-     0.5,
-     {"raiz": [-11, -0.07], "tronco": -11, "cabeca": 9, "rabo": -14, "braco-arma": -18, "mao-arma": -8, "arma": 2, "braco-escudo": 22, "mao-escudo": 16, "escudo": -24, "coxa-e": -9, "perna-e": 6, "coxa-d": 14, "perna-d": -11}
-    ]
-   ],
-   "anda": [
-    [0, 0, 0],
-    [0.16, 0.2, 0.07],
-    [0.3, 0.4, 0],
-    [0.55, 0.4, 0],
-    [0.95, 0, 0]
-   ]
+   "poses": [[0.28, {"raiz": [-11, -0.07], "tronco": -10, "cabeca": 9, "rabo": 14, "braco-arma": -16, "mao-arma": -8, "arma": 2, "braco-escudo": 20, "mao-escudo": 16, "escudo": -22, "coxa-e": -9, "perna-e": 6, "coxa-d": 14, "perna-d": -11}], [0.5, {"raiz": [-11, -0.07], "tronco": -11, "cabeca": 9, "rabo": -14, "braco-arma": -18, "mao-arma": -8, "arma": 2, "braco-escudo": 22, "mao-escudo": 16, "escudo": -24, "coxa-e": -9, "perna-e": 6, "coxa-d": 14, "perna-d": -11}]],
+   "anda": [[0, 0, 0], [0.16, 0.2, 0.07], [0.3, 0.4, 0], [0.55, 0.4, 0], [0.95, 0, 0]]
   },
   "cura": {
    "dura": 1.2,
-   "poses": [
-    [
-     0.2,
-     {"raiz": [0, -0.04], "tronco": 3, "cabeca": 4}
-    ],
-    [
-     0.55,
-     {"raiz": [0, 0.01], "tronco": -3, "cabeca": -6, "rabo": -8, "braco-arma": -4, "mao-arma": 12, "arma": -8, "braco-escudo": -14, "mao-escudo": -14, "escudo": 34}
-    ],
-    [
-     0.85,
-     {"raiz": [0, 0.01], "tronco": -2, "cabeca": -4, "braco-arma": -3, "mao-arma": 8, "arma": -7, "braco-escudo": -10, "mao-escudo": -10, "escudo": 26}
-    ]
-   ]
+   "poses": [[0.2, {"raiz": [0, -0.04], "tronco": 3, "cabeca": 4}], [0.55, {"raiz": [0, 0.01], "tronco": -3, "cabeca": -6, "rabo": -8, "braco-arma": -4, "mao-arma": 12, "arma": -8, "braco-escudo": -14, "mao-escudo": -14, "escudo": 34}], [0.85, {"raiz": [0, 0.01], "tronco": -2, "cabeca": -4, "braco-arma": -3, "mao-arma": 8, "arma": -7, "braco-escudo": -10, "mao-escudo": -10, "escudo": 26}]]
   },
   "vence": {
    "dura": 1.6,
-   "poses": [
-    [
-     0.2,
-     {"raiz": [0, -0.05], "tronco": 4, "cabeca": -3, "braco-arma": 8, "mao-arma": -8, "arma": 14}
-    ],
-    [
-     0.48,
-     {"raiz": [0, 0.01], "tronco": -3, "cabeca": -5, "rabo": -10, "braco-arma": -144, "mao-arma": 22, "arma": 112, "braco-escudo": 8, "mao-escudo": 6, "escudo": -6}
-    ],
-    [
-     1.15,
-     {"raiz": [0, 0.01], "tronco": -3, "cabeca": -5, "rabo": 4, "braco-arma": -140, "mao-arma": 20, "arma": 106, "braco-escudo": 8, "mao-escudo": 6, "escudo": -6}
-    ]
-   ]
+   "poses": [[0.2, {"raiz": [0, -0.05], "tronco": 4, "cabeca": -3, "braco-arma": 8, "mao-arma": -8, "arma": 14}], [0.48, {"raiz": [0, 0.01], "tronco": -3, "cabeca": -5, "rabo": -10, "braco-arma": -144, "mao-arma": 22, "arma": 112, "braco-escudo": 8, "mao-escudo": 6, "escudo": -6}], [1.15, {"raiz": [0, 0.01], "tronco": -3, "cabeca": -5, "rabo": 4, "braco-arma": -140, "mao-arma": 20, "arma": 106, "braco-escudo": 8, "mao-escudo": 6, "escudo": -6}]]
   },
   "foge": {
    "dura": 0.7,
    "vira": true,
    "fica": true,
-   "poses": [
-    [
-     0.15,
-     {"raiz": [4, -0.05], "tronco": 4}
-    ],
-    [
-     0.4,
-     {"raiz": 10, "tronco": 8, "cabeca": -6, "rabo": 24, "braco-arma": 14, "mao-arma": -18, "arma": -12, "braco-escudo": -14, "mao-escudo": -24, "escudo": 44, "coxa-e": 21, "perna-e": -24, "coxa-d": -30, "perna-d": -7}
-    ],
-    [
-     0.7,
-     {"raiz": 10, "tronco": 8, "cabeca": -6, "rabo": 10, "braco-arma": -16, "mao-arma": -8, "arma": 8, "braco-escudo": 16, "mao-escudo": -24, "escudo": 14, "coxa-e": -19, "perna-e": -14, "coxa-d": 12, "perna-d": -17}
-    ]
-   ],
-   "anda": [
-    [0, 0, 0],
-    [0.15, 0.1, 0],
-    [0.4, -0.9, 0.09],
-    [0.7, -2, 0]
-   ],
-   "some": [
-    [0, 1],
-    [0.4, 1],
-    [0.7, 0]
-   ]
+   "poses": [[0.15, {"raiz": [4, -0.05], "tronco": 4}], [0.4, {"raiz": 10, "tronco": 8, "cabeca": -6, "rabo": 24, "braco-arma": 14, "mao-arma": -18, "arma": -12, "braco-escudo": -14, "mao-escudo": -24, "escudo": 44, "coxa-e": 21, "perna-e": -24, "coxa-d": -30, "perna-d": -7}], [0.7, {"raiz": 10, "tronco": 8, "cabeca": -6, "rabo": 10, "braco-arma": -16, "mao-arma": -8, "arma": 8, "braco-escudo": 16, "mao-escudo": -24, "escudo": 14, "coxa-e": -19, "perna-e": -14, "coxa-d": 12, "perna-d": -17}]],
+   "anda": [[0, 0, 0], [0.15, 0.1, 0], [0.4, -0.9, 0.09], [0.7, -2, 0]],
+   "some": [[0, 1], [0.4, 1], [0.7, 0]]
   },
   "cai": {
    "dura": 1.1,
    "fica": true,
-   "poses": [
-    [
-     0.2,
-     {"raiz": [-8, -0.08], "tronco": -10, "cabeca": -8, "rabo": -10, "braco-arma": -36, "mao-arma": 12, "arma": -2, "braco-escudo": 16, "mao-escudo": 16, "escudo": -22, "coxa-e": 3, "perna-e": 4, "coxa-d": 6, "perna-d": -11}
-    ],
-    [
-     0.7,
-     {"raiz": [-78, -0.4], "tronco": -8, "cabeca": -6, "rabo": -20, "braco-arma": -56, "mao-arma": 32, "arma": -52, "braco-escudo": 36, "mao-escudo": 16, "escudo": -16, "coxa-e": -9, "perna-e": 6, "coxa-d": -2, "perna-d": -3}
-    ],
-    [
-     1.1,
-     {"raiz": [-84, -0.46], "tronco": -4, "cabeca": -2, "braco-arma": -46, "mao-arma": 34, "arma": -58, "braco-escudo": 30, "mao-escudo": 16, "escudo": -14, "coxa-e": -7, "perna-e": 6, "coxa-d": -4, "perna-d": -1}
-    ]
-   ]
+   "poses": [[0.2, {"raiz": [-8, -0.08], "tronco": -10, "cabeca": -8, "rabo": -10, "braco-arma": -36, "mao-arma": 12, "arma": -2, "braco-escudo": 16, "mao-escudo": 16, "escudo": -22, "coxa-e": 3, "perna-e": 4, "coxa-d": 6, "perna-d": -11}], [0.7, {"raiz": [-78, -0.4], "tronco": -8, "cabeca": -6, "rabo": -20, "braco-arma": -56, "mao-arma": 32, "arma": -52, "braco-escudo": 36, "mao-escudo": 16, "escudo": -16, "coxa-e": -9, "perna-e": 6, "coxa-d": -2, "perna-d": -3}], [1.1, {"raiz": [-84, -0.46], "tronco": -4, "cabeca": -2, "braco-arma": -46, "mao-arma": 34, "arma": -58, "braco-escudo": 30, "mao-escudo": 16, "escudo": -14, "coxa-e": -7, "perna-e": 6, "coxa-d": -4, "perna-d": -1}]]
+  },
+  "gesto-olha": {
+   "dura": 2.6,
+   "poses": [[0.5, {"cabeca": 6, "tronco": 1.2, "rabo": -4}], [1.1, {"cabeca": 6, "tronco": 1.2}], [1.7, {"cabeca": -6, "tronco": -1.2, "rabo": 5}], [2.1, {"cabeca": -6, "tronco": -1}]]
+  },
+  "gesto-peso": {
+   "dura": 2.8,
+   "poses": [[0.7, {"raiz": [1.6, -0.012], "coxa-e": -4, "perna-e": 4, "coxa-d": -1.6, "tronco": -3, "cabeca": 2, "braco-escudo": -3}], [1.6, {"raiz": [1.6, -0.012], "coxa-e": -4, "perna-e": 4, "coxa-d": -1.6, "tronco": -3, "cabeca": 2, "braco-escudo": -3}], [2.2, {"raiz": [-0.8, -0.005], "tronco": 1}]]
+  },
+  "gesto-ombros": {
+   "dura": 1.8,
+   "poses": [[0.45, {"tronco": [-2, 0.018], "cabeca": -3, "braco-arma": -8, "mao-arma": 5, "braco-escudo": 8, "mao-escudo": -5}], [0.95, {"tronco": [1, -0.01], "cabeca": 3, "braco-arma": 3, "braco-escudo": -3}]]
+  },
+  "gesto-arma": {
+   "dura": 2.4,
+   "poses": [[0.5, {"braco-arma": -9, "mao-arma": -20, "arma": 27, "cabeca": 5, "tronco": 1}], [1.2, {"braco-arma": -9, "mao-arma": -22, "arma": 24, "cabeca": 6, "tronco": 1}], [1.7, {"braco-arma": -5, "mao-arma": -11, "arma": 15, "cabeca": 2}]]
+  },
+  "gesto-mao": {
+   "dura": 2.2,
+   "poses": [[0.5, {"braco-escudo": 10, "mao-escudo": 22, "escudo": -14, "cabeca": -4}], [1, {"braco-escudo": 12, "mao-escudo": 30, "escudo": -20, "cabeca": -5}], [1.5, {"braco-escudo": 6, "mao-escudo": 14, "escudo": -8}]]
   }
  },
  "goblin": {
@@ -265,207 +109,43 @@
   "golpe": {
    "dura": 1.25,
    "toque": 0.58,
-   "poses": [
-    [
-     0.3,
-     {"raiz": [-5, -0.04], "tronco": -9, "cabeca": 7, "braco-arma": -22, "mao-arma": -30, "braco-escudo": -10}
-    ],
-    [
-     0.44,
-     {"raiz": [-5, -0.04], "tronco": -10, "cabeca": 7, "braco-arma": -24, "mao-arma": -34, "braco-escudo": -10}
-    ],
-    [
-     0.58,
-     {"raiz": [7, -0.02], "tronco": 16, "cabeca": -10, "braco-arma": 28, "mao-arma": 62, "braco-escudo": 18}
-    ],
-    [
-     0.72,
-     {"raiz": [6, -0.02], "tronco": 13, "cabeca": -8, "braco-arma": 20, "mao-arma": 48, "braco-escudo": 14}
-    ]
-   ],
-   "anda": [
-    [0, 0, 0],
-    [0.4, -0.12, 0],
-    [0.5, 0.5, 0.08],
-    [0.58, 1, 0],
-    [0.8, 1, 0],
-    [0.97, 0.45, 0.06],
-    [1.15, 0, 0]
-   ]
+   "poses": [[0.3, {"raiz": [-5, -0.04], "tronco": -9, "cabeca": 7, "braco-arma": -22, "mao-arma": -30, "braco-escudo": -10}], [0.44, {"raiz": [-5, -0.04], "tronco": -10, "cabeca": 7, "braco-arma": -24, "mao-arma": -34, "braco-escudo": -10, "boca": 1}], [0.58, {"raiz": [7, -0.02], "tronco": 16, "cabeca": -10, "braco-arma": 28, "mao-arma": 62, "braco-escudo": 18, "boca": 0.6}], [0.72, {"raiz": [6, -0.02], "tronco": 13, "cabeca": -8, "braco-arma": 20, "mao-arma": 48, "braco-escudo": 14}]],
+   "anda": [[0, 0, 0], [0.4, -0.12, 0], [0.5, 0.5, 0.08], [0.58, 1, 0], [0.8, 1, 0], [0.97, 0.45, 0.06], [1.15, 0, 0]]
   },
   "dano": {
    "dura": 0.8,
    "toque": 0.05,
-   "poses": [
-    [
-     0.05,
-     {"raiz": 0}
-    ],
-    [
-     0.16,
-     {"raiz": [-9, -0.05], "tronco": -13, "cabeca": -14, "braco-arma": -14, "mao-arma": 22, "braco-escudo": 30}
-    ],
-    [
-     0.45,
-     {"raiz": [-4, -0.02], "tronco": -6, "cabeca": -4, "braco-arma": -6, "mao-arma": 8, "braco-escudo": 12}
-    ]
-   ],
-   "anda": [
-    [0, 0, 0],
-    [0.05, 0, 0],
-    [0.2, 0.22, 0],
-    [0.8, 0, 0]
-   ]
+   "poses": [[0.05, {"raiz": 0}], [0.16, {"raiz": [-9, -0.05], "tronco": -13, "cabeca": -14, "braco-arma": -14, "mao-arma": 22, "braco-escudo": 30, "boca": 1}], [0.45, {"raiz": [-4, -0.02], "tronco": -6, "cabeca": -4, "braco-arma": -6, "mao-arma": 8, "braco-escudo": 12}]],
+   "anda": [[0, 0, 0], [0.05, 0, 0], [0.2, 0.22, 0], [0.8, 0, 0]]
   },
   "desvia": {
    "dura": 0.9,
    "toque": 0.32,
-   "poses": [
-    [
-     0.3,
-     {"raiz": [-10, -0.05], "tronco": -9, "cabeca": 8, "braco-arma": 12, "braco-escudo": 16}
-    ],
-    [
-     0.5,
-     {"raiz": [-10, -0.05], "tronco": -10, "cabeca": 8, "braco-arma": 14, "braco-escudo": 18}
-    ]
-   ],
-   "anda": [
-    [0, 0, 0],
-    [0.16, 0.2, 0.08],
-    [0.3, 0.4, 0],
-    [0.5, 0.4, 0],
-    [0.9, 0, 0]
-   ]
+   "poses": [[0.3, {"raiz": [-10, -0.05], "tronco": -9, "cabeca": 8, "braco-arma": 12, "braco-escudo": 16}], [0.5, {"raiz": [-10, -0.05], "tronco": -10, "cabeca": 8, "braco-arma": 14, "braco-escudo": 18}]],
+   "anda": [[0, 0, 0], [0.16, 0.2, 0.08], [0.3, 0.4, 0], [0.5, 0.4, 0], [0.9, 0, 0]]
   },
   "cai": {
    "dura": 1,
    "fica": true,
-   "poses": [
-    [
-     0.18,
-     {"raiz": [-12, -0.06], "tronco": -12, "cabeca": -12, "braco-arma": -20}
-    ],
-    [
-     0.6,
-     {"raiz": [-80, -0.12], "tronco": -8, "cabeca": -6, "braco-arma": 30, "braco-escudo": 30}
-    ],
-    [
-     1,
-     {"raiz": [-84, -0.16], "tronco": -4, "cabeca": 0, "braco-arma": 24, "braco-escudo": 24}
-    ]
-   ],
-   "anda": [
-    [0, 0, 0],
-    [0.6, 0.25, 0],
-    [1, 0.25, 0]
-   ],
-   "some": [
-    [0, 1],
-    [0.7, 1],
-    [1, 0]
-   ]
-  }
- },
- "bicho": {
-  "alcance": 1.5,
-  "respira": {"tronco": [0.7, 0, 0.02], "cabeca": [2.4, 1], "pata-e": [-2, 1], "pata-f": [2, 0], "pata-m": [-1.2, 1], "patas-d": [0.8, 0]},
-  "golpe": {
-   "dura": 1.35,
-   "toque": 0.62,
-   "poses": [
-    [
-     0.34,
-     {"raiz": [-9, 0.02], "tronco": -3, "cabeca": -12, "pata-e": -26, "pata-f": -18, "pata-m": -8, "patas-d": 6}
-    ],
-    [
-     0.48,
-     {"raiz": [-10, 0.02], "tronco": -3, "cabeca": -13, "pata-e": -30, "pata-f": -22, "pata-m": -8, "patas-d": 7}
-    ],
-    [
-     0.62,
-     {"raiz": [5, -0.03], "tronco": 3, "cabeca": 10, "pata-e": 10, "pata-f": 14, "pata-m": 4, "patas-d": -4}
-    ],
-    [
-     0.8,
-     {"raiz": [4, -0.03], "tronco": 2, "cabeca": 7, "pata-e": 6, "pata-f": 8, "pata-m": 2, "patas-d": -3}
-    ]
-   ],
-   "anda": [
-    [0, 0, 0],
-    [0.45, -0.12, 0],
-    [0.55, 0.5, 0.1],
-    [0.62, 1, 0],
-    [0.85, 1, 0],
-    [1.25, 0, 0]
-   ]
+   "poses": [[0.18, {"raiz": [-12, -0.06], "tronco": -12, "cabeca": -12, "braco-arma": -20}], [0.6, {"raiz": [-80, -0.12], "tronco": -8, "cabeca": -6, "braco-arma": 30, "braco-escudo": 30}], [1, {"raiz": [-84, -0.16], "tronco": -4, "cabeca": 0, "braco-arma": 24, "braco-escudo": 24}]],
+   "anda": [[0, 0, 0], [0.6, 0.25, 0], [1, 0.25, 0]],
+   "some": [[0, 1], [0.7, 1], [1, 0]]
   },
-  "dano": {
-   "dura": 0.8,
-   "toque": 0.05,
-   "poses": [
-    [
-     0.05,
-     {"raiz": 0}
-    ],
-    [
-     0.16,
-     {"raiz": [-6, 0.01], "tronco": [-2, 0, 0.96], "cabeca": -14, "pata-e": -16, "pata-f": -10}
-    ],
-    [
-     0.45,
-     {"raiz": [-2, 0], "cabeca": 4, "pata-e": 5}
-    ]
-   ],
-   "anda": [
-    [0, 0, 0],
-    [0.05, 0, 0],
-    [0.2, 0.2, 0],
-    [0.8, 0, 0]
-   ]
+  "gesto-olha": {
+   "dura": 2.4,
+   "poses": [[0.5, {"cabeca": 7, "tronco": 1}], [1.0, {"cabeca": 7, "tronco": 1}], [1.6, {"cabeca": -6, "tronco": -1}], [2.0, {"cabeca": -6, "tronco": -1}]]
   },
-  "desvia": {
-   "dura": 0.9,
-   "toque": 0.32,
-   "poses": [
-    [
-     0.3,
-     {"raiz": [-3, -0.06], "cabeca": 8, "pata-e": -10, "patas-d": 6}
-    ],
-    [
-     0.5,
-     {"raiz": [-3, -0.06], "cabeca": 8, "pata-e": -10, "patas-d": 6}
-    ]
-   ],
-   "anda": [
-    [0, 0, 0],
-    [0.3, 0.35, 0.04],
-    [0.5, 0.35, 0],
-    [0.9, 0, 0]
-   ]
+  "gesto-ombros": {
+   "dura": 1.7,
+   "poses": [[0.45, {"tronco": [-2, 0.02], "cabeca": -3, "braco-arma": -7, "braco-escudo": 7}], [0.9, {"tronco": [1, -0.01], "cabeca": 3, "braco-arma": 3, "braco-escudo": -3}]]
   },
-  "cai": {
+  "gesto-ameaca": {
+   "dura": 1.7,
+   "poses": [[0.4, {"tronco": -5, "cabeca": -8, "braco-arma": -10, "mao-arma": -14, "boca": 1}], [0.75, {"tronco": 6, "cabeca": 6, "braco-arma": 10, "mao-arma": 16, "boca": 1}], [1.15, {"tronco": 3, "boca": 0.5, "braco-arma": -4, "mao-arma": -8}]]
+  },
+  "gesto-pula": {
    "dura": 1.2,
-   "fica": true,
-   "poses": [
-    [
-     0.25,
-     {"raiz": [-12, 0.04], "cabeca": -16, "pata-e": -34, "pata-f": -20}
-    ],
-    [
-     0.75,
-     {"raiz": [3, -0.16], "tronco": [2, 0, 0.8], "cabeca": 18, "pata-e": 26, "pata-f": 24, "pata-m": 14, "patas-d": -14}
-    ],
-    [
-     1.2,
-     {"raiz": [3, -0.2], "tronco": [2, 0, 0.74], "cabeca": 20, "pata-e": 30, "pata-f": 26, "pata-m": 16, "patas-d": -16}
-    ]
-   ],
-   "some": [
-    [0, 1],
-    [0.8, 1],
-    [1.2, 0]
-   ]
+   "poses": [[0.2, {"altura": -0.03, "tronco": 3}], [0.4, {"altura": 0.07, "braco-escudo": 14, "boca": 0.8}], [0.6, {"altura": -0.02}], [0.8, {"altura": 0.05, "braco-escudo": 14, "boca": 0.8}], [1, {"altura": 0}]]
   }
  },
  "simples": {
@@ -474,91 +154,295 @@
   "golpe": {
    "dura": 1.2,
    "toque": 0.56,
-   "poses": [
-    [
-     0.42,
-     {"raiz": [-8, 0], "tronco": -5}
-    ],
-    [
-     0.56,
-     {"raiz": [10, 0], "tronco": 8}
-    ],
-    [
-     0.76,
-     {"raiz": [7, 0], "tronco": 6}
-    ]
-   ],
-   "anda": [
-    [0, 0, 0],
-    [0.42, -0.12, 0],
-    [0.5, 0.5, 0.1],
-    [0.56, 1, 0],
-    [0.78, 1, 0],
-    [1.1, 0, 0]
-   ]
+   "poses": [[0.42, {"raiz": [-8, 0], "tronco": -5}], [0.56, {"raiz": [10, 0], "tronco": 8}], [0.76, {"raiz": [7, 0], "tronco": 6}]],
+   "anda": [[0, 0, 0], [0.42, -0.12, 0], [0.5, 0.5, 0.1], [0.56, 1, 0], [0.78, 1, 0], [1.1, 0, 0]]
   },
   "dano": {
    "dura": 0.75,
    "toque": 0.05,
-   "poses": [
-    [
-     0.05,
-     {"raiz": 0}
-    ],
-    [
-     0.16,
-     {"raiz": [-9, 0], "tronco": -8}
-    ],
-    [
-     0.45,
-     {"raiz": [-3, 0], "tronco": -2}
-    ]
-   ],
-   "anda": [
-    [0, 0, 0],
-    [0.05, 0, 0],
-    [0.2, 0.2, 0],
-    [0.75, 0, 0]
-   ]
+   "poses": [[0.05, {"raiz": 0}], [0.16, {"raiz": [-9, 0], "tronco": -8}], [0.45, {"raiz": [-3, 0], "tronco": -2}]],
+   "anda": [[0, 0, 0], [0.05, 0, 0], [0.2, 0.2, 0], [0.75, 0, 0]]
   },
   "desvia": {
    "dura": 0.85,
    "toque": 0.32,
-   "poses": [
-    [
-     0.32,
-     {"raiz": [-9, 0], "tronco": -6}
-    ]
-   ],
-   "anda": [
-    [0, 0, 0],
-    [0.16, 0.2, 0.06],
-    [0.32, 0.38, 0],
-    [0.85, 0, 0]
-   ]
+   "poses": [[0.32, {"raiz": [-9, 0], "tronco": -6}]],
+   "anda": [[0, 0, 0], [0.16, 0.2, 0.06], [0.32, 0.38, 0], [0.85, 0, 0]]
   },
   "cai": {
    "dura": 1,
    "fica": true,
-   "poses": [
-    [
-     0.2,
-     {"raiz": [-12, 0], "tronco": -8}
-    ],
-    [
-     0.7,
-     {"raiz": [-78, 0], "tronco": -4}
-    ],
-    [
-     1,
-     {"raiz": [-84, 0]}
-    ]
-   ],
-   "some": [
-    [0, 1],
-    [0.7, 1],
-    [1, 0]
-   ]
+   "poses": [[0.2, {"raiz": [-12, 0], "tronco": -8}], [0.7, {"raiz": [-78, 0], "tronco": -4}], [1, {"raiz": [-84, 0]}]],
+   "some": [[0, 1], [0.7, 1], [1, 0]]
   }
+ },
+ "corpo": {
+  "respira": {"tronco": [0.8, 0, 0.014], "cabeca": [-1.2, 1], "braco-arma": [1.6, 1], "mao-arma": [1.6, 1], "braco-escudo": [-1.6, 1], "mao-escudo": [-1.8, 1]},
+  "ondas": {"rabo": [5, 2.6], "pano": [3, 3], "asa": [3, 3.2], "pata": [1, 2.4], "presa": [3, 1.6]},
+  "golpe": {
+   "dura": 1.25,
+   "toque": 0.58,
+   "poses": [[0.3, {"raiz": -2, "tronco": -8, "cabeca": 5, "mira-a": -0.4, "mira-b": -0.15, "asas": -10, "boca": 0.3}], [0.44, {"raiz": -2, "tronco": -9, "cabeca": 5, "mira-a": -0.45, "mira-b": -0.2, "asas": -14, "boca": 0.6}], [0.58, {"raiz": 4, "tronco": 13, "cabeca": -7, "mira-a": 1, "mira-b": 0.25, "asas": 16, "coxa-e": -16, "perna-e": 12, "boca": 1}], [0.76, {"raiz": 3, "tronco": 10, "cabeca": -5, "mira-a": 0.8, "mira-b": 0.2, "asas": 8, "coxa-e": -14, "perna-e": 10, "boca": 0.6}]],
+   "anda": [[0, 0, 0], [0.4, -0.1, 0], [0.5, 0.5, 0.06], [0.58, 1, 0], [0.8, 1, 0], [0.97, 0.45, 0.05], [1.15, 0, 0]]
+  },
+  "dano": {
+   "dura": 0.8,
+   "toque": 0.05,
+   "poses": [[0.05, {"raiz": 0}], [0.16, {"raiz": -5, "tronco": -12, "cabeca": -12, "braco-arma": -10, "braco-escudo": 16, "boca": 0.8, "asas": -12}], [0.45, {"raiz": -2, "tronco": -5, "cabeca": -3, "braco-escudo": 6}]],
+   "anda": [[0, 0, 0], [0.05, 0, 0], [0.2, 0.2, 0], [0.8, 0, 0]]
+  },
+  "desvia": {
+   "dura": 0.9,
+   "toque": 0.32,
+   "poses": [[0.3, {"raiz": -7, "tronco": -8, "cabeca": 7, "braco-arma": 8, "braco-escudo": 12, "coxa-d": 8}], [0.5, {"raiz": -7, "tronco": -8, "cabeca": 7, "braco-arma": 8, "braco-escudo": 12, "coxa-d": 8}]],
+   "anda": [[0, 0, 0], [0.16, 0.2, 0.06], [0.3, 0.36, 0], [0.5, 0.36, 0], [0.9, 0, 0]]
+  },
+  "cai": {
+   "dura": 1.1,
+   "fica": true,
+   "poses": [[0.2, {"raiz": -10, "tronco": -10, "cabeca": -12, "boca": 0.8}], [0.65, {"raiz": -78, "tronco": -6, "cabeca": -4, "braco-arma": 20, "braco-escudo": 20, "boca": 0.3}], [1.1, {"raiz": -85, "tronco": -3, "braco-arma": 16, "braco-escudo": 16}]],
+   "some": [[0, 1], [0.8, 1], [1.1, 0]]
+  },
+  "gesto-olha": {
+   "dura": 2.4,
+   "poses": [[0.5, {"cabeca": 7, "tronco": 1}], [1.0, {"cabeca": 7, "tronco": 1}], [1.6, {"cabeca": -6, "tronco": -1}], [2.0, {"cabeca": -6, "tronco": -1}]]
+  },
+  "gesto-peso": {
+   "dura": 2.6,
+   "poses": [[0.7, {"tronco": [3, -0.012], "cabeca": -3, "coxa-e": -3, "perna-e": 3}], [1.4, {"tronco": [-2.5, -0.008], "cabeca": 3, "coxa-d": 3, "perna-d": -3}], [2, {"tronco": -1.5}]]
+  },
+  "gesto-ombros": {
+   "dura": 1.7,
+   "poses": [[0.45, {"tronco": [-2, 0.02], "cabeca": -3, "braco-arma": -7, "braco-escudo": 7}], [0.9, {"tronco": [1, -0.01], "cabeca": 3, "braco-arma": 3, "braco-escudo": -3}]]
+  },
+  "gesto-braco": {
+   "dura": 2.2,
+   "poses": [[0.5, {"mira-b": 0.3, "mao-escudo": -10, "cabeca": -3, "tronco": -1}], [0.9, {"mira-b": 0.35, "mao-escudo": 8, "cabeca": 3}], [1.4, {"mira-b": 0.3, "mao-escudo": -8}]]
+  },
+  "gesto-ameaca": {
+   "dura": 1.7,
+   "poses": [[0.4, {"tronco": -4, "cabeca": -7, "mira-a": -0.25, "boca": 1, "asas": -10}], [0.75, {"tronco": 5, "cabeca": 5, "mira-a": 0.3, "mira-b": 0.2, "boca": 1, "asas": 10}], [1.15, {"tronco": 3, "cabeca": 2, "mira-a": 0.15, "boca": 0.5}]]
+  }
+ },
+ "quatro": {
+  "respira": {"tronco": [0.5, 0, 0.01], "pescoco-1": [-1.2, 1], "cabeca": [-1.6, 1]},
+  "ondas": {"rabo": [6, 2.4], "pescoco": [1.4, 3.2], "asa": [4, 3], "pano": [4, 1.4], "outra": [4, 2.6], "presa": [3, 1.7], "pata": [1.5, 2.2]},
+  "golpe": {
+   "dura": 1.35,
+   "toque": 0.62,
+   "poses": [[0.34, {"tronco": -6, "pescoco": -6, "cabeca": -9, "boca": 0.7, "braco-arma": -22, "mao-arma": -8, "braco-escudo": -12, "asas": -14}], [0.48, {"tronco": -7, "pescoco": -7, "cabeca": -10, "boca": 1, "braco-arma": -26, "mao-arma": -10, "braco-escudo": -14, "asas": -18}], [0.62, {"tronco": 3, "pescoco": 8, "cabeca": 8, "boca": 0.15, "braco-arma": 8, "mao-arma": 6, "braco-escudo": 4, "coxa-d": 10, "perna-d": -6, "asas": 18}], [0.82, {"tronco": 2, "pescoco": 6, "cabeca": 5, "boca": 0.4, "braco-arma": 5, "mao-arma": 4, "coxa-d": 7, "perna-d": -4, "asas": 10}]],
+   "anda": [[0, 0, 0], [0.45, -0.12, 0], [0.55, 0.5, 0.08], [0.62, 1, 0], [0.85, 1, 0], [1.25, 0, 0]]
+  },
+  "dano": {
+   "dura": 0.8,
+   "toque": 0.05,
+   "poses": [[0.05, {"raiz": 0}], [0.16, {"tronco": -4, "pescoco": -9, "cabeca": -13, "boca": 1, "braco-arma": -8, "asas": -14}], [0.45, {"pescoco": 3, "cabeca": 4}]],
+   "anda": [[0, 0, 0], [0.05, 0, 0], [0.2, 0.2, 0], [0.8, 0, 0]]
+  },
+  "desvia": {
+   "dura": 0.9,
+   "toque": 0.32,
+   "poses": [[0.3, {"tronco": -3, "pescoco": -6, "cabeca": 8, "braco-arma": -8, "asas": -12}], [0.5, {"tronco": -3, "pescoco": -6, "cabeca": 8, "braco-arma": -8, "asas": -12}]],
+   "anda": [[0, 0, 0], [0.16, 0.2, 0.06], [0.3, 0.36, 0], [0.5, 0.36, 0], [0.9, 0, 0]]
+  },
+  "cai": {
+   "dura": 1.3,
+   "fica": true,
+   "poses": [[0.25, {"raiz": [-5, 0], "cabeca": -12, "pescoco": -8, "boca": 1, "asas": -10}], [0.8, {"raiz": [4, -0.05, 0.72], "tronco": 3, "cabeca": 16, "pescoco": 10, "boca": 0.5, "asas": 24, "patas-frente": 14}], [1.3, {"raiz": [4, -0.08, 0.62], "tronco": 3, "cabeca": 18, "pescoco": 12, "boca": 0.3, "asas": 28, "patas-frente": 16}]],
+   "some": [[0, 1], [0.85, 1], [1.3, 0]]
+  },
+  "gesto-olha": {"dura": 2.4, "poses": [[0.5, {"pescoco": -4, "cabeca": -6}], [1.1, {"pescoco": -4, "cabeca": -6}], [1.7, {"pescoco": 3, "cabeca": 5}]]},
+  "gesto-fareja": {
+   "dura": 2.6,
+   "poses": [[0.5, {"pescoco": 6, "cabeca": 8}], [0.8, {"pescoco": 7, "cabeca": 5}], [1.1, {"pescoco": 6, "cabeca": 9}], [1.4, {"pescoco": 7, "cabeca": 5}], [1.8, {"pescoco": 3, "cabeca": 3}]]
+  },
+  "gesto-pisa": {
+   "dura": 1.8,
+   "poses": [[0.4, {"braco-arma": -14, "mao-arma": 20, "cabeca": 3}], [0.7, {"braco-arma": -16, "mao-arma": 12}], [0.9, {"braco-arma": 1}], [1.15, {"braco-arma": -9, "mao-arma": 14}], [1.4, {"braco-arma": 0}]]
+  },
+  "gesto-ameaca": {
+   "dura": 1.9,
+   "poses": [[0.35, {"pescoco": -4, "cabeca": -6, "boca": 0.9, "asas": -9}], [0.8, {"pescoco": 5, "cabeca": 5, "boca": 1, "asas": 12, "tronco": 1}], [1.3, {"pescoco": 3, "cabeca": 3, "boca": 0.7, "asas": 4}]]
+  }
+ },
+ "patas": {
+  "respira": {"tronco": [0.7, 0, 0.018, 0.018], "cabeca": [2.2, 1], "braco-arma": [2, 1], "mao-arma": [3, 1], "braco-escudo": [-2, 1], "mao-escudo": [-3, 1]},
+  "ondas": {"pata": [1.6, 2.2], "presa": [6, 0.9], "rabo": [4, 2.6]},
+  "golpe": {
+   "dura": 1.35,
+   "toque": 0.62,
+   "poses": [[0.34, {"altura": 0.08, "tronco": -5, "cabeca": -10, "boca": 0.8, "patas-frente": -20, "braco-arma": -18, "braco-escudo": -12, "rabo": 3, "passos": 0.6}], [0.48, {"altura": 0.09, "tronco": -6, "cabeca": -11, "boca": 1, "patas-frente": -24, "braco-arma": -22, "braco-escudo": -14, "rabo": 4, "passos": 1}], [0.62, {"altura": -0.05, "tronco": 4, "cabeca": 9, "boca": 0.1, "patas-frente": 12, "braco-arma": 12, "mao-arma": 12, "braco-escudo": 8, "rabo": -14}], [0.82, {"altura": -0.03, "tronco": 3, "cabeca": 6, "boca": 0.5, "patas-frente": 8, "braco-arma": 8, "rabo": -8, "passos": 0.5}]],
+   "anda": [[0, 0, 0], [0.45, -0.12, 0], [0.55, 0.5, 0.08], [0.62, 1, 0], [0.85, 1, 0], [1.25, 0, 0]]
+  },
+  "dano": {
+   "dura": 0.8,
+   "toque": 0.05,
+   "poses": [[0.05, {"raiz": 0}], [0.16, {"altura": -0.05, "tronco": -4, "cabeca": -13, "boca": 1, "patas-frente": -14}], [0.45, {"cabeca": 4, "passos": 0.6}]],
+   "anda": [[0, 0, 0], [0.05, 0, 0], [0.2, 0.2, 0], [0.8, 0, 0]]
+  },
+  "desvia": {
+   "dura": 0.9,
+   "toque": 0.32,
+   "poses": [[0.3, {"altura": -0.07, "cabeca": 8, "patas-frente": -10, "passos": 1}], [0.5, {"altura": -0.07, "cabeca": 8, "patas-frente": -10, "passos": 1}]],
+   "anda": [[0, 0, 0], [0.16, 0.2, 0.06], [0.3, 0.36, 0], [0.5, 0.36, 0], [0.9, 0, 0]]
+  },
+  "cai": {
+   "dura": 1.3,
+   "fica": true,
+   "poses": [[0.25, {"altura": 0.05, "cabeca": -14, "boca": 1, "patas-frente": -26}], [0.8, {"altura": -0.2, "raiz": [2, 0, 0.8], "cabeca": 14, "boca": 0.4, "patas-frente": 20}], [1.3, {"altura": -0.24, "raiz": [2, 0, 0.72], "cabeca": 16, "patas-frente": 24}]],
+   "some": [[0, 1], [0.85, 1], [1.3, 0]]
+  },
+  "gesto-tamborila": {"dura": 1.8, "poses": [[0.3, {"passos": 1}], [1.4, {"passos": 1, "altura": -0.01}]]},
+  "gesto-presas": {
+   "dura": 1.6,
+   "poses": [[0.25, {"boca": 1, "cabeca": -4}], [0.5, {"boca": 0.2, "cabeca": 1}], [0.75, {"boca": 1, "cabeca": -3}], [1, {"boca": 0.2}], [1.25, {"boca": 0.8}]]
+  },
+  "gesto-ameaca": {
+   "dura": 2,
+   "poses": [[0.5, {"altura": 0.06, "tronco": -3, "patas-frente": -22, "boca": 1, "cabeca": -7, "braco-arma": -14, "braco-escudo": -10, "rabo": -4}], [1.1, {"altura": 0.06, "tronco": -3, "patas-frente": -16, "boca": 0.7, "cabeca": -5, "braco-arma": -8, "rabo": 3}]]
+  },
+  "gesto-olha": {"dura": 2.2, "poses": [[0.6, {"cabeca": 6, "tronco": 1.5}], [1.4, {"cabeca": -6, "tronco": -1.5, "passos": 0.5}]]}
+ },
+ "serpente": {
+  "respira": {"tronco": [1.4, 0, 0.012], "cabeca": [-2.4, 1]},
+  "ondas": {"pescoco": [3, 3], "rabo": [7, 1.6], "presa": [4, 0.8]},
+  "golpe": {
+   "dura": 1.2,
+   "toque": 0.56,
+   "poses": [[0.32, {"tronco": -7, "pescoco": -6, "cabeca": 6, "boca": 0.8}], [0.44, {"tronco": -8, "pescoco": -7, "cabeca": 6, "boca": 1}], [0.56, {"tronco": 10, "pescoco": 9, "cabeca": -8, "boca": 0.3}], [0.76, {"tronco": 7, "pescoco": 6, "cabeca": -5, "boca": 0.7}]],
+   "anda": [[0, 0, 0], [0.42, -0.1, 0], [0.56, 1, 0], [0.8, 1, 0], [1.1, 0, 0]]
+  },
+  "dano": {
+   "dura": 0.8,
+   "toque": 0.05,
+   "poses": [[0.05, {"raiz": 0}], [0.16, {"tronco": -6, "pescoco": -6, "cabeca": -12, "boca": 1}], [0.45, {"cabeca": 4}]],
+   "anda": [[0, 0, 0], [0.05, 0, 0], [0.2, 0.2, 0], [0.8, 0, 0]]
+  },
+  "desvia": {
+   "dura": 0.9,
+   "toque": 0.32,
+   "poses": [[0.3, {"tronco": -6, "pescoco": -5, "cabeca": 10}], [0.5, {"tronco": -6, "pescoco": -5, "cabeca": 10}]],
+   "anda": [[0, 0, 0], [0.16, 0.2, 0.06], [0.3, 0.36, 0], [0.5, 0.36, 0], [0.9, 0, 0]]
+  },
+  "cai": {
+   "dura": 1.3,
+   "fica": true,
+   "poses": [[0.25, {"tronco": -6, "cabeca": -12, "boca": 1}], [0.8, {"raiz": [0, 0, 0.6], "tronco": 14, "pescoco": 8, "cabeca": 8, "boca": 0.5}], [1.3, {"raiz": [0, 0, 0.5], "tronco": 16, "pescoco": 9, "cabeca": 8}]],
+   "some": [[0, 1], [0.85, 1], [1.3, 0]]
+  },
+  "gesto-sibila": {"dura": 1.8, "poses": [[0.4, {"boca": 0.8, "cabeca": 4, "pescoco": 3}], [0.8, {"boca": 0.4, "cabeca": -3}], [1.2, {"boca": 0.9, "pescoco": -2}]]},
+  "gesto-danca": {
+   "dura": 3,
+   "poses": [[0.7, {"tronco": 4, "pescoco": -4, "cabeca": 3}], [1.5, {"tronco": -4, "pescoco": 4, "cabeca": -3}], [2.3, {"tronco": 3, "pescoco": -3}]]
+  }
+ },
+ "voa": {
+  "paira": 0.05,
+  "respira": {"tronco": [1.4, 0, 0.01], "cabeca": [-2.6, 1], "braco-arma": [4, 1], "braco-escudo": [4, 1]},
+  "ondas": {"asa": [13, 1.1], "rabo": [5, 1.8], "presa": [3, 1]},
+  "golpe": {
+   "dura": 1.2,
+   "toque": 0.56,
+   "poses": [[0.34, {"raiz": -5, "tronco": -8, "asas": -18, "braco-arma": -14, "braco-escudo": -10, "boca": 0.6}], [0.44, {"raiz": -6, "tronco": -9, "asas": -20, "braco-arma": -18, "braco-escudo": -12, "boca": 1}], [0.56, {"raiz": 6, "tronco": 8, "cabeca": 6, "asas": 20, "braco-arma": -34, "braco-escudo": -28, "boca": 0.2}], [0.76, {"raiz": 4, "tronco": 5, "asas": 8, "braco-arma": -20, "braco-escudo": -16, "boca": 0.5}]],
+   "anda": [[0, 0, 0], [0.4, -0.15, 0.25], [0.5, 0.5, 0.2], [0.56, 1, 0], [0.78, 1, 0.05], [1.1, 0, 0]]
+  },
+  "dano": {
+   "dura": 0.8,
+   "toque": 0.05,
+   "poses": [[0.05, {"raiz": 0}], [0.16, {"raiz": -8, "tronco": -8, "cabeca": -12, "asas": -20, "boca": 1}], [0.45, {"raiz": -3}]],
+   "anda": [[0, 0, 0], [0.05, 0, 0], [0.2, 0.2, 0], [0.8, 0, 0]]
+  },
+  "desvia": {
+   "dura": 0.9,
+   "toque": 0.32,
+   "poses": [[0.3, {"raiz": -8, "cabeca": 8, "asas": -18}], [0.5, {"raiz": -8, "cabeca": 8, "asas": -18}]],
+   "anda": [[0, 0, 0], [0.16, 0.2, 0.06], [0.3, 0.36, 0], [0.5, 0.36, 0], [0.9, 0, 0]]
+  },
+  "cai": {
+   "dura": 1.3,
+   "fica": true,
+   "poses": [[0.25, {"raiz": [-5, 0], "cabeca": -12, "pescoco": -8, "boca": 1, "asas": -10}], [0.8, {"raiz": [4, -0.05, 0.72], "tronco": 3, "cabeca": 16, "pescoco": 10, "boca": 0.5, "asas": 24, "patas-frente": 14}], [1.3, {"raiz": [4, -0.08, 0.62], "tronco": 3, "cabeca": 18, "pescoco": 12, "boca": 0.3, "asas": 28, "patas-frente": 16}]],
+   "some": [[0, 1], [0.85, 1], [1.3, 0]]
+  },
+  "gesto-grita": {"dura": 1.4, "poses": [[0.3, {"cabeca": -8, "boca": 1, "tronco": -3}], [0.8, {"cabeca": -6, "boca": 0.8}], [1.1, {"boca": 0.2}]]},
+  "gesto-olha": {"dura": 1.8, "poses": [[0.4, {"cabeca": 8}], [0.9, {"cabeca": -7}], [1.3, {"cabeca": -6}]]}
+ },
+ "flutua": {
+  "paira": 0.035,
+  "respira": {"tronco": [1.8, 0, 0.016], "cabeca": [-2, 1], "braco-arma": [4, 1], "mao-arma": [4, 1], "braco-escudo": [-4, 1], "mao-escudo": [-4, 1]},
+  "ondas": {"rabo": [6, 2.8], "pano": [6, 3.4], "presa": [4, 2.4], "pescoco": [3, 3]},
+  "golpe": {
+   "dura": 1.3,
+   "toque": 0.6,
+   "poses": [[0.36, {"raiz": -5, "tronco": -9, "cabeca": -5, "mira-a": -0.4, "mira-b": -0.3, "boca": 0.5, "pano": -6}], [0.48, {"raiz": -6, "tronco": -10, "cabeca": -6, "mira-a": -0.45, "mira-b": -0.35, "boca": 1, "pano": -8}], [0.6, {"raiz": 6, "tronco": 11, "cabeca": 5, "mira-a": 1, "mira-b": 0.6, "boca": 1, "pano": 7}], [0.82, {"raiz": 4, "tronco": 8, "mira-a": 0.8, "mira-b": 0.4, "boca": 0.6, "pano": 4}]],
+   "anda": [[0, 0, 0], [0.4, -0.1, 0], [0.5, 0.5, 0.06], [0.58, 1, 0], [0.8, 1, 0], [0.97, 0.45, 0.05], [1.15, 0, 0]]
+  },
+  "dano": {
+   "dura": 0.8,
+   "toque": 0.05,
+   "poses": [[0.05, {"raiz": 0}], [0.16, {"raiz": -6, "tronco": -11, "cabeca": -10, "boca": 1, "braco-escudo": 14}], [0.45, {"tronco": -4}]],
+   "anda": [[0, 0, 0], [0.05, 0, 0], [0.2, 0.2, 0], [0.8, 0, 0]]
+  },
+  "desvia": {
+   "dura": 0.9,
+   "toque": 0.32,
+   "poses": [[0.3, {"raiz": -9, "tronco": -8, "cabeca": 8, "braco-escudo": 12}], [0.5, {"raiz": -9, "tronco": -8, "cabeca": 8, "braco-escudo": 12}]],
+   "anda": [[0, 0, 0], [0.16, 0.2, 0.06], [0.3, 0.36, 0], [0.5, 0.36, 0], [0.9, 0, 0]]
+  },
+  "cai": {
+   "dura": 1.3,
+   "fica": true,
+   "poses": [[0.25, {"raiz": [-5, 0], "cabeca": -12, "pescoco": -8, "boca": 1, "asas": -10}], [0.8, {"raiz": [4, -0.05, 0.72], "tronco": 3, "cabeca": 16, "pescoco": 10, "boca": 0.5, "asas": 24, "patas-frente": 14}], [1.3, {"raiz": [4, -0.08, 0.62], "tronco": 3, "cabeca": 18, "pescoco": 12, "boca": 0.3, "asas": 28, "patas-frente": 16}]],
+   "some": [[0, 1], [0.85, 1], [1.3, 0]]
+  },
+  "gesto-olha": {
+   "dura": 2.4,
+   "poses": [[0.5, {"cabeca": 7, "tronco": 1}], [1.0, {"cabeca": 7, "tronco": 1}], [1.6, {"cabeca": -6, "tronco": -1}], [2.0, {"cabeca": -6, "tronco": -1}]]
+  },
+  "gesto-geme": {
+   "dura": 2.2,
+   "poses": [[0.5, {"cabeca": -8, "boca": 1, "mira-a": 0.2, "mira-b": 0.2}], [1.3, {"cabeca": -6, "boca": 0.7, "mira-a": 0.25, "mira-b": 0.25}]]
+  },
+  "gesto-bracos": {
+   "dura": 2.6,
+   "poses": [[0.7, {"braco-arma": -10, "mao-arma": -8, "braco-escudo": 10, "mao-escudo": 8}], [1.6, {"braco-arma": 8, "mao-arma": 10, "braco-escudo": -8, "mao-escudo": -10}]]
+  }
+ },
+ "massa": {
+  "respira": {
+   "raiz": [0, 0, 0.02],
+   "tronco": [1.6, 1, 0.02],
+   "cabeca": [-2.5, 1, 0.02],
+   "braco-arma": [5, 1],
+   "mao-arma": [7, 1],
+   "braco-escudo": [-5, 1],
+   "mao-escudo": [-7, 1]
+  },
+  "golpe": {
+   "dura": 1.25,
+   "toque": 0.58,
+   "poses": [[0.34, {"raiz": [0, 0, 0.82], "tronco": -6}], [0.46, {"raiz": [-3, 0, 0.8], "tronco": -7}], [0.58, {"raiz": [9, 0, 1.12], "tronco": 12, "cabeca": 8, "mira-a": 1}], [0.78, {"raiz": [6, 0, 1.02], "tronco": 8, "mira-a": 0.6}]],
+   "anda": [[0, 0, 0], [0.4, -0.1, 0], [0.5, 0.5, 0.06], [0.58, 1, 0], [0.8, 1, 0], [0.97, 0.45, 0.05], [1.15, 0, 0]]
+  },
+  "dano": {
+   "dura": 0.8,
+   "toque": 0.05,
+   "poses": [[0.05, {"raiz": 0}], [0.16, {"raiz": [-6, 0, 0.86], "tronco": -8}], [0.45, {"raiz": [0, 0, 1.05]}]],
+   "anda": [[0, 0, 0], [0.05, 0, 0], [0.2, 0.2, 0], [0.8, 0, 0]]
+  },
+  "desvia": {
+   "dura": 0.9,
+   "toque": 0.32,
+   "poses": [[0.3, {"raiz": [-6, 0, 0.9], "tronco": -7}], [0.5, {"raiz": [-6, 0, 0.9], "tronco": -7}]],
+   "anda": [[0, 0, 0], [0.16, 0.2, 0.06], [0.3, 0.36, 0], [0.5, 0.36, 0], [0.9, 0, 0]]
+  },
+  "cai": {
+   "dura": 1.2,
+   "fica": true,
+   "poses": [[0.2, {"raiz": [0, 0, 1.1]}], [0.8, {"raiz": [0, 0, 0.4]}], [1.2, {"raiz": [0, 0, 0.25]}]],
+   "some": [[0, 1], [0.8, 1], [1.2, 0]]
+  },
+  "gesto-borbulha": {"dura": 1.6, "poses": [[0.3, {"raiz": [0, 0, 0.92]}], [0.6, {"raiz": [2, 0, 1.07]}], [0.9, {"raiz": [-2, 0, 0.95]}], [1.2, {"raiz": [0, 0, 1.03]}]]},
+  "gesto-olha": {"dura": 2.4, "poses": [[0.7, {"raiz": 3, "cabeca": 5}], [1.6, {"raiz": -3, "cabeca": -5}]]}
  }
 }

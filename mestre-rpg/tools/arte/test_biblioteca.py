@@ -11,7 +11,7 @@ GERAL = json.loads((ARTE / "biblioteca/biblioteca.json").read_text())
 
 
 def test_fila_e_biblioteca_batem():
-    esperado = [(p["id"]) for f in fila.folhas().values() if fila.feita(f) for p in f["pecas"] if not p.get("refazer")]
+    esperado = [i["id"] for i in biblioteca.MONTADAS] + [(p["id"]) for f in fila.folhas().values() if fila.feita(f) for p in f["pecas"] if not p.get("refazer")]
     assert [i["id"] for i in GERAL["itens"]] == esperado, "rode biblioteca.py"
     assert not [i["arquivo"] for i in GERAL["itens"] if not (ARTE / i["arquivo"]).exists()]
 

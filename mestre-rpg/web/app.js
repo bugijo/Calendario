@@ -29,7 +29,7 @@ const ACOES_COMBATE = { atacar: "Atacar", pocao: "Beber poção de cura", fugir:
 const SOM_ATAQUE = { mago: "magia-fogo", clerigo: "impacto", bruxo: "magia-raio", patrulheiro: "flecha" }; // resto: espada
 const COR_TIRO = { mago: "#ff8a3c", bruxo: "#9a7cff", patrulheiro: "#e8d9a8" }; // quem ataca de longe; o resto vai até o inimigo
 
-const HUMANO = 1.75, OLHOS = 1.63; // metros: altura e linha dos olhos de um humano em pé
+const HUMANO = 1.75; // metros: altura de um humano em pé
 const PALCO_COMUM = { horizonte: 34, heroi: [20, 95], inimigos: [[78, 93], [58, 91], [92, 90]], luz: ["esquerda", "#fff", "#b5aca6"] };
 
 const el = (id) => document.getElementById(id);
@@ -118,6 +118,7 @@ async function iniciar() {
     const r = await fetch(`${ARTE}campanhas/${CAMPANHA}.json`);
     if (!r.ok) throw new Error(r.status);
     estado.arte = await r.json();
+    estado.figuras = await (await fetch(`${ARTE}animacoes/figuras.json`)).json();
     el("capa").src = figura(estado.arte.capa);
   } catch {
     aviso("As imagens não carregaram. Abra pelo web/dev-proxy.py (npm run jogo).", "erro");
@@ -314,6 +315,7 @@ function renderCena({ view, state }, eventos = [], animou = false) {
   el("jogada").textContent = jogada.join("\n");
   el("jogada").hidden = !jogada.length;
   renderImagem(view, state);
+  if (!view.combat) mostrarFala([...jogada, view.text].join("\n"));
   estado.emCombate = !!view.combat;
   renderHeroi(state.hero, view.defense);
   sonsDaJogada(view, state, animou ? eventos.filter((ev) => ev.kind !== "combate") : eventos, chegou, eventos.length > 0);
@@ -385,11 +387,35 @@ function renderImagem(view, state) {
   estado.pessoas = quem.flatMap(({ id, hp }, i) => {
     if (hp <= 0) return [];
     const ref = arte.enemies[id] ?? arte.npcs[id];
-    return [{ id: `${state.combat ? "inimigo" : id}-${i}`, molde: ref[1], src: figura(ref), nome: arte.nomes[id], metros: arte.metros?.[id] ?? HUMANO, em: lugares[i % lugares.length], inimigo: !!state.combat }];
+    return [{ id: `${state.combat ? "inimigo" : id}-${i}`, molde: ref[1], src: figura(ref), nome: arte.nomes[id], figura: estado.figuras?.[ref[0]]?.[ref[1]], corpo: arte.metros?.[id], em: lugares[i % lugares.length], inimigo: !!state.combat }];
   });
   montarCena();
+  cenario().then((c) => c?.mostrar(cena.imagem.join("/")));
   el("botao-mapa").hidden = !cena.mapa;
   if (cena.mapa) el("mapa-imagem").src = figura(["mapa", cena.mapa]);
+}
+
+/** Fundo vivo: fogo, luz, poeira e gente pintada que se mexe. Sem WebGL2 fica só a imagem. */
+function cenario() {
+  return (estado.cenario ??= (async () => (typeof Cenario === "undefined" ? null : Cenario.abrir(el("cena-fundo"), `${ARTE}animacoes/`)))().catch((e) => {
+    console.error("[cenário]", e);
+    return null;
+  }));
+}
+
+/** Se o texto tem fala (travessão), quem está na cena mexe a boca pelo tempo de leitura. */
+async function mostrarFala(texto) {
+  const falas = texto.split(/(?=— )/).slice(1);
+  if (!falas.length) return;
+  const segundos = Math.min(12, Math.max(2, falas.join("").length / 14));
+  const [fundo, anim] = await Promise.all([cenario(), animador()]);
+  await new Promise((ok) => setTimeout(ok, 300)); // a imagem nova acaba de entrar
+  const citado = (id) => texto.includes(estado.arte.nomes[id]?.split(",")[0]);
+  const pintados = Object.keys(fundo?.atual?.fala ?? {});
+  const quem = pintados.find(citado) ?? pintados[0];
+  if (quem) return fundo.falar(quem, segundos);
+  const pessoa = (estado.pessoas ?? []).find((p) => citado(p.id.replace(/-\d+$/, ""))) ?? estado.pessoas?.[0];
+  if (pessoa) anim?.falar(pessoa.id, segundos);
 }
 
 /**
@@ -397,11 +423,11 @@ function renderImagem(view, state) {
  * sempre perto do horizonte: por isso o tamanho sai da distância entre os pés e ele.
  * A luz do lugar tinge a figura e a sombra cai para o lado oposto.
  */
-function boneco(src, alt, metros, [x, y]) {
-  const { horizonte, luz: [lado, claro, escuro] } = estado.palco;
+function boneco(src, alt, altura, [x, y]) {
+  const { luz: [lado, claro, escuro] } = estado.palco;
   const div = document.createElement("div");
   div.className = `boneco ${lado}`;
-  Object.assign(div.style, { left: `${x}%`, bottom: `${100 - y}%`, height: `${((y - horizonte) * metros) / OLHOS}%`, zIndex: Math.round(y) });
+  Object.assign(div.style, { left: `${x}%`, bottom: `${100 - y}%`, height: `${altura}%`, zIndex: Math.round(y) });
   div.style.setProperty("--figura", `url("${src}")`);
   div.style.setProperty("--claro", claro);
   div.style.setProperty("--escuro", escuro);
@@ -427,8 +453,11 @@ async function montarCena() {
       el("cena-animada").hidden = true;
     }
   }
-  el("cena-heroi").replaceChildren(...(noLugar ? [boneco(foto.corpo, heroi.name, HUMANO * foto.tamanho, palco.heroi)] : []));
-  el("cena-pessoas").replaceChildren(...pessoas.map((p) => boneco(p.src, p.nome, p.metros, p.em)));
+  const eu = noLugar ? [{ src: foto.corpo, nome: heroi.name, metros: HUMANO * foto.tamanho, em: palco.heroi }] : [], todos = [...eu, ...pessoas];
+  const altura = (p) => (p.figura ? Animador.metros(p.figura, p.corpo) : p.metros ?? HUMANO), lugares = Animador.enquadrar(palco, todos);
+  const figuras = todos.map((p, i) => boneco(p.src, p.nome, altura(p) * lugares[i][1] * 100, lugares[i][0]));
+  el("cena-heroi").replaceChildren(...figuras.slice(0, eu.length));
+  el("cena-pessoas").replaceChildren(...figuras.slice(eu.length));
 }
 
 function animador() {
@@ -532,7 +561,7 @@ function guardarFoto(aparencia, fotos) {
 /** Mesma chave para o mesmo visual, em qualquer ordem de campos (o banco pode reordenar o JSON). */
 const chaveFoto = (a) => JSON.stringify(Object.entries(a).map(([k, v]) => [k, v && typeof v === "object" ? Object.entries(v).sort() : v]).sort());
 
-const fotoDe = (chave) => estado.foto?.chave === chave && !!estado.foto.animado?.molde.ossos.escudo; // foto guardada antes da animação é refeita
+const fotoDe = (chave) => estado.foto?.chave === chave && !!estado.foto.animado?.molde.rosto; // foto guardada antes da animação é refeita
 
 async function mostrarFoto(heroi) {
   const aparencia = heroi.aparencia ?? { basico: true, especie: heroi.raceId, classe: heroi.classId };
@@ -696,6 +725,7 @@ function efeito(tipo, id, espera) {
 
 /** O herói "fala" a ação escolhida com a voz do criador. */
 function falar(texto) {
+  if (texto && !estado.emCombate) animador().then((a) => a?.falar("heroi", Math.min(4, 1 + texto.length / 18)));
   if (!comSom() || typeof Vozes === "undefined") return;
   const { voz = 0, tom = 1, ritmo = 1 } = estado.heroi?.aparencia ?? {};
   Vozes.falar(texto.slice(0, 40), Vozes.LISTA[voz] ?? Vozes.LISTA[0], tom, ritmo, () => {}).catch(() => {});

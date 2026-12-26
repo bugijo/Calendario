@@ -17,7 +17,6 @@ O backend não envia cabeçalhos CORS, e o navegador bloqueia a chamada se a pá
 ## Limites conhecidos
 
 - Identificação por `x-user-id` digitado: só desenvolvimento, qualquer um pode usar o id de outro.
-- Sem animações.
 - Campanha fixa: `a-mina-silenciosa`. Classes e raças grátis fixas no `app.js` (as premium aparecem com cadeado no criador).
 - Publicação: ainda não há servidor de produção para `web/`; quem publicar precisa servir `content/art` em `/arte/`.
 
@@ -30,6 +29,8 @@ O backend não envia cabeçalhos CORS, e o navegador bloqueia a chamada se a pá
 - **Armaduras de campanha:** item da campanha com `veste` (id da roupa no catálogo) e `defesa`. Quem tem o item pode vestir pelo botão ao lado dele ou em Trocar roupa (fora de combate). O servidor confere a posse por `content/armaduras-campanha.json`, gerado por `tools/arte/biblioteca.py`.
 - **Sons:** `content/art/sons/sons.js`. A tabela que liga cada acontecimento a um som está em `somDoEvento` no `app.js`.
 
-## Animação das lutas
+## Animação
+- Fundo vivo, gestos e falas: `cenario()` e `mostrarFala()` em `app.js`; texto com travessão faz o NPC da cena falar.
+- Altura das figuras: `animacoes/figuras.json`. `metros` na arte da campanha só serve para mudar a de alguém.
 - O motor manda cada golpe em dados (`lance` no evento); `animarLances` mostra um por um antes de escrever o resultado. Tocar na cena acelera.
 - Sem WebGL2, ou se algo falhar, as figuras ficam paradas como antes. Com "reduzir movimento" ligado no aparelho, também não anima.

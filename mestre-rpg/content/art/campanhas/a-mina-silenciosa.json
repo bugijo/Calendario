@@ -26,7 +26,7 @@
  },
  "scenes": {
   "taverna": {
-   "imagem": ["palco", "taverna-marta"],
+   "imagem": ["palco", "taverna-bebados"],
    "mapa": "mapa-taverna",
    "som": "taverna"
   },
@@ -118,19 +118,10 @@
   "traje-mineiro": "Traje do mineiro",
   "placas-santuario": "Armadura do santuário"
  },
- "metros": {
-  "goblin-sentinela": 1.25,
-  "goblin": 1.3,
-  "grakk": 1.6,
-  "rastejante": 2.1,
-  "marta": 1.65,
-  "bruno": 1.85,
-  "tome": 1.7
- },
  "palcos": {
-  "taverna-marta": {
+  "taverna-bebados": {
    "horizonte": 26,
-   "heroi": [36, 95],
+   "heroi": [24, 95],
    "luz": ["esquerda", "#ffe9c8", "#a5907e"]
   },
   "vila-bruno": {

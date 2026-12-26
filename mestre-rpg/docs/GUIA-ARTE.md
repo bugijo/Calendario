@@ -93,8 +93,12 @@ Plano combinado: desenhar poucos modelos e multiplicar por cor e enfeite. O bás
 - Folhas de cabelo precisam ser prateadas: cor quente no cabelo é tratada como resto de pele.
 
 ## Animação (content/art/animacoes)
-- `bonecos.json`: esqueleto por desenho (a chave é o nome do arquivo na biblioteca). `movimentos.json`: poses por tipo de corpo. `animador.js`: desenha ao vivo (WebGL2).
-- Monstro novo: abrir o desenho com uma grade, marcar juntas e recortes em pixels, escolher `movimentos` (`goblin` para quem anda em dois pés e bate com o braço da esquerda da imagem, `bicho` para muitas patas). Movimento só dele vai em `proprios`. Sem esqueleto, ele usa `simples` e já funciona.
+- `figuras.json`: uma linha por monstro e NPC. `m` = altura em metros (até `topo`; chifre, asa ou arma erguida podem passar), `pe` = linha do chão, `tipo` = conjunto de movimentos, `ossos` = correntes de juntas, `boca`/`olhos` = rosto. Coordenadas em décimos da imagem. A malha estica a imagem inteira, com peso medido por dentro da silhueta, então não rasga.
+- Alturas de referência: criança 1,15 a 1,2; goblin 1,1; anão 1,3 a 1,4; mulher 1,65; homem 1,75 a 1,85; ogro 3; dragão adulto 5,6 a 6,8.
+- Marcas `junto` (braço colado no corpo), `cabo` (cajado inteiro num osso), `duas` (arma nas duas mãos) limitam o giro do braço.
+- `cenarios.json`: o que se mexe em cada fundo, em % (a nota no arquivo explica os campos). Fundo novo sem linha fica parado e o teste acusa.
+- Monstro, NPC ou fundo novo: por a imagem na biblioteca, acrescentar a linha, olhar `conferir("monstro", ["id"])` no console do provador e rodar o teste.
+- `bonecos.json` (só herói e goblins, recortados à mão): esqueleto por desenho (a chave é o nome do arquivo na biblioteca). `movimentos.json`: poses por tipo de corpo. `animador.js`: desenha ao vivo (WebGL2).
 - Espécie ou roupa nova do herói não precisa de nada: o criador leva as juntas para o corpo.
 - Conferir em `/animacoes/` (porta 8791; `folha([...])` no console monta uma folha de quadros) e rodar `node tools/arte/test_animacoes.mjs`.
 - O herói é espelhado durante a luta (`luta: true`), para a arma ficar do lado do inimigo e o braço não passar na frente do rosto. Fora da luta ele volta ao desenho normal. Letras ou símbolos na roupa aparecem invertidos na luta.
