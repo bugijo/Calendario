@@ -2,7 +2,7 @@
 """
 Servidor de desenvolvimento do front (só biblioteca padrão, sem instalação).
 
-Serve a pasta web/ e encaminha /api/* para o backend. Assim o navegador vê tudo
+Serve a pasta web/, a arte em /arte/ (content/art) e encaminha /api/* para o backend. Assim o navegador vê tudo
 na mesma origem e não precisa de CORS (o backend não envia cabeçalhos CORS).
 
 Uso (com o backend rodando):
@@ -18,6 +18,7 @@ import urllib.error
 import urllib.request
 
 WEB = os.path.dirname(os.path.abspath(__file__))
+ARTE = os.path.join(os.path.dirname(WEB), "content", "art")
 API = os.environ.get("API_URL", "http://127.0.0.1:8787").rstrip("/")
 PORTA = int(os.environ.get("PORT", "8788"))
 HOST = os.environ.get("HOST", "127.0.0.1")
@@ -27,6 +28,11 @@ CABECALHOS_ENCAMINHADOS = ("content-type", "x-user-id")
 class Handler(http.server.SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, directory=WEB, **kwargs)
+
+    def translate_path(self, path):
+        arte = path.startswith("/arte/")
+        self.directory = ARTE if arte else WEB
+        return super().translate_path(path[5:] if arte else path)
 
     def _encaminhar(self):
         corpo = None

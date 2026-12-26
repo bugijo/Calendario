@@ -1,5 +1,5 @@
 import { attributeModifier } from "./dice.ts";
-import type { Hero, Ruleset } from "./types.ts";
+import type { Aparencia, Hero, Ruleset } from "./types.ts";
 
 /** Distribuição padrão de atributos (sem rolagem: nada de herói "azarado" na criação). */
 const STANDARD_ARRAY = [15, 14, 13, 12, 10, 8];
@@ -22,6 +22,7 @@ export interface HeroInput {
   raceId: string;
   /** Desbloqueios que o jogador possui (classes/raças premium). */
   unlocks?: string[];
+  aparencia?: Aparencia;
 }
 
 export function createHero(ruleset: Ruleset, input: HeroInput): Hero {
@@ -64,6 +65,7 @@ export function createHero(ruleset: Ruleset, input: HeroInput): Hero {
     defense: armor + (armor === 16 ? 0 : des),
     gold: 10,
     inventory: [],
+    ...(input.aparencia ? { aparencia: input.aparencia } : {}),
   };
 }
 

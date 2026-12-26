@@ -1,7 +1,7 @@
 /*
  * Estilo da versão de teste. Paleta escura e terrosa (docs/GUIA-ARTE.md, estilo A).
  * Os valores são escolhas minhas dentro da paleta descrita no guia (o guia não traz hex).
- * Sem animações. Sem imagens: os retratos e cenas são placeholders com a proporção do guia.
+ * Sem animações. Imagens em /arte/ (content/art); cenas em 16:9.
  */
 :root {
   --fundo: #1d1813;
@@ -59,6 +59,10 @@ h3 { font-size: 1.1rem; margin-bottom: 8px; }
   max-width: 720px;
   margin: 0 auto;
   width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
 }
 
 .ajuda {
@@ -84,6 +88,8 @@ h3 { font-size: 1.1rem; margin-bottom: 8px; }
   margin: 0;
 }
 
+.jogada { color: var(--texto-suave); border-left: 3px solid var(--destaque); padding-left: 10px; font-size: 0.95rem; }
+
 /* Formulários */
 label {
   font-weight: 600;
@@ -106,8 +112,11 @@ textarea {
 
 textarea { resize: vertical; min-height: 88px; }
 
+#botao-som { flex: none; }
+
 /* Foco visível em tudo que é interativo */
 button:focus-visible,
+a:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
@@ -131,6 +140,7 @@ textarea:focus-visible {
   border-radius: 6px;
   cursor: pointer;
   text-align: center;
+  text-decoration: none;
 }
 
 .botao.primario {
@@ -146,31 +156,51 @@ button:disabled {
 }
 
 /* Cena */
+#sec-jogo { display: grid; gap: 14px; }
 .cena-figura { margin: 0; }
 
-.placeholder {
-  width: 100%;
+.cena-figura { display: grid; gap: 8px; }
+.cena-figura .botao { justify-self: start; }
+.cena {
+  position: relative;
   aspect-ratio: 16 / 9;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 12px;
-  text-align: center;
+  overflow: hidden;
   border: 1px solid var(--borda);
   border-radius: 8px;
-  background:
-    radial-gradient(ellipse at 30% 20%, #5a3b22 0%, transparent 55%),
-    radial-gradient(ellipse at 80% 90%, #223a44 0%, transparent 50%),
-    linear-gradient(160deg, #2c231b 0%, #14100c 100%);
+  background: var(--entrada);
 }
-.placeholder[data-formato="3:4"] { aspect-ratio: 3 / 4; }
-.placeholder[data-formato="1:1"] { aspect-ratio: 1 / 1; }
+.cena-fundo { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cena-heroi,
+.pessoa { filter: drop-shadow(0 4px 6px rgb(0 0 0 / .6)); }
+.cena-heroi { position: absolute; left: 5%; bottom: 2%; height: 84%; max-width: 45%; object-fit: contain; object-position: bottom; }
+.cena-pessoas { position: absolute; right: 4%; bottom: 2%; height: 96%; width: 50%; display: flex; justify-content: flex-end; align-items: flex-end; gap: 2%; }
+.pessoa { min-width: 0; max-width: 100%; object-fit: contain; object-position: bottom; }
+.pessoa.npc { height: 80%; }
+.pessoa.monstro { height: 66%; }
 
-.placeholder-rotulo {
-  color: var(--texto-suave);
-  font-size: 0.9rem;
-  overflow-wrap: anywhere;
-}
+.capa { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; margin-bottom: 12px; }
+
+/* Ficha do herói */
+.ficha { grid-template-columns: 96px minmax(0, 1fr); align-items: start; }
+.ficha h2 { overflow-wrap: anywhere; }
+.heroi-rosto { width: 96px; height: 112px; object-fit: contain; background: var(--entrada); border-radius: 6px; }
+.vida { display: grid; gap: 2px; }
+.vida meter { width: 100%; height: 14px; }
+.itens { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.itens li { display: flex; align-items: center; gap: 6px; padding: 4px 10px 4px 4px; background: var(--entrada); border: 1px solid var(--borda); border-radius: 6px; font-size: 0.92rem; }
+.itens img { width: 36px; height: 36px; object-fit: contain; }
+
+/* Criação: o criador ocupa a tela toda, com o nome e o botão em cima */
+.criando .topo,
+.criando main { max-width: 1240px; }
+.barra-criar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 8px; }
+.barra-criar input { flex: 1 1 160px; width: auto; }
+#criador { display: block; width: 100%; height: calc(100dvh - 84px); min-height: 520px; border: 1px solid var(--borda); border-radius: 8px; background: #15181e; }
+.fora-da-tela { position: fixed; left: -9999px; width: 900px; height: 900px; border: 0; }
+
+#mapa { max-width: min(960px, 96vw); padding: 12px; background: var(--painel); color: var(--texto); border: 1px solid var(--borda); border-radius: 8px; }
+#mapa::backdrop { background: rgb(0 0 0 / .7); }
+#mapa img { display: block; width: 100%; max-height: 78vh; object-fit: contain; margin-bottom: 8px; }
 
 /* Opções */
 .acoes {

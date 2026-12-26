@@ -29,6 +29,10 @@ def test_campanha_aponta_para_arte_que_existe():
         jogo = json.loads((ARTE.parent / f"campaigns/{d['campanha']}.json").read_text())
         for k in ("npcs", "enemies", "items", "scenes"):
             assert set(d[k]) == set(jogo[k]), (arq.name, k)
+        assert d["nomes"] == {i: v["name"] for g in ("npcs", "enemies", "items") for i, v in jogo[g].items()}
+        for s in d["scenes"].values():
+            assert all(p in d["npcs"] or p in d["enemies"] for p in s.get("pessoas", []))
+            assert "mapa" not in s or s["mapa"] in d["mapas"]
         refs = [d["capa"], *d["npcs"].values(), *d["enemies"].values(), *d["items"].values(),
                 *(s["imagem"] for s in d["scenes"].values()), *(["mapa", m] for m in d["mapas"])]
         assert not [r for r in refs if tuple(r) not in tem]

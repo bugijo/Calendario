@@ -61,7 +61,12 @@ export interface Hero {
   defense: number;
   gold: number;
   inventory: string[];
+  /** Visual do criador (cosmético): o motor e a IA não leem. */
+  aparencia?: Aparencia;
 }
+
+type ValorVisual = string | number | boolean | null;
+export type Aparencia = Record<string, ValorVisual | Record<string, ValorVisual>>;
 
 // ───────────────────────── Campanha (grafo de cenas) ─────────────────────────
 

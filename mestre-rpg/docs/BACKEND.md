@@ -19,14 +19,16 @@ Estado em 20/12/2026. Ver a seção "Verificado" antes de confiar em qualquer pa
 
 | Método | Rota | Corpo | Resposta |
 |---|---|---|---|
-| POST | `/api/partidas` | `{campaignId, name, classId, raceId, seed}` | 201 `{campaignId, version, state, view}` · 409 se já existe |
+| POST | `/api/partidas` | `{campaignId, name, classId, raceId, aparencia?}` | 201 `{campaignId, version, state, view}` · 409 se já existe |
 | GET | `/api/partidas/:campanha` | — | 200 `{campaignId, version, state, view}` · 404 |
 | POST | `/api/partidas/:campanha/escolha` | `{optionId, version}` | 200 com `events` · 409 `{versaoAtual}` · 400 regra |
+| POST | `/api/partidas/:campanha/combate` | `{acao: atacar\|pocao\|fugir, version}` | igual a `escolha` |
 | POST | `/api/partidas/:campanha/texto-livre` | `{texto, version}` | 200 `{kind: encaixe\|mestre\|recusado, save?, message?}` |
 | GET | `/api/quota` | — | `{dailyLeft, bonus, adsLeft}` |
 | POST | `/api/anuncio` | — | `{concedido}` |
 
 Regras:
+- `aparencia` é só visual (criador): valores simples, um nível de objeto, até 60 campos. O motor e a IA não leem.
 - O servidor **nunca** aceita o estado do jogador: só a escolha e a versão que o cliente viu.
 - Versão diferente da gravada → 409. Dois dispositivos não se sobrescrevem.
 - Texto livre: confere cota **antes** de chamar a IA. Sem crédito, a IA não é chamada.

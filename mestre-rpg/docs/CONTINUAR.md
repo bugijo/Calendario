@@ -27,7 +27,8 @@ Contexto: RPG de texto para celular com Mestre de IA (narrativa híbrida: roteir
 - Tudo vem de `content/art/catalogo/`; metas e como incluir peças em `docs/GUIA-ARTE.md`.
 - Testes: `python3 tools/arte/test_catalogar.py` e `test_recortar_folha.py` (precisam de numpy, scipy, Pillow, opencv).
 - Feito em 26/12/2026: 34 folhas da fila do Gemini (roupas, armaduras, armas na mão, itens, monstros, NPCs, cenas, cidades, mapas), página `content/art/biblioteca/` e sons por código. Contagem em `docs/GUIA-ARTE.md`.
-- Falta: levar criador, biblioteca e sons ao app; o jogo (`web/`) ainda não mostra essas imagens.
+- Feito em 26/12/2026: criador, imagens, mapas e sons dentro do jogo (`npm run jogo`, detalhes em `web/README.md`) e rota de combate na API, sem a qual a partida parava na primeira luta.
+- Falta: ouvir e ajustar os sons; trocar de roupa e receber armaduras de campanha durante a partida; publicar `web/` com a arte.
 
 ## Estado atual
 - Motor em TypeScript pronto e testado (`npm install && npm test` → 18 testes; `npm run jogar` joga no terminal).

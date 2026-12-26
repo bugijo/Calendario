@@ -6,7 +6,7 @@
  */
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
 import { randomInt } from "node:crypto";
-import { GameError } from "../../engine/src/index.ts";
+import { GameError, type Aparencia } from "../../engine/src/index.ts";
 import { NotFoundError, type Backend } from "./service.ts";
 import { ConflictError } from "./store.ts";
 
@@ -60,6 +60,19 @@ const str = (v: unknown, nome: string, max = 200) => {
   return v;
 };
 
+/** Visual do herói: só valores simples, com no máximo um nível de objeto (pecas, cores). */
+function lerAparencia(v: unknown): Aparencia | undefined {
+  if (v === undefined) return undefined;
+  const objeto = (x: unknown): x is Record<string, unknown> => typeof x === "object" && x !== null && !Array.isArray(x);
+  const simples = (x: unknown) =>
+    x === null || typeof x === "boolean" || (typeof x === "number" && Number.isFinite(x)) || (typeof x === "string" && x.length <= 60);
+  const valido = (x: unknown, dentro: boolean): boolean =>
+    objeto(x) && Object.keys(x).length <= 60 &&
+    Object.entries(x).every(([k, y]) => /^[a-z][\w-]{0,39}$/i.test(k) && (simples(y) || (!dentro && valido(y, true))));
+  if (!valido(v, false)) throw new HttpError(400, "aparencia inválida.");
+  return v as Aparencia;
+}
+
 export function criarServidor(backend: Backend) {
   return createServer(async (req, res) => {
     try {
@@ -82,6 +95,7 @@ export function criarServidor(backend: Backend) {
           classId: str(b.classId, "classId", 30),
           raceId: str(b.raceId, "raceId", 30),
           seed: randomInt(1, 2 ** 31 - 1),
+          aparencia: lerAparencia(b.aparencia),
         });
         return enviar(res, 201, publico(out));
       }
@@ -93,6 +107,11 @@ export function criarServidor(backend: Backend) {
       if (m === "POST" && partes.length === 4 && partes[1] === "partidas" && partes[3] === "escolha") {
         const b = (await lerCorpo(req)) as Record<string, unknown>;
         return enviar(res, 200, publico(await backend.escolher(userId, partes[2]!, str(b.optionId, "optionId", 60), num(b.version, "version"))));
+      }
+      // POST /api/partidas/:campanha/combate   { acao, version }
+      if (m === "POST" && partes.length === 4 && partes[1] === "partidas" && partes[3] === "combate") {
+        const b = (await lerCorpo(req)) as Record<string, unknown>;
+        return enviar(res, 200, publico(await backend.combater(userId, partes[2]!, str(b.acao, "acao", 30), num(b.version, "version"))));
       }
       // POST /api/partidas/:campanha/texto-livre   { texto, version }
       if (m === "POST" && partes.length === 4 && partes[1] === "partidas" && partes[3] === "texto-livre") {

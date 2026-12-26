@@ -3,7 +3,10 @@
 {
 const $ = id => document.getElementById(id);
 const RAIZ = "../";
-const CHAVE = "criador-personagem-v2";
+/* Dentro do jogo (web/): ?modo=jogo&especies=a,b&classes=c,d tranca o resto e esconde armaduras de campanha; ?modo=foto só desenha. */
+const ENDERECO = new URLSearchParams(location.search), MODO = ENDERECO.get("modo"), JOGO = MODO === "jogo";
+const livre = (campo, id) => !JOGO || ENDERECO.get(campo).split(",").includes(id);
+const CHAVE = "criador-personagem-v2" + (MODO ? "-" + MODO : "");
 const PRESETS = [["Muito magro", -1.3, 0], ["Magro", -1, 0], ["Seco", -.6, .5], ["Esguio", -.5, 0], ["Leve", -.25, 0],
   ["Médio", 0, 0], ["Tonificado", 0, .3], ["Atlético", 0, .6], ["Forte", 0, 1], ["Muito forte", 0, 1.3], ["Ágil", -.3, .4],
   ["Cheinho", .25, 0], ["Encorpado", .5, 0], ["Robusto", .75, 0], ["Gordo", 1, 0], ["Muito gordo", 1.25, 0],
@@ -31,7 +34,7 @@ const esp = () => por("especies", e.especie), peca = id => por("pecas", id);
 const FILTROS = { todas: () => true, classe: p => p.classes?.includes(e.classe), raca: p => p.racas?.includes(e.especie), campanha: p => p.campanha };
 const visiveis = t => doTipo(t.id).filter(t.id === "roupa" ? FILTROS[filtroRoupa] : FILTROS.todas);
 const serve = (p, s = esp()) => (!p.especies || p.especies.includes(s.id)) && !(s.semCabelo && p.tipo === "cabelo");
-const doTipo = t => cat.pecas.filter(p => p.tipo === t && serve(p));
+const doTipo = t => cat.pecas.filter(p => p.tipo === t && serve(p) && !(JOGO && p.campanha));
 const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
 const carregar = src => new Promise((ok, erro) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => erro(src); i.src = RAIZ + src; });
 const nova = (w, h) => Object.assign(document.createElement("canvas"), { width: w, height: h });
@@ -351,11 +354,16 @@ const tiposDa = a => cat.tipos.filter(t => t.aba === a).flatMap(t => {
   return [...(t.paleta ? [titulo(`Cor: ${t.nome.toLowerCase()}`), cores(t.nome, t.paleta, e.cores[t.id], c => { e.cores[t.id] = c; }, true, t.nomes)] : []), titulo(`${t.nome} (${visiveis(t).length})`), pecas(t)];
 });
 const marca = (texto, ligado, acao) => { const i = el("input", { type: "checkbox", checked: ligado }); i.onchange = () => acao(i.checked); return el("label", { className: "marca" }, i, texto); };
+const trancavel = (campo, x, ligado, acao) => livre(campo, x.id) ? botao(x.nome, ligado, acao) : botao("🔒 " + x.nome, null, null, { disabled: true, title: "Ainda não liberado" });
+function vestir(n, c) {
+  n.classe = c.id; const r = cat.pecas.find(p => p.tipo === "roupa" && p.classes?.includes(c.id));
+  if (r) n.pecas.roupa = r.id;
+  Object.assign(n.pecas, c.kit); return n;
+}
 const PAINEIS = {
-  origem: () => [titulo("Espécie"), el("div", { className: "op" }, ...cat.especies.map(s => botao(s.nome, e.especie === s.id, () => { e = comEspecie(e, s.id); mudou(); }))),
+  origem: () => [titulo("Espécie"), el("div", { className: "op" }, ...cat.especies.map(s => trancavel("especies", s, e.especie === s.id, () => { e = comEspecie(e, s.id); mudou(); }))),
     titulo("Corpo"), el("div", { className: "op" }, ...cat.corpos.map(c => botao(c.nome, e.corpo === c.id, () => { e.corpo = c.id; mudou(); }))),
-    titulo("Classe"), el("div", { className: "op" }, ...cat.classes.map(c => botao(c.nome, e.classe === c.id, () => {
-      e.classe = c.id; const r = cat.pecas.find(p => p.tipo === "roupa" && p.classes?.includes(c.id)); if (r) e.pecas.roupa = r.id; Object.assign(e.pecas, c.kit); mudou(); })))],
+    titulo("Classe"), el("div", { className: "op" }, ...cat.classes.map(c => trancavel("classes", c, e.classe === c.id, () => { vestir(e, c); mudou(); })))],
   corpo: () => [titulo("Tipo de corpo"), el("div", { className: "op" }, ...PRESETS.map(v => botao(v[0], e.peso === v[1] && e.musculo === v[2], () => { e.peso = v[1]; e.musculo = v[2]; mudou(); }))),
     titulo("Ajuste fino"), ...["altura", "peso", "musculo", "cabeca", "ombros", "quadril", "pernas"].map(faixa),
     titulo("Pele"), cores("Pele", esp().peles, e.pele, c => { e.pele = c; })],
@@ -366,7 +374,7 @@ const PAINEIS = {
   },
   cabelo: () => [...tiposDa("cabelo"), ...(esp().semCabelo ? [el("p", { className: "nota", textContent: "Esta espécie não tem cabelo. Chifres e barbatanas ficam na aba Rosto." })] :
     [marca("Orelhas por cima do cabelo", e.orelhas, v => { e.orelhas = v; registrar(); pedir(); })])],
-  roupa: () => [titulo("Mostrar"), el("div", { className: "op" }, ...[["todas", "Todas"], ["classe", por("classes", e.classe).nome], ["raca", esp().nome], ["campanha", "Armaduras de campanha"]].map(([id, nome]) =>
+  roupa: () => [titulo("Mostrar"), el("div", { className: "op" }, ...[["todas", "Todas"], ["classe", por("classes", e.classe).nome], ["raca", esp().nome], ...(JOGO ? [] : [["campanha", "Armaduras de campanha"]])].map(([id, nome]) =>
     botao(nome, filtroRoupa === id, () => { filtroRoupa = id; painel(); }))), ...tiposDa("roupa")],
   arma: () => tiposDa("arma"),
   voz: () => [titulo("Voz"), el("div", { className: "op" }, ...Vozes.LISTA.map((v, i) => botao(v.nome, e.voz === i, () => { e.voz = i; mudou(); falar(); }))),
@@ -394,7 +402,7 @@ function falar() {
 const um = a => a[Math.floor(Math.random() * a.length)], ate = n => Math.floor(Math.random() * n);
 const perto = (f, t = .55) => { const [a, b] = limites(f), c = f === "altura" ? (a + b) / 2 : FAIXAS[f][3]; e[f] = c + (Math.random() < .5 ? a - c : b - c) * Math.random() * t; };
 const sorteios = {
-  origem: () => { e = comEspecie(e, um(cat.especies).id); e.corpo = um(cat.corpos).id; e.classe = um(cat.classes).id; },
+  origem: () => { e = comEspecie(e, um(cat.especies.filter(s => livre("especies", s.id))).id); e.corpo = um(cat.corpos).id; vestir(e, um(cat.classes.filter(c => livre("classes", c.id)))); },
   corpo: () => { [, e.peso, e.musculo] = um(PRESETS); perto("altura", 1); ["cabeca", "ombros", "quadril", "pernas"].forEach(f => perto(f)); e.pele = um(esp().peles); },
   rosto: () => {
     for (const [k, , l, fs] of PARTES) { e[k] = ate(l.length); fs.forEach(f => perto(f)); }
@@ -410,10 +418,22 @@ function sortearPecas(a) {
   for (const t of cat.tipos.filter(t => t.aba === a)) { const l = doTipo(t.id); if (l.length) e.pecas[t.id] = um(l).id; if (t.paleta) e.cores[t.id] = um([null, ...t.paleta]); }
 }
 
+/** Recorta a sobra transparente; devolve a imagem pronta para o jogo guardar e a altura que ela tinha na tela. */
+function foto(cv, altura) {
+  const d = cv.getContext("2d").getImageData(0, 0, cv.width, cv.height).data;
+  let x0 = cv.width, x1 = 0, y0 = cv.height, y1 = 0;
+  for (let y = 0; y < cv.height; y += 2) for (let x = 0; x < cv.width; x += 2) if (d[(y * cv.width + x) * 4 + 3] > 20) { x0 = Math.min(x0, x); x1 = Math.max(x1, x + 2); y0 = Math.min(y0, y); y1 = Math.max(y1, y + 2); }
+  const w = x1 - x0, h = y1 - y0, c = nova(Math.round(altura * w / h), altura), g = c.getContext("2d");
+  g.imageSmoothingQuality = "high"; g.drawImage(cv, x0, y0, w, h, 0, 0, c.width, c.height);
+  return [c.toDataURL("image/webp", .85), h];
+}
 async function iniciar() {
   cat = await (await fetch(RAIZ + "catalogo/catalogo.json")).json();
   await Promise.all(cat.corpos.map(async c => { const j = await (await fetch(`${RAIZ}${c.pasta}marcas.json`)).json(); L = j.largura; A = j.altura; PASSO = j.passo; conjuntos[c.id] = j.marcas; }));
   let salvo = null; try { salvo = JSON.parse(localStorage.getItem(CHAVE)); } catch { /* começa do zero */ }
+  if (salvo && !(livre("especies", salvo.especie) && livre("classes", salvo.classe))) salvo = null;
+  if (JOGO && salvo && peca(salvo.pecas?.roupa)?.campanha) salvo = null;
+  document.body.classList.toggle("no-jogo", JOGO);
   e = consertar(salvo); ultimo = JSON.stringify(e);
   $("tela").width = LT; $("tela").height = A + MARGEM; $("busto").width = 900; $("busto").height = 1000;
   ABAS.forEach(([id, nome]) => { const b = el("button", { id: "aba-" + id, textContent: nome, onclick: () => { aba = id; painel(); } }); b.setAttribute("role", "tab"); b.setAttribute("aria-controls", "painel"); $("abas").append(b); });
@@ -428,7 +448,8 @@ async function iniciar() {
   arrastavel($("tela"), NO_CORPO, (x, y) => { const l = linhas[Math.round(y)]; return l && Math.abs(x - LT / 2) < 330 * l[1] ? [(x - LT / 2) / l[1], l[0]] : null; });
   registrar(); painel(); await desenhar();
 }
-iniciar().catch(falhou);
-// para testes no navegador
-window.Criador = { get estado() { return e; }, usar: async s => { e = consertar(s); mudou(); await desenhar(); }, padrao, desenhar, get catalogo() { return cat; } };
+const pronto = iniciar(); pronto.catch(falhou);
+// usado pelo jogo (web/app.js) e nos testes do navegador
+window.Criador = { pronto, fotos: async () => { await desenhar(); const [busto] = foto($("busto"), 360), [corpo, h] = foto($("tela"), 640); return { busto, corpo, tamanho: h / 1420 }; },
+  basico: (especie, classe) => vestir(padrao(especie), por("classes", classe)), get estado() { return e; }, usar: async s => { e = consertar(s); mudou(); await desenhar(); }, padrao, desenhar, get catalogo() { return cat; } };
 }

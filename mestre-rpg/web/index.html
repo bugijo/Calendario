@@ -7,12 +7,17 @@
   <meta name="description" content="Primeira versão jogável do Mestre RPG (teste de desenvolvimento).">
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="estilo.css">
+  <script src="/arte/sons/sons.js" defer></script>
+  <script src="/arte/prototipo-camadas/vozes.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
   <header class="topo">
-    <h1>A Mina Silenciosa</h1>
-    <p class="ajuda">Versão de teste · desenvolvimento</p>
+    <div>
+      <h1>A Mina Silenciosa</h1>
+      <p class="ajuda">Versão de teste · desenvolvimento</p>
+    </div>
+    <button id="botao-som" class="botao" type="button" aria-pressed="true">Som ligado</button>
   </header>
 
   <main>
@@ -20,6 +25,7 @@
 
     <!-- Identificação (dev): só envia o cabeçalho x-user-id. Não é login. -->
     <section id="sec-identificacao" aria-labelledby="titulo-identificacao" hidden>
+      <img id="capa" class="capa" alt="">
       <h2 id="titulo-identificacao">Identificação</h2>
       <form id="form-identificacao" class="painel" novalidate>
         <label for="usuario">Identificador de teste</label>
@@ -33,38 +39,36 @@
 
     <!-- Criação da partida -->
     <section id="sec-criar" aria-labelledby="titulo-criar" hidden>
-      <h2 id="titulo-criar">Novo herói</h2>
-      <form id="form-criar" class="painel">
+      <h2 id="titulo-criar" class="visualmente-oculto">Novo herói</h2>
+      <form id="form-criar" class="barra-criar">
         <label for="nome-heroi">Nome do herói</label>
-        <input id="nome-heroi" name="nome" type="text" required maxlength="40" autocomplete="off">
-
-        <label for="classe">Classe</label>
-        <select id="classe" name="classe"></select>
-
-        <label for="raca">Raça</label>
-        <select id="raca" name="raca"></select>
-
-        <button class="botao primario" type="submit">Começar partida</button>
+        <input id="nome-heroi" name="nome" type="text" required maxlength="24" autocomplete="off">
+        <button id="botao-comecar" class="botao primario" type="submit">Começar partida</button>
       </form>
+      <!-- O criador é a mesma página de content/art/prototipo-camadas, aberta em modo jogo. -->
+      <iframe id="criador" title="Criador de personagem"></iframe>
     </section>
 
     <!-- Jogo -->
     <section id="sec-jogo" aria-label="Partida" hidden>
       <figure class="cena-figura">
-        <div id="imagem" class="placeholder" role="img" aria-label="Imagem pendente" data-formato="16:9">
-          <span id="imagem-rotulo" class="placeholder-rotulo"></span>
+        <div id="imagem" class="cena">
+          <img id="cena-fundo" class="cena-fundo" alt="">
+          <img id="cena-heroi" class="cena-heroi" alt="" hidden>
+          <div id="cena-pessoas" class="cena-pessoas"></div>
         </div>
+        <button id="botao-mapa" class="botao" type="button">Ver mapa</button>
       </figure>
 
       <article class="painel">
-        <h2 id="cena-titulo">Cena</h2>
+        <p id="jogada" class="texto jogada" aria-live="polite" hidden></p>
         <p id="cena-texto" class="texto"></p>
       </article>
 
       <section id="combate" class="painel" aria-labelledby="titulo-combate" hidden>
         <h3 id="titulo-combate">Combate</h3>
         <ul id="inimigos" class="lista-simples"></ul>
-        <p id="combate-aviso" class="aviso erro"></p>
+        <div id="combate-acoes" class="linha-botoes"></div>
       </section>
 
       <section id="final" class="painel" aria-labelledby="final-titulo" hidden>
@@ -92,6 +96,17 @@
         </div>
       </fieldset>
 
+      <section class="painel ficha" aria-labelledby="heroi-nome">
+        <img id="heroi-rosto" class="heroi-rosto" alt="">
+        <div class="ficha-dados">
+          <h2 id="heroi-nome"></h2>
+          <p id="heroi-tipo" class="ajuda"></p>
+          <div id="heroi-vida"></div>
+          <p id="heroi-ouro" class="ajuda"></p>
+          <ul id="heroi-itens" class="itens" aria-label="Itens"></ul>
+        </div>
+      </section>
+
       <section class="painel" aria-labelledby="titulo-registro">
         <h3 id="titulo-registro">Registro</h3>
         <ol id="registro" class="registro"></ol>
@@ -101,10 +116,15 @@
         <p id="cota" class="ajuda" aria-live="polite"></p>
         <div class="linha-botoes">
           <button id="botao-recarregar" class="botao" type="button">Recarregar partida</button>
+          <a class="botao" href="/arte/biblioteca/" target="_blank" rel="noopener">Biblioteca de imagens e sons</a>
           <button id="botao-trocar" class="botao" type="button">Trocar identificação</button>
         </div>
       </footer>
     </section>
   </main>
+  <dialog id="mapa" aria-label="Mapa">
+    <img id="mapa-imagem" alt="">
+    <button id="mapa-fechar" class="botao" type="button">Fechar</button>
+  </dialog>
 </body>
 </html>

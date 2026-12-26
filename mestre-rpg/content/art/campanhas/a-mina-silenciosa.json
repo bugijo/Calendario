@@ -1,6 +1,6 @@
 {
  "campanha": "a-mina-silenciosa",
- "nota": "Liga os ids da campanha a biblioteca de arte. Valores de cena: [tipo, id] e o ambiente sonoro.",
+ "nota": "Liga os ids da campanha a biblioteca de arte. Cada cena: imagem [tipo, id], som (ambiente), mapa e pessoas (ids de npcs ou enemies) em pe na imagem.",
  "capa": [
   "cena",
   "entrada-mina"
@@ -68,18 +68,30 @@
    "imagem": [
     "cena",
     "taverna"
+   ],
+   "mapa": "mapa-taverna",
+   "pessoas": [
+    "marta"
    ]
   },
   "vila": {
    "imagem": [
     "cena",
     "vila"
+   ],
+   "mapa": "mapa-vila",
+   "pessoas": [
+    "bruno"
    ]
   },
   "entrada-mina": {
    "imagem": [
     "cena",
     "entrada-mina"
+   ],
+   "mapa": "mapa-mina-entrada",
+   "pessoas": [
+    "goblin-sentinela"
    ]
   },
   "combate-sentinela": {
@@ -87,18 +99,24 @@
     "cena",
     "entrada-mina"
    ],
-   "som": "batalha"
+   "som": "batalha",
+   "mapa": "mapa-mina-entrada"
   },
   "tunel": {
    "imagem": [
     "cena",
     "tunel"
-   ]
+   ],
+   "mapa": "mapa-mina-tuneis"
   },
   "acampamento": {
    "imagem": [
     "cena",
     "camara-goblin"
+   ],
+   "mapa": "mapa-toca-goblin",
+   "pessoas": [
+    "grakk"
    ]
   },
   "combate-chefe": {
@@ -106,12 +124,17 @@
     "cena",
     "camara-goblin"
    ],
-   "som": "batalha"
+   "som": "batalha",
+   "mapa": "mapa-toca-goblin"
   },
   "acordo-grakk": {
    "imagem": [
     "cena",
     "ponte-abismo"
+   ],
+   "mapa": "mapa-mina-tuneis",
+   "pessoas": [
+    "grakk"
    ]
   },
   "libertacao": {
@@ -119,19 +142,28 @@
     "cena",
     "camara-goblin"
    ],
-   "som": "mina"
+   "som": "mina",
+   "mapa": "mapa-toca-goblin"
   },
   "capturado": {
    "imagem": [
     "cena",
     "masmorra"
    ],
-   "som": "masmorra"
+   "som": "masmorra",
+   "mapa": "mapa-toca-goblin",
+   "pessoas": [
+    "goblin"
+   ]
   },
   "santuario": {
    "imagem": [
     "cena",
     "santuario"
+   ],
+   "mapa": "mapa-santuario",
+   "pessoas": [
+    "tome"
    ]
   },
   "combate-final": {
@@ -139,19 +171,28 @@
     "cena",
     "santuario"
    ],
-   "som": "caverna"
+   "som": "caverna",
+   "mapa": "mapa-santuario"
   },
   "final-heroico": {
    "imagem": [
     "cena",
     "taverna"
    ],
-   "som": "taverna"
+   "som": "taverna",
+   "pessoas": [
+    "tome",
+    "marta"
+   ]
   },
   "final-fuga": {
    "imagem": [
     "cena",
     "saida-mina"
+   ],
+   "pessoas": [
+    "tome",
+    "marta"
    ]
   },
   "final-sombrio": {
@@ -159,14 +200,32 @@
     "cena",
     "acampamento"
    ],
-   "som": "acampamento"
+   "som": "acampamento",
+   "pessoas": [
+    "tome"
+   ]
   },
   "final-incompleto": {
    "imagem": [
     "cena",
     "vila"
    ],
-   "som": "noite"
+   "som": "noite",
+   "pessoas": [
+    "marta"
+   ]
   }
+ },
+ "nomes": {
+  "marta": "Marta",
+  "bruno": "Bruno",
+  "grakk": "Grakk, chefe goblin",
+  "tome": "Tomé",
+  "goblin-sentinela": "Goblin sentinela",
+  "goblin": "Goblin",
+  "rastejante": "Rastejante das Profundezas",
+  "pocao-cura": "Poção de cura",
+  "mapa-mina": "Mapa da mina",
+  "amuleto-pedra": "Amuleto de pedra-viva"
  }
 }

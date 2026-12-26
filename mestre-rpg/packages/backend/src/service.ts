@@ -6,11 +6,13 @@
  */
 import {
   chooseOption,
+  combatAction,
   createHero,
   fantasiaClassica,
   getView,
   handleFreeText,
   newGame,
+  type Aparencia,
   type FreeTextOutcome,
   type GameContext,
   type GameState,
@@ -110,12 +112,12 @@ export function createBackend(deps: BackendDeps) {
     /** Cria a partida do jogador numa campanha. Falha se já existir (use a partida salva). */
     async criarPartida(
       userId: string,
-      input: { campaignId: string; name: string; classId: string; raceId: string; seed: number },
+      input: { campaignId: string; name: string; classId: string; raceId: string; seed: number; aparencia?: Aparencia },
     ): Promise<SaveView> {
       const ctx = ctxOf(input.campaignId);
       const existente = await deps.saves.load(userId, input.campaignId);
       if (existente) throw new ConflictError(existente.version);
-      const hero = createHero(ctx.ruleset, { name: input.name, classId: input.classId, raceId: input.raceId });
+      const hero = createHero(ctx.ruleset, { name: input.name, classId: input.classId, raceId: input.raceId, aparencia: input.aparencia });
       const { state } = newGame(ctx, hero, input.seed);
       const version = await deps.saves.write(userId, input.campaignId, 0, state);
       return toView(ctx, input.campaignId, version, state);
@@ -132,6 +134,15 @@ export function createBackend(deps: BackendDeps) {
       const save = await mustLoad(userId, campaignId);
       if (save.version !== expectedVersion) throw new ConflictError(save.version);
       const { state, events } = chooseOption(ctx, save.state, optionId);
+      const version = await deps.saves.write(userId, campaignId, save.version, state);
+      return { ...toView(ctx, campaignId, version, state), events };
+    },
+
+    async combater(userId: string, campaignId: string, acao: string, expectedVersion: number): Promise<MoveResult> {
+      const ctx = ctxOf(campaignId);
+      const save = await mustLoad(userId, campaignId);
+      if (save.version !== expectedVersion) throw new ConflictError(save.version);
+      const { state, events } = combatAction(ctx, save.state, acao);
       const version = await deps.saves.write(userId, campaignId, save.version, state);
       return { ...toView(ctx, campaignId, version, state), events };
     },

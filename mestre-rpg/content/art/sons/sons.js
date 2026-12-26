@@ -181,6 +181,14 @@ const Sons = (() => {
   }
   function parar() { tocando++; clearInterval(parar.relogio); if (saida) { saida.gain.setTargetAtTime(0, ctx.currentTime, .05); const s = saida; setTimeout(() => s.disconnect(), 400); saida = null; } }
   async function tocar(tipo, id) { const r = receita(tipo, id); if (!r) return 0; await preparar(); return agendar(ctx, saida, r, ctx.currentTime + .03); }
+  /* Toca por cima do ambiente, sem interromper; espera em segundos. */
+  async function efeito(tipo, id, espera = 0) {
+    const r = receita(tipo, id); if (!r) return 0;
+    ctx = ctx || new AudioContext(); await ctx.resume();
+    const g = ctx.createGain(); g.gain.value = .5; g.connect(ctx.destination);
+    const dur = agendar(ctx, g, r, ctx.currentTime + .03 + espera); setTimeout(() => g.disconnect(), (espera + dur + 1) * 1000);
+    return dur;
+  }
   /* Toca ate chamar parar(). */
   async function ambiente(id) {
     await preparar(); const s = saida; fundo(ctx, s, id, ctx.currentTime);
@@ -195,5 +203,5 @@ const Sons = (() => {
     for (const v of d) { if (Number.isNaN(v)) return { pico: NaN }; pico = Math.max(pico, Math.abs(v)); soma += v * v; }
     return { pico, media: Math.sqrt(soma / d.length) };
   }
-  return { CRIATURAS, AMBIENTES, ACOES, ambienteDe, tocar, ambiente, parar, medir };
+  return { CRIATURAS, AMBIENTES, ACOES, ambienteDe, tocar, efeito, ambiente, parar, medir };
 })();

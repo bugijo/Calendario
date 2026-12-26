@@ -106,3 +106,43 @@ test("HTTP: /api/saude responde sem identificação", async () => {
     await s.close();
   }
 });
+
+test("HTTP: aparência do criador fica na partida; formato estranho é 400", async () => {
+  const s = await subir();
+  try {
+    const novo = { campaignId: "a-mina-silenciosa", name: "Lia", classId: "ladino", raceId: "elfo" };
+    const aparencia = { especie: "elfo", altura: 1.02, orelhas: true, pecas: { arma: "adaga", escudo: null } };
+    for (const ruim of ["texto", [1], { a: { b: { c: 1 } } }, { a: "x".repeat(61) }, { "<b>": 1 }]) {
+      assert.equal((await pedir(s.base, "POST", "/api/partidas", "usuario1", { ...novo, aparencia: ruim })).status, 400);
+    }
+    assert.equal((await pedir(s.base, "POST", "/api/partidas", "usuario1", { ...novo, aparencia })).status, 201);
+    const lida = (await (await pedir(s.base, "GET", "/api/partidas/a-mina-silenciosa", "usuario1")).json()) as { state: { hero: { aparencia: unknown } } };
+    assert.deepEqual(lida.state.hero.aparencia, aparencia);
+  } finally {
+    await s.close();
+  }
+});
+
+test("HTTP: combate anda até acabar e recusa ação fora de hora", async () => {
+  const s = await subir();
+  const rota = "/api/partidas/a-mina-silenciosa";
+  type Partida = { version: number; view: { sceneId: string; combat?: { actions: string[] } } };
+  try {
+    let p = (await (await pedir(s.base, "POST", "/api/partidas", "usuario1", { campaignId: "a-mina-silenciosa", name: "Lia", classId: "guerreiro", raceId: "anao" })).json()) as Partida;
+    assert.equal((await pedir(s.base, "POST", rota + "/combate", "usuario1", { acao: "atacar", version: p.version })).status, 400);
+    for (const optionId of ["aceitar", "ir-mina", "atacar-sentinela"]) {
+      const r = await pedir(s.base, "POST", rota + "/escolha", "usuario1", { optionId, version: p.version });
+      assert.equal(r.status, 200, optionId);
+      p = (await r.json()) as Partida;
+    }
+    assert.ok(p.view.combat?.actions.includes("atacar"));
+    assert.equal((await pedir(s.base, "POST", rota + "/combate", "usuario1", { acao: "atacar", version: 1 })).status, 409);
+    assert.equal((await pedir(s.base, "POST", rota + "/combate", "usuario1", { acao: "voar", version: p.version })).status, 400);
+    for (let i = 0; p.view.combat && i < 200; i++) {
+      p = (await (await pedir(s.base, "POST", rota + "/combate", "usuario1", { acao: "atacar", version: p.version })).json()) as Partida;
+    }
+    assert.ok(["tunel", "capturado"].includes(p.view.sceneId), p.view.sceneId);
+  } finally {
+    await s.close();
+  }
+});

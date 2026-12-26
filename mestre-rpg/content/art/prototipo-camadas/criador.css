@@ -48,3 +48,5 @@ input[type=checkbox] { width: 20px; height: 20px; accent-color: var(--ouro); }
   .palco { grid-template-columns: 1fr 2fr; }
   #tela, #busto { max-height: 27vh; }
 }
+/* dentro do jogo: o nome e o botão de começar ficam na página de fora */
+.no-jogo .topo h1, .no-jogo .topo a { display: none; }
