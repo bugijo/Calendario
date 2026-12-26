@@ -31,6 +31,7 @@ Contexto: RPG de texto para celular com Mestre de IA (narrativa híbrida: roteir
 - Feito em 26/12/2026: 16 cenas da campanha com os personagens desenhados no lugar (`fila/6-palcos.txt`), herói e inimigos encaixados por perspectiva, luz e sombra; troca de roupa e 4 armaduras entregues na partida (`web/README.md`).
 - Teste em 26/12/2026: arte 2D animada com esqueleto no Blender (`tools/arte/blender/`, vídeo `content/art/animacoes/teste-luta-grakk.mp4`). Um esqueleto serve para as roupas do corpo humano (3 testadas).
 - Feito em 26/12/2026: animação ao vivo no jogo (`content/art/animacoes/`): respiração, golpe, magia, dano, defesa, desvio, cura, fuga, queda e vitória. O herói se ajusta sozinho às 7 espécies; os 4 inimigos da Mina têm esqueleto. Demonstração: `luta-no-jogo.mp4`; para experimentar, `/animacoes/` na porta 8791. Os outros monstros da biblioteca usam o conjunto `simples` (figura inteira) até ganharem esqueleto.
+- Ajuste em 26/12/2026: golpes do herói refeitos (braço, escudo, arco, fuga) e herói virado para o inimigo na luta.
 - Falta: ouvir e ajustar os sons; publicar `web/` com a arte.
 
 ## Estado atual

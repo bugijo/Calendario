@@ -5,7 +5,7 @@
      a.cena(palco, [{ id, src, metros, em: [x%, y%], inimigo, molde, ... }])
      a.golpe({ de, em, acertou, dano, critico, caiu, magia }, som)   promessa que termina com o movimento */
 const Animador = (() => {
-  const OLHOS = 1.63, PASSO = 12, rad = Math.PI / 180, PASSADA = 2.1;  // altura da câmera; malha; segundos por respiração
+  const OLHOS = 1.63, PASSO = 10, rad = Math.PI / 180, PASSADA = 2.1;  // altura da câmera; malha; segundos por respiração
   const limitar = (v, a, b) => Math.min(Math.max(v, a), b);
   const carregar = src => new Promise((ok, erro) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => erro(new Error("imagem " + src)); i.src = src; });
   const cor = h => { const n = h.length === 4 ? [...h.slice(1)].map(c => c + c) : h.match(/\w\w/g); return n.map(c => parseInt(c, 16) / 255); };
@@ -32,6 +32,16 @@ const Animador = (() => {
     const alfa = g.getImageData(0, 0, c.width, c.height).data;
     const tem = (i, j) => { for (let v = 0; v < 4; v++) for (let u = 0; u < 4; u++) if (alfa[((j * 4 + v) * c.width + i * 4 + u) * 4 + 3] > 4) return true; return false; };
     return molde.partes.map(p => {
+      const nx = Math.ceil(L / passo), ny = Math.ceil(A / passo), dono = new Int32Array(nx * ny), tamanhos = [0];
+      for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
+        const x = (i + .5) * passo, y = (j + .5) * passo;
+        dono[j * nx + i] = !tem(i, j) || p.so && !dentro(p.so, x, y) || p.menos?.some(q => dentro(q, x, y)) ? -1 : 0;
+      }
+      for (let s = 0; s < dono.length; s++) if (!dono[s]) {  // ilhas soltas são restos do recorte: ficam de fora
+        const fila = [s], n = tamanhos.length; dono[s] = n; tamanhos.push(0);
+        while (fila.length) { const k = fila.pop(), i = k % nx; tamanhos[n]++; for (const v of [i ? k - 1 : -1, i < nx - 1 ? k + 1 : -1, k - nx, k + nx]) if (dono[v] === 0) { dono[v] = n; fila.push(v); } }
+      }
+      const minimo = Math.max(...tamanhos) * .1;
       const ids = new Map(), pontos = [], uv = [], pesos = [], indices = [];
       const ponto = (i, j) => {
         const k = i + "," + j; if (ids.has(k)) return ids.get(k);
@@ -41,9 +51,8 @@ const Animador = (() => {
         w = w.map(q => [q[0], q[1] / t]).filter(q => q[1] > .02);
         pontos.push([(x - molde.eixo) / molde.pxm, (molde.chao - y) / molde.pxm]); uv.push(x / L, y / A); pesos.push(w); ids.set(k, n); return n;
       };
-      for (let j = 0; j < A / passo; j++) for (let i = 0; i < L / passo; i++) {
-        const x = (i + .5) * passo, y = (j + .5) * passo;
-        if (!tem(i, j) || p.so && !dentro(p.so, x, y) || p.menos?.some(q => dentro(q, x, y))) continue;
+      for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
+        const d0 = dono[j * nx + i]; if (d0 < 0 || tamanhos[d0] < minimo) continue;
         const a = ponto(i, j), b = ponto(i + 1, j), d = ponto(i, j + 1), f = ponto(i + 1, j + 1);
         indices.push(a, b, d, b, f, d);
       }
@@ -147,18 +156,18 @@ const Animador = (() => {
         : { ossos: { raiz: [img.width / 2, img.height, img.width / 2, img.height * .8, null], tronco: [img.width / 2, img.height * .8, img.width / 2, img.height * .2, "raiz"] },
             partes: [{ frente: 0, ossos: ["raiz", "tronco"] }], pxm, chao: img.height * .985, eixo: img.width / 2, movimentos: "simples" };
       const ordem = Object.keys(molde.ossos), partes = cortar(img, molde, ordem);
-      for (const q of molde.presos ?? []) partes.push(prender({ ...q, img: await carregar(q.src) }, molde, ordem));
+      for (const q of molde.presos ?? []) partes.push(prender({ ...q, espelho: molde.arco && d.luta && q.osso === "arma" ? !q.espelho : q.espelho, img: await carregar(q.src) }, molde, ordem));
       partes.sort((a, b) => a.frente - b.frente);
       const ossos = ordem.map(k => { const [a, b, c, e, pai] = molde.ossos[k], n = Math.hypot(c - a, b - e); return { k, x: (a - molde.eixo) / molde.pxm, y: (molde.chao - b) / molde.pxm, dx: (c - a) / n, dy: (b - e) / n, pai: ordem.indexOf(pai) }; });
       const movs = { ...movimentos[molde.movimentos], ...molde.proprios }, porte = movs.quadril ? ossos[0].y / movs.quadril : 1;
       const xs = partes[0].pontos.map(p => p[0]), alto = Math.max(...partes[0].pontos.map(p => p[1]));
-      return { ...d, partes, ossos, largo: Math.max(...xs) - Math.min(...xs), alto, movs, porte, fase: d.inimigo ? .9 : 0, acoes: [], piscar: 0 };
+      return { ...d, partes, ossos, largo: Math.max(...xs) - Math.min(...xs), alto, movs, porte, arco: molde.arco, fase: d.inimigo ? .9 : 0, acoes: [], piscar: 0 };
     }
 
     /** Põe as figuras no lugar. Chamadas seguidas: só a última vale. */
     async function cena(novoPalco, lista) {
-      const minha = ++vez, velhas = new Map(figuras.map(f => [f.id + "|" + f.src, f]));
-      const novas = await Promise.all(lista.map(d => { const v = velhas.get(d.id + "|" + d.src); return v ? { ...v, ...d, molde: v.molde, acoes: v.acoes.filter(x => !x.mov.fica) } : montar(d); }));
+      const minha = ++vez, chave = f => [f.id, !!f.luta, f.src].join("|"), velhas = new Map(figuras.map(f => [chave(f), f]));
+      const novas = await Promise.all(lista.map(d => { const v = velhas.get(chave(d)); return v ? { ...v, ...d, molde: v.molde, acoes: v.acoes.filter(x => !x.mov.fica) } : montar(d); }));
       if (minha !== vez) return false;
       const ficam = new Set(novas.map(f => f.partes));
       figuras.filter(f => !ficam.has(f.partes)).forEach(soltar);
@@ -177,7 +186,7 @@ const Animador = (() => {
       const s = Math.sin((relogio / PASSADA + f.fase) * 2 * Math.PI), a = Math.sin((relogio / PASSADA + f.fase - .13) * 2 * Math.PI);  // braço e cabelo chegam depois do peito
       const por = (k, g, y = 0, e = 1) => { const n = i(k); if (n >= 0) { soma[n][0] += g; soma[n][1] += y; soma[n][2] *= e; } };
       if (!calmo.matches) for (const [k, [g, atraso, e = 0]] of Object.entries(f.movs.respira)) por(k, g * (atraso ? a : s), 0, 1 + e * s);
-      for (const [k, g] of Object.entries(f.movs.guarda ?? {})) por(k, g);
+      if (f.luta) for (const [k, g] of Object.entries(f.movs.guarda ?? {})) por(k, g);
       f.acoes = f.acoes.filter(x => x.mov.fica || relogio < x.inicio + x.mov.dura);
       for (const { mov, inicio, avanco } of f.acoes) {
         const t = relogio - inicio; if (t < 0) continue;
@@ -185,7 +194,7 @@ const Animador = (() => {
         if (mov.anda) { anda += curva(mov.anda.map(q => [q[0], q[1]]), t) * avanco; pula += curva(mov.anda.map(q => [q[0], q[2] ?? 0]), t); }
         if (mov.some) some *= curva(mov.some, t);
       }
-      const M = [];
+      const espelha = f.luta && !f.inimigo && !f.acoes.some(x => x.mov.vira && relogio >= x.inicio), M = [];
       f.ossos.forEach((o, n) => {
         const [g, sobe, e] = soma[n], c = Math.cos(g * rad), d = Math.sin(g * rad), k = e - 1;
         const [sa, sb, sd] = [1 + k * o.dx * o.dx, k * o.dx * o.dy, 1 + k * o.dy * o.dy];  // estica só ao longo do osso
@@ -196,7 +205,7 @@ const Animador = (() => {
       for (const p of f.partes) p.pontos.forEach(([x, y], n) => {
         let u = 0, v = 0;
         for (const [o, w] of p.pesos[n]) { const m = M[o]; u += w * (m[0] * x + m[1] * y + m[2]); v += w * (m[3] * x + m[4] * y + m[5]); }
-        p.dados[n * 2] = u; p.dados[n * 2 + 1] = v;
+        p.dados[n * 2] = espelha ? -u : u; p.dados[n * 2 + 1] = v;  // o herói luta virado para o inimigo
       });
       return { anda, pula, some };
     }
@@ -266,7 +275,7 @@ const Animador = (() => {
       const a = achar(de), b = achar(em);
       if (!a || !b || !rodando) return;
       const agora = relogio + .02, vao = Math.abs(lugar(b)[0] - lugar(a)[0]) / escala(a), sinal = Math.sign(lugar(b)[0] - lugar(a)[0]);
-      const mov = agir(a, magia ? "magia" : "golpe", agora, magia ? sinal : sinal * Math.max(.12, vao - (a.movs.alcance ?? 1))), voo = magia ? .28 : 0, toque = mov.toque + voo;
+      const mov = agir(a, magia ? a.arco ? "tiro" : "magia" : "golpe", agora, magia ? sinal : sinal * Math.max(.12, vao - (a.movs.alcance ?? 1))), voo = magia ? .28 : 0, toque = mov.toque + voo;
       if (magia) { const [x, y] = meio(a), e = escala(a); raio([x + sinal * .55 * e, y - .35 * e], meio(b), agora + mov.toque, voo, magia); }
       const nome = acertou ? "dano" : b.escudo && b.movs.defende ? "defende" : "desvia";
       agir(b, nome, agora + Math.max(0, toque - b.movs[nome].toque), sinal);

@@ -18,7 +18,7 @@ const pronto = (async () => {
   async function trocar() {
     await Criador.usar({ ...Criador.basico($("especie").value, $("classe").value), corpo: $("corpo").value });
     const f = await Criador.fotos(), i = $("inimigo").value, [t, d] = arte.enemies[i];
-    await anim.cena(palco, [{ id: "heroi", nome: "Herói", src: f.animado.corpo, molde: f.animado.molde, escudo: f.animado.escudo, em: palco.heroi },
+    await anim.cena(palco, [{ id: "heroi", nome: "Herói", src: f.animado.corpo, molde: f.animado.molde, escudo: f.animado.escudo, em: palco.heroi, luta: true },
       { id: "inimigo", nome: arte.nomes[i], src: `../biblioteca/${t}/${d}.webp`, molde: d, metros: arte.metros?.[i] ?? 1.75, em: [70, 90], inimigo: true }]);
   }
   for (const s of document.querySelectorAll("select")) s.onchange = trocar;

@@ -97,3 +97,5 @@ Plano combinado: desenhar poucos modelos e multiplicar por cor e enfeite. O bás
 - Monstro novo: abrir o desenho com uma grade, marcar juntas e recortes em pixels, escolher `movimentos` (`goblin` para quem anda em dois pés e bate com o braço da esquerda da imagem, `bicho` para muitas patas). Movimento só dele vai em `proprios`. Sem esqueleto, ele usa `simples` e já funciona.
 - Espécie ou roupa nova do herói não precisa de nada: o criador leva as juntas para o corpo.
 - Conferir em `/animacoes/` (porta 8791; `folha([...])` no console monta uma folha de quadros) e rodar `node tools/arte/test_animacoes.mjs`.
+- O herói é espelhado durante a luta (`luta: true`), para a arma ficar do lado do inimigo e o braço não passar na frente do rosto. Fora da luta ele volta ao desenho normal. Letras ou símbolos na roupa aparecem invertidos na luta.
+- Escudo tem osso próprio (`escudo`), arco usa o movimento `tiro`, e `vira` faz o herói dar as costas (fuga). Pedaço solto do recorte com menos de 10% da peça é descartado sozinho.

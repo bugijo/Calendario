@@ -418,7 +418,7 @@ async function montarCena() {
   const noLugar = foto && heroi;
   if (anim) {
     try {
-      const eu = noLugar && { id: "heroi", nome: heroi.name, src: foto.animado.corpo, molde: foto.animado.molde, escudo: foto.animado.escudo, metros: HUMANO * foto.tamanho, em: palco.heroi };
+      const eu = noLugar && { id: "heroi", nome: heroi.name, src: foto.animado.corpo, molde: foto.animado.molde, escudo: foto.animado.escudo, metros: HUMANO * foto.tamanho, em: palco.heroi, luta: pessoas.some((p) => p.inimigo) };
       await anim.cena(palco, eu ? [eu, ...pessoas] : pessoas);
       return;
     } catch (e) {
@@ -532,7 +532,7 @@ function guardarFoto(aparencia, fotos) {
 /** Mesma chave para o mesmo visual, em qualquer ordem de campos (o banco pode reordenar o JSON). */
 const chaveFoto = (a) => JSON.stringify(Object.entries(a).map(([k, v]) => [k, v && typeof v === "object" ? Object.entries(v).sort() : v]).sort());
 
-const fotoDe = (chave) => estado.foto?.chave === chave && !!estado.foto.animado; // foto guardada antes da animação é refeita
+const fotoDe = (chave) => estado.foto?.chave === chave && !!estado.foto.animado?.molde.ossos.escudo; // foto guardada antes da animação é refeita
 
 async function mostrarFoto(heroi) {
   const aparencia = heroi.aparencia ?? { basico: true, especie: heroi.raceId, classe: heroi.classId };

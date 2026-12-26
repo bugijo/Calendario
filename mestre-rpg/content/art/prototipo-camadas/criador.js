@@ -460,8 +460,9 @@ async function boneco() {
   const reduzir = (img, h) => { const c = nova(Math.max(1, Math.round(h * img.width / img.height)), Math.round(h)), g = c.getContext("2d"); g.imageSmoothingQuality = "high"; g.drawImage(img, 0, 0, c.width, c.height); return c.toDataURL("image/webp", .85); };
   m.presos = naMao.map(({ p, img, lado, x }) => {
     const em = [LT / 2 + (x - L / 2) * pr.x(MAO), topo + alt[MAO]], altura = tamanhoArma(p);
-    if (lado < 0) m.ossos.arma.splice(0, 4, em[0], em[1], em[0], em[1] - 100);
-    return { osso: lado < 0 ? "arma" : "mao-escudo", src: reduzir(img, Math.min(altura * escala, img.height)), altura, pega: p.pega, em, giro: lado * (p.giro ?? 0), espelho: p.espelho, frente: p.frente ? 6 : 4 };
+    m.ossos[lado < 0 ? "arma" : "escudo"].splice(0, 4, em[0], em[1], em[0], em[1] - 100);
+    if (lado < 0 && p.espelho && p.id.includes("arco")) m.arco = true;
+    return { osso: lado < 0 ? "arma" : "escudo", src: reduzir(img, Math.min(altura * escala, img.height)), altura, pega: p.pega, em, giro: lado * (p.giro ?? 0), espelho: p.espelho, frente: p.frente ? 6 : 4 };
   });
   return { corpo: reduzir(alvoTela, (A + MARGEM) * escala), molde: m, escudo: naMao.some(q => q.lado > 0 && q.p.tipo === "escudo") };
 }
