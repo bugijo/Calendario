@@ -93,7 +93,7 @@ Plano combinado: desenhar poucos modelos e multiplicar por cor e enfeite. O bás
 - Folhas de cabelo precisam ser prateadas: cor quente no cabelo é tratada como resto de pele.
 
 ## Animação (content/art/animacoes)
-- `figuras.json`: uma linha por monstro e NPC. `m` = altura em metros (até `topo`; chifre, asa ou arma erguida podem passar), `pe` = linha do chão, `tipo` = conjunto de movimentos, `ossos` = correntes de juntas, `boca`/`olhos` = rosto. Coordenadas em décimos da imagem. A malha estica a imagem inteira, com peso medido por dentro da silhueta, então não rasga.
+- `figuras.json`: uma linha por monstro e NPC. `m` = altura em metros (até `topo`; chifre, asa ou arma erguida podem passar), `pe` = linha do chão, `tipo` = conjunto de movimentos, `ossos` = correntes de juntas, `olhos` = pálpebras, `sopro` = fogo, gelo, raio, veneno, acido ou sombra. Coordenadas em décimos da imagem. A malha estica a imagem inteira, com peso medido por dentro da silhueta, então não rasga.
 - Alturas de referência: criança 1,15 a 1,2; goblin 1,1; anão 1,3 a 1,4; mulher 1,65; homem 1,75 a 1,85; ogro 3; dragão adulto 5,6 a 6,8.
 - Marcas `junto` (braço colado no corpo), `cabo` (cajado inteiro num osso), `duas` (arma nas duas mãos) limitam o giro do braço.
 - `cenarios.json`: o que se mexe em cada fundo, em % (a nota no arquivo explica os campos). Fundo novo sem linha fica parado e o teste acusa.
@@ -103,3 +103,9 @@ Plano combinado: desenhar poucos modelos e multiplicar por cor e enfeite. O bás
 - Conferir em `/animacoes/` (porta 8791; `folha([...])` no console monta uma folha de quadros) e rodar `node tools/arte/test_animacoes.mjs`.
 - O herói é espelhado durante a luta (`luta: true`), para a arma ficar do lado do inimigo e o braço não passar na frente do rosto. Fora da luta ele volta ao desenho normal. Letras ou símbolos na roupa aparecem invertidos na luta.
 - Escudo tem osso próprio (`escudo`), arco usa o movimento `tiro`, e `vira` faz o herói dar as costas (fuga). Pedaço solto do recorte com menos de 10% da peça é descartado sozinho.
+
+### Fala, chão, arma e sopro (26/12/2026)
+- **Fala:** não desenhar boca por cima do rosto. Quem fala ganha balão com rabiscos, mexe cabeça e braços e faz ruído (`vozes.js`); o texto fica embaixo da cena. Em `campanhas/<campanha>.json`, `fala` na cena diz quem fala e `vozes` dá a voz.
+- **Chão:** `animacoes/palcos.json` tem, por fundo, horizonte, luz e `chao` (polígonos em % onde dá para pisar). `Animador.distribuir` põe os pés só ali e tira o tamanho da distância. Fundo sem chão livre usa `perto` (da cintura para cima); fundo com água usa `agua` (metros de fundura).
+- **Mão:** objeto na mão ganha punho fechado por código (`fecharMao` em `criador.js`), na cor da pele ou da luva.
+- **Sopro:** desenho de monstro vem sem fogo na boca; se vier, limpar com `tools/arte/sem_sopro.py`. O efeito sai só em `golpe({ sopro: true })`.

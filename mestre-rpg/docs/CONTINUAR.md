@@ -69,6 +69,8 @@ Depois da escolha: fixar o guia de arte, a lista de imagens da campanha 1 e a or
 - Todo monstro (107) e NPC (54) tem altura em metros, esqueleto e tipo de corpo em `animacoes/figuras.json`; a câmera recua quando o bicho é grande.
 - Fora da luta: gestos sorteados, piscar e respiração. Texto com travessão faz o NPC da cena falar; escolher uma ação faz o herói falar.
 - 44 fundos vivos (`cenario.js` + `cenarios.json`): fogo, luz, poeira, neve, chuva e gente pintada que se mexe. Taverna com três fregueses (`tools/arte/bebados.py`).
-- Vídeos: `animacoes/vida-cenarios.mp4`, `vida-monstros.mp4`, `vida-alturas-conversas.mp4` (sem som).
+- Vídeos: `animacoes/vida-cenarios.mp4`, `vida-monstros.mp4`, `vida-alturas-conversas.mp4` (com som).
 - Limites: desenho de frente não vira de lado; a corda do arco não estica; letras da roupa ficam espelhadas na luta; franja de cor em `tigre-dente-sabre`, `dragao-esqueleto`, `elemental-ar`; o texto da taverna diz "ninguém ri" e um freguês ri.
 - Acesso por fora (só aparelhos do Tailscale), com `npm run jogo` rodando: `HOST=$(tailscale ip -4) python3 web/dev-proxy.py`, porta 8788; provador em `/arte/animacoes/`.
+- Correção no mesmo dia: boca desenhada trocada por balão e ruído; punho fechado na arma; sopro só no ataque de sopro; pés no chão livre de cada fundo (`palcos.json`). Regras no fim de `docs/GUIA-ARTE.md`.
+- Falta: a regra do jogo ainda não tem ataque de sopro (a campanha não tem dragão). O efeito existe e aparece no provador, botão "Sopro".
