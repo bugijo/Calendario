@@ -2,7 +2,7 @@
    água, poeira, neve, estrelas. O que cada imagem tem está em cenarios.json. Uso, em web/app.js:
      const c = await Cenario.abrir(img, "/arte/animacoes/");   img = o <img> do fundo; os canvas entram logo depois dele
      c.mostrar("palco/taverna-marta");                          depois de trocar o src da imagem
-     c.falar("marta", 4);                                       quem está pintado e tem "fala" mexe a boca e a cabeça
+     c.falar("marta", 4);                                       quem está pintado e tem "fala" mexe a cabeça; devolve [x%, y%] do alto dela, para o balão
    Sem WebGL2 abrir() devolve null e a imagem fica parada. Quem pede menos movimento no aparelho vê a imagem parada. */
 const Cenario = (() => {
   const MAX = 24, LUZ = 16, FPS = 30, seno = t => Math.sin(t * 2 * Math.PI);
@@ -70,10 +70,10 @@ const Cenario = (() => {
     const falando = q => { const f = falas[q]; if (!f) return 0; return Math.max(0, Math.min(1, (f[1] - relogio) / .25, (relogio - f[0]) / .2)); };
     function pintar(dt) {
       const t = relogio, d = atual, me = [], mp = [], md = [], le = [], lc = [], lt = [];
-      const jeito = d.mexe.map(([x, y, rx, ry, px, py, graus, tempo, dx = 0, dy = 0, quem], i) => {
+      d.mexe.forEach(([x, y, rx, ry, px, py, graus, tempo, dx = 0, dy = 0, quem], i) => {
         // duas ondas de tempos diferentes: o balanço não parece relógio
         const o = .7 * seno(t / tempo + i * .37) + .3 * seno(t / tempo * 2.3 + i * .71), v = quem ? falando(quem) : 0, a = (graus * o + v * (2 * seno(t * .62) + 1.3 * seno(t * 1.07))) * Math.PI / 180;
-        me.push(x / 100, y / 100, rx / 100, ry / 100); mp.push(px / 100, py / 100, Math.sin(a), Math.cos(a)); md.push(dx * o / 100, dy * o / 100); return [a, dx * o, dy * o];
+        me.push(x / 100, y / 100, rx / 100, ry / 100); mp.push(px / 100, py / 100, Math.sin(a), Math.cos(a)); md.push(dx * o / 100, dy * o / 100);
       });
       for (const [i, [tipo, x, y, rx, ry, forca = 1]] of d.luz.entries()) {
         const k = TIPO[tipo], f = k === 0 || k === 7 ? .1 + .13 * (seno(t * 1.9 + i * .3) * .4 + seno(t * 3.7 + i) * .35 + seno(t * .83 + i * .6) * .5) : k === 1 ? .06 + .07 * (seno(t * .5 + i * .4) + .4 * seno(t * 2.9 + i)) : k === 2 || k === 4 ? .12 + .13 * seno(t * .22 + i * .31) : k === 3 ? .05 + .05 * seno(t * .1) : k === 6 ? ((t % 7) < .12 || (t % 7 > .2 && t % 7 < .3) ? .9 : 0) : 0;
@@ -83,12 +83,6 @@ const Cenario = (() => {
       if (me.length) { gl.uniform4fv(un.me, me); gl.uniform4fv(un.mp, mp); gl.uniform2fv(un.md, md); } if (le.length) { gl.uniform4fv(un.le, le); gl.uniform4fv(un.lc, lc); gl.uniform1fv(un.lt, lt); }
       gl.drawArrays(gl.TRIANGLES, 0, 3);
       const L = ar.width, A = ar.height; g.clearRect(0, 0, L, A);
-      for (const [quem, [x, y, larg, m]] of Object.entries(d.fala)) {
-        const v = falando(quem), abre = v * Math.max(0, Math.min(1, .45 + .5 * Math.sin(t * 15.7) + .4 * Math.sin(t * 9.1 + 1))); if (abre < .05) continue;
-        const [a, dx, dy] = jeito[m] ?? [0, 0, 0], [, , , , px, py] = d.mexe[m] ?? [0, 0, 0, 0, x, y], q = A / L, X = (x - px), Y = (y - py) * q;
-        g.save(); g.globalAlpha = 1; g.translate((px + dx + X * Math.cos(a) - Y * Math.sin(a)) / 100 * L, (py + dy + (X * Math.sin(a) + Y * Math.cos(a)) / q) / 100 * A); g.rotate(a);
-        const w = larg / 100 * L / 2, h = w * .95 * abre; g.beginPath(); g.moveTo(-w, 0); g.quadraticCurveTo(0, -w * .25, w, 0); g.quadraticCurveTo(w * .7, h, 0, h); g.quadraticCurveTo(-w * .7, h, -w, 0); g.fillStyle = "#33100f"; g.fill(); g.lineWidth = w * .14; g.strokeStyle = "#24110d"; g.stroke(); g.restore();
-      }
       for (const p of soltas) { AR[p.tipo](g, p, t, dt, L, A); volta(p); } g.globalAlpha = 1;
     }
     function quadro(agora) {
@@ -97,7 +91,7 @@ const Cenario = (() => {
       antes = agora; if (canvas.offsetParent === null) return; const p = Math.min(dt, .1); relogio += p; pintar(p);
     }
     canvas.addEventListener("webglcontextlost", () => { atual = null; canvas.hidden = ar.hidden = true; });
-    return { mostrar, falar: (quem, s) => { if (atual?.fala[quem]) falas[quem] = [relogio, relogio + s]; }, canvas, ar, get atual() { return atual; }, instante(t) { relogio = t; pintar(0); } };
+    return { mostrar, falar: (quem, s) => { const f = atual?.fala[quem]; if (!f) return null; falas[quem] = [relogio, relogio + s]; const m = atual.mexe[f[3]]; return m ? [m[0], m[1] - m[3] * .75] : [f[0], f[1] - 8]; }, canvas, ar, get atual() { return atual; }, instante(t) { relogio = t; pintar(0); } };
   }
   return { abrir, AR: Object.keys(AR), TIPO: Object.keys(TIPO) };
 })();

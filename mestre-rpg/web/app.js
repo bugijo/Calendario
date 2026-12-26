@@ -30,7 +30,7 @@ const SOM_ATAQUE = { mago: "magia-fogo", clerigo: "impacto", bruxo: "magia-raio"
 const COR_TIRO = { mago: "#ff8a3c", bruxo: "#9a7cff", patrulheiro: "#e8d9a8" }; // quem ataca de longe; o resto vai até o inimigo
 
 const HUMANO = 1.75; // metros: altura de um humano em pé
-const PALCO_COMUM = { horizonte: 34, heroi: [20, 95], inimigos: [[78, 93], [58, 91], [92, 90]], luz: ["esquerda", "#fff", "#b5aca6"] };
+const PALCO_COMUM = { horizonte: 40, chao: [[[4, 86], [96, 86], [98, 98], [2, 98]]], luz: ["esquerda", "#fff", "#b5aca6"] };
 
 const el = (id) => document.getElementById(id);
 const estado = { userId: null, version: null, quota: null, registro: [], arte: null, heroi: null, ambiente: null };
@@ -118,7 +118,7 @@ async function iniciar() {
     const r = await fetch(`${ARTE}campanhas/${CAMPANHA}.json`);
     if (!r.ok) throw new Error(r.status);
     estado.arte = await r.json();
-    estado.figuras = await (await fetch(`${ARTE}animacoes/figuras.json`)).json();
+    [estado.figuras, { palcos: estado.palcos }] = await Promise.all(["figuras", "palcos"].map(async (n) => (await fetch(`${ARTE}animacoes/${n}.json`)).json()));
     el("capa").src = figura(estado.arte.capa);
   } catch {
     aviso("As imagens não carregaram. Abra pelo web/dev-proxy.py (npm run jogo).", "erro");
@@ -308,6 +308,7 @@ function semCredito() {
 
 function renderCena({ view, state }, eventos = [], animou = false) {
   const chegou = estado.cena !== view.sceneId;
+  const antes = estado.cena ?? view.sceneId;
   estado.cena = view.sceneId;
   el("cena-texto").textContent = view.text;
   // O que a última jogada causou (dados, golpes, ganhos), sem repetir a ação e o texto da cena.
@@ -315,7 +316,7 @@ function renderCena({ view, state }, eventos = [], animou = false) {
   el("jogada").textContent = jogada.join("\n");
   el("jogada").hidden = !jogada.length;
   renderImagem(view, state);
-  if (!view.combat) mostrarFala([...jogada, view.text].join("\n"));
+  if (!view.combat) mostrarFala([[jogada.join("\n"), antes], [view.text, view.sceneId]]);
   estado.emCombate = !!view.combat;
   renderHeroi(state.hero, view.defense);
   sonsDaJogada(view, state, animou ? eventos.filter((ev) => ev.kind !== "combate") : eventos, chegou, eventos.length > 0);
@@ -379,18 +380,16 @@ function renderImagem(view, state) {
   const cena = estado.arte?.scenes[view.sceneId];
   if (!cena) return;
   const { arte } = estado;
-  estado.palco = arte.palcos?.[cena.imagem[1]] ?? PALCO_COMUM;
+  estado.palco = estado.palcos?.[cena.imagem.join("/")] ?? PALCO_COMUM;
   el("cena-fundo").src = figura(cena.imagem);
   // Em combate aparecem os inimigos vivos, cada um no seu lugar; fora dele, quem a imagem não traz desenhado.
   const quem = state.combat ? state.combat.enemies : (cena.pessoas ?? []).map((id) => ({ id, hp: 1 }));
-  const lugares = estado.palco.inimigos ?? PALCO_COMUM.inimigos;
   estado.pessoas = quem.flatMap(({ id, hp }, i) => {
     if (hp <= 0) return [];
     const ref = arte.enemies[id] ?? arte.npcs[id];
-    return [{ id: `${state.combat ? "inimigo" : id}-${i}`, molde: ref[1], src: figura(ref), nome: arte.nomes[id], figura: estado.figuras?.[ref[0]]?.[ref[1]], corpo: arte.metros?.[id], em: lugares[i % lugares.length], inimigo: !!state.combat }];
+    return [{ id: `${state.combat ? "inimigo" : id}-${i}`, molde: ref[1], src: figura(ref), nome: arte.nomes[id], figura: estado.figuras?.[ref[0]]?.[ref[1]], corpo: arte.metros?.[id], inimigo: !!state.combat }];
   });
-  montarCena();
-  cenario().then((c) => c?.mostrar(cena.imagem.join("/")));
+  estado.montagem = Promise.all([montarCena(), cenario().then((c) => c?.mostrar(cena.imagem.join("/")))]).catch((e) => console.error("[cena]", e));
   el("botao-mapa").hidden = !cena.mapa;
   if (cena.mapa) el("mapa-imagem").src = figura(["mapa", cena.mapa]);
 }
@@ -403,19 +402,34 @@ function cenario() {
   }));
 }
 
-/** Se o texto tem fala (travessão), quem está na cena mexe a boca pelo tempo de leitura. */
-async function mostrarFala(texto) {
-  const falas = texto.split(/(?=— )/).slice(1);
-  if (!falas.length) return;
-  const segundos = Math.min(12, Math.max(2, falas.join("").length / 14));
+/**
+ * Quem fala (travessão no texto) gesticula com um balão e resmunga pelo tempo de leitura; o texto se lê na página.
+ * partes: [texto, cena de onde veio]; a resposta da jogada ainda é de quem estava na cena anterior.
+ * Quem já não está na tela só faz barulho, sem balão.
+ */
+async function mostrarFala(partes) {
+  const vez = (estado.vezDaFala = {});
+  const esperar = (ms) => new Promise((ok) => setTimeout(ok, ms));
   const [fundo, anim] = await Promise.all([cenario(), animador()]);
-  await new Promise((ok) => setTimeout(ok, 300)); // a imagem nova acaba de entrar
-  const citado = (id) => texto.includes(estado.arte.nomes[id]?.split(",")[0]);
-  const pintados = Object.keys(fundo?.atual?.fala ?? {});
-  const quem = pintados.find(citado) ?? pintados[0];
-  if (quem) return fundo.falar(quem, segundos);
-  const pessoa = (estado.pessoas ?? []).find((p) => citado(p.id.replace(/-\d+$/, ""))) ?? estado.pessoas?.[0];
-  if (pessoa) anim?.falar(pessoa.id, segundos);
+  await estado.montagem;
+  const falta = ((estado.heroiFalaAte ?? 0) - performance.now()) / 1000;
+  if (falta > 0.4) anim?.falar("heroi", falta, "."); // a cena trocou no meio da frase dele
+  await esperar(Math.max(300, (estado.heroiFalaAte ?? 0) - performance.now())); // a imagem nova entra e o herói termina
+  for (const [texto, cena] of partes) {
+    const dito = texto.split(/(?=— )/).slice(1).join(" ");
+    const quem = estado.arte?.scenes[cena]?.fala;
+    if (!dito || !quem) continue;
+    if (vez !== estado.vezDaFala) return; // já tem fala mais nova
+    const segundos = Math.min(9, Math.max(2, dito.length / 14));
+    const pessoa = (estado.pessoas ?? []).find((p) => p.id.replace(/-\d+$/, "") === quem);
+    if (pessoa) anim?.falar(pessoa.id, segundos, dito);
+    else {
+      const alto = fundo?.falar(quem, segundos);
+      if (alto) anim?.balao(alto, segundos, dito);
+    }
+    resmungar(quem, dito, segundos);
+    await esperar(segundos * 1000 + 300);
+  }
 }
 
 /**
@@ -444,7 +458,7 @@ async function montarCena() {
   const noLugar = foto && heroi;
   if (anim) {
     try {
-      const eu = noLugar && { id: "heroi", nome: heroi.name, src: foto.animado.corpo, molde: foto.animado.molde, escudo: foto.animado.escudo, metros: HUMANO * foto.tamanho, em: palco.heroi, luta: pessoas.some((p) => p.inimigo) };
+      const eu = noLugar && { id: "heroi", nome: heroi.name, src: foto.animado.corpo, molde: foto.animado.molde, escudo: foto.animado.escudo, metros: HUMANO * foto.tamanho, luta: pessoas.some((p) => p.inimigo) };
       await anim.cena(palco, eu ? [eu, ...pessoas] : pessoas);
       return;
     } catch (e) {
@@ -453,8 +467,8 @@ async function montarCena() {
       el("cena-animada").hidden = true;
     }
   }
-  const eu = noLugar ? [{ src: foto.corpo, nome: heroi.name, metros: HUMANO * foto.tamanho, em: palco.heroi }] : [], todos = [...eu, ...pessoas];
-  const altura = (p) => (p.figura ? Animador.metros(p.figura, p.corpo) : p.metros ?? HUMANO), lugares = Animador.enquadrar(palco, todos);
+  const eu = noLugar ? [{ id: "heroi", src: foto.corpo, nome: heroi.name, metros: HUMANO * foto.tamanho }] : [], todos = [...eu, ...pessoas];
+  const altura = (p) => (p.figura ? Animador.metros(p.figura, p.corpo) : p.metros ?? HUMANO), lugares = Animador.distribuir(palco, todos);
   const figuras = todos.map((p, i) => boneco(p.src, p.nome, altura(p) * lugares[i][1] * 100, lugares[i][0]));
   el("cena-heroi").replaceChildren(...figuras.slice(0, eu.length));
   el("cena-pessoas").replaceChildren(...figuras.slice(eu.length));
@@ -725,10 +739,21 @@ function efeito(tipo, id, espera) {
 
 /** O herói "fala" a ação escolhida com a voz do criador. */
 function falar(texto) {
-  if (texto && !estado.emCombate) animador().then((a) => a?.falar("heroi", Math.min(4, 1 + texto.length / 18)));
+  const segundos = Math.min(2.6, 1 + texto.length / 18);
+  if (texto && !estado.emCombate) {
+    estado.heroiFalaAte = performance.now() + segundos * 1000;
+    animador().then((a) => a?.falar("heroi", segundos, texto));
+  }
   if (!comSom() || typeof Vozes === "undefined") return;
   const { voz = 0, tom = 1, ritmo = 1 } = estado.heroi?.aparencia ?? {};
   Vozes.falar(texto.slice(0, 40), Vozes.LISTA[voz] ?? Vozes.LISTA[0], tom, ritmo, () => {}).catch(() => {});
+}
+
+/** Voz de quem não é o herói: só ruído, no tom dele; o texto se lê na tela. */
+function resmungar(id, texto, segundos) {
+  if (!comSom() || typeof Vozes === "undefined" || !navigator.userActivation?.hasBeenActive) return;
+  const [voz, tom] = estado.arte.vozes?.[id] ?? [1, 1];
+  Vozes.falar(texto.slice(0, Math.round(segundos * 14)), Vozes.LISTA[voz], tom, 1, () => {}).catch(() => {});
 }
 
 /** Que som cada linha do registro faz. A ordem importa: vale a primeira que combinar. */

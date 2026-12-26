@@ -203,25 +203,46 @@ async function desenhar() {
     linhas[y] = [src, k];
     linha(y);
   }
+  // Quem segura alguma coisa fecha a mão: os dedos abertos saem do desenho e o punho entra por cima do cabo.
+  for (const q of m0.naMao) if (!q.p.frente) q.punho = fecharMao(t, q, y => topo + alt[y], pr.x(MAO));
   if (semArma) { semArma.getContext("2d").drawImage($("tela"), 0, 0); semArma.medidas = { ...m, pr, alt, topo }; semArma = null; }
-  for (const m of m0.naMao) empunhar(t, m, linha, y => topo + alt[y], pr.x(MAO));
+  for (const m of m0.naMao) empunhar(t, m, y => topo + alt[y], pr.x(MAO));
   const b = $("busto"), h = b.getContext("2d"), z = b.width / 290, lx = pr.cx / (e.altura * (esp().proporcao?.cabeca ?? 1) * e.cabeca);
   h.setTransform(1, 0, 0, 1, 0, 0); h.clearRect(0, 0, b.width, b.height); h.imageSmoothingQuality = "high";
   h.setTransform(z * lx, 0, 0, z, b.width / 2 - L / 2 * z * lx, -80 * z);
   b.escala = [z * lx, z]; empilhar(h, m, true);
 }
 const tamanhoArma = p => p.metros * METRO * e.altura ** .7;
-/** Arma ou escudo: entra reto (não estica com o corpo), com a pega no punho; depois a mão é redesenhada por cima. */
-function empunhar(t, { p, img, lado, x, fora, dentro }, linha, emY, k) {
+/** Arma ou escudo: entra reto (não estica com o corpo), com a pega no punho; depois o punho fechado por cima. */
+function empunhar(t, { p, img, lado, x, punho }, emY, k) {
   const h = tamanhoArma(p), w = h * img.width / img.height, X = v => LT / 2 + (v - L / 2) * k;
   t.save(); t.translate(X(x), emY(MAO)); t.rotate(lado * (p.giro ?? 0) * Math.PI / 180);
   if (p.espelho) t.scale(-1, 1);  // corda do arco e lâmina da foice para fora, longe do rosto
   t.drawImage(img, -p.pega[0] * w, -p.pega[1] * h, w, h); t.restore();
-  if (p.frente) return;
-  const y0 = Math.round(emY(MAO - 34)), y1 = Math.round(emY(MAO + 72)), a = X(fora - lado * -26), b = X(dentro);
-  t.save(); t.beginPath(); t.roundRect(Math.min(a, b), y0, Math.abs(b - a), y1 - y0, 14); t.clip();
-  for (let y = y0; y < y1; y++) if (linhas[y]) linha(y);
-  t.restore();
+  if (!punho) return;
+  t.save(); t.translate(X(x), emY(MAO)); t.rotate(lado * (p.giro ?? 0) * Math.PI / 180); t.drawImage(punho, -punho.width / 2, -punho.height / 2); t.restore();
+}
+/** Apaga os dedos abertos e devolve o punho fechado, na cor da pele ou da luva. O cabo passa na vertical, no meio da imagem. */
+function fecharMao(t, { lado, fora, x, dentro }, emY, k) {
+  const X = v => Math.round(LT / 2 + (v - L / 2) * k), larg = Math.max(30, Math.abs(x - fora) * 2 * k), y0 = Math.round(emY(MAO - 30)), y1 = Math.round(emY(MAO + 100));
+  const a = Math.min(X(fora + lado * 40), X(dentro)), b = Math.max(X(fora + lado * 40), X(dentro)), px = t.getImageData(a, y0, b - a, y1 - y0), d = px.data, w = px.width, cores = [];
+  const meio = X(x) - a, ym = Math.round(emY(MAO)) - y0, cor = i => [d[i], d[i + 1], d[i + 2]], luz = c => c[0] + c[1] + c[2];
+  for (let v = 0; v < ym; v += 2) for (let u = -larg * .3; u < larg * .3; u += 2) { const i = (v * w + Math.round(meio + u)) * 4; if (d[i + 3] > 240) cores.push(cor(i)); }
+  cores.sort((p, q) => luz(p) - luz(q)); const base = cores[Math.floor(cores.length * .62)] ?? [214, 160, 120];
+  // tira só a mão: caminha a partir do punho e não passa do contorno para a roupa
+  const visto = new Uint8Array(w * px.height), fila = [];
+  for (let u = Math.round(-larg * .35); u < larg * .35; u++) { const q = ym * w + meio + u; if (q >= 0 && d[q * 4 + 3] > 20) { visto[q] = 1; fila.push(q); } }
+  while (fila.length) { const q = fila.pop(), i = q % w, j = (q / w) | 0; for (const [u, v] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const I = i + u, J = j + v, z = J * w + I; if (I < 0 || I >= w || J < ym || J >= px.height || visto[z] || d[z * 4 + 3] <= 20) continue; visto[z] = 1; fila.push(z); } }
+  visto.forEach((sim, q) => { if (sim) d[q * 4 + 3] = 0; }); t.putImageData(px, a, y0);
+  const s = larg * 1.32, h = s * 1.12, m = Math.ceil(s * .3), c = nova(Math.ceil(s) + m * 2, Math.ceil(h) + m * 2), g = c.getContext("2d"), tom = f => `rgb(${base.map(v => Math.min(255, v * f) | 0)})`, traco = Math.max(3, s * .055);
+  g.translate(c.width / 2, c.height / 2); g.scale(lado, 1); g.lineJoin = g.lineCap = "round"; g.strokeStyle = "#22140f"; g.lineWidth = traco;  // daqui em diante, x positivo é o lado de fora
+  g.beginPath(); g.moveTo(-s * .2, -h * .5); g.quadraticCurveTo(s * .5, -h * .62, s * .52, -h * .12); g.quadraticCurveTo(s * .55, h * .42, s * .2, h * .5); g.lineTo(-s * .28, h * .44); g.closePath(); g.fillStyle = tom(.86); g.fill(); g.stroke();
+  for (let i = 0; i < 4; i++) {  // quatro dedos dando a volta no cabo
+    const y = -h * .47 + i * h * .235, r = i === 3 ? .42 : i === 1 ? .52 : .49; g.beginPath(); g.roundRect(-s * r, y, s * (r + .3 - i * .02), h * .25, h * .115); g.fillStyle = tom(1); g.fill(); g.stroke();
+    g.beginPath(); g.moveTo(-s * (r - .12), y + h * .185); g.lineTo(s * .14, y + h * .185); g.lineWidth = traco * .9; g.strokeStyle = tom(.8); g.stroke(); g.strokeStyle = "#22140f"; g.lineWidth = traco;
+  }
+  g.beginPath(); g.moveTo(s * .3, -h * .5); g.quadraticCurveTo(-s * .05, -h * .56, -s * .3, -h * .3); g.quadraticCurveTo(-s * .36, -h * .16, -s * .2, -h * .14); g.quadraticCurveTo(s * .05, -h * .2, s * .34, -h * .14); g.fillStyle = tom(1.05); g.fill(); g.stroke();  // polegar por cima
+  return c;
 }
 const pedir = () => { if (!agendado) { agendado = true; requestAnimationFrame(() => desenhar().catch(falhou)); } };
 const falhou = x => { console.error(x); $("dica").textContent = "Não consegui carregar uma imagem. Recarregue a página."; };
@@ -458,16 +479,17 @@ async function boneco() {
   for (const p of m.partes) { if (p.so) p.so = lista(p.so); if (p.menos) p.menos = p.menos.map(lista); for (const k in p.limite) p.limite[k] = lista(p.limite[k]); }
   m.chao = levar([0, m.chao])[1]; m.escala = escala;
   const reduzir = (img, h) => { const c = nova(Math.max(1, Math.round(h * img.width / img.height)), Math.round(h)), g = c.getContext("2d"); g.imageSmoothingQuality = "high"; g.drawImage(img, 0, 0, c.width, c.height); return c.toDataURL("image/webp", .85); };
-  // Boca e pálpebras: mesma conta de Rosto.desenhar, levada para o desenho pronto.
-  const r = peca(e.pecas.cabeca)?.rosto, partes = r?.partes, naTela = (x, y) => [LT / 2 + x * pr.x(Math.round(y)), topo + alt[Math.round(y)]];
+  // Pálpebras: mesma conta de Rosto.desenhar, levada para o desenho pronto.
+  const r = peca(e.pecas.cabeca)?.rosto, naTela = (x, y) => [LT / 2 + x * pr.x(Math.round(y)), topo + alt[Math.round(y)]];
   const f = r ? { ...e, olhoDist: e.olhoDist * .5 + (r.olhoDist || 0), olhoY: e.olhoY * .5 + (r.olhoY || 0) } : e;
   const [xo, yo] = [25 + f.olhoDist, 236 + f.olhoY], cresce = pr.x(236), O = [naTela(-xo, yo), naTela(xo, yo)];
-  m.rosto = { pele: e.pele, olhos: [...O[0], ...O[1], 27 * e.olhoTam * cresce], boca: partes && !partes.includes("boca") ? undefined : [...naTela(0, 297 + e.bocaY), 30 * e.bocaTam * cresce] };
-  m.presos = naMao.map(({ p, img, lado, x }) => {
+  m.rosto = { pele: e.pele, olhos: [...O[0], ...O[1], 27 * e.olhoTam * cresce] };
+  m.presos = naMao.flatMap(({ p, img, lado, x, punho }) => {
     const em = [LT / 2 + (x - L / 2) * pr.x(MAO), topo + alt[MAO]], altura = tamanhoArma(p);
     m.ossos[lado < 0 ? "arma" : "escudo"].splice(0, 4, em[0], em[1], em[0], em[1] - 100);
     if (lado < 0 && p.espelho && p.id.includes("arco")) m.arco = true;
-    return { osso: lado < 0 ? "arma" : "escudo", src: reduzir(img, Math.min(altura * escala, img.height)), altura, pega: p.pega, em, giro: lado * (p.giro ?? 0), espelho: p.espelho, frente: p.frente ? 6 : 4 };
+    const arma = { osso: lado < 0 ? "arma" : "escudo", src: reduzir(img, Math.min(altura * escala, img.height)), altura, pega: p.pega, em, giro: lado * (p.giro ?? 0), espelho: p.espelho, frente: p.frente ? 6 : 4 };
+    return punho ? [arma, { ...arma, src: punho.toDataURL(), altura: punho.height, pega: [.5, .5], espelho: false, frente: 5, punho: true }] : [arma];
   });
   return { corpo: reduzir(alvoTela, (A + MARGEM) * escala), molde: m, escudo: naMao.some(q => q.lado > 0 && q.p.tipo === "escudo") };
 }

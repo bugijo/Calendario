@@ -7,7 +7,7 @@
 <p data-de="luta conversa"><label>Espécie <select id="especie"></select></label><label>Classe <select id="classe"></select></label><label>Corpo <select id="corpo"><option>feminino<option>masculino</select></label><label>Outro <select id="outro"></select></label></p>
 <p data-de="alturas"><label>Fila <select id="fila"></select></label></p>
 <p><label>Lugar <select id="lugar"></select></label><button id="anterior">Lugar anterior</button><button id="proximo">Próximo lugar</button></p>
-<p data-de="luta"><button id="ataca">Herói ataca</button><button id="revida">Inimigo ataca</button><button id="erra">Inimigo erra</button><button id="cura">Poção</button><button id="vence">Vence</button><button id="mata">Golpe final</button><button id="morre">Herói cai</button></p>
+<p data-de="luta"><button id="ataca">Herói ataca</button><button id="revida">Inimigo ataca</button><button id="sopra">Sopro</button><button id="erra">Inimigo erra</button><button id="cura">Poção</button><button id="vence">Vence</button><button id="mata">Golpe final</button><button id="morre">Herói cai</button></p>
 <p data-de="conversa"><button id="fala-heroi">Herói fala</button><button id="fala-outro">O outro fala</button><button id="gesto">Gesto do herói</button><button id="gesto-outro">Gesto do outro</button></p>
 <p data-de="cenarios"><button id="fala-fundo">Quem está pintado fala</button></p>
 <p id="aviso" role="status">Carregando…</p>
@@ -25,7 +25,7 @@ const FILAS = {
 const pronto = (async () => {
   await new Promise(ok => $("quadro").contentWindow.Criador ? ok() : $("quadro").onload = ok);
   const { Criador } = $("quadro").contentWindow, ler = async u => (await fetch(u)).json(); await Criador.pronto;
-  const arte = await ler("../campanhas/a-mina-silenciosa.json"), figs = await ler("figuras.json"), cenarios = await ler("cenarios.json"), anim = await Animador.abrir($("tela"), "./"), vivo = await Cenario.abrir($("fundo"), "./");
+  const { palcos } = await ler("palcos.json"), figs = await ler("figuras.json"), cenarios = await ler("cenarios.json"), anim = await Animador.abrir($("tela"), "./"), vivo = await Cenario.abrir($("fundo"), "./");
   if (!anim) { $("aviso").textContent = "Este navegador não tem WebGL2: no jogo as figuras aparecem paradas."; return; }
   let modo = "luta", foto = null, daFoto = "";
   const opcoes = (s, l) => s.append(...l.map(([v, t]) => new Option(t, v))), nome = r => r.split("/")[1].replaceAll("-", " ");
@@ -35,7 +35,7 @@ const pronto = (async () => {
   $("outro").value = "monstro/goblin-chefe"; $("lugar").value = "palco/galeria-luta";
   const pessoa = (r, em, inimigo) => { const [t, k] = r.split("/"); return { id: r, nome: nome(r), figura: figs[t][k], molde: k, src: `../biblioteca/${r}.webp`, em, inimigo }; };
   async function trocar() {
-    const l = $("lugar").value, palco = arte.palcos[l.split("/")[1]] ?? { horizonte: 36, heroi: [28, 94], luz: ["esquerda", "#fff", "#b5aca6"] };
+    const l = $("lugar").value, palco = palcos[l];
     if (!$("fundo").src.endsWith(`${l}.webp`)) { $("fundo").src = `../biblioteca/${l}.webp`; vivo?.mostrar(l); }
     for (const b of document.querySelectorAll("nav button")) b.setAttribute("aria-pressed", b.dataset.modo === modo);
     for (const p of document.querySelectorAll("[data-de]")) p.hidden = !p.dataset.de.split(" ").includes(modo);
@@ -43,27 +43,28 @@ const pronto = (async () => {
     if (modo === "alturas") {
       const f = FILAS[$("fila").value].map(r => pessoa(r, [50, 92]));
       const imgs = await Promise.all(f.map(async x => { const i = new Image(); i.src = x.src; await i.decode(); return Animador.metros(x.figura) * i.width / i.height; }));
-      const soma = imgs.reduce((a, b) => a + b, 0) * .82, h = 34, alto = Math.max(...f.map(x => Animador.metros(x.figura))), porMetro = Math.min(94 / soma / .5625, 86 / alto), recuo = Math.min(1, porMetro * 1.63 / (92 - h)); let x = 50 - soma * porMetro * .5625 / 2;
-      f.forEach((p, i) => { const w = imgs[i] * .82 * porMetro * .5625; p.em = [x + w / 2, 92 + .5 * (92 - h) * (1 - recuo)]; x += w; });
-      return anim.cena({ ...palco, horizonte: h, recuo: Math.min(1, porMetro * 1.63 / (f[0].em[1] - h)) }, f);
+      const soma = imgs.reduce((a, b) => a + b, 0) * .82, h = 34, alto = Math.max(...f.map(x => Animador.metros(x.figura))), porMetro = Math.min(94 / soma / .5625, 86 / alto); let x = 50 - soma * porMetro * .5625 / 2;
+      f.forEach((p, i) => { const w = imgs[i] * .82 * porMetro * .5625; p.em = [x + w / 2, 92]; x += w; });
+      return anim.cena({ ...palco, chao: null, perto: null, horizonte: h, recuo: porMetro * 1.63 / (92 - h) }, f);
     }
     const chave = [$("especie").value, $("classe").value, $("corpo").value].join();
     if (chave !== daFoto) { await Criador.usar({ ...Criador.basico($("especie").value, $("classe").value), corpo: $("corpo").value }); foto = await Criador.fotos(); daFoto = chave; }
-    await anim.cena(palco, [{ id: "heroi", nome: "Herói", src: foto.animado.corpo, molde: foto.animado.molde, escudo: foto.animado.escudo, metros: 1.75 * foto.tamanho, em: palco.heroi, luta: modo === "luta" }, { ...pessoa($("outro").value, [70, 91], modo === "luta"), id: "outro" }]);
+    await anim.cena(palco, [{ id: "heroi", nome: "Herói", src: foto.animado.corpo, molde: foto.animado.molde, escudo: foto.animado.escudo, metros: 1.75 * foto.tamanho, luta: modo === "luta" }, { ...pessoa($("outro").value, undefined, modo === "luta"), id: "outro" }]);
   }
-  for (const s of document.querySelectorAll("select")) s.onchange = trocar;
-  for (const b of document.querySelectorAll("nav button")) b.onclick = () => { modo = b.dataset.modo; if (modo === "cenarios" && $("lugar").value === "palco/galeria-luta") $("lugar").value = "palco/taverna-bebados"; trocar(); };
+  const temSopro = () => { $("sopra").hidden = !figs[$("outro").value.split("/")[0]][$("outro").value.split("/")[1]].sopro; };
+  for (const s of document.querySelectorAll("select")) s.onchange = () => { temSopro(); trocar(); }; temSopro();
+  for (const b of document.querySelectorAll("nav button")) b.onclick = () => { modo = b.dataset.modo; if (modo === "cenarios" && $("lugar").value === "palco/galeria-luta") $("lugar").value = "palco/taverna-bebados"; if (modo === "alturas") $("lugar").value = "palco/santuario-luta"; trocar(); };
   const passo = d => () => { const s = $("lugar"); s.selectedIndex = (s.selectedIndex + d + s.length) % s.length; trocar(); };
   $("anterior").onclick = passo(-1); $("proximo").onclick = passo(1);
   const g = (de, em, x = {}) => anim.golpe({ de, em, acertou: true, dano: 5, critico: false, magia: de === "heroi" ? MAGIA[$("classe").value] : undefined, ...x });
-  $("ataca").onclick = () => g("heroi", "outro"); $("revida").onclick = () => g("outro", "heroi"); $("erra").onclick = () => g("outro", "heroi", { acertou: false });
+  $("ataca").onclick = () => g("heroi", "outro"); $("revida").onclick = () => g("outro", "heroi"); $("sopra").onclick = () => g("outro", "heroi", { sopro: true }); $("erra").onclick = () => g("outro", "heroi", { acertou: false });
   $("mata").onclick = () => g("heroi", "outro", { caiu: true, critico: true }); $("morre").onclick = () => g("outro", "heroi", { caiu: true });
   $("cura").onclick = () => anim.agir("heroi", "cura", "+7"); $("vence").onclick = () => anim.agir("heroi", "vence");
-  $("fala-heroi").onclick = () => anim.falar("heroi", 4); $("fala-outro").onclick = () => anim.falar("outro", 4);
+  $("fala-heroi").onclick = () => anim.falar("heroi", 4, "Olá! Tudo bem?"); $("fala-outro").onclick = () => anim.falar("outro", 4, "Quem vem lá? Pare!");
   const gesto = id => () => { const f = anim.figuras.find(f => f.id === id); f.gesto = 0; }; $("gesto").onclick = gesto("heroi"); $("gesto-outro").onclick = gesto("outro");
-  $("fala-fundo").onclick = () => { const q = Object.keys(vivo?.atual?.fala ?? {}); q.forEach(k => vivo.falar(k, 5)); $("aviso").textContent = q.length ? `Falando: ${q.join(", ")}` : "Neste lugar não há ninguém pintado com fala."; };
+  $("fala-fundo").onclick = () => { const q = Object.keys(vivo?.atual?.fala ?? {}); q.forEach(k => { const p = vivo.falar(k, 5); if (p) anim.balao(p, 5, "Ai, ai. Você viu?"); }); $("aviso").textContent = q.length ? `Falando: ${q.join(", ")}` : "Neste lugar não há ninguém pintado com fala."; };
   await trocar(); $("aviso").textContent = "Pronto.";
-  Object.assign(window, { figs, anim, vivo, trocar, ir: (m, campos = {}) => { modo = m; for (const k in campos) $(k).value = campos[k]; return trocar(); } });
+  Object.assign(window, { figs, palcos, anim, vivo, trocar, ir: (m, campos = {}) => { modo = m; if (m === "alturas") $("lugar").value = "palco/santuario-luta"; for (const k in campos) $(k).value = campos[k]; return trocar(); } });
   /* folha de quadros do herói: folha([[especie, classe, corpo]], [[quem, movimento, tempo, avanco]]) */
   window.folha = async (herois, poses, inimigo, lado = 330) => {
     const c = Object.assign(document.createElement("canvas"), { width: poses.length * lado, height: herois.length * lado * 9 / 16 * 1.3 }), k = c.getContext("2d"); let y = 0;

@@ -2,13 +2,15 @@
    Altura e juntas de monstros e npcs em figuras.json; esqueletos recortados à mão em bonecos.json; poses em
    movimentos.json (formato explicado em cada um). Figura sem nada disso usa o "simples". Uso, em web/app.js:
      const a = await Animador.abrir(canvas, pasta)      devolve null sem WebGL2 (a página mostra imagens paradas)
-     a.cena(palco, [{ id, src, metros, em: [x%, y%], inimigo, molde, figura, ... }])   figura = linha de figuras.json
+     a.cena(palco, [{ id, src, metros, em: [x%, y%], inimigo, molde, figura, ... }])   palco = linha de palcos.json, figura = linha de figuras.json; em é opcional
      Animador.metros(figura)                            metros que a imagem inteira ocupa em pé no chão
-     Animador.enquadrar(palco, lista)                   afasta a câmera quando alguém não cabe na tela
-     a.falar(id, segundos)                              boca, cabeça e braços de quem está falando
-     a.golpe({ de, em, acertou, dano, critico, caiu, magia }, som)   promessa que termina com o movimento */
+     Animador.distribuir(palco, lista)                  põe cada um no chão livre; quem é grande vai para o fundo
+     a.falar(id, segundos, texto)                       balão, cabeça e braços de quem está falando (a boca pintada não mexe)
+     a.balao([x%, y%], segundos, texto)                 balão de quem está pintado no fundo
+     a.golpe({ de, em, acertou, dano, critico, caiu, magia, sopro }, som)   promessa que termina com o movimento; sopro: fogo, gelo... de figuras.json */
 const Animador = (() => {
   const OLHOS = 1.63, PASSO = 10, rad = Math.PI / 180, PASSADA = 2.1;  // altura da câmera; malha; segundos por respiração
+  const HALITO = { fogo: ["#fff3b0", "#ffb02e", "#f0531c", "#5a4038", 1], gelo: ["#ffffff", "#c9f1ff", "#8fd0f5", "#dff4ff", 0], raio: ["#ffffff", "#a9d4ff", "#4f8dff", "#3d5aa8", 1], veneno: ["#f0ffa8", "#a6d83a", "#5c9a26", "#40561f", 0], acido: ["#eaffb0", "#8fc400", "#3f5a10", "#23300c", 0], sombra: ["#e6d0ff", "#9a62e0", "#4c2a86", "#251640", 0] };
   const limitar = (v, a, b) => Math.min(Math.max(v, a), b);
   const carregar = src => new Promise((ok, erro) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => erro(new Error("imagem " + src)); i.src = src; });
   const cor = h => { const n = h.length === 4 ? [...h.slice(1)].map(c => c + c) : h.match(/\w\w/g); return n.map(c => parseInt(c, 16) / 255); };
@@ -68,7 +70,7 @@ const Animador = (() => {
   const GROSSO = { n: .5, s: .5, z: .5, r: .3, l: .16, g: .3, k: .25, x: .5, y: .3, j: .35, a: .32, b: .32, p: .32, q: .32, w: .3 };  // raio do osso em relação ao comprimento
   const angulo = (x, y) => Math.atan2(-y, x) / rad, volta = g => ((g + 540) % 360) - 180;
   function esqueleto(fig, L, A, pxm) {
-    const o = fig.ossos, X = x => (fig.olha === "d" ? 10 - x : x) * L / 10, Y = y => y * A / 10, ossos = {}, raio = {}, pes = [o.p, o.q].filter(Boolean).map(c => c.at(-2));
+    const { j: queixo, ...resto } = fig.ossos, o = fig.tipo === "corpo" && !fig.sopro ? resto : fig.ossos, X = x => (fig.olha === "d" ? 10 - x : x) * L / 10, Y = y => y * A / 10, ossos = {}, raio = {}, pes = [o.p, o.q].filter(Boolean).map(c => c.at(-2));
     const eixo = X(fig.tipo === "corpo" ? (pes.length ? pes.reduce((s, v) => s + v, 0) / pes.length : o.t[0]) : 5), chao = Y(fig.pe);
     ossos.raiz = [eixo, chao, eixo, chao - A * .1, null];
     const cadeia = (k, c, n, pai) => {
@@ -88,9 +90,10 @@ const Animador = (() => {
     const mais = {}; if (fig.cabo && o[fig.cabo].length > 6) { const k = NOMES[fig.cabo][2], [a, b, c, d] = ossos[k], u = (chao - b) / (b - d || 1); mais[k] = [a, b, a + (a - c) * u, chao]; }  // o cajado inteiro é uma peça só
     const mira = k => { const c = o[k]; if (!c || c.length < 4) return 0; const d = volta(172 - angulo(X(c[4] ?? c[2]) - X(c[0]), Y(c[5] ?? c[3]) - Y(c[1]))), m = fig.duas ? 12 : fig.junto || fig.cabo === k ? 18 : 48; return limitar(d, -m, m); };
     const dobra = c => c && c.at(-1) > c.at(-3) ? .3 : 1;  // asa dobrada para baixo bate menos
-    return { ossos, raio, mais, asas: { "asa-e": dobra(o.s), "asa-d": dobra(o.z) }, pxm, chao, eixo, movimentos: fig.tipo, vira: fig.olha === "d", mira: [mira("a"), mira("b")], rosto: rosto(fig, X, Y, L) };
+    return { ossos, raio, mais, asas: { "asa-e": dobra(o.s), "asa-d": dobra(o.z) }, pxm, chao, eixo, movimentos: fig.tipo, vira: fig.olha === "d", mira: [mira("a"), mira("b")], goela: queixo && [X(queixo[2]) * .6 + X((o.c ?? queixo).at(-2)) * .4, Y(queixo[3]) * .6 + Y((o.c ?? queixo).at(-1)) * .4],
+      pes: (fig.voa || ["voa", "flutua"].includes(fig.tipo) ? [] : fig.tipo === "corpo" || fig.tipo === "quatro" ? [o.p, o.q, ...(fig.tipo === "quatro" ? [o.a, o.b] : [])].filter(Boolean) : (o.l ?? [])).map(c => [X(c.at(-2)), Y(c.at(-1))]), rosto: rosto(fig, X, Y, L) };
   }
-  const rosto = (fig, X, Y, L) => ({ boca: fig.boca && [X(fig.boca[0]), Y(fig.boca[1]), fig.boca[2] * L / 10], olhos: fig.olhos && [X(fig.olhos[0]), Y(fig.olhos[1]), X(fig.olhos[2]), Y(fig.olhos[3]), fig.olhos[4] * L / 10] });
+  const rosto = (fig, X, Y, L) => ({ olhos: fig.olhos && [X(fig.olhos[0]), Y(fig.olhos[1]), X(fig.olhos[2]), Y(fig.olhos[3]), fig.olhos[4] * L / 10] });
   /** Malha inteira, sem recorte. O peso segue o caminho por dentro do desenho: braço não puxa a perna que está ao lado. */
   function malhar(img, molde, ordem) {
     const L = img.width, A = img.height, passo = Math.max(L, A) / 84, nx = Math.ceil(L / passo), ny = Math.ceil(A / passo);
@@ -123,16 +126,10 @@ const Animador = (() => {
     for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) if (cheio[j * nx + i]) { const a = ponto(i, j), b = ponto(i + 1, j), d = ponto(i, j + 1), f = ponto(i + 1, j + 1); indices.push(a, b, d, b, f, d); }
     return [{ frente: 0, img, pontos, uv, pesos, indices }];
   }
-  /** Boca que abre e pálpebras que fecham: desenhos pequenos por cima do rosto, presos à cabeça. */
+  /** Pálpebras que fecham, presas à cabeça. Boca não: desenhada por cima ficava estranha; quem fala ganha balão. */
   function porRosto(img, molde) {
-    const { boca, olhos, pele } = molde.rosto ?? {}, dono = molde.ossos.cabeca ? "cabeca" : "tronco", extras = [], esc = molde.escala ?? 1;
+    const { olhos, pele } = molde.rosto ?? {}, dono = molde.ossos.cabeca ? "cabeca" : "tronco", extras = [], esc = molde.escala ?? 1;
     const tela = (w, h) => { const c = Object.assign(document.createElement("canvas"), { width: w, height: h }); return [c, c.getContext("2d")]; };
-    if (boca) {
-      const [x, y, w] = boca, h = w * .55, [c, g] = tela(64, 48);
-      g.beginPath(); g.moveTo(3, 13); g.quadraticCurveTo(32, 3, 61, 13); g.quadraticCurveTo(54, 45, 32, 45); g.quadraticCurveTo(10, 45, 3, 13); g.fillStyle = "#33100f"; g.fill(); g.save(); g.clip();
-      g.fillStyle = "#83373a"; g.beginPath(); g.ellipse(32, 45, 15, 11, 0, 0, 6.3); g.fill(); g.fillStyle = "#e4d8c4"; g.beginPath(); g.ellipse(32, 6, 23, 9, 0, 0, 6.3); g.fill(); g.restore(); g.lineWidth = 3.5; g.strokeStyle = "#24110d"; g.stroke();
-      molde.ossos.boca = [x, y - h * .25, x, y + h * .75, dono]; extras.push({ osso: "boca", img: c, caixa: [x - w / 2, y - h * .25, w, h] });
-    }
     if (olhos) {
       const [x1, y1, x2, y2, w] = olhos, h = w * .72, [m, k] = tela(img.width, img.height); if (molde.vira) { k.translate(img.width, 0); k.scale(-1, 1); } k.drawImage(img, 0, 0);
       (x1 === x2 ? [[x1, y1]] : [[x1, y1], [x2, y2]]).forEach(([x, y], i) => {
@@ -153,7 +150,7 @@ const Animador = (() => {
       pontos.push([(q.em[0] + u * Math.cos(g) - v * Math.sin(g) - molde.eixo) / molde.pxm, (molde.chao - q.em[1] - u * Math.sin(g) - v * Math.cos(g)) / molde.pxm]);
     }
     const o = ordem.indexOf(q.osso);
-    return { frente: q.frente, img: q.img, pontos, uv: [0, 0, 1, 0, 0, 1, 1, 1], pesos: pontos.map(() => [[o, 1]]), indices: [0, 1, 2, 1, 3, 2] };
+    return { preso: true, frente: q.frente, img: q.img, pontos, uv: [0, 0, 1, 0, 0, 1, 1, 1], pesos: pontos.map(() => [[o, 1]]), indices: [0, 1, 2, 1, 3, 2] };
   }
 
   /* ---------- poses ---------- */
@@ -183,21 +180,54 @@ const Animador = (() => {
 
   /* ---------- desenho ---------- */
   const VERT = `#version 300 es
-  in vec2 p; in vec2 uv; uniform vec2 tela; uniform vec4 lugar; uniform float sombra; out vec2 t; out float lado;
+  in vec2 p; in vec2 uv; uniform vec2 tela; uniform vec4 lugar; uniform float sombra; out vec2 t; out float lado, pe;
   void main() { vec2 q = p * lugar.z; if (sombra != 0.) q = vec2(q.x + sombra * q.y * .36, q.y * .2);
-    vec2 s = lugar.xy + vec2(q.x, -q.y); lado = p.x / lugar.w; t = uv; gl_Position = vec4(s.x / tela.x * 2. - 1., 1. - s.y / tela.y * 2., 0, 1); }`;
+    vec2 s = lugar.xy + vec2(q.x, -q.y); lado = p.x / lugar.w; pe = p.y; t = uv; gl_Position = vec4(s.x / tela.x * 2. - 1., 1. - s.y / tela.y * 2., 0, 1); }`;
   const FRAG = `#version 300 es
-  precision highp float; in vec2 t; in float lado; uniform sampler2D img; uniform float sombra, golpe, some; uniform vec3 claro, escuro; out vec4 c;
+  precision highp float; in vec2 t; in float lado, pe; uniform sampler2D img; uniform float sombra, golpe, some, agua; uniform vec3 claro, escuro; out vec4 c;
   void main() { if (sombra != 0.) { float a = texture(img, t, 1.).a; if (a < .45) discard; c = vec4(.04, .03, .02, 1) * .42 * some; return; }
-    vec4 k = texture(img, t, -.7); vec3 luz = mix(claro, escuro, smoothstep(-.5, .5, lado)); c = vec4(mix(k.rgb * luz, vec3(1, .95, .85) * k.a, golpe), k.a) * some; }`;
+    vec4 k = texture(img, t, -.7); vec3 luz = mix(claro, escuro, smoothstep(-.5, .5, lado)); c = vec4(mix(k.rgb * luz, vec3(1, .95, .85) * k.a, golpe), k.a) * some * (pe < agua ? .22 : 1.); }`;
 
   /** Altura da imagem inteira, em metros: a altura do corpo está em figuras.json e a imagem ainda tem arma, asa e chifre. */
   const metros = (fig, corpo = fig?.m) => fig ? corpo * 10 / (fig.pe - fig.topo) : 1.75;
-  /** Pés e escala de cada um. Se alguém não cabe na tela, a câmera recua e todos diminuem juntos: a proporção não muda. */
-  function enquadrar({ horizonte, recuo = 1 }, lista) {
-    let r = recuo;
-    for (const f of lista) { const y = f.em[1], d = y - horizonte, k = (f.figura ? metros(f.figura, f.corpo) : f.metros ?? 1.75) / OLHOS; if (d * k > y + 5) r = Math.min(r, (y - .5 * d + 5) / (d * (k - .5))); if (f.razao) r = Math.min(r, 68 / (d * k * f.razao * .5625)); }
-    return lista.map(f => { const d = f.em[1] - horizonte, k = (f.figura ? metros(f.figura, f.corpo) : f.metros ?? 1.75) / OLHOS, meio = d * r * k * (f.razao ?? .6) * .5625 / 2; return [[limitar(f.em[0], Math.min(50, meio - 3), Math.max(50, 103 - meio)), f.em[1] - .5 * d * (1 - r)], d * r / 100 / OLHOS]; });
+  /** Pedaços [x0, x1] de chão livre naquela altura da tela. */
+  const livre = (chao, y) => chao.flatMap(pol => {
+    const xs = pol.flatMap(([a, b], i) => { const [c, d] = pol[(i + 1) % pol.length]; return (b > y) !== (d > y) ? [a + (c - a) * (y - b) / (d - b)] : []; }).sort((p, q) => p - q);
+    return xs.flatMap((x, i) => (i % 2 ? [[xs[i - 1], x]] : []));
+  });
+  /** Pés e tamanho de cada um: [[x%, y%], altura da tela por metro]. Todos os pés ficam no chão livre do lugar, ninguém em cima
+      de móvel, pedra ou buraco. O tamanho sai da distância: quem é grande vai para o fundo e, se ainda não couber, a câmera se
+      afasta e todos diminuem juntos, sem mudar a proporção. */
+  function distribuir(palco, lista) {
+    const { horizonte: h, chao, perto, recuo } = palco;
+    const caixa = f => { const k = f.figura ? metros(f.figura, f.corpo) : f.metros ?? 1.75, l = f.lados ?? [-k * (f.razao ?? .6) / 2, k * (f.razao ?? .6) / 2], p = f.pes?.length ? f.pes.map(q => q[0]) : [l[0] * .4, l[1] * .4], v = f.luta && !f.inimigo ? -1 : 1;
+      const vira = (a, b) => v < 0 ? [-b, -a] : [a, b]; return { alto: f.alto ?? k, l: vira(...l), p: vira(Math.min(...p) - .06 * k, Math.max(...p) + .06 * k), voa: f.figura?.voa ?? 0 }; };
+    const caixas = lista.map(caixa), outros = lista.filter(f => f.id !== "heroi").length; let n = 0;
+    const alvo = lista.map(f => f.em ?? (f.id === "heroi" ? palco.heroi ?? [24, 95] : [outros === 1 ? 72 : 52 + 40 * n++ / Math.max(1, outros - 1), 94]));
+    if (recuo || !chao && !perto) return lista.map((f, i) => [alvo[i], (alvo[i][1] - h) * (recuo ?? 1) / 100 / OLHOS]);
+    if (perto) { const maior = Math.max(...caixas.map(c => c.alto)), e = Math.min((perto - h) / 100 / OLHOS, 1.12 / maior); y = Math.max(102, Math.min(Math.max(perto, h + 100 * OLHOS * e), 62 + Math.min(...caixas.map(c => c.alto)) * e * 100)); return lista.map((f, i) => [[f.id === "heroi" ? 27 : alvo[i][0], y], e]); }  // da cintura para cima
+    const ys = chao.flatMap(p => p.map(q => q[1])), fundo = Math.min(...ys), frente = Math.max(...ys), ordem = lista.map((_, i) => i).sort((a, b) => (lista[b].id === "heroi") - (lista[a].id === "heroi") || caixas[b].alto - caixas[a].alto);
+    let melhor = null;
+    for (const r of [1, .9, .8, .7, .6, .5, .42, .35]) {
+      let postos = [], total = (1 - r) * 90;
+      for (const [volta, i] of [...ordem.map(i => [0, i]), ...ordem.map(i => [1, i])]) {  // na segunda volta cada um se ajeita vendo os outros
+        postos = postos.filter(q => q.i !== i);
+        const c = caixas[i], [ax, ay] = alvo[i]; let m = null;
+        for (let y = frente - 1; y > fundo; y -= 1.5) {
+          const e = (y - h) * r / 100 / OLHOS, px = e * 56.25, topo = y - (c.alto + c.voa) * e * 100, falta = Math.max(0, 1 - topo);
+          for (const [a, b] of livre(chao, y)) for (let x = a - c.p[0] * px; ; x += 1.5) {
+            const sobra = Math.max(0, x + c.p[1] * px - b); if (sobra && x > a - c.p[0] * px) break;
+            const fora = Math.max(0, -1 - x - c.l[0] * px) + Math.max(0, x + c.l[1] * px - 101);
+            const junto = postos.reduce((s, q) => s + Math.max(0, Math.min(x + c.l[1] * px, q.x + q.l[1]) - Math.max(x + c.l[0] * px, q.x + q.l[0]) - 2) * ((c.alto - caixas[q.i].alto) * (y - q.y + (c.alto > caixas[q.i].alto ? .1 : -.1)) > 0 ? 5 : 1) + ((lista[q.i].id === "heroi" ? x < q.x : lista[i].id === "heroi" && x > q.x) ? 40 : 0) + Math.abs(y - q.y) * .35, 0);
+            const custo = Math.abs(x - ax) * .25 + Math.abs(y - ay) * .5 + sobra * 6 + fora * 4 + falta * 5 + junto * 1.6;
+            if (!m || custo < m.custo) m = { i, x, y, e, custo, l: c.l.map(v => v * px) };
+          }
+        }
+        postos.push(m); if (volta) total += m.custo;
+      }
+      if (!melhor || total < melhor.total) melhor = { total, postos };
+    }
+    return lista.map((_, i) => { const m = melhor.postos.find(q => q.i === i); return [[m.x, m.y], m.e]; });
   }
 
   async function abrir(canvas, pasta) {
@@ -205,7 +235,7 @@ const Animador = (() => {
     if (!gl) return null;
     const [bonecos, movimentos] = await Promise.all(["bonecos.json", "movimentos.json"].map(async n => { const r = await fetch(pasta + n); if (!r.ok) throw new Error(n + " " + r.status); return r.json(); }));
     const calmo = matchMedia("(prefers-reduced-motion: reduce)");
-    let prog, var_, texturas, figuras = [], palco, relogio = 0, antes = 0, rodando = false, vez = 0, tremor = 0, ritmo = 1, particulas = [];
+    let prog, var_, texturas, figuras = [], palco, relogio = 0, antes = 0, rodando = false, vez = 0, tremor = 0, ritmo = 1, particulas = [], baloes = [], disco;
     const fx = document.createElement("canvas"); fx.className = canvas.className; fx.setAttribute("aria-hidden", "true"); canvas.after(fx);
 
     function preparar() {
@@ -214,9 +244,11 @@ const Animador = (() => {
       gl.bindAttribLocation(prog, 0, "p"); gl.bindAttribLocation(prog, 1, "uv"); gl.linkProgram(prog);
       if (!gl.getProgramParameter(prog, gl.LINK_STATUS) && !gl.isContextLost()) throw new Error(gl.getProgramInfoLog(prog));
       gl.useProgram(prog);
-      var_ = Object.fromEntries(["tela", "lugar", "sombra", "golpe", "some", "claro", "escuro"].map(n => [n, gl.getUniformLocation(prog, n)]));
+      var_ = Object.fromEntries(["tela", "lugar", "sombra", "golpe", "some", "agua", "claro", "escuro"].map(n => [n, gl.getUniformLocation(prog, n)]));
       gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
       texturas = new Map();
+      const c = Object.assign(document.createElement("canvas"), { width: 64, height: 64 }), g = c.getContext("2d"); g.arc(32, 32, 30, 0, 7); g.fill();
+      disco = { img: c, pontos: [[-1, -1], [1, -1], [-1, 1], [1, 1]], uv: [0, 0, 1, 0, 0, 1, 1, 1], indices: [0, 1, 2, 1, 3, 2] }; subir(disco); disco.dados.set(disco.pontos.flat()); gl.bindBuffer(gl.ARRAY_BUFFER, disco.pos); gl.bufferSubData(gl.ARRAY_BUFFER, 0, disco.dados);
     }
     preparar();
     canvas.addEventListener("webglcontextlost", ev => ev.preventDefault());
@@ -244,13 +276,8 @@ const Animador = (() => {
       for (const img of new Set(f.partes.map(p => p.img))) { gl.deleteTexture(texturas.get(img)); texturas.delete(img); }
     }
 
-    /** Esqueleto recortado à mão + mandíbula e rosto marcados em figuras.json. */
-    function comRosto(molde, fig, img) {
-      if (!fig) return molde;
-      const X = x => x * img.width / 10, Y = y => y * img.height / 10, j = fig.ossos?.j; molde.rosto = rosto(fig, X, Y, img.width);
-      if (j) { molde.ossos.mandibula = [X(j[0]), Y(j[1]), X(j[2]), Y(j[3]), "cabeca"]; for (const p of molde.partes) if (p.ossos.includes("cabeca")) p.ossos.push("mandibula"); }
-      return molde;
-    }
+    /** Esqueleto recortado à mão + olhos marcados em figuras.json. */
+    const comRosto = (molde, fig, img) => { if (fig) molde.rosto = rosto(fig, x => x * img.width / 10, y => y * img.height / 10, img.width); return molde; };
     async function montar(d) {
       const img = await carregar(d.src), fig = d.figura, pxm = img.height / (fig ? metros(fig, d.corpo) : d.metros ?? 1.75);
       const molde = d.molde && typeof d.molde === "object" ? structuredClone(d.molde)
@@ -260,14 +287,15 @@ const Animador = (() => {
             partes: [{ frente: 0, ossos: ["raiz", "tronco"] }], pxm, chao: img.height * .985, eixo: img.width / 2, movimentos: "simples" };
       const extras = porRosto(img, molde), ordem = Object.keys(molde.ossos), partes = molde.raio ? malhar(img, molde, ordem) : cortar(img, molde, ordem);
       partes.push(...extras.map(x => colar(x, molde, ordem)));
-      for (const q of molde.presos ?? []) partes.push(prender({ ...q, espelho: molde.arco && d.luta && q.osso === "arma" ? !q.espelho : q.espelho, img: await carregar(q.src) }, molde, ordem));
+      for (const q of molde.presos ?? []) partes.push(prender({ ...q, espelho: molde.arco && d.luta && q.osso === "arma" && !q.punho ? !q.espelho : q.espelho, img: await carregar(q.src) }, molde, ordem));
       partes.sort((a, b) => a.frente - b.frente);
       const ossos = ordem.map(k => { const [a, b, c, e, pai] = molde.ossos[k], n = Math.hypot(c - a, b - e); return { k, x: (a - molde.eixo) / molde.pxm, y: (molde.chao - b) / molde.pxm, dx: (c - a) / n, dy: (b - e) / n, n: n / molde.pxm, pai: ordem.indexOf(pai) }; });
       const movs = { ...movimentos[molde.movimentos], ...molde.proprios }, porte = movs.quadril ? ossos[0].y / movs.quadril : fig ? fig.m / 1.75 : 1;
       const j = ossos.find(o => o.k === "mandibula"); if (j) { const [a, b, c, e] = molde.ossos.mandibula, n = Math.hypot(c - a, b - e); j.abre = [16 * Math.max(0, -j.dx), n / molde.pxm * .2 * Math.max(0, -j.dy)]; }
       for (const o of ossos) { const m = o.k.match(/^(pescoco|rabo|pano|presa|outra|asa-e|asa-d|pata)-(?:(\d+)-)?(\d+)$/); if (m) { o.tipo = m[1]; o.qual = +(m[2] ?? 0); o.ordem = +m[3] - 1; } }
-      const xs = partes[0].pontos.map(p => p[0]), alto = Math.max(...partes[0].pontos.map(p => p[1]));
-      return { ...d, partes, ossos, largo: Math.max(...xs) - Math.min(...xs), alto, movs, porte, razao: img.width / img.height, mira: molde.mira ?? [0, 0], asas: molde.asas, arco: molde.arco, fase: d.inimigo ? .9 : 0, passada: PASSADA * limitar(Math.sqrt(porte), .7, 1.9), acoes: [], piscar: 0, pisca: 0, fala: [0, 0] };
+      const xs = partes.filter(p => !p.preso).flatMap(p => p.pontos.map(q => q[0])), alto = Math.max(...partes[0].pontos.map(p => p[1])), M = ([x, y]) => [(x - molde.eixo) / molde.pxm, (molde.chao - y) / molde.pxm];
+      const pes = (molde.pes ?? ["perna-e", "perna-d"].filter(k => molde.ossos[k]).map(k => molde.ossos[k].slice(2, 4))).map(M);
+      return { ...d, partes, pes, goela: molde.goela && M(molde.goela), lados: [Math.min(...xs), Math.max(...xs)], ossos, largo: Math.max(...xs) - Math.min(...xs), alto, movs, porte, razao: img.width / img.height, mira: molde.mira ?? [0, 0], asas: molde.asas, arco: molde.arco, fase: d.inimigo ? .9 : 0, passada: PASSADA * limitar(Math.sqrt(porte), .7, 1.9), acoes: [], piscar: 0, pisca: 0, fala: [0, 0] };
     }
 
     /** Põe as figuras no lugar. Chamadas seguidas: só a última vale. */
@@ -278,8 +306,8 @@ const Animador = (() => {
       const ficam = new Set(novas.map(f => f.partes));
       figuras.filter(f => !ficam.has(f.partes)).forEach(soltar);
       novas.filter(f => !f.partes[0].vao).forEach(f => f.partes.forEach(subir));
-      const lugares = enquadrar(novoPalco, novas); novas.forEach((f, i) => { [f.pos, f.perto] = lugares[i]; });
-      figuras = novas.sort((a, b) => a.em[1] - b.em[1]); palco = { ...novoPalco, claro: cor(novoPalco.luz[1]), escuro: cor(novoPalco.luz[2]) }; particulas = [];
+      const lugares = distribuir(novoPalco, novas); novas.forEach((f, i) => { [f.pos, f.perto] = lugares[i]; });
+      figuras = novas.sort((a, b) => a.pos[1] - b.pos[1]); baloes = []; palco = { ...novoPalco, claro: cor(novoPalco.luz[1]), escuro: cor(novoPalco.luz[2]) }; particulas = [];
       canvas.setAttribute("aria-label", figuras.map(f => f.nome).join(", "));
       acordar(); quadro(performance.now()); return true;
     }
@@ -304,7 +332,7 @@ const Animador = (() => {
       });
       const falando = Math.min(1, (f.fala[1] - relogio) / .2, (relogio - f.fala[0]) / .15);
       if (falando > 0) {
-        const t = relogio, silaba = limitar(.45 + .5 * Math.sin(t * 15.7) + .4 * Math.sin(t * 9.1 + 1), 0, 1); boca += falando * silaba;
+        const t = relogio;
         por("cabeca", falando * (2.2 * Math.sin(t * 3.7) + 1.4 * Math.sin(t * 6.1))); por("tronco", falando * .9 * Math.sin(t * 1.9)); por("pescoco", falando * 1.5 * Math.sin(t * 2.6));
         const m = f.livre ?? 5; por("braco-escudo", falando * m * (Math.sin(t * 2.3) + .5)); por("mao-escudo", falando * m * 1.6 * Math.sin(t * 3.4 + 1)); por("braco-arma", falando * -m * .5 * Math.sin(t * 1.7)); por("mao-arma", falando * -m * .8 * Math.sin(t * 2.9));
       }
@@ -317,7 +345,7 @@ const Animador = (() => {
         if (mov.some) some *= curva(mov.some, t);
       }
       f.ossos.forEach((o, n) => {
-        if (o.k === "boca") soma[n][2] = limitar(boca, 0, 1); else if (o.k.startsWith("palpebra")) soma[n][2] = f.fechado ?? 0;
+        if (o.k.startsWith("palpebra")) soma[n][2] = f.fechado ?? 0;
         else if (o.abre) { soma[n][0] += boca * o.abre[0]; soma[n][1] += boca * o.abre[1]; }
         else if (o.tipo === "presa" && !o.ordem) soma[n][0] += boca * (o.qual % 2 ? -13 : 13);
         else if (o.tipo === "pata" && passos) { const w = Math.max(0, Math.sin(relogio * 11 - o.qual * 2.1)); soma[n][0] += passos * w * (o.ordem ? 7 : -8) * (o.x < 0 ? 1 : -1); }
@@ -332,12 +360,23 @@ const Animador = (() => {
         const m = [A, B, o.x + o.dx * sobe - A * o.x - B * o.y, C, D, o.y + o.dy * sobe + soma[n][3] - C * o.x - D * o.y], p = M[o.pai];
         M.push(p ? [p[0] * m[0] + p[1] * m[3], p[0] * m[1] + p[1] * m[4], p[0] * m[2] + p[1] * m[5] + p[2], p[3] * m[0] + p[4] * m[3], p[3] * m[1] + p[4] * m[4], p[3] * m[2] + p[4] * m[5] + p[5]] : m);
       });
+      f.vira = espelha ? -1 : 1; f.M = M;
       for (const p of f.partes) p.pontos.forEach(([x, y], n) => {
         let u = 0, v = 0;
         for (const [o, w] of p.pesos[n]) { const m = M[o]; u += w * (m[0] * x + m[1] * y + m[2]); v += w * (m[3] * x + m[4] * y + m[5]); }
         p.dados[n * 2] = espelha ? -u : u; p.dados[n * 2 + 1] = v;  // o herói luta virado para o inimigo
       });
-      return { anda, pula, some };
+      return (f.pose = { anda, pula, some });
+    }
+    /** Onde está agora, na tela, um ponto do desenho (em metros) preso a um osso. */
+    function naTela(f, [x, y], osso) {
+      const m = f.M?.[f.ossos.findIndex(o => o.k === osso)] ?? [1, 0, 0, 0, 1, 0], { anda, pula } = f.pose ?? { anda: 0, pula: 0 }, [px, py, e] = aqui(f, anda);
+      return [px + f.vira * (m[0] * x + m[1] * y + m[2]) * e, py - (m[3] * x + m[4] * y + m[5] + pula) * e];
+    }
+    /** Lugar e escala depois de andar tantos metros: quem vai até alguém mais ao fundo sobe na tela e diminui. */
+    function aqui(f, anda) {
+      const [x, y] = lugar(f), e = escala(f), r = f.rumo; if (!r) return [x + anda * e, y, e];
+      const u = limitar(anda * e / (r.x - x || 1), 0, 1); return [x + anda * e, y + (r.y - y) * u, e + (r.e - e) * u];
     }
 
     function pintar() {
@@ -347,19 +386,43 @@ const Animador = (() => {
       gl.viewport(0, 0, canvas.width, canvas.height); gl.clearColor(0, 0, 0, 0); gl.clearStencil(0); gl.clear(gl.COLOR_BUFFER_BIT | gl.STENCIL_BUFFER_BIT);
       const tx = tremor * Math.cos(relogio * 70), ty = tremor * Math.sin(relogio * 90), dir = palco.luz[0] === "esquerda" ? 1 : -1;
       gl.uniform2f(var_.tela, W, H); gl.uniform3fv(var_.claro, palco.claro); gl.uniform3fv(var_.escuro, palco.escuro);
-      const passo = (f, sombra, [x, y], e, { anda, pula, some }) => {
-        gl.uniform4f(var_.lugar, x + anda * e + tx, y - (sombra ? 0 : pula * e) + ty, e, f.largo * dir); gl.uniform1f(var_.sombra, sombra); gl.uniform1f(var_.golpe, f.piscar); gl.uniform1f(var_.some, some);
+      const passo = (f, sombra, { anda, pula, some }) => {
+        const [x, y, e] = aqui(f, anda); gl.uniform1f(var_.agua, palco.agua ?? -99);
+        gl.uniform4f(var_.lugar, x + tx, y - (sombra ? 0 : pula * e) + ty, e, f.largo * dir); gl.uniform1f(var_.sombra, sombra); gl.uniform1f(var_.golpe, f.piscar); gl.uniform1f(var_.some, some);
         for (const p of f.partes) { gl.bindTexture(gl.TEXTURE_2D, p.tex); gl.bindVertexArray(p.vao); gl.drawElements(gl.TRIANGLES, p.indices.length, gl.UNSIGNED_SHORT, 0); }
       };
       const poses = figuras.map(f => { const q = posar(f); for (const p of f.partes) { gl.bindBuffer(gl.ARRAY_BUFFER, p.pos); gl.bufferSubData(gl.ARRAY_BUFFER, 0, p.dados); } return q; });
       gl.enable(gl.STENCIL_TEST); gl.stencilFunc(gl.EQUAL, 0, 255); gl.stencilOp(gl.KEEP, gl.KEEP, gl.INCR);  // sombras não somam uma na outra
-      figuras.forEach((f, i) => passo(f, dir, lugar(f), escala(f), poses[i]));
+      if (!palco.agua) figuras.forEach((f, i) => {
+        passo(f, dir, poses[i]); const [x, y, e] = aqui(f, poses[i].anda), r = limitar((f.lados[1] - f.lados[0]) * .11, .1, .8); gl.uniform1f(var_.sombra, 1e-5); gl.bindTexture(gl.TEXTURE_2D, disco.tex); gl.bindVertexArray(disco.vao);
+        for (const [px, py] of f.pes) { gl.uniform4f(var_.lugar, x + f.vira * px * e + tx, y - Math.max(0, py) * e + ty, r * e * 1.25 / (1 + poses[i].pula), 1); gl.drawElements(gl.TRIANGLES, 6, gl.UNSIGNED_SHORT, 0); }  // mancha escura debaixo de cada pé
+      });
       gl.disable(gl.STENCIL_TEST);
-      figuras.forEach((f, i) => passo(f, 0, lugar(f), escala(f), poses[i]));
+      figuras.forEach((f, i) => passo(f, 0, poses[i]));
       const g = fx.getContext("2d"); g.setTransform(r, 0, 0, r, 0, 0); g.clearRect(0, 0, W, H);
       particulas = particulas.filter(p => relogio < p.inicio + p.vida);
       for (const p of particulas) { const t = relogio - p.inicio; if (t >= 0) { g.save(); p.desenha(g, t, t / p.vida); g.restore(); } }
+      if (palco.agua) figuras.forEach((f, i) => { const [x, y, e] = aqui(f, poses[i].anda), r = Math.max(.35, (f.lados[1] - f.lados[0]) * .3) * e; g.strokeStyle = "#e8fbff"; g.lineWidth = Math.max(1, H / 300);
+        for (let k = 0; k < 2; k++) { const u = (relogio * .45 + k / 2) % 1; g.globalAlpha = .55 * (1 - u); g.beginPath(); g.ellipse(x, y - palco.agua * e, r * (.8 + .5 * u), r * (.16 + .1 * u), 0, 0, 7); g.stroke(); } g.globalAlpha = 1; });
+      baloes = baloes.filter(b => relogio < b.fim); for (const b of baloes) if (relogio > b.inicio) desenharBalao(g, b, W, H);
     }
+    /** Balão com rabiscos no lugar de letras: o texto de verdade está embaixo da cena. */
+    function desenharBalao(g, b, W, H) {
+      const [x, y] = b.onde(), t = relogio - b.inicio, u = Math.min(1, t / .18, (b.fim - relogio) / .18), w = Math.max(54, W * .115), h = w * .56, r = h * .42;
+      const acima = y - h * 1.35 > 2, bx = limitar(acima ? x + w * .3 : x + (x < W / 2 ? 1 : -1) * w * 1.05, w / 2 + 4, W - w / 2 - 4), by = acima ? y - h * .85 : Math.max(h / 2 + 4, y + h * .35);
+      const px = limitar(x, bx - w * .75, bx + w * .75), py = acima ? y - h * .08 : by + h * .1, lado = px < bx ? -1 : 1;
+      g.save(); g.translate(px, py); g.scale(u, u); g.translate(-px, -py); g.lineJoin = g.lineCap = "round"; g.fillStyle = "#fffdf5"; g.strokeStyle = "#2a1d16"; g.lineWidth = Math.max(1.6, w * .028);
+      const X = bx - w / 2, Y = by - h / 2, rabo = () => { g.beginPath(); if (acima) { const q = limitar(px + w * .1, X + r, X + w - r); g.moveTo(q - w * .07, Y + h - 1); g.lineTo(px, py); g.lineTo(q + w * .08, Y + h - 1); } else { const q = bx + lado * w / 2; g.moveTo(q - lado * 2, by - h * .1); g.lineTo(px, py); g.lineTo(q - lado * 2, by + h * .2); } };
+      g.beginPath(); g.roundRect(X, Y, w, h, r); g.fill(); g.stroke(); rabo(); g.fill(); g.stroke(); g.save(); g.lineWidth *= 1.6; g.strokeStyle = "#fffdf5"; g.beginPath(); if (acima) { const q = limitar(px + w * .1, X + r, X + w - r); g.moveTo(q - w * .05, Y + h - 1); g.lineTo(q + w * .06, Y + h - 1); } else { const q = bx + lado * w / 2; g.moveTo(q, by - h * .06); g.lineTo(q, by + h * .16); } g.stroke(); g.restore();
+      const frase = Math.floor(t / 1.5), v = Math.min(1, (t % 1.5) / 1.1), sinal = b.sinais[frase % b.sinais.length];
+      if (sinal && t % 1.5 > .95) { g.fillStyle = "#2a1d16"; g.font = `800 ${h * .8}px Georgia, serif`; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(sinal, bx, by + h * .03); }
+      else for (let l = 0; l < 2; l++) {
+        const a = X + w * .17, larg = w * (l ? .42 + .2 * Math.abs(Math.sin(frase * 2.3 + 1)) : .66), ate = limitar(v * 2 - l, 0, 1) * larg, yy = by + (l - .5) * h * .34; if (ate <= 0) continue;
+        g.beginPath(); for (let k = 0; k <= ate; k += 1.5) { const z = yy + Math.sin(k / w * 60 + frase + l) * h * .06 * (1 + .6 * Math.sin(k / w * 23 + frase * 3)); k ? g.lineTo(a + k, z) : g.moveTo(a, z); } g.lineWidth = Math.max(1.4, w * .026); g.strokeStyle = "#4a3a30"; g.stroke();
+      }
+      g.restore();
+    }
+    const balao = (onde, segundos, texto = "") => { const f = typeof onde === "function" ? onde : () => [onde[0] / 100 * canvas.clientWidth, onde[1] / 100 * canvas.clientHeight]; const sinais = (texto.match(/[.!?…]+/g) ?? ["."]).map(q => q.includes("?") ? "?" : q.includes("!") ? "!" : ""); baloes.push({ onde: f, inicio: relogio, fim: relogio + segundos, sinais }); };
     function quadro(agora) {
       const dt = Math.min(Math.max(agora - antes, 0) / 1000, .25); antes = agora; relogio += dt * ritmo;
       for (const f of figuras) { f.piscar = Math.max(0, f.piscar - dt * 5); viver(f); }
@@ -407,22 +470,37 @@ const Animador = (() => {
       const e = canvas.clientHeight / 400;
       particulas.push({ inicio, vida, desenha: (g, t, u) => { for (let i = 0; i < 9; i++) { const v = Math.max(0, u - i * .05), x = de[0] + (para[0] - de[0]) * v, y = de[1] + (para[1] - de[1]) * v - Math.sin(v * Math.PI) * 14 * e, r = (13 - i) * e, k = g.createRadialGradient(x, y, 0, x, y, r); g.globalAlpha = (1 - i / 9) * .8; k.addColorStop(0, i ? tom : "#fff"); k.addColorStop(.4, tom); k.addColorStop(1, tom + "00"); g.fillStyle = k; g.fillRect(x - r, y - r, r * 2, r * 2); } } });
     }
+    /** Sopro de dragão: sai da boca só na hora do ataque e vai até o alvo. Cores: miolo, meio, ponta, fumaça. */
+    function baforada(a, b, [miolo, meioTom, ponta, fumo, brilha], inicio, dura) {
+      const n = 130;
+      for (let i = 0; i < n; i++) {
+        const quando = i / n * dura, f = Math.random(), g0 = (Math.random() - .5) * 2, vida = .42 + Math.random() * .22; let de, para, e;
+        particulas.push({ inicio: inicio + quando, vida, desenha: (g, t, u) => {
+          if (!de) { de = naTela(a, a.goela ?? [0, a.alto * .7], a.ossos.some(o => o.k === "mandibula") ? "mandibula" : "cabeca"); para = [lugar(b)[0], lugar(b)[1] - b.alto * .45 * escala(b)]; e = Math.max(escala(b) * 1.1, a.alto * escala(a) * .5, Math.hypot(para[0] - de[0], para[1] - de[1]) * .3); }
+          const v = 1 - (1 - u) ** 1.35, k = v * 1.12, dx = para[0] - de[0], dy = para[1] - de[1], c = Math.hypot(dx, dy) || 1, abre = v * e * .42 * g0, x = de[0] + dx * k - dy / c * abre, y = de[1] + dy * k + dx / c * abre - (u > .7 ? (u - .7) * e * .8 : 0), r = e * (.09 + .28 * v) * (.7 + f * .6);
+          const tom = u < .25 ? miolo : u < .55 ? meioTom : u < .85 ? ponta : fumo; if (brilha && u < .7) g.globalCompositeOperation = "lighter"; g.globalAlpha = (u < .85 ? (brilha ? .5 : .3) : .2) * Math.min(1, (1 - u) * 4);
+          const q = g.createRadialGradient(x, y, 0, x, y, r); q.addColorStop(0, tom); q.addColorStop(.55, tom + "b0"); q.addColorStop(1, tom + "00"); g.fillStyle = q; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); } });
+      }
+    }
     const esperar = s => new Promise(ok => { const fim = relogio + s, ver = () => relogio >= fim || !rodando ? ok() : setTimeout(ver, 30); ver(); });
     const achar = id => figuras.find(f => f.id === id);
 
     /** Até onde avançar: corpo comprido para antes, para não entrar dentro do outro. */
     const alcance = (a, b) => { const frente = f => f.figura && f.figura.tipo !== "corpo" ? f.largo * .36 : .42 * f.porte; return Math.max(a.figura && a.movs.alcance === undefined ? frente(a) : (a.movs.alcance ?? 1) * (a.figura ? a.porte : 1) - .42, .2) + frente(b); };
     /** Um ataque completo: quem bate avança, quem recebe reage no instante do toque. som(nome) é chamado na hora certa. */
-    async function golpe({ de, em, acertou, dano, critico, caiu, magia }, som = () => {}) {
+    async function golpe({ de, em, acertou, dano, critico, caiu, magia, sopro }, som = () => {}) {
       const a = achar(de), b = achar(em);
       if (!a || !b || !rodando) return;
       const agora = relogio + .02, vao = Math.abs(lugar(b)[0] - lugar(a)[0]) / escala(a), sinal = Math.sign(lugar(b)[0] - lugar(a)[0]);
-      const mov = agir(a, magia ? a.arco ? "tiro" : "magia" : "golpe", agora, magia ? sinal : sinal * Math.max(.12, vao - alcance(a, b))), voo = magia ? .28 : 0, toque = mov.toque + voo;
+      const halito = sopro && a.movs.sopro && HALITO[a.figura?.sopro];
+      const longe = magia || halito; a.rumo = longe ? null : { x: lugar(b)[0], y: lugar(b)[1], e: escala(b) }; b.rumo = null;
+      const mov = agir(a, halito ? "sopro" : magia ? a.arco ? "tiro" : "magia" : "golpe", agora, longe ? sinal : sinal * Math.max(.12, vao - alcance(a, b))), voo = magia ? .28 : 0, toque = mov.toque + voo;
       if (magia) { const [x, y] = meio(a), e = escala(a); raio([x + sinal * .55 * e, y - .35 * e], meio(b), agora + mov.toque, voo, magia); }
+      if (halito) baforada(a, b, halito, agora + mov.toque - .15, 1);
       const nome = acertou ? "dano" : b.escudo && b.movs.defende ? "defende" : "desvia";
       agir(b, nome, agora + Math.max(0, toque - b.movs[nome].toque), sinal);
       const [x, y] = meio(b), e = escala(b), ponto = [x - sinal * b.largo * (acertou ? .12 : .4) * e, y - .1 * e];
-      if (acertou) { faiscas(ponto, agora + toque, magia ?? "#ffd27a", critico ? 44 : 22); numero(b, critico ? `${dano}!` : String(dano), b.inimigo ? "#ffd27a" : "#ff8a70", agora + toque); }
+      if (acertou) { faiscas(ponto, agora + toque, halito?.[1] ?? magia ?? "#ffd27a", critico ? 44 : 22); numero(b, critico ? `${dano}!` : String(dano), b.inimigo ? "#ffd27a" : "#ff8a70", agora + toque); }
       else { if (nome === "defende") faiscas(ponto, agora + toque, "#cfe0ee", 14); numero(b, nome === "defende" ? "Bloqueou" : "Errou", "#e8e4da", agora + toque); }
       await esperar(Math.max(0, mov.toque - .18)); som("ataque");
       await esperar(toque - Math.max(0, mov.toque - .18)); som(acertou ? "dano" : "erro");
@@ -444,10 +522,10 @@ const Animador = (() => {
     const congelar = (id, nome, t, avanco = 1) => { rodando = false; const f = achar(id); f.acoes = nome ? [{ mov: f.movs[nome], inicio: relogio - t, avanco }] : []; pintar(); };
     /** Acelera (toque na cena) e volta ao normal. */
     const pressa = sim => { ritmo = sim ? 4 : 1; };
-    const falar = (id, segundos) => { const f = achar(id); if (f) f.fala = [relogio, relogio + segundos]; };
+    const falar = (id, segundos, texto) => { const f = achar(id); if (!f) return; f.fala = [relogio, relogio + segundos]; const c = f.ossos.find(o => o.k === "cabeca"); balao(() => (c ? naTela(f, [c.x + c.dx * c.n, c.y + c.dy * c.n], "cabeca") : naTela(f, [0, f.alto], "tronco")), segundos, texto); };
     /** Para teste: figuras paradas num instante de fala, piscada ou gesto. */
     const posicao = (id, { gesto, t = .5, fala, fechado } = {}) => { rodando = false; const f = achar(id); f.acoes = gesto ? [{ mov: f.movs[gesto], inicio: relogio - t, avanco: 0 }] : []; if (fala) relogio = 20.06; f.fala = fala ? [relogio - 9, relogio + 9] : [0, 0]; f.fechado = fechado ?? 0; pintar(); };
-    return { cena, pressa, golpe, falar, posicao, agir: agirSo, congelar, acordar, get figuras() { return figuras; }, get ativo() { return rodando; } };
+    return { cena, pressa, golpe, falar, balao, posicao, agir: agirSo, congelar, acordar, get figuras() { return figuras; }, get ativo() { return rodando; } };
   }
-  return { abrir, curva, trilhas, metros, enquadrar, esqueleto };
+  return { abrir, curva, trilhas, metros, distribuir, livre, esqueleto };
 })();

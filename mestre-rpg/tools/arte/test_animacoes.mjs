@@ -4,7 +4,7 @@ import { readFileSync, existsSync, readdirSync } from "node:fs";
 const ler = (p) => JSON.parse(readFileSync(new URL(`../../content/art/${p}`, import.meta.url)));
 const { nota: _a, ...bonecos } = ler("animacoes/bonecos.json"), { nota: _b, ...movimentos } = ler("animacoes/movimentos.json");
 const fonte = readFileSync(new URL("../../content/art/animacoes/animador.js", import.meta.url), "utf8");
-const { curva, trilhas } = new Function(fonte + ";return Animador")();
+const { curva, trilhas, distribuir, livre } = new Function(fonte + ";return Animador")();
 
 // Ossos que o animador inventa ou que servem de alavanca (não estão no desenho cortado à mão)
 const FALSOS = new Set(["boca", "mira", "mira-a", "mira-b", "altura", "passos", "patas-frente", "asas", "pescoco", "cabeca", "rabo", "ombros"]);
@@ -12,7 +12,7 @@ const conferir = (nome, movs, ossos) => {
   for (const m of ["golpe", "dano", "desvia", "cai"]) assert.ok(movs[m], `${nome}: falta ${m}`);
   for (const [m, mov] of Object.entries(movs)) {
     if (!mov.poses) continue;
-    if (["golpe", "magia", "dano", "defende", "desvia"].includes(m)) assert.ok(mov.toque > 0 && mov.toque < mov.dura, `${nome}.${m}: toque`);
+    if (["golpe", "magia", "dano", "defende", "desvia", "sopro"].includes(m)) assert.ok(mov.toque > 0 && mov.toque < mov.dura, `${nome}.${m}: toque`);
     for (const lista of [mov.poses, mov.anda ?? [], mov.some ?? []]) lista.forEach(([t], i) => assert.ok(t <= mov.dura && (!i || t > lista[i - 1][0]), `${nome}.${m}: tempo ${t}`));
     for (const [, pose] of mov.poses) for (const o of Object.keys(pose)) assert.ok(!ossos || o in ossos || FALSOS.has(o), `${nome}.${m}: osso ${o}`);
     for (const t of Object.values(trilhas(mov))) { assert.equal(curva(t.giro, 0), 0); if (!mov.fica) assert.ok(Math.abs(curva(t.giro, mov.dura)) < 1e-9, `${nome}.${m}: não volta`); }
@@ -39,7 +39,9 @@ for (const tipo of ["monstro", "npc"]) {
     assert.ok(f.m > 0 && f.m < 15 && f.topo < f.pe, `${id}: altura`);
     assert.ok(movimentos[f.tipo], `${id}: tipo ${f.tipo}`);
     assert.ok(Object.keys(f.ossos).length, `${id}: sem ossos`);
-    for (const n of JSON.stringify([f.ossos, f.boca ?? 0, f.olhos ?? 0]).match(/-?\d+(\.\d+)?/g)) assert.ok(+n >= -2 && +n <= 48, `${id}: ponto ${n}`);
+    assert.ok(!f.boca, `${id}: boca desenhada por cima não volta; quem fala ganha balão`);
+    if (f.sopro) assert.ok(["fogo", "gelo", "raio", "veneno", "acido", "sombra"].includes(f.sopro) && f.ossos.j && movimentos[f.tipo].sopro, `${id}: sopro`);
+    for (const n of JSON.stringify([f.ossos, f.olhos ?? 0]).match(/-?\d+(\.\d+)?/g)) assert.ok(+n >= -2 && +n <= 48, `${id}: ponto ${n}`);
   }
 }
 // Quem é maior no mundo é maior na tela
@@ -58,8 +60,26 @@ for (const [k, d] of Object.entries(imagens)) {
   for (const [tipo] of d.ar ?? []) assert.ok(Cenario.AR.includes(tipo), `${k}: ${tipo}`);
   for (const [, , , i] of Object.values(d.fala ?? {})) assert.ok(d.mexe[i], `${k}: fala sem cabeça`);
 }
+// Chão: todo lugar diz onde pisar, e ninguém fica com o pé fora dele
+const { palcos } = ler("animacoes/palcos.json");
+assert.deepEqual(Object.keys(palcos).sort(), Object.keys(imagens).sort(), "palcos");
+for (const [k, p] of Object.entries(palcos)) {
+  assert.ok(p.chao || p.perto, `${k}: sem chão`); pct(p.horizonte, k);
+  assert.ok(["esquerda", "direita"].includes(p.luz[0]) && p.luz.length === 3, `${k}: luz`);
+  for (const pol of p.chao ?? []) for (const [x, y] of pol) { pct(x, k); pct(y, k); assert.ok(y > p.horizonte, `${k}: chão acima do horizonte`); }
+  for (const id of ["goblin", "ogro"]) {
+    const [heroi, outro] = distribuir(p, [{ id: "heroi", metros: 1.75, razao: .5, luta: true }, { id, figura: figuras.monstro[id], razao: .8, inimigo: true, luta: true }]);
+    assert.ok(heroi[0][0] < outro[0][0] + 1, `${k}: herói à direita do ${id}`);
+    if (p.perto) { assert.equal(heroi[1], outro[1]); continue; }
+    for (const [[x, y], e] of [heroi, outro]) { assert.ok(e > 0); assert.ok(livre(p.chao, y).some(([a, b]) => x >= a - .01 && x <= b + .01), `${k}: ${id} pisa fora do chão (${x}, ${y})`); }
+    // tamanho sai da distância até o horizonte, igual para todos
+    assert.ok(Math.abs(heroi[1] / (heroi[0][1] - p.horizonte) - outro[1] / (outro[0][1] - p.horizonte)) < 1e-9, `${k}: proporção`);
+  }
+}
 const arte = ler("campanhas/a-mina-silenciosa.json");
+for (const id of Object.keys(arte.vozes)) assert.ok(id in arte.npcs || id in arte.enemies || Object.values(arte.scenes).some((c) => c.fala === id), `voz sem dono: ${id}`);
+for (const [k, c] of Object.entries(arte.scenes)) if (c.fala) assert.ok(arte.vozes[c.fala], `${k}: ${c.fala} sem voz`);
 for (const [id, ref] of Object.entries(arte.enemies)) assert.ok(figuras[ref[0]]?.[ref[1]], `inimigo sem figura: ${id}`);
-for (const [id, c] of Object.entries(arte.cenas ?? arte.scenes ?? {})) assert.ok(imagens[c.imagem.join("/")], `cena parada: ${id}`);
+for (const [id, c] of Object.entries(arte.scenes)) assert.ok(imagens[c.imagem.join("/")], `cena parada: ${id}`);
 assert.ok(existsSync(new URL("../../content/art/animacoes/index.html", import.meta.url)));
 console.log(`ok: ${Object.keys(bonecos).length} esqueletos, ${Object.keys(movimentos).length} conjuntos de movimentos, ${Object.keys(figuras.monstro).length} monstros, ${Object.keys(figuras.npc).length} personagens, ${Object.keys(imagens).length} cenários`);

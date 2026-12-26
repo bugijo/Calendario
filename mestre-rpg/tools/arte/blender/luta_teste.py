@@ -9,8 +9,7 @@ import boneco
 args = sys.argv[sys.argv.index("--") + 1:]
 PASTA, ARTE = Path(args[0]), AQUI.parents[2] / "content/art"
 bpy.ops.wm.read_factory_settings(use_empty=True)
-arte = json.loads((ARTE / "campanhas/a-mina-silenciosa.json").read_text())
-palco, moldes = arte["palcos"]["galeria-luta"], json.loads((ARTE / "animacoes/bonecos.json").read_text())
+palco, moldes = json.loads((ARTE / "animacoes/palcos.json").read_text())["palcos"]["palco/galeria-luta"], json.loads((ARTE / "animacoes/bonecos.json").read_text())
 chao = boneco.camera(1326, 738, palco["horizonte"])
 
 h = moldes["heroi"] | {"imagem": str(PASTA / "nu.png")}
