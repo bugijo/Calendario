@@ -1,0 +1,59 @@
+{
+  "tipo": "corpos",
+  "folha": "_folha.png",
+  "base": "_base.png",
+  "alinhamento": [
+    [
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0
+    ]
+  ],
+  "quadro": [
+    680,
+    1530
+  ],
+  "pecas": {
+    "armadura-acolchoada": {
+      "arquivo": "armadura-acolchoada.webp",
+      "escala": 1.0,
+      "deslocamento": [
+        -19.0,
+        0.0
+      ],
+      "pixels": 310550
+    },
+    "armadura-couro-batido": {
+      "arquivo": "armadura-couro-batido.webp",
+      "escala": 1.0,
+      "deslocamento": [
+        -19.0,
+        0.0
+      ],
+      "pixels": 300762
+    },
+    "armadura-gibao": {
+      "arquivo": "armadura-gibao.webp",
+      "escala": 1.0,
+      "deslocamento": [
+        -19.0,
+        0.0
+      ],
+      "pixels": 351400
+    },
+    "armadura-camisao": {
+      "arquivo": "armadura-camisao.webp",
+      "escala": 1.0,
+      "deslocamento": [
+        -19.0,
+        0.0
+      ],
+      "pixels": 300378
+    }
+  }
+}

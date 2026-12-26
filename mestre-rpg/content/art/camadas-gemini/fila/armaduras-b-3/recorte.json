@@ -1,0 +1,59 @@
+{
+  "tipo": "corpos",
+  "folha": "_folha.png",
+  "base": "_base.png",
+  "alinhamento": [
+    [
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0
+    ]
+  ],
+  "quadro": [
+    680,
+    1530
+  ],
+  "pecas": {
+    "arm-romana": {
+      "arquivo": "arm-romana.webp",
+      "escala": 1.0,
+      "deslocamento": [
+        -19.0,
+        0.0
+      ],
+      "pixels": 297474
+    },
+    "arm-grega": {
+      "arquivo": "arm-grega.webp",
+      "escala": 1.0,
+      "deslocamento": [
+        -19.0,
+        0.0
+      ],
+      "pixels": 291868
+    },
+    "arm-viking": {
+      "arquivo": "arm-viking.webp",
+      "escala": 1.0,
+      "deslocamento": [
+        -19.0,
+        0.0
+      ],
+      "pixels": 319181
+    },
+    "arm-samurai": {
+      "arquivo": "arm-samurai.webp",
+      "escala": 1.0,
+      "deslocamento": [
+        -19.0,
+        0.0
+      ],
+      "pixels": 332712
+    }
+  }
+}

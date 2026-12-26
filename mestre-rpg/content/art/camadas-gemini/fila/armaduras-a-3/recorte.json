@@ -1,0 +1,59 @@
+{
+  "tipo": "corpos",
+  "folha": "_folha.png",
+  "base": "_base.png",
+  "alinhamento": [
+    [
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0
+    ]
+  ],
+  "quadro": [
+    680,
+    1530
+  ],
+  "pecas": {
+    "arm-coral": {
+      "arquivo": "arm-coral.webp",
+      "escala": 1.0,
+      "deslocamento": [
+        -19.0,
+        0.0
+      ],
+      "pixels": 312500
+    },
+    "arm-ossos": {
+      "arquivo": "arm-ossos.webp",
+      "escala": 1.0,
+      "deslocamento": [
+        -19.0,
+        0.0
+      ],
+      "pixels": 296666
+    },
+    "arm-cristal": {
+      "arquivo": "arm-cristal.webp",
+      "escala": 1.0,
+      "deslocamento": [
+        -19.0,
+        0.0
+      ],
+      "pixels": 296290
+    },
+    "arm-sombras": {
+      "arquivo": "arm-sombras.webp",
+      "escala": 1.0,
+      "deslocamento": [
+        -19.0,
+        0.0
+      ],
+      "pixels": 322826
+    }
+  }
+}

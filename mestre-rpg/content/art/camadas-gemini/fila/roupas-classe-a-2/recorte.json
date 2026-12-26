@@ -1,0 +1,59 @@
+{
+  "tipo": "corpos",
+  "folha": "_folha.png",
+  "base": "_base.png",
+  "alinhamento": [
+    [
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0
+    ]
+  ],
+  "quadro": [
+    680,
+    1530
+  ],
+  "pecas": {
+    "guerreiro-duelista": {
+      "arquivo": "guerreiro-duelista.webp",
+      "escala": 1.0,
+      "deslocamento": [
+        -19.0,
+        0.0
+      ],
+      "pixels": 295091
+    },
+    "ladino-acrobata": {
+      "arquivo": "ladino-acrobata.webp",
+      "escala": 1.0,
+      "deslocamento": [
+        -19.0,
+        0.0
+      ],
+      "pixels": 268493
+    },
+    "ladino-espiao": {
+      "arquivo": "ladino-espiao.webp",
+      "escala": 1.0,
+      "deslocamento": [
+        -19.0,
+        0.0
+      ],
+      "pixels": 334212
+    },
+    "ladino-pirata": {
+      "arquivo": "ladino-pirata.webp",
+      "escala": 1.0,
+      "deslocamento": [
+        -19.0,
+        0.0
+      ],
+      "pixels": 280025
+    }
+  }
+}

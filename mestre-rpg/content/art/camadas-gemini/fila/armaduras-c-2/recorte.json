@@ -1,0 +1,59 @@
+{
+  "tipo": "corpos",
+  "folha": "_folha.png",
+  "base": "_base.png",
+  "alinhamento": [
+    [
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0
+    ]
+  ],
+  "quadro": [
+    680,
+    1530
+  ],
+  "pecas": {
+    "arm-alquimista": {
+      "arquivo": "arm-alquimista.webp",
+      "escala": 1.0,
+      "deslocamento": [
+        -19.0,
+        0.0
+      ],
+      "pixels": 335462
+    },
+    "arm-necromante": {
+      "arquivo": "arm-necromante.webp",
+      "escala": 1.0,
+      "deslocamento": [
+        -19.0,
+        0.0
+      ],
+      "pixels": 372320
+    },
+    "arm-druida": {
+      "arquivo": "arm-druida.webp",
+      "escala": 1.0,
+      "deslocamento": [
+        -19.0,
+        0.0
+      ],
+      "pixels": 318582
+    },
+    "arm-monge": {
+      "arquivo": "arm-monge.webp",
+      "escala": 1.0,
+      "deslocamento": [
+        -19.0,
+        0.0
+      ],
+      "pixels": 261378
+    }
+  }
+}

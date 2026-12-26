@@ -1,0 +1,3771 @@
+{
+ "versao": 1,
+ "acabamentos": [
+  {
+   "nome": "Ouro",
+   "cor": "#d9a83c"
+  },
+  {
+   "nome": "Aço negro",
+   "cor": "#3b3f4a"
+  },
+  {
+   "nome": "Rubro",
+   "cor": "#8c2f2f"
+  },
+  {
+   "nome": "Floresta",
+   "cor": "#2f6d4a"
+  },
+  {
+   "nome": "Real",
+   "cor": "#3a5fa8"
+  },
+  {
+   "nome": "Arcano",
+   "cor": "#6a3f8c"
+  },
+  {
+   "nome": "Marfim",
+   "cor": "#e8e4da"
+  },
+  {
+   "nome": "Prata",
+   "cor": "#b9c2cc"
+  },
+  {
+   "nome": "Bronze",
+   "cor": "#a86a35"
+  },
+  {
+   "nome": "Cobre",
+   "cor": "#c4623a"
+  },
+  {
+   "nome": "Couro",
+   "cor": "#7a4f30"
+  },
+  {
+   "nome": "Mitral",
+   "cor": "#9fd6e6"
+  },
+  {
+   "nome": "Adamante",
+   "cor": "#4d5c55"
+  },
+  {
+   "nome": "Obsidiana",
+   "cor": "#241f2e"
+  },
+  {
+   "nome": "Jade",
+   "cor": "#4fb58a"
+  },
+  {
+   "nome": "Mar",
+   "cor": "#1f7f8c"
+  },
+  {
+   "nome": "Rosa",
+   "cor": "#cf6f96"
+  },
+  {
+   "nome": "Brasa",
+   "cor": "#e0662a"
+  },
+  {
+   "nome": "Areia",
+   "cor": "#c9ad7a"
+  },
+  {
+   "nome": "Noite",
+   "cor": "#232f5c"
+  }
+ ],
+ "itens": [
+  {
+   "id": "adaga",
+   "nome": "Adaga",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/adaga.webp"
+  },
+  {
+   "id": "punhal-curvo",
+   "nome": "Punhal curvo",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/punhal-curvo.webp"
+  },
+  {
+   "id": "faca-arremesso",
+   "nome": "Faca de arremesso",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/faca-arremesso.webp"
+  },
+  {
+   "id": "espada-curta",
+   "nome": "Espada curta",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/espada-curta.webp"
+  },
+  {
+   "id": "espada-longa",
+   "nome": "Espada longa",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/espada-longa.webp"
+  },
+  {
+   "id": "espada-bastarda",
+   "nome": "Espada bastarda",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/espada-bastarda.webp"
+  },
+  {
+   "id": "montante",
+   "nome": "Montante",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/montante.webp"
+  },
+  {
+   "id": "rapieira",
+   "nome": "Rapieira",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/rapieira.webp"
+  },
+  {
+   "id": "cimitarra",
+   "nome": "Cimitarra",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/cimitarra.webp"
+  },
+  {
+   "id": "sabre",
+   "nome": "Sabre",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/sabre.webp"
+  },
+  {
+   "id": "katana",
+   "nome": "Katana",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/katana.webp"
+  },
+  {
+   "id": "falchion",
+   "nome": "Falchion",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/falchion.webp"
+  },
+  {
+   "id": "gladio",
+   "nome": "Gládio",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/gladio.webp"
+  },
+  {
+   "id": "espada-enferrujada",
+   "nome": "Espada enferrujada",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/espada-enferrujada.webp"
+  },
+  {
+   "id": "machadinha",
+   "nome": "Machadinha",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/machadinha.webp"
+  },
+  {
+   "id": "machado-batalha",
+   "nome": "Machado de batalha",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/machado-batalha.webp"
+  },
+  {
+   "id": "machado-duplo",
+   "nome": "Machado duplo",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/machado-duplo.webp"
+  },
+  {
+   "id": "machado-anao",
+   "nome": "Machado anão",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/machado-anao.webp"
+  },
+  {
+   "id": "clava",
+   "nome": "Clava",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/clava.webp"
+  },
+  {
+   "id": "clava-pregos",
+   "nome": "Clava com pregos",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/clava-pregos.webp"
+  },
+  {
+   "id": "maca",
+   "nome": "Maça",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/maca.webp"
+  },
+  {
+   "id": "estrela-manha",
+   "nome": "Estrela da manhã",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/estrela-manha.webp"
+  },
+  {
+   "id": "mangual",
+   "nome": "Mangual",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/mangual.webp"
+  },
+  {
+   "id": "martelo-leve",
+   "nome": "Martelo leve",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/martelo-leve.webp"
+  },
+  {
+   "id": "martelo-guerra",
+   "nome": "Martelo de guerra",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/martelo-guerra.webp"
+  },
+  {
+   "id": "marreta",
+   "nome": "Marreta",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/marreta.webp"
+  },
+  {
+   "id": "lanca",
+   "nome": "Lança",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/lanca.webp"
+  },
+  {
+   "id": "tridente",
+   "nome": "Tridente",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/tridente.webp"
+  },
+  {
+   "id": "alabarda",
+   "nome": "Alabarda",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/alabarda.webp"
+  },
+  {
+   "id": "glaive",
+   "nome": "Glaive",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/glaive.webp"
+  },
+  {
+   "id": "foice-guerra",
+   "nome": "Foice de guerra",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/foice-guerra.webp"
+  },
+  {
+   "id": "picareta",
+   "nome": "Picareta de mineiro",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/picareta.webp"
+  },
+  {
+   "id": "espada-fogo",
+   "nome": "Espada flamejante",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/espada-fogo.webp"
+  },
+  {
+   "id": "espada-gelo",
+   "nome": "Espada de gelo",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/espada-gelo.webp"
+  },
+  {
+   "id": "espada-relampago",
+   "nome": "Espada do relâmpago",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/espada-relampago.webp"
+  },
+  {
+   "id": "espada-sagrada",
+   "nome": "Espada sagrada",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/espada-sagrada.webp"
+  },
+  {
+   "id": "espada-sombria",
+   "nome": "Espada sombria",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/espada-sombria.webp"
+  },
+  {
+   "id": "espada-lunar",
+   "nome": "Lâmina lunar",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/espada-lunar.webp"
+  },
+  {
+   "id": "espada-dragao",
+   "nome": "Espada do dragão",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/espada-dragao.webp"
+  },
+  {
+   "id": "espada-osso",
+   "nome": "Espada de osso",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/espada-osso.webp"
+  },
+  {
+   "id": "espada-cristal",
+   "nome": "Espada de cristal",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/espada-cristal.webp"
+  },
+  {
+   "id": "espada-serrilhada",
+   "nome": "Espada serrilhada",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/espada-serrilhada.webp"
+  },
+  {
+   "id": "espada-real",
+   "nome": "Espada real",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/espada-real.webp"
+  },
+  {
+   "id": "espada-runas",
+   "nome": "Espada rúnica",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/espada-runas.webp"
+  },
+  {
+   "id": "adaga-veneno",
+   "nome": "Adaga venenosa",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/adaga-veneno.webp"
+  },
+  {
+   "id": "adaga-sombras",
+   "nome": "Adaga das sombras",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/adaga-sombras.webp"
+  },
+  {
+   "id": "adaga-ritual",
+   "nome": "Adaga ritual",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/adaga-ritual.webp"
+  },
+  {
+   "id": "adaga-elfica",
+   "nome": "Adaga élfica",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/adaga-elfica.webp"
+  },
+  {
+   "id": "machado-fogo",
+   "nome": "Machado de magma",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/machado-fogo.webp"
+  },
+  {
+   "id": "machado-gelo",
+   "nome": "Machado glacial",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/machado-gelo.webp"
+  },
+  {
+   "id": "machado-orc",
+   "nome": "Machado orc",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/machado-orc.webp"
+  },
+  {
+   "id": "machado-real",
+   "nome": "Machado do rei anão",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/machado-real.webp"
+  },
+  {
+   "id": "martelo-trovao",
+   "nome": "Martelo do trovão",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/martelo-trovao.webp"
+  },
+  {
+   "id": "martelo-forja",
+   "nome": "Martelo da forja",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/martelo-forja.webp"
+  },
+  {
+   "id": "martelo-pedra",
+   "nome": "Martelo de pedra",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/martelo-pedra.webp"
+  },
+  {
+   "id": "maca-solar",
+   "nome": "Maça solar",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/maca-solar.webp"
+  },
+  {
+   "id": "maca-cranio",
+   "nome": "Maça da caveira",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/maca-cranio.webp"
+  },
+  {
+   "id": "lanca-dragao",
+   "nome": "Lança do dragão",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/lanca-dragao.webp"
+  },
+  {
+   "id": "lanca-luz",
+   "nome": "Lança de luz",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/lanca-luz.webp"
+  },
+  {
+   "id": "lanca-tribal",
+   "nome": "Lança tribal",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/lanca-tribal.webp"
+  },
+  {
+   "id": "tridente-mar",
+   "nome": "Tridente do mar",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/tridente-mar.webp"
+  },
+  {
+   "id": "foice-ceifador",
+   "nome": "Foice do ceifador",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/foice-ceifador.webp"
+  },
+  {
+   "id": "alabarda-guarda",
+   "nome": "Alabarda da guarda real",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/alabarda-guarda.webp"
+  },
+  {
+   "id": "chicote",
+   "nome": "Chicote",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/chicote.webp"
+  },
+  {
+   "id": "arco-curto",
+   "nome": "Arco curto",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/arco-curto.webp"
+  },
+  {
+   "id": "arco-longo",
+   "nome": "Arco longo",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/arco-longo.webp"
+  },
+  {
+   "id": "arco-elfico",
+   "nome": "Arco élfico",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/arco-elfico.webp"
+  },
+  {
+   "id": "arco-osso",
+   "nome": "Arco de osso",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/arco-osso.webp"
+  },
+  {
+   "id": "arco-fogo",
+   "nome": "Arco de fogo",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/arco-fogo.webp"
+  },
+  {
+   "id": "arco-gelo",
+   "nome": "Arco de gelo",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/arco-gelo.webp"
+  },
+  {
+   "id": "arco-composto",
+   "nome": "Arco recurvo",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/arco-composto.webp"
+  },
+  {
+   "id": "arco-sombrio",
+   "nome": "Arco sombrio",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/arco-sombrio.webp"
+  },
+  {
+   "id": "besta-leve",
+   "nome": "Besta leve",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/besta-leve.webp"
+  },
+  {
+   "id": "besta-pesada",
+   "nome": "Besta pesada",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/besta-pesada.webp"
+  },
+  {
+   "id": "besta-mao",
+   "nome": "Besta de mão",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/besta-mao.webp"
+  },
+  {
+   "id": "bolsa-tiracolo",
+   "nome": "Bolsa a tiracolo",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/bolsa-tiracolo.webp"
+  },
+  {
+   "id": "aljava",
+   "nome": "Aljava com flechas",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/aljava.webp"
+  },
+  {
+   "id": "flechas",
+   "nome": "Feixe de flechas",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/flechas.webp"
+  },
+  {
+   "id": "virotes",
+   "nome": "Virotes",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/virotes.webp"
+  },
+  {
+   "id": "azagaia",
+   "nome": "Azagaia",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/azagaia.webp"
+  },
+  {
+   "id": "cajado-carvalho",
+   "nome": "Cajado de carvalho",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/cajado-carvalho.webp"
+  },
+  {
+   "id": "cajado-cristal",
+   "nome": "Cajado de cristal azul",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/cajado-cristal.webp"
+  },
+  {
+   "id": "cajado-fogo",
+   "nome": "Cajado do fogo",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/cajado-fogo.webp"
+  },
+  {
+   "id": "cajado-gelo",
+   "nome": "Cajado do gelo",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/cajado-gelo.webp"
+  },
+  {
+   "id": "cajado-natureza",
+   "nome": "Cajado da natureza",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/cajado-natureza.webp"
+  },
+  {
+   "id": "cajado-caveira",
+   "nome": "Cajado da caveira",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/cajado-caveira.webp"
+  },
+  {
+   "id": "cajado-serpente",
+   "nome": "Cajado da serpente",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/cajado-serpente.webp"
+  },
+  {
+   "id": "cajado-sol",
+   "nome": "Cajado do sol",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/cajado-sol.webp"
+  },
+  {
+   "id": "cajado-lua",
+   "nome": "Cajado da lua",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/cajado-lua.webp"
+  },
+  {
+   "id": "cajado-olho",
+   "nome": "Cajado do olho",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/cajado-olho.webp"
+  },
+  {
+   "id": "bordao",
+   "nome": "Bordão",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/bordao.webp"
+  },
+  {
+   "id": "varinha",
+   "nome": "Varinha simples",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/varinha.webp"
+  },
+  {
+   "id": "varinha-estrela",
+   "nome": "Varinha estelar",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/varinha-estrela.webp"
+  },
+  {
+   "id": "varinha-osso",
+   "nome": "Varinha de osso",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/varinha-osso.webp"
+  },
+  {
+   "id": "varinha-dragao",
+   "nome": "Varinha do dragão",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/varinha-dragao.webp"
+  },
+  {
+   "id": "cetro",
+   "nome": "Cetro real",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/cetro.webp"
+  },
+  {
+   "id": "broquel",
+   "nome": "Broquel",
+   "tipo": "escudo",
+   "arquivo": "biblioteca/escudo/broquel.webp"
+  },
+  {
+   "id": "escudo-madeira",
+   "nome": "Escudo de madeira",
+   "tipo": "escudo",
+   "arquivo": "biblioteca/escudo/escudo-madeira.webp"
+  },
+  {
+   "id": "escudo-viking",
+   "nome": "Escudo nórdico",
+   "tipo": "escudo",
+   "arquivo": "biblioteca/escudo/escudo-viking.webp"
+  },
+  {
+   "id": "escudo-torre",
+   "nome": "Escudo de torre",
+   "tipo": "escudo",
+   "arquivo": "biblioteca/escudo/escudo-torre.webp"
+  },
+  {
+   "id": "escudo-heater",
+   "nome": "Escudo de cavaleiro",
+   "tipo": "escudo",
+   "arquivo": "biblioteca/escudo/escudo-heater.webp"
+  },
+  {
+   "id": "escudo-gota",
+   "nome": "Escudo gota",
+   "tipo": "escudo",
+   "arquivo": "biblioteca/escudo/escudo-gota.webp"
+  },
+  {
+   "id": "escudo-sagrado",
+   "nome": "Escudo sagrado",
+   "tipo": "escudo",
+   "arquivo": "biblioteca/escudo/escudo-sagrado.webp"
+  },
+  {
+   "id": "escudo-anao",
+   "nome": "Escudo anão",
+   "tipo": "escudo",
+   "arquivo": "biblioteca/escudo/escudo-anao.webp"
+  },
+  {
+   "id": "escudo-elfico",
+   "nome": "Escudo élfico",
+   "tipo": "escudo",
+   "arquivo": "biblioteca/escudo/escudo-elfico.webp"
+  },
+  {
+   "id": "escudo-orc",
+   "nome": "Escudo orc",
+   "tipo": "escudo",
+   "arquivo": "biblioteca/escudo/escudo-orc.webp"
+  },
+  {
+   "id": "escudo-dragao",
+   "nome": "Escudo de escamas",
+   "tipo": "escudo",
+   "arquivo": "biblioteca/escudo/escudo-dragao.webp"
+  },
+  {
+   "id": "escudo-gelo",
+   "nome": "Escudo de gelo",
+   "tipo": "escudo",
+   "arquivo": "biblioteca/escudo/escudo-gelo.webp"
+  },
+  {
+   "id": "escudo-fogo",
+   "nome": "Escudo de brasa",
+   "tipo": "escudo",
+   "arquivo": "biblioteca/escudo/escudo-fogo.webp"
+  },
+  {
+   "id": "escudo-caveira",
+   "nome": "Escudo da caveira",
+   "tipo": "escudo",
+   "arquivo": "biblioteca/escudo/escudo-caveira.webp"
+  },
+  {
+   "id": "escudo-espelho",
+   "nome": "Escudo espelhado",
+   "tipo": "escudo",
+   "arquivo": "biblioteca/escudo/escudo-espelho.webp"
+  },
+  {
+   "id": "escudo-tartaruga",
+   "nome": "Escudo de casco",
+   "tipo": "escudo",
+   "arquivo": "biblioteca/escudo/escudo-tartaruga.webp"
+  },
+  {
+   "id": "escudo-goblin",
+   "nome": "Escudo goblin",
+   "tipo": "escudo",
+   "arquivo": "biblioteca/escudo/escudo-goblin.webp"
+  },
+  {
+   "id": "escudo-leao",
+   "nome": "Escudo do leão",
+   "tipo": "escudo",
+   "arquivo": "biblioteca/escudo/escudo-leao.webp"
+  },
+  {
+   "id": "escudo-lua",
+   "nome": "Escudo da lua",
+   "tipo": "escudo",
+   "arquivo": "biblioteca/escudo/escudo-lua.webp"
+  },
+  {
+   "id": "escudo-real",
+   "nome": "Escudo real",
+   "tipo": "escudo",
+   "arquivo": "biblioteca/escudo/escudo-real.webp"
+  },
+  {
+   "id": "alaude",
+   "nome": "Alaúde",
+   "tipo": "escudo",
+   "arquivo": "biblioteca/escudo/alaude.webp"
+  },
+  {
+   "id": "harpa",
+   "nome": "Harpa",
+   "tipo": "escudo",
+   "arquivo": "biblioteca/escudo/harpa.webp"
+  },
+  {
+   "id": "flauta",
+   "nome": "Flauta",
+   "tipo": "escudo",
+   "arquivo": "biblioteca/escudo/flauta.webp"
+  },
+  {
+   "id": "tambor",
+   "nome": "Tambor",
+   "tipo": "escudo",
+   "arquivo": "biblioteca/escudo/tambor.webp"
+  },
+  {
+   "id": "gaita-fole",
+   "nome": "Gaita de foles",
+   "tipo": "escudo",
+   "arquivo": "biblioteca/escudo/gaita-fole.webp"
+  },
+  {
+   "id": "trompa",
+   "nome": "Trompa de guerra",
+   "tipo": "escudo",
+   "arquivo": "biblioteca/escudo/trompa.webp"
+  },
+  {
+   "id": "violino",
+   "nome": "Violino",
+   "tipo": "escudo",
+   "arquivo": "biblioteca/escudo/violino.webp"
+  },
+  {
+   "id": "pandeiro",
+   "nome": "Pandeiro",
+   "tipo": "escudo",
+   "arquivo": "biblioteca/escudo/pandeiro.webp"
+  },
+  {
+   "id": "tocha",
+   "nome": "Tocha acesa",
+   "tipo": "escudo",
+   "arquivo": "biblioteca/escudo/tocha.webp"
+  },
+  {
+   "id": "lanterna",
+   "nome": "Lanterna",
+   "tipo": "escudo",
+   "arquivo": "biblioteca/escudo/lanterna.webp"
+  },
+  {
+   "id": "simbolo-sagrado",
+   "nome": "Símbolo sagrado",
+   "tipo": "escudo",
+   "arquivo": "biblioteca/escudo/simbolo-sagrado.webp"
+  },
+  {
+   "id": "orbe",
+   "nome": "Orbe arcano",
+   "tipo": "escudo",
+   "arquivo": "biblioteca/escudo/orbe.webp"
+  },
+  {
+   "id": "mochila",
+   "nome": "Mochila",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/mochila.webp"
+  },
+  {
+   "id": "corda",
+   "nome": "Corda",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/corda.webp"
+  },
+  {
+   "id": "gancho",
+   "nome": "Gancho de escalada",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/gancho.webp"
+  },
+  {
+   "id": "pe-de-cabra",
+   "nome": "Pé de cabra",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/pe-de-cabra.webp"
+  },
+  {
+   "id": "saco-dormir",
+   "nome": "Saco de dormir",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/saco-dormir.webp"
+  },
+  {
+   "id": "barraca",
+   "nome": "Barraca",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/barraca.webp"
+  },
+  {
+   "id": "cantil",
+   "nome": "Cantil",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/cantil.webp"
+  },
+  {
+   "id": "racao",
+   "nome": "Ração de viagem",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/racao.webp"
+  },
+  {
+   "id": "isqueiro",
+   "nome": "Pederneira",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/isqueiro.webp"
+  },
+  {
+   "id": "vela",
+   "nome": "Vela",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/vela.webp"
+  },
+  {
+   "id": "espelho",
+   "nome": "Espelho de aço",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/espelho.webp"
+  },
+  {
+   "id": "gazua",
+   "nome": "Ferramentas de ladrão",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/gazua.webp"
+  },
+  {
+   "id": "kit-cura",
+   "nome": "Kit de primeiros socorros",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/kit-cura.webp"
+  },
+  {
+   "id": "kit-alquimia",
+   "nome": "Kit de alquimia",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/kit-alquimia.webp"
+  },
+  {
+   "id": "kit-ferreiro",
+   "nome": "Ferramentas de ferreiro",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/kit-ferreiro.webp"
+  },
+  {
+   "id": "kit-disfarce",
+   "nome": "Kit de disfarce",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/kit-disfarce.webp"
+  },
+  {
+   "id": "kit-herbalismo",
+   "nome": "Kit de herbalismo",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/kit-herbalismo.webp"
+  },
+  {
+   "id": "algemas",
+   "nome": "Algemas",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/algemas.webp"
+  },
+  {
+   "id": "corrente",
+   "nome": "Corrente",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/corrente.webp"
+  },
+  {
+   "id": "armadilha",
+   "nome": "Armadilha de caça",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/armadilha.webp"
+  },
+  {
+   "id": "estrepes",
+   "nome": "Estrepes",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/estrepes.webp"
+  },
+  {
+   "id": "rede",
+   "nome": "Rede",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/rede.webp"
+  },
+  {
+   "id": "vara-pesca",
+   "nome": "Vara de pescar",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/vara-pesca.webp"
+  },
+  {
+   "id": "pa",
+   "nome": "Pá",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/pa.webp"
+  },
+  {
+   "id": "martelo-pitoes",
+   "nome": "Martelo e pítons",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/martelo-pitoes.webp"
+  },
+  {
+   "id": "ampulheta",
+   "nome": "Ampulheta",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/ampulheta.webp"
+  },
+  {
+   "id": "luneta",
+   "nome": "Luneta",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/luneta.webp"
+  },
+  {
+   "id": "bussola",
+   "nome": "Bússola",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/bussola.webp"
+  },
+  {
+   "id": "sino",
+   "nome": "Sino",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/sino.webp"
+  },
+  {
+   "id": "apito",
+   "nome": "Apito",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/apito.webp"
+  },
+  {
+   "id": "dados",
+   "nome": "Dados",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/dados.webp"
+  },
+  {
+   "id": "baralho",
+   "nome": "Baralho",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/baralho.webp"
+  },
+  {
+   "id": "pocao-cura",
+   "nome": "Poção de cura",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/pocao-cura.webp"
+  },
+  {
+   "id": "pocao-cura-maior",
+   "nome": "Poção de cura maior",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/pocao-cura-maior.webp"
+  },
+  {
+   "id": "pocao-mana",
+   "nome": "Poção arcana",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/pocao-mana.webp"
+  },
+  {
+   "id": "pocao-invisibilidade",
+   "nome": "Poção de invisibilidade",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/pocao-invisibilidade.webp"
+  },
+  {
+   "id": "pocao-forca",
+   "nome": "Poção de força do gigante",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/pocao-forca.webp"
+  },
+  {
+   "id": "pocao-velocidade",
+   "nome": "Poção de velocidade",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/pocao-velocidade.webp"
+  },
+  {
+   "id": "pocao-voo",
+   "nome": "Poção de voo",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/pocao-voo.webp"
+  },
+  {
+   "id": "pocao-respirar",
+   "nome": "Poção de respirar na água",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/pocao-respirar.webp"
+  },
+  {
+   "id": "pocao-resistencia",
+   "nome": "Poção de resistência",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/pocao-resistencia.webp"
+  },
+  {
+   "id": "pocao-crescimento",
+   "nome": "Poção de crescimento",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/pocao-crescimento.webp"
+  },
+  {
+   "id": "veneno",
+   "nome": "Veneno",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/veneno.webp"
+  },
+  {
+   "id": "antidoto",
+   "nome": "Antídoto",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/antidoto.webp"
+  },
+  {
+   "id": "fogo-alquimico",
+   "nome": "Fogo alquímico",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/fogo-alquimico.webp"
+  },
+  {
+   "id": "acido",
+   "nome": "Frasco de ácido",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/acido.webp"
+  },
+  {
+   "id": "agua-benta",
+   "nome": "Água benta",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/agua-benta.webp"
+  },
+  {
+   "id": "oleo",
+   "nome": "Frasco de óleo",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/oleo.webp"
+  },
+  {
+   "id": "pao",
+   "nome": "Pão",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/pao.webp"
+  },
+  {
+   "id": "queijo",
+   "nome": "Queijo",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/queijo.webp"
+  },
+  {
+   "id": "carne",
+   "nome": "Carne assada",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/carne.webp"
+  },
+  {
+   "id": "peixe",
+   "nome": "Peixe",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/peixe.webp"
+  },
+  {
+   "id": "maca-fruta",
+   "nome": "Maçã",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/maca-fruta.webp"
+  },
+  {
+   "id": "uvas",
+   "nome": "Uvas",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/uvas.webp"
+  },
+  {
+   "id": "torta",
+   "nome": "Torta",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/torta.webp"
+  },
+  {
+   "id": "ensopado",
+   "nome": "Ensopado",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/ensopado.webp"
+  },
+  {
+   "id": "cerveja",
+   "nome": "Caneca de cerveja",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/cerveja.webp"
+  },
+  {
+   "id": "vinho",
+   "nome": "Vinho",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/vinho.webp"
+  },
+  {
+   "id": "hidromel",
+   "nome": "Hidromel",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/hidromel.webp"
+  },
+  {
+   "id": "cogumelo",
+   "nome": "Cogumelo brilhante",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/cogumelo.webp"
+  },
+  {
+   "id": "erva-cura",
+   "nome": "Erva medicinal",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/erva-cura.webp"
+  },
+  {
+   "id": "flor-lunar",
+   "nome": "Flor lunar",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/flor-lunar.webp"
+  },
+  {
+   "id": "raiz",
+   "nome": "Raiz de mandrágora",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/raiz.webp"
+  },
+  {
+   "id": "ovo-dragao",
+   "nome": "Ovo de dragão",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/ovo-dragao.webp"
+  },
+  {
+   "id": "moedas-ouro",
+   "nome": "Moedas de ouro",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/moedas-ouro.webp"
+  },
+  {
+   "id": "moedas-prata",
+   "nome": "Moedas de prata",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/moedas-prata.webp"
+  },
+  {
+   "id": "bolsa-moedas",
+   "nome": "Bolsa de moedas",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/bolsa-moedas.webp"
+  },
+  {
+   "id": "bau",
+   "nome": "Baú",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/bau.webp"
+  },
+  {
+   "id": "bau-tesouro",
+   "nome": "Baú do tesouro",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/bau-tesouro.webp"
+  },
+  {
+   "id": "rubi",
+   "nome": "Rubi",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/rubi.webp"
+  },
+  {
+   "id": "safira",
+   "nome": "Safira",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/safira.webp"
+  },
+  {
+   "id": "esmeralda",
+   "nome": "Esmeralda",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/esmeralda.webp"
+  },
+  {
+   "id": "diamante",
+   "nome": "Diamante",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/diamante.webp"
+  },
+  {
+   "id": "ametista",
+   "nome": "Ametista",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/ametista.webp"
+  },
+  {
+   "id": "perola",
+   "nome": "Pérola",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/perola.webp"
+  },
+  {
+   "id": "barra-ouro",
+   "nome": "Barra de ouro",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/barra-ouro.webp"
+  },
+  {
+   "id": "anel-ouro",
+   "nome": "Anel de ouro",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/anel-ouro.webp"
+  },
+  {
+   "id": "anel-fogo",
+   "nome": "Anel do fogo",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/anel-fogo.webp"
+  },
+  {
+   "id": "anel-protecao",
+   "nome": "Anel de proteção",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/anel-protecao.webp"
+  },
+  {
+   "id": "anel-invisivel",
+   "nome": "Anel da invisibilidade",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/anel-invisivel.webp"
+  },
+  {
+   "id": "colar-perolas",
+   "nome": "Colar de pérolas",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/colar-perolas.webp"
+  },
+  {
+   "id": "amuleto-pedra",
+   "nome": "Amuleto de pedra-viva",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/amuleto-pedra.webp"
+  },
+  {
+   "id": "amuleto-saude",
+   "nome": "Amuleto da saúde",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/amuleto-saude.webp"
+  },
+  {
+   "id": "amuleto-olho",
+   "nome": "Amuleto do olho",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/amuleto-olho.webp"
+  },
+  {
+   "id": "coroa",
+   "nome": "Coroa",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/coroa.webp"
+  },
+  {
+   "id": "tiara",
+   "nome": "Tiara élfica",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/tiara.webp"
+  },
+  {
+   "id": "elmo-aco",
+   "nome": "Elmo de aço",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/elmo-aco.webp"
+  },
+  {
+   "id": "elmo-chifres",
+   "nome": "Elmo com chifres",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/elmo-chifres.webp"
+  },
+  {
+   "id": "capuz",
+   "nome": "Capuz",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/capuz.webp"
+  },
+  {
+   "id": "chapeu-mago",
+   "nome": "Chapéu de mago",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/chapeu-mago.webp"
+  },
+  {
+   "id": "luvas",
+   "nome": "Luvas de couro",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/luvas.webp"
+  },
+  {
+   "id": "manoplas",
+   "nome": "Manoplas da força",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/manoplas.webp"
+  },
+  {
+   "id": "botas",
+   "nome": "Botas de couro",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/botas.webp"
+  },
+  {
+   "id": "botas-aladas",
+   "nome": "Botas aladas",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/botas-aladas.webp"
+  },
+  {
+   "id": "capa",
+   "nome": "Capa de viagem",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/capa.webp"
+  },
+  {
+   "id": "capa-elfica",
+   "nome": "Capa élfica",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/capa-elfica.webp"
+  },
+  {
+   "id": "livro-magias",
+   "nome": "Grimório",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/livro-magias.webp"
+  },
+  {
+   "id": "livro-negro",
+   "nome": "Livro proibido",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/livro-negro.webp"
+  },
+  {
+   "id": "livro-sagrado",
+   "nome": "Livro sagrado",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/livro-sagrado.webp"
+  },
+  {
+   "id": "diario",
+   "nome": "Diário",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/diario.webp"
+  },
+  {
+   "id": "pergaminho",
+   "nome": "Pergaminho",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/pergaminho.webp"
+  },
+  {
+   "id": "pergaminho-magico",
+   "nome": "Pergaminho mágico",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/pergaminho-magico.webp"
+  },
+  {
+   "id": "mapa-mina",
+   "nome": "Mapa da mina",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/mapa-mina.webp"
+  },
+  {
+   "id": "mapa-tesouro",
+   "nome": "Mapa do tesouro",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/mapa-tesouro.webp"
+  },
+  {
+   "id": "carta",
+   "nome": "Carta lacrada",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/carta.webp"
+  },
+  {
+   "id": "cartaz",
+   "nome": "Cartaz de procurado",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/cartaz.webp"
+  },
+  {
+   "id": "pena-tinta",
+   "nome": "Pena e tinteiro",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/pena-tinta.webp"
+  },
+  {
+   "id": "chave-ferro",
+   "nome": "Chave de ferro",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/chave-ferro.webp"
+  },
+  {
+   "id": "chave-ouro",
+   "nome": "Chave de ouro",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/chave-ouro.webp"
+  },
+  {
+   "id": "chave-osso",
+   "nome": "Chave de osso",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/chave-osso.webp"
+  },
+  {
+   "id": "molho-chaves",
+   "nome": "Molho de chaves",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/molho-chaves.webp"
+  },
+  {
+   "id": "cadeado",
+   "nome": "Cadeado",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/cadeado.webp"
+  },
+  {
+   "id": "cristal-azul",
+   "nome": "Cristal do santuário",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/cristal-azul.webp"
+  },
+  {
+   "id": "pedra-runica",
+   "nome": "Pedra rúnica",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/pedra-runica.webp"
+  },
+  {
+   "id": "estatueta",
+   "nome": "Estatueta antiga",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/estatueta.webp"
+  },
+  {
+   "id": "mascara",
+   "nome": "Máscara tribal",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/mascara.webp"
+  },
+  {
+   "id": "cranio",
+   "nome": "Crânio",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/cranio.webp"
+  },
+  {
+   "id": "osso",
+   "nome": "Ossos",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/osso.webp"
+  },
+  {
+   "id": "garra",
+   "nome": "Garra de monstro",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/garra.webp"
+  },
+  {
+   "id": "presa",
+   "nome": "Presa de fera",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/presa.webp"
+  },
+  {
+   "id": "pena-grifo",
+   "nome": "Pena de grifo",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/pena-grifo.webp"
+  },
+  {
+   "id": "escama-dragao",
+   "nome": "Escama de dragão",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/escama-dragao.webp"
+  },
+  {
+   "id": "teia",
+   "nome": "Teia de aranha",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/teia.webp"
+  },
+  {
+   "id": "olho-frasco",
+   "nome": "Olho no frasco",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/olho-frasco.webp"
+  },
+  {
+   "id": "minerio",
+   "nome": "Minério de ferro",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/minerio.webp"
+  },
+  {
+   "id": "lampada",
+   "nome": "Lâmpada mágica",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/lampada.webp"
+  },
+  {
+   "id": "saco-magico",
+   "nome": "Bolsa sem fundo",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/saco-magico.webp"
+  },
+  {
+   "id": "bola-cristal",
+   "nome": "Bola de cristal",
+   "tipo": "item",
+   "arquivo": "biblioteca/item/bola-cristal.webp"
+  },
+  {
+   "id": "goblin",
+   "nome": "Goblin",
+   "tipo": "monstro",
+   "arquivo": "biblioteca/monstro/goblin.webp"
+  },
+  {
+   "id": "goblin-sentinela",
+   "nome": "Goblin sentinela",
+   "tipo": "monstro",
+   "arquivo": "biblioteca/monstro/goblin-sentinela.webp"
+  },
+  {
+   "id": "goblin-chefe",
+   "nome": "Chefe goblin",
+   "tipo": "monstro",
+   "arquivo": "biblioteca/monstro/goblin-chefe.webp"
+  },
+  {
+   "id": "goblin-xama",
+   "nome": "Xamã goblin",
+   "tipo": "monstro",
+   "arquivo": "biblioteca/monstro/goblin-xama.webp"
+  },
+  {
+   "id": "hobgoblin",
+   "nome": "Hobgoblin",
+   "tipo": "monstro",
+   "arquivo": "biblioteca/monstro/hobgoblin.webp"
+  },
+  {
+   "id": "bugbear",
+   "nome": "Bugbear",
+   "tipo": "monstro",
+   "arquivo": "biblioteca/monstro/bugbear.webp"
+  },
+  {
+   "id": "kobold",
+   "nome": "Kobold",
+   "tipo": "monstro",
+   "arquivo": "biblioteca/monstro/kobold.webp"
+  },
+  {
+   "id": "orc",
+   "nome": "Orc",
+   "tipo": "monstro",
+   "arquivo": "biblioteca/monstro/orc.webp"
+  },
+  {
+   "id": "orc-berserker",
+   "nome": "Orc berserker",
+   "tipo": "monstro",
+   "arquivo": "biblioteca/monstro/orc-berserker.webp"
+  },
+  {
+   "id": "ogro",
+   "nome": "Ogro",
+   "tipo": "monstro",
+   "arquivo": "biblioteca/monstro/ogro.webp"
+  },
+  {
+   "id": "troll",
+   "nome": "Troll",
+   "tipo": "monstro",
+   "arquivo": "biblioteca/monstro/troll.webp"
+  },
+  {
+   "id": "gnoll",
+   "nome": "Gnoll",
+   "tipo": "monstro",
+   "arquivo": "biblioteca/monstro/gnoll.webp"
+  },
+  {
+   "id": "homem-lagarto",
+   "nome": "Homem-lagarto",
+   "tipo": "monstro",
+   "arquivo": "biblioteca/monstro/homem-lagarto.webp"
+  },
+  {
+   "id": "kuo-toa",
+   "nome": "Homem-peixe",
+   "tipo": "monstro",
+   "arquivo": "biblioteca/monstro/kuo-toa.webp"
+  },
+  {
+   "id": "minotauro",
+   "nome": "Minotauro",
+   "tipo": "monstro",
+   "arquivo": "biblioteca/monstro/minotauro.webp"
+  },
+  {
+   "id": "ciclope",
+   "nome": "Ciclope",
+   "tipo": "monstro",
+   "arquivo": "biblioteca/monstro/ciclope.webp"
+  },
+  {
+   "id": "gigante-pedra",
+   "nome": "Gigante de pedra",
+   "tipo": "monstro",
+   "arquivo": "biblioteca/monstro/gigante-pedra.webp"
+  },
+  {
+   "id": "gigante-gelo",
+   "nome": "Gigante de gelo",
+   "tipo": "monstro",
+   "arquivo": "biblioteca/monstro/gigante-gelo.webp"
+  },
+  {
+   "id": "esqueleto",
+   "nome": "Esqueleto",
+   "tipo": "monstro",
+   "arquivo": "biblioteca/monstro/esqueleto.webp"
+  },
+  {
+   "id": "esqueleto-arqueiro",
+   "nome": "Esqueleto arqueiro",
+   "tipo": "monstro",
+   "arquivo": "biblioteca/monstro/esqueleto-arqueiro.webp"
+  },
+  {
+   "id": "zumbi",
+   "nome": "Zumbi",
+   "tipo": "monstro",
+   "arquivo": "biblioteca/monstro/zumbi.webp"
+  },
+  {
+   "id": "carnical",
+   "nome": "Carniçal",
+   "tipo": "monstro",
+   "arquivo": "biblioteca/monstro/carnical.webp"
+  },
+  {
+   "id": "mumia",
+   "nome": "Múmia",
+   "tipo": "monstro",
+   "arquivo": "biblioteca/monstro/mumia.webp"
+  },
+  {
+   "id": "espectro",
+   "nome": "Espectro",
+   "tipo": "monstro",
+   "arquivo": "biblioteca/monstro/espectro.webp"
+  },
+  {
+   "id": "fantasma",
+   "nome": "Fantasma",
+   "tipo": "monstro",
+   "arquivo": "biblioteca/monstro/fantasma.webp"
+  },
+  {
+   "id": "banshee",
+   "nome": "Banshee",
+   "tipo": "monstro",
+   "arquivo": "biblioteca/monstro/banshee.webp"
+  },
+  {
+   "id": "vampiro",
+   "nome": "Vampiro",
+   "tipo": "monstro",
+   "arquivo": "biblioteca/monstro/vampiro.webp"
+  },
+  {
+   "id": "lich",
+   "nome": "Lich",
+   "tipo": "monstro",
+   "arquivo": "biblioteca/monstro/lich.webp"
+  },
+  {
+   "id": "cavaleiro-morte",
+   "nome": "Cavaleiro da morte",
+   "tipo": "monstro",
+   "arquivo": "biblioteca/monstro/cavaleiro-morte.webp"
+  },
+  {
+   "id": "ceifador",
+   "nome": "Ceifador",
+   "tipo": "monstro",
+   "arquivo": "biblioteca/monstro/ceifador.webp"
+  },
+  {
+   "id": "diabrete",
+   "nome": "Diabrete",
+   "tipo": "monstro",
+   "arquivo": "biblioteca/monstro/diabrete.webp"
+  },
+  {
+   "id": "demonio-fogo",
+   "nome": "Demônio de fogo",
+   "tipo": "monstro",
+   "arquivo": "biblioteca/monstro/demonio-fogo.webp"
+  },
+  {
+   "id": "succubus",
+   "nome": "Diaba alada",
+   "tipo": "monstro",
+   "arquivo": "biblioteca/monstro/succubus.webp"
+  },
+  {
+   "id": "cao-infernal",
+   "nome": "Cão infernal",
+   "tipo": "monstro",
+   "arquivo": "biblioteca/monstro/cao-infernal.webp"
+  },
+  {
+   "id": "sombra",
+   "nome": "Sombra",
+   "tipo": "monstro",
+   "arquivo": "biblioteca/monstro/sombra.webp"
+  },
+  {
+   "id": "gargula",
+   "nome": "Gárgula",
+   "tipo": "monstro",
+   "arquivo": "biblioteca/monstro/gargula.webp"
+  },
+  {
+   "id": "lobo",
+   "nome": "Lobo",
+   "tipo": "monstro",
+   "arquivo": "biblioteca/monstro/lobo.webp"
+  },
+  {
+   "id": "lobo-atroz",
+   "nome": "Lobo atroz",
+   "tipo": "monstro",
+   "arquivo": "biblioteca/monstro/lobo-atroz.webp"
+  },
+  {
+   "id": "urso",
+   "nome": "Urso",
+   "tipo": "monstro",
+   "arquivo": "biblioteca/monstro/urso.webp"
+  },
+  {
+   "id": "urso-coruja",
+   "nome": "Urso-coruja",
+   "tipo": "monstro",
+   "arquivo": "biblioteca/monstro/urso-coruja.webp"
+  },
+  {
+   "id": "javali",
+   "nome": "Javali",
+   "tipo": "monstro",
+   "arquivo": "biblioteca/monstro/javali.webp"
+  },
+  {
+   "id": "rato-gigante",
+   "nome": "Rato gigante",
+   "tipo": "monstro",
+   "arquivo": "biblioteca/monstro/rato-gigante.webp"
+  },
+  {
+   "id": "morcego-gigante",
+   "nome": "Morcego gigante",
+   "tipo": "monstro",
+   "arquivo": "biblioteca/monstro/morcego-gigante.webp"
+  },
+  {
+   "id": "aranha-gigante",
+   "nome": "Aranha gigante",
+   "tipo": "monstro",
+   "arquivo": "biblioteca/monstro/aranha-gigante.webp"
+  },
+  {
+   "id": "escorpiao-gigante",
+   "nome": "Escorpião gigante",
+   "tipo": "monstro",
+   "arquivo": "biblioteca/monstro/escorpiao-gigante.webp"
+  },
+  {
+   "id": "cobra-gigante",
+   "nome": "Cobra gigante",
+   "tipo": "monstro",
+   "arquivo": "biblioteca/monstro/cobra-gigante.webp"
+  },
+  {
+   "id": "crocodilo",
+   "nome": "Crocodilo",
+   "tipo": "monstro",
+   "arquivo": "biblioteca/monstro/crocodilo.webp"
+  },
+  {
+   "id": "aguia-gigante",
+   "nome": "Águia gigante",
+   "tipo": "monstro",
+   "arquivo": "biblioteca/monstro/aguia-gigante.webp"
+  },
+  {
+   "id": "grifo",
+   "nome": "Grifo",
+   "tipo": "monstro",
+   "arquivo": "biblioteca/monstro/grifo.webp"
+  },
+  {
+   "id": "hipogrifo",
+   "nome": "Hipogrifo",
+   "tipo": "monstro",
+   "arquivo": "biblioteca/monstro/hipogrifo.webp"
+  },
+  {
+   "id": "pegaso",
+   "nome": "Pégaso",
+   "tipo": "monstro",
+   "arquivo": "biblioteca/monstro/pegaso.webp"
+  },
+  {
+   "id": "unicornio",
+   "nome": "Unicórnio",
+   "tipo": "monstro",
+   "arquivo": "biblioteca/monstro/unicornio.webp"
+  },
+  {
+   "id": "cavalo",
+   "nome": "Cavalo de guerra",
+   "tipo": "monstro",
+   "arquivo": "biblioteca/monstro/cavalo.webp"
+  },
+  {
+   "id": "tigre-dente-sabre",
+   "nome": "Tigre-dente-de-sabre",
+   "tipo": "monstro",
+   "arquivo": "biblioteca/monstro/tigre-dente-sabre.webp"
+  },
+  {
+   "id": "dragao-vermelho",
+   "nome": "Dragão vermelho",
+   "tipo": "monstro",
+   "arquivo": "biblioteca/monstro/dragao-vermelho.webp"
+  },
+  {
+   "id": "dragao-azul",
+   "nome": "Dragão azul",
+   "tipo": "monstro",
+   "arquivo": "biblioteca/monstro/dragao-azul.webp"
+  },
+  {
+   "id": "dragao-verde",
+   "nome": "Dragão verde",
+   "tipo": "monstro",
+   "arquivo": "biblioteca/monstro/dragao-verde.webp"
+  },
+  {
+   "id": "dragao-negro",
+   "nome": "Dragão negro",
+   "tipo": "monstro",
+   "arquivo": "biblioteca/monstro/dragao-negro.webp"
+  },
+  {
+   "id": "dragao-branco",
+   "nome": "Dragão branco",
+   "tipo": "monstro",
+   "arquivo": "biblioteca/monstro/dragao-branco.webp"
+  },
+  {
+   "id": "dragao-dourado",
+   "nome": "Dragão dourado",
+   "tipo": "monstro",
+   "arquivo": "biblioteca/monstro/dragao-dourado.webp"
+  },
+  {
+   "id": "filhote-dragao",
+   "nome": "Filhote de dragão",
+   "tipo": "monstro",
+   "arquivo": "biblioteca/monstro/filhote-dragao.webp"
+  },
+  {
+   "id": "serpe",
+   "nome": "Serpe",
+   "tipo": "monstro",
+   "arquivo": "biblioteca/monstro/serpe.webp"
+  },
+  {
+   "id": "hidra",
+   "nome": "Hidra",
+   "tipo": "monstro",
+   "arquivo": "biblioteca/monstro/hidra.webp"
+  },
+  {
+   "id": "quimera",
+   "nome": "Quimera",
+   "tipo": "monstro",
+   "arquivo": "biblioteca/monstro/quimera.webp"
+  },
+  {
+   "id": "manticora",
+   "nome": "Mantícora",
+   "tipo": "monstro",
+   "arquivo": "biblioteca/monstro/manticora.webp"
+  },
+  {
+   "id": "basilisco",
+   "nome": "Basilisco",
+   "tipo": "monstro",
+   "arquivo": "biblioteca/monstro/basilisco.webp"
+  },
+  {
+   "id": "cocatriz",
+   "nome": "Cocatriz",
+   "tipo": "monstro",
+   "arquivo": "biblioteca/monstro/cocatriz.webp"
+  },
+  {
+   "id": "medusa",
+   "nome": "Medusa",
+   "tipo": "monstro",
+   "arquivo": "biblioteca/monstro/medusa.webp"
+  },
+  {
+   "id": "fenix",
+   "nome": "Fênix",
+   "tipo": "monstro",
+   "arquivo": "biblioteca/monstro/fenix.webp"
+  },
+  {
+   "id": "kraken",
+   "nome": "Kraken",
+   "tipo": "monstro",
+   "arquivo": "biblioteca/monstro/kraken.webp"
+  },
+  {
+   "id": "verme-gigante",
+   "nome": "Verme gigante",
+   "tipo": "monstro",
+   "arquivo": "biblioteca/monstro/verme-gigante.webp"
+  },
+  {
+   "id": "rastejante",
+   "nome": "Rastejante das Profundezas",
+   "tipo": "monstro",
+   "arquivo": "biblioteca/monstro/rastejante.webp"
+  },
+  {
+   "id": "gosma",
+   "nome": "Gosma",
+   "tipo": "monstro",
+   "arquivo": "biblioteca/monstro/gosma.webp"
+  },
+  {
+   "id": "cubo-gelatinoso",
+   "nome": "Cubo gelatinoso",
+   "tipo": "monstro",
+   "arquivo": "biblioteca/monstro/cubo-gelatinoso.webp"
+  },
+  {
+   "id": "mimico",
+   "nome": "Mímico",
+   "tipo": "monstro",
+   "arquivo": "biblioteca/monstro/mimico.webp"
+  },
+  {
+   "id": "observador",
+   "nome": "Tirano de olhos",
+   "tipo": "monstro",
+   "arquivo": "biblioteca/monstro/observador.webp"
+  },
+  {
+   "id": "ente",
+   "nome": "Ente",
+   "tipo": "monstro",
+   "arquivo": "biblioteca/monstro/ente.webp"
+  },
+  {
+   "id": "planta-carnivora",
+   "nome": "Planta carnívora",
+   "tipo": "monstro",
+   "arquivo": "biblioteca/monstro/planta-carnivora.webp"
+  },
+  {
+   "id": "homem-cogumelo",
+   "nome": "Homem-cogumelo",
+   "tipo": "monstro",
+   "arquivo": "biblioteca/monstro/homem-cogumelo.webp"
+  },
+  {
+   "id": "golem-pedra",
+   "nome": "Golem de pedra",
+   "tipo": "monstro",
+   "arquivo": "biblioteca/monstro/golem-pedra.webp"
+  },
+  {
+   "id": "golem-ferro",
+   "nome": "Golem de ferro",
+   "tipo": "monstro",
+   "arquivo": "biblioteca/monstro/golem-ferro.webp"
+  },
+  {
+   "id": "golem-carne",
+   "nome": "Golem de carne",
+   "tipo": "monstro",
+   "arquivo": "biblioteca/monstro/golem-carne.webp"
+  },
+  {
+   "id": "elemental-fogo",
+   "nome": "Elemental do fogo",
+   "tipo": "monstro",
+   "arquivo": "biblioteca/monstro/elemental-fogo.webp"
+  },
+  {
+   "id": "elemental-agua",
+   "nome": "Elemental da água",
+   "tipo": "monstro",
+   "arquivo": "biblioteca/monstro/elemental-agua.webp"
+  },
+  {
+   "id": "elemental-terra",
+   "nome": "Elemental da terra",
+   "tipo": "monstro",
+   "arquivo": "biblioteca/monstro/elemental-terra.webp"
+  },
+  {
+   "id": "elemental-ar",
+   "nome": "Elemental do ar",
+   "tipo": "monstro",
+   "arquivo": "biblioteca/monstro/elemental-ar.webp"
+  },
+  {
+   "id": "armadura-viva",
+   "nome": "Armadura animada",
+   "tipo": "monstro",
+   "arquivo": "biblioteca/monstro/armadura-viva.webp"
+  },
+  {
+   "id": "espantalho",
+   "nome": "Espantalho",
+   "tipo": "monstro",
+   "arquivo": "biblioteca/monstro/espantalho.webp"
+  },
+  {
+   "id": "fada-sombria",
+   "nome": "Fada sombria",
+   "tipo": "monstro",
+   "arquivo": "biblioteca/monstro/fada-sombria.webp"
+  },
+  {
+   "id": "harpia",
+   "nome": "Harpia",
+   "tipo": "monstro",
+   "arquivo": "biblioteca/monstro/harpia.webp"
+  },
+  {
+   "id": "goblin-lobo",
+   "nome": "Goblin montado em lobo",
+   "tipo": "monstro",
+   "arquivo": "biblioteca/monstro/goblin-lobo.webp"
+  },
+  {
+   "id": "goblin-bombardeiro",
+   "nome": "Goblin bombardeiro",
+   "tipo": "monstro",
+   "arquivo": "biblioteca/monstro/goblin-bombardeiro.webp"
+  },
+  {
+   "id": "orc-xama",
+   "nome": "Xamã orc",
+   "tipo": "monstro",
+   "arquivo": "biblioteca/monstro/orc-xama.webp"
+  },
+  {
+   "id": "elfo-negro",
+   "nome": "Elfo das profundezas",
+   "tipo": "monstro",
+   "arquivo": "biblioteca/monstro/elfo-negro.webp"
+  },
+  {
+   "id": "aranha-humana",
+   "nome": "Aranha-centauro",
+   "tipo": "monstro",
+   "arquivo": "biblioteca/monstro/aranha-humana.webp"
+  },
+  {
+   "id": "lobisomem",
+   "nome": "Lobisomem",
+   "tipo": "monstro",
+   "arquivo": "biblioteca/monstro/lobisomem.webp"
+  },
+  {
+   "id": "homem-rato",
+   "nome": "Homem-rato",
+   "tipo": "monstro",
+   "arquivo": "biblioteca/monstro/homem-rato.webp"
+  },
+  {
+   "id": "centauro",
+   "nome": "Centauro",
+   "tipo": "monstro",
+   "arquivo": "biblioteca/monstro/centauro.webp"
+  },
+  {
+   "id": "satiro",
+   "nome": "Sátiro",
+   "tipo": "monstro",
+   "arquivo": "biblioteca/monstro/satiro.webp"
+  },
+  {
+   "id": "sereia-guerreira",
+   "nome": "Tritão guerreiro",
+   "tipo": "monstro",
+   "arquivo": "biblioteca/monstro/sereia-guerreira.webp"
+  },
+  {
+   "id": "sapo-gigante",
+   "nome": "Sapo gigante",
+   "tipo": "monstro",
+   "arquivo": "biblioteca/monstro/sapo-gigante.webp"
+  },
+  {
+   "id": "besouro-gigante",
+   "nome": "Besouro gigante",
+   "tipo": "monstro",
+   "arquivo": "biblioteca/monstro/besouro-gigante.webp"
+  },
+  {
+   "id": "corvo-gigante",
+   "nome": "Corvo gigante",
+   "tipo": "monstro",
+   "arquivo": "biblioteca/monstro/corvo-gigante.webp"
+  },
+  {
+   "id": "cervo-espectral",
+   "nome": "Cervo espectral",
+   "tipo": "monstro",
+   "arquivo": "biblioteca/monstro/cervo-espectral.webp"
+  },
+  {
+   "id": "dragao-esqueleto",
+   "nome": "Dragão esqueleto",
+   "tipo": "monstro",
+   "arquivo": "biblioteca/monstro/dragao-esqueleto.webp"
+  },
+  {
+   "id": "golem-cristal",
+   "nome": "Golem de cristal",
+   "tipo": "monstro",
+   "arquivo": "biblioteca/monstro/golem-cristal.webp"
+  },
+  {
+   "id": "tita-ancestral",
+   "nome": "Titã ancestral",
+   "tipo": "monstro",
+   "arquivo": "biblioteca/monstro/tita-ancestral.webp"
+  },
+  {
+   "id": "marta",
+   "nome": "Marta",
+   "tipo": "npc",
+   "arquivo": "biblioteca/npc/marta.webp"
+  },
+  {
+   "id": "bruno",
+   "nome": "Bruno",
+   "tipo": "npc",
+   "arquivo": "biblioteca/npc/bruno.webp"
+  },
+  {
+   "id": "tome",
+   "nome": "Tomé",
+   "tipo": "npc",
+   "arquivo": "biblioteca/npc/tome.webp"
+  },
+  {
+   "id": "capataz",
+   "nome": "Capataz da mina",
+   "tipo": "npc",
+   "arquivo": "biblioteca/npc/capataz.webp"
+  },
+  {
+   "id": "prefeito",
+   "nome": "Prefeito",
+   "tipo": "npc",
+   "arquivo": "biblioteca/npc/prefeito.webp"
+  },
+  {
+   "id": "guarda",
+   "nome": "Guarda da vila",
+   "tipo": "npc",
+   "arquivo": "biblioteca/npc/guarda.webp"
+  },
+  {
+   "id": "guarda-capita",
+   "nome": "Capitã da guarda",
+   "tipo": "npc",
+   "arquivo": "biblioteca/npc/guarda-capita.webp"
+  },
+  {
+   "id": "sacerdotisa",
+   "nome": "Sacerdotisa",
+   "tipo": "npc",
+   "arquivo": "biblioteca/npc/sacerdotisa.webp"
+  },
+  {
+   "id": "curandeira",
+   "nome": "Curandeira",
+   "tipo": "npc",
+   "arquivo": "biblioteca/npc/curandeira.webp"
+  },
+  {
+   "id": "mercador",
+   "nome": "Mercador",
+   "tipo": "npc",
+   "arquivo": "biblioteca/npc/mercador.webp"
+  },
+  {
+   "id": "mercadora",
+   "nome": "Mercadora",
+   "tipo": "npc",
+   "arquivo": "biblioteca/npc/mercadora.webp"
+  },
+  {
+   "id": "estalajadeiro",
+   "nome": "Estalajadeiro",
+   "tipo": "npc",
+   "arquivo": "biblioteca/npc/estalajadeiro.webp"
+  },
+  {
+   "id": "barda",
+   "nome": "Barda",
+   "tipo": "npc",
+   "arquivo": "biblioteca/npc/barda.webp"
+  },
+  {
+   "id": "mendigo",
+   "nome": "Mendigo",
+   "tipo": "npc",
+   "arquivo": "biblioteca/npc/mendigo.webp"
+  },
+  {
+   "id": "crianca-menino",
+   "nome": "Menino da vila",
+   "tipo": "npc",
+   "arquivo": "biblioteca/npc/crianca-menino.webp"
+  },
+  {
+   "id": "crianca-menina",
+   "nome": "Menina da vila",
+   "tipo": "npc",
+   "arquivo": "biblioteca/npc/crianca-menina.webp"
+  },
+  {
+   "id": "fazendeiro",
+   "nome": "Fazendeiro",
+   "tipo": "npc",
+   "arquivo": "biblioteca/npc/fazendeiro.webp"
+  },
+  {
+   "id": "pescador",
+   "nome": "Pescador",
+   "tipo": "npc",
+   "arquivo": "biblioteca/npc/pescador.webp"
+  },
+  {
+   "id": "rei",
+   "nome": "Rei",
+   "tipo": "npc",
+   "arquivo": "biblioteca/npc/rei.webp"
+  },
+  {
+   "id": "rainha",
+   "nome": "Rainha",
+   "tipo": "npc",
+   "arquivo": "biblioteca/npc/rainha.webp"
+  },
+  {
+   "id": "princesa",
+   "nome": "Princesa",
+   "tipo": "npc",
+   "arquivo": "biblioteca/npc/princesa.webp"
+  },
+  {
+   "id": "principe",
+   "nome": "Príncipe",
+   "tipo": "npc",
+   "arquivo": "biblioteca/npc/principe.webp"
+  },
+  {
+   "id": "conselheiro",
+   "nome": "Conselheiro real",
+   "tipo": "npc",
+   "arquivo": "biblioteca/npc/conselheiro.webp"
+  },
+  {
+   "id": "mago-ancio",
+   "nome": "Mago ancião",
+   "tipo": "npc",
+   "arquivo": "biblioteca/npc/mago-ancio.webp"
+  },
+  {
+   "id": "bruxa",
+   "nome": "Bruxa",
+   "tipo": "npc",
+   "arquivo": "biblioteca/npc/bruxa.webp"
+  },
+  {
+   "id": "necromante",
+   "nome": "Necromante",
+   "tipo": "npc",
+   "arquivo": "biblioteca/npc/necromante.webp"
+  },
+  {
+   "id": "cultista",
+   "nome": "Cultista",
+   "tipo": "npc",
+   "arquivo": "biblioteca/npc/cultista.webp"
+  },
+  {
+   "id": "assassina",
+   "nome": "Assassina",
+   "tipo": "npc",
+   "arquivo": "biblioteca/npc/assassina.webp"
+  },
+  {
+   "id": "bandido",
+   "nome": "Bandido",
+   "tipo": "npc",
+   "arquivo": "biblioteca/npc/bandido.webp"
+  },
+  {
+   "id": "chefe-bandidos",
+   "nome": "Chefe dos bandidos",
+   "tipo": "npc",
+   "arquivo": "biblioteca/npc/chefe-bandidos.webp"
+  },
+  {
+   "id": "pirata",
+   "nome": "Capitão pirata",
+   "tipo": "npc",
+   "arquivo": "biblioteca/npc/pirata.webp"
+  },
+  {
+   "id": "marinheira",
+   "nome": "Marinheira",
+   "tipo": "npc",
+   "arquivo": "biblioteca/npc/marinheira.webp"
+  },
+  {
+   "id": "cacador",
+   "nome": "Caçador de recompensas",
+   "tipo": "npc",
+   "arquivo": "biblioteca/npc/cacador.webp"
+  },
+  {
+   "id": "cavaleiro",
+   "nome": "Cavaleiro",
+   "tipo": "npc",
+   "arquivo": "biblioteca/npc/cavaleiro.webp"
+  },
+  {
+   "id": "bobo",
+   "nome": "Bobo da corte",
+   "tipo": "npc",
+   "arquivo": "biblioteca/npc/bobo.webp"
+  },
+  {
+   "id": "carrasco",
+   "nome": "Carrasco",
+   "tipo": "npc",
+   "arquivo": "biblioteca/npc/carrasco.webp"
+  },
+  {
+   "id": "anao-ferreiro",
+   "nome": "Mestre ferreiro anão",
+   "tipo": "npc",
+   "arquivo": "biblioteca/npc/anao-ferreiro.webp"
+  },
+  {
+   "id": "ana-cervejeira",
+   "nome": "Cervejeira anã",
+   "tipo": "npc",
+   "arquivo": "biblioteca/npc/ana-cervejeira.webp"
+  },
+  {
+   "id": "anao-rei",
+   "nome": "Rei anão",
+   "tipo": "npc",
+   "arquivo": "biblioteca/npc/anao-rei.webp"
+  },
+  {
+   "id": "elfa-arqueira",
+   "nome": "Arqueira élfica",
+   "tipo": "npc",
+   "arquivo": "biblioteca/npc/elfa-arqueira.webp"
+  },
+  {
+   "id": "elfo-sabio",
+   "nome": "Sábio élfico",
+   "tipo": "npc",
+   "arquivo": "biblioteca/npc/elfo-sabio.webp"
+  },
+  {
+   "id": "elfa-rainha",
+   "nome": "Rainha dos elfos",
+   "tipo": "npc",
+   "arquivo": "biblioteca/npc/elfa-rainha.webp"
+  },
+  {
+   "id": "halfling-cozinheira",
+   "nome": "Cozinheira halfling",
+   "tipo": "npc",
+   "arquivo": "biblioteca/npc/halfling-cozinheira.webp"
+  },
+  {
+   "id": "halfling-ladrao",
+   "nome": "Ladrão halfling",
+   "tipo": "npc",
+   "arquivo": "biblioteca/npc/halfling-ladrao.webp"
+  },
+  {
+   "id": "meio-orc-gladiadora",
+   "nome": "Gladiadora meio-orc",
+   "tipo": "npc",
+   "arquivo": "biblioteca/npc/meio-orc-gladiadora.webp"
+  },
+  {
+   "id": "meio-orc-xama",
+   "nome": "Xamã meio-orc",
+   "tipo": "npc",
+   "arquivo": "biblioteca/npc/meio-orc-xama.webp"
+  },
+  {
+   "id": "tiefling-cartomante",
+   "nome": "Cartomante tiefling",
+   "tipo": "npc",
+   "arquivo": "biblioteca/npc/tiefling-cartomante.webp"
+  },
+  {
+   "id": "tiefling-contrabandista",
+   "nome": "Contrabandista tiefling",
+   "tipo": "npc",
+   "arquivo": "biblioteca/npc/tiefling-contrabandista.webp"
+  },
+  {
+   "id": "draconato-guarda",
+   "nome": "Guarda draconato",
+   "tipo": "npc",
+   "arquivo": "biblioteca/npc/draconato-guarda.webp"
+  },
+  {
+   "id": "draconata-sacerdotisa",
+   "nome": "Sacerdotisa draconata",
+   "tipo": "npc",
+   "arquivo": "biblioteca/npc/draconata-sacerdotisa.webp"
+  },
+  {
+   "id": "gnomo-inventor",
+   "nome": "Gnomo inventor",
+   "tipo": "npc",
+   "arquivo": "biblioteca/npc/gnomo-inventor.webp"
+  },
+  {
+   "id": "druida",
+   "nome": "Druida",
+   "tipo": "npc",
+   "arquivo": "biblioteca/npc/druida.webp"
+  },
+  {
+   "id": "monge",
+   "nome": "Monge",
+   "tipo": "npc",
+   "arquivo": "biblioteca/npc/monge.webp"
+  },
+  {
+   "id": "espirito-floresta",
+   "nome": "Espírito da floresta",
+   "tipo": "npc",
+   "arquivo": "biblioteca/npc/espirito-floresta.webp"
+  },
+  {
+   "id": "taverna",
+   "nome": "Taverna Caneca Rachada",
+   "tipo": "cena",
+   "arquivo": "biblioteca/cena/taverna.webp"
+  },
+  {
+   "id": "vila",
+   "nome": "Vila de Pedravale",
+   "tipo": "cena",
+   "arquivo": "biblioteca/cena/vila.webp"
+  },
+  {
+   "id": "entrada-mina",
+   "nome": "Entrada da mina",
+   "tipo": "cena",
+   "arquivo": "biblioteca/cena/entrada-mina.webp"
+  },
+  {
+   "id": "tunel",
+   "nome": "Túnel da mina",
+   "tipo": "cena",
+   "arquivo": "biblioteca/cena/tunel.webp"
+  },
+  {
+   "id": "acampamento",
+   "nome": "Acampamento na encosta",
+   "tipo": "cena",
+   "arquivo": "biblioteca/cena/acampamento.webp"
+  },
+  {
+   "id": "santuario",
+   "nome": "Santuário do cristal",
+   "tipo": "cena",
+   "arquivo": "biblioteca/cena/santuario.webp"
+  },
+  {
+   "id": "camara-goblin",
+   "nome": "Toca dos goblins",
+   "tipo": "cena",
+   "arquivo": "biblioteca/cena/camara-goblin.webp"
+  },
+  {
+   "id": "ponte-abismo",
+   "nome": "Ponte sobre o abismo",
+   "tipo": "cena",
+   "arquivo": "biblioteca/cena/ponte-abismo.webp"
+  },
+  {
+   "id": "saida-mina",
+   "nome": "Saída da mina ao amanhecer",
+   "tipo": "cena",
+   "arquivo": "biblioteca/cena/saida-mina.webp"
+  },
+  {
+   "id": "floresta",
+   "nome": "Floresta",
+   "tipo": "cena",
+   "arquivo": "biblioteca/cena/floresta.webp"
+  },
+  {
+   "id": "floresta-sombria",
+   "nome": "Floresta sombria",
+   "tipo": "cena",
+   "arquivo": "biblioteca/cena/floresta-sombria.webp"
+  },
+  {
+   "id": "pantano",
+   "nome": "Pântano",
+   "tipo": "cena",
+   "arquivo": "biblioteca/cena/pantano.webp"
+  },
+  {
+   "id": "deserto",
+   "nome": "Deserto",
+   "tipo": "cena",
+   "arquivo": "biblioteca/cena/deserto.webp"
+  },
+  {
+   "id": "montanha-neve",
+   "nome": "Montanha nevada",
+   "tipo": "cena",
+   "arquivo": "biblioteca/cena/montanha-neve.webp"
+  },
+  {
+   "id": "praia",
+   "nome": "Praia",
+   "tipo": "cena",
+   "arquivo": "biblioteca/cena/praia.webp"
+  },
+  {
+   "id": "caverna-lago",
+   "nome": "Lago subterrâneo",
+   "tipo": "cena",
+   "arquivo": "biblioteca/cena/caverna-lago.webp"
+  },
+  {
+   "id": "vulcao",
+   "nome": "Vulcão",
+   "tipo": "cena",
+   "arquivo": "biblioteca/cena/vulcao.webp"
+  },
+  {
+   "id": "campo-batalha",
+   "nome": "Campo de batalha",
+   "tipo": "cena",
+   "arquivo": "biblioteca/cena/campo-batalha.webp"
+  },
+  {
+   "id": "castelo-trono",
+   "nome": "Sala do trono",
+   "tipo": "cena",
+   "arquivo": "biblioteca/cena/castelo-trono.webp"
+  },
+  {
+   "id": "masmorra",
+   "nome": "Masmorra",
+   "tipo": "cena",
+   "arquivo": "biblioteca/cena/masmorra.webp"
+  },
+  {
+   "id": "cripta",
+   "nome": "Cripta",
+   "tipo": "cena",
+   "arquivo": "biblioteca/cena/cripta.webp"
+  },
+  {
+   "id": "biblioteca",
+   "nome": "Biblioteca arcana",
+   "tipo": "cena",
+   "arquivo": "biblioteca/cena/biblioteca.webp"
+  },
+  {
+   "id": "laboratorio",
+   "nome": "Laboratório de alquimia",
+   "tipo": "cena",
+   "arquivo": "biblioteca/cena/laboratorio.webp"
+  },
+  {
+   "id": "templo",
+   "nome": "Templo",
+   "tipo": "cena",
+   "arquivo": "biblioteca/cena/templo.webp"
+  },
+  {
+   "id": "templo-ruinas",
+   "nome": "Templo em ruínas",
+   "tipo": "cena",
+   "arquivo": "biblioteca/cena/templo-ruinas.webp"
+  },
+  {
+   "id": "navio",
+   "nome": "Convés do navio",
+   "tipo": "cena",
+   "arquivo": "biblioteca/cena/navio.webp"
+  },
+  {
+   "id": "covil-dragao",
+   "nome": "Covil do dragão",
+   "tipo": "cena",
+   "arquivo": "biblioteca/cena/covil-dragao.webp"
+  },
+  {
+   "id": "capital-humana",
+   "nome": "Capital humana",
+   "tipo": "cidade",
+   "arquivo": "biblioteca/cidade/capital-humana.webp"
+  },
+  {
+   "id": "cidade-anao",
+   "nome": "Cidade anã",
+   "tipo": "cidade",
+   "arquivo": "biblioteca/cidade/cidade-anao.webp"
+  },
+  {
+   "id": "cidade-elfica",
+   "nome": "Cidade élfica",
+   "tipo": "cidade",
+   "arquivo": "biblioteca/cidade/cidade-elfica.webp"
+  },
+  {
+   "id": "vila-halfling",
+   "nome": "Vila halfling",
+   "tipo": "cidade",
+   "arquivo": "biblioteca/cidade/vila-halfling.webp"
+  },
+  {
+   "id": "cidade-porto",
+   "nome": "Cidade portuária",
+   "tipo": "cidade",
+   "arquivo": "biblioteca/cidade/cidade-porto.webp"
+  },
+  {
+   "id": "cidade-deserto",
+   "nome": "Cidade do deserto",
+   "tipo": "cidade",
+   "arquivo": "biblioteca/cidade/cidade-deserto.webp"
+  },
+  {
+   "id": "cidade-draconata",
+   "nome": "Cidadela draconata",
+   "tipo": "cidade",
+   "arquivo": "biblioteca/cidade/cidade-draconata.webp"
+  },
+  {
+   "id": "bairro-tiefling",
+   "nome": "Bairro tiefling",
+   "tipo": "cidade",
+   "arquivo": "biblioteca/cidade/bairro-tiefling.webp"
+  },
+  {
+   "id": "fortaleza-orc",
+   "nome": "Fortaleza orc",
+   "tipo": "cidade",
+   "arquivo": "biblioteca/cidade/fortaleza-orc.webp"
+  },
+  {
+   "id": "mercado",
+   "nome": "Mercado",
+   "tipo": "cidade",
+   "arquivo": "biblioteca/cidade/mercado.webp"
+  },
+  {
+   "id": "porto-noite",
+   "nome": "Porto à noite",
+   "tipo": "cidade",
+   "arquivo": "biblioteca/cidade/porto-noite.webp"
+  },
+  {
+   "id": "rua-nobre",
+   "nome": "Bairro nobre",
+   "tipo": "cidade",
+   "arquivo": "biblioteca/cidade/rua-nobre.webp"
+  },
+  {
+   "id": "favela",
+   "nome": "Bairro pobre",
+   "tipo": "cidade",
+   "arquivo": "biblioteca/cidade/favela.webp"
+  },
+  {
+   "id": "praca-fonte",
+   "nome": "Praça da fonte",
+   "tipo": "cidade",
+   "arquivo": "biblioteca/cidade/praca-fonte.webp"
+  },
+  {
+   "id": "ferraria",
+   "nome": "Ferraria",
+   "tipo": "cidade",
+   "arquivo": "biblioteca/cidade/ferraria.webp"
+  },
+  {
+   "id": "loja-magia",
+   "nome": "Loja de magia",
+   "tipo": "cidade",
+   "arquivo": "biblioteca/cidade/loja-magia.webp"
+  },
+  {
+   "id": "arena",
+   "nome": "Arena",
+   "tipo": "cidade",
+   "arquivo": "biblioteca/cidade/arena.webp"
+  },
+  {
+   "id": "cidade-voadora",
+   "nome": "Cidade voadora",
+   "tipo": "cidade",
+   "arquivo": "biblioteca/cidade/cidade-voadora.webp"
+  },
+  {
+   "id": "mapa-taverna",
+   "nome": "Taverna",
+   "tipo": "mapa",
+   "arquivo": "biblioteca/mapa/mapa-taverna.webp"
+  },
+  {
+   "id": "mapa-vila",
+   "nome": "Vila",
+   "tipo": "mapa",
+   "arquivo": "biblioteca/mapa/mapa-vila.webp"
+  },
+  {
+   "id": "mapa-mina-entrada",
+   "nome": "Entrada da mina",
+   "tipo": "mapa",
+   "arquivo": "biblioteca/mapa/mapa-mina-entrada.webp"
+  },
+  {
+   "id": "mapa-mina-tuneis",
+   "nome": "Túneis da mina",
+   "tipo": "mapa",
+   "arquivo": "biblioteca/mapa/mapa-mina-tuneis.webp"
+  },
+  {
+   "id": "mapa-toca-goblin",
+   "nome": "Toca dos goblins",
+   "tipo": "mapa",
+   "arquivo": "biblioteca/mapa/mapa-toca-goblin.webp"
+  },
+  {
+   "id": "mapa-santuario",
+   "nome": "Santuário do cristal",
+   "tipo": "mapa",
+   "arquivo": "biblioteca/mapa/mapa-santuario.webp"
+  },
+  {
+   "id": "mapa-estrada",
+   "nome": "Estrada na floresta",
+   "tipo": "mapa",
+   "arquivo": "biblioteca/mapa/mapa-estrada.webp"
+  },
+  {
+   "id": "mapa-clareira",
+   "nome": "Clareira",
+   "tipo": "mapa",
+   "arquivo": "biblioteca/mapa/mapa-clareira.webp"
+  },
+  {
+   "id": "mapa-ponte",
+   "nome": "Ponte do rio",
+   "tipo": "mapa",
+   "arquivo": "biblioteca/mapa/mapa-ponte.webp"
+  },
+  {
+   "id": "mapa-pantano",
+   "nome": "Pântano",
+   "tipo": "mapa",
+   "arquivo": "biblioteca/mapa/mapa-pantano.webp"
+  },
+  {
+   "id": "mapa-acampamento",
+   "nome": "Acampamento",
+   "tipo": "mapa",
+   "arquivo": "biblioteca/mapa/mapa-acampamento.webp"
+  },
+  {
+   "id": "mapa-ruinas",
+   "nome": "Ruínas",
+   "tipo": "mapa",
+   "arquivo": "biblioteca/mapa/mapa-ruinas.webp"
+  },
+  {
+   "id": "mapa-masmorra",
+   "nome": "Masmorra",
+   "tipo": "mapa",
+   "arquivo": "biblioteca/mapa/mapa-masmorra.webp"
+  },
+  {
+   "id": "mapa-cripta",
+   "nome": "Cripta",
+   "tipo": "mapa",
+   "arquivo": "biblioteca/mapa/mapa-cripta.webp"
+  },
+  {
+   "id": "mapa-castelo",
+   "nome": "Salão do castelo",
+   "tipo": "mapa",
+   "arquivo": "biblioteca/mapa/mapa-castelo.webp"
+  },
+  {
+   "id": "mapa-templo",
+   "nome": "Templo",
+   "tipo": "mapa",
+   "arquivo": "biblioteca/mapa/mapa-templo.webp"
+  },
+  {
+   "id": "mapa-navio",
+   "nome": "Navio",
+   "tipo": "mapa",
+   "arquivo": "biblioteca/mapa/mapa-navio.webp"
+  },
+  {
+   "id": "mapa-covil",
+   "nome": "Covil do dragão",
+   "tipo": "mapa",
+   "arquivo": "biblioteca/mapa/mapa-covil.webp"
+  },
+  {
+   "id": "mapa-regiao",
+   "nome": "Região de Pedravale",
+   "tipo": "mapa",
+   "arquivo": "biblioteca/mapa/mapa-regiao.webp"
+  },
+  {
+   "id": "mapa-continente",
+   "nome": "Continente",
+   "tipo": "mapa",
+   "arquivo": "biblioteca/mapa/mapa-continente.webp"
+  },
+  {
+   "id": "mapa-capital",
+   "nome": "Planta da capital",
+   "tipo": "mapa",
+   "arquivo": "biblioteca/mapa/mapa-capital.webp"
+  },
+  {
+   "id": "mapa-porto",
+   "nome": "Planta da cidade portuária",
+   "tipo": "mapa",
+   "arquivo": "biblioteca/mapa/mapa-porto.webp"
+  },
+  {
+   "id": "mapa-ilhas",
+   "nome": "Arquipélago",
+   "tipo": "mapa",
+   "arquivo": "biblioteca/mapa/mapa-ilhas.webp"
+  },
+  {
+   "id": "mapa-subterraneo",
+   "nome": "Mundo subterrâneo",
+   "tipo": "mapa",
+   "arquivo": "biblioteca/mapa/mapa-subterraneo.webp"
+  },
+  {
+   "id": "guerreiro-gladiador",
+   "nome": "Gladiador",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-classe-a-1/guerreiro-gladiador.webp"
+  },
+  {
+   "id": "guerreiro-mercenario",
+   "nome": "Mercenário",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-classe-a-1/guerreiro-mercenario.webp"
+  },
+  {
+   "id": "guerreiro-samurai",
+   "nome": "Guerreiro do leste",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-classe-a-1/guerreiro-samurai.webp"
+  },
+  {
+   "id": "guerreiro-nortista",
+   "nome": "Nortista",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-classe-a-1/guerreiro-nortista.webp"
+  },
+  {
+   "id": "guerreiro-duelista",
+   "nome": "Duelista",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-classe-a-2/guerreiro-duelista.webp"
+  },
+  {
+   "id": "ladino-acrobata",
+   "nome": "Acrobata",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-classe-a-2/ladino-acrobata.webp"
+  },
+  {
+   "id": "ladino-espiao",
+   "nome": "Espião",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-classe-a-2/ladino-espiao.webp"
+  },
+  {
+   "id": "ladino-pirata",
+   "nome": "Corsário",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-classe-a-2/ladino-pirata.webp"
+  },
+  {
+   "id": "ladino-sombra",
+   "nome": "Sombra",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-classe-a-3/ladino-sombra.webp"
+  },
+  {
+   "id": "ladino-rua",
+   "nome": "Ladrão de rua",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-classe-a-3/ladino-rua.webp"
+  },
+  {
+   "id": "mago-gelo",
+   "nome": "Mago do gelo",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-classe-a-3/mago-gelo.webp"
+  },
+  {
+   "id": "mago-fogo",
+   "nome": "Mago do fogo",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-classe-a-3/mago-fogo.webp"
+  },
+  {
+   "id": "mago-estrelas",
+   "nome": "Astrólogo",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-classe-a-4/mago-estrelas.webp"
+  },
+  {
+   "id": "mago-aprendiz",
+   "nome": "Aprendiz",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-classe-a-4/mago-aprendiz.webp"
+  },
+  {
+   "id": "mago-batalha",
+   "nome": "Mago de batalha",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-classe-a-4/mago-batalha.webp"
+  },
+  {
+   "id": "clerigo-guerra",
+   "nome": "Clérigo da guerra",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-classe-a-4/clerigo-guerra.webp"
+  },
+  {
+   "id": "clerigo-vida",
+   "nome": "Clérigo da vida",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-classe-b-1/clerigo-vida.webp"
+  },
+  {
+   "id": "clerigo-morte",
+   "nome": "Clérigo do luto",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-classe-b-1/clerigo-morte.webp"
+  },
+  {
+   "id": "clerigo-mar",
+   "nome": "Clérigo do mar",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-classe-b-1/clerigo-mar.webp"
+  },
+  {
+   "id": "clerigo-peregrino",
+   "nome": "Peregrino",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-classe-b-1/clerigo-peregrino.webp"
+  },
+  {
+   "id": "patrulheiro-floresta",
+   "nome": "Guardião da floresta",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-classe-b-2/patrulheiro-floresta.webp"
+  },
+  {
+   "id": "patrulheiro-neve",
+   "nome": "Rastreador da neve",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-classe-b-2/patrulheiro-neve.webp"
+  },
+  {
+   "id": "patrulheiro-deserto",
+   "nome": "Rastreador do deserto",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-classe-b-2/patrulheiro-deserto.webp"
+  },
+  {
+   "id": "patrulheiro-monstros",
+   "nome": "Caçador de monstros",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-classe-b-2/patrulheiro-monstros.webp"
+  },
+  {
+   "id": "patrulheiro-feras",
+   "nome": "Senhor das feras",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-classe-b-3/patrulheiro-feras.webp"
+  },
+  {
+   "id": "paladino-sol",
+   "nome": "Paladino do sol",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-classe-b-3/paladino-sol.webp"
+  },
+  {
+   "id": "paladino-prata",
+   "nome": "Paladino de prata",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-classe-b-3/paladino-prata.webp"
+  },
+  {
+   "id": "paladino-verde",
+   "nome": "Cavaleiro verde",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-classe-b-3/paladino-verde.webp"
+  },
+  {
+   "id": "paladino-vinganca",
+   "nome": "Paladino da vingança",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-classe-b-4/paladino-vinganca.webp"
+  },
+  {
+   "id": "paladino-inverno",
+   "nome": "Cavaleiro do inverno",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-classe-b-4/paladino-inverno.webp"
+  },
+  {
+   "id": "bardo-trovador",
+   "nome": "Trovador",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-classe-b-4/bardo-trovador.webp"
+  },
+  {
+   "id": "bardo-corte",
+   "nome": "Bardo da corte",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-classe-b-4/bardo-corte.webp"
+  },
+  {
+   "id": "bardo-cigano",
+   "nome": "Bardo viajante",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-classe-c-1/bardo-cigano.webp"
+  },
+  {
+   "id": "bardo-nortista",
+   "nome": "Escaldo",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-classe-c-1/bardo-nortista.webp"
+  },
+  {
+   "id": "bardo-mascarado",
+   "nome": "Bardo mascarado",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-classe-c-1/bardo-mascarado.webp"
+  },
+  {
+   "id": "bruxo-feerico",
+   "nome": "Bruxo feérico",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-classe-c-1/bruxo-feerico.webp"
+  },
+  {
+   "id": "bruxo-abissal",
+   "nome": "Bruxo abissal",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-classe-c-2/bruxo-abissal.webp"
+  },
+  {
+   "id": "bruxo-infernal",
+   "nome": "Bruxo infernal",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-classe-c-2/bruxo-infernal.webp"
+  },
+  {
+   "id": "bruxo-estelar",
+   "nome": "Bruxo estelar",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-classe-c-2/bruxo-estelar.webp"
+  },
+  {
+   "id": "bruxo-ossos",
+   "nome": "Bruxo dos ossos",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-classe-c-2/bruxo-ossos.webp"
+  },
+  {
+   "id": "humano-cavaleiro",
+   "nome": "Cavaleiro do reino",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-classe-c-3/humano-cavaleiro.webp"
+  },
+  {
+   "id": "humano-pescador",
+   "nome": "Pescador",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-classe-c-3/humano-pescador.webp"
+  },
+  {
+   "id": "humano-erudito",
+   "nome": "Erudito",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-classe-c-3/humano-erudito.webp"
+  },
+  {
+   "id": "humano-cacador",
+   "nome": "Caçador",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-classe-c-3/humano-cacador.webp"
+  },
+  {
+   "id": "anao-runas",
+   "nome": "Guardião das runas",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-classe-c-4/anao-runas.webp"
+  },
+  {
+   "id": "anao-cervejeiro",
+   "nome": "Cervejeiro",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-classe-c-4/anao-cervejeiro.webp"
+  },
+  {
+   "id": "anao-engenheiro",
+   "nome": "Engenheiro",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-classe-c-4/anao-engenheiro.webp"
+  },
+  {
+   "id": "anao-rei",
+   "nome": "Realeza anã",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-classe-c-4/anao-rei.webp"
+  },
+  {
+   "id": "elfo-inverno",
+   "nome": "Elfo do inverno",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-raca-b-1/elfo-inverno.webp"
+  },
+  {
+   "id": "elfo-outono",
+   "nome": "Elfo do outono",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-raca-b-1/elfo-outono.webp"
+  },
+  {
+   "id": "elfo-lamina",
+   "nome": "Dançarino das lâminas",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-raca-b-1/elfo-lamina.webp"
+  },
+  {
+   "id": "elfo-erudito",
+   "nome": "Erudito élfico",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-raca-b-1/elfo-erudito.webp"
+  },
+  {
+   "id": "halfling-padeiro",
+   "nome": "Padeiro",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-raca-b-2/halfling-padeiro.webp"
+  },
+  {
+   "id": "halfling-aventureiro",
+   "nome": "Aventureiro halfling",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-raca-b-2/halfling-aventureiro.webp"
+  },
+  {
+   "id": "halfling-prefeito",
+   "nome": "Prefeito halfling",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-raca-b-2/halfling-prefeito.webp"
+  },
+  {
+   "id": "halfling-pastor",
+   "nome": "Pastor",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-raca-b-2/halfling-pastor.webp"
+  },
+  {
+   "id": "draconato-bronze",
+   "nome": "Couraça de bronze",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-raca-b-3/draconato-bronze.webp"
+  },
+  {
+   "id": "draconato-monge",
+   "nome": "Monge dracônico",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-raca-b-3/draconato-monge.webp"
+  },
+  {
+   "id": "draconato-azul",
+   "nome": "Lanceiro azul",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-raca-b-3/draconato-azul.webp"
+  },
+  {
+   "id": "draconato-ancestral",
+   "nome": "Ancestral",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-raca-b-3/draconato-ancestral.webp"
+  },
+  {
+   "id": "tiefling-cigana",
+   "nome": "Andarilho carmim",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-raca-b-4/tiefling-cigana.webp"
+  },
+  {
+   "id": "tiefling-alfaiate",
+   "nome": "Traje de gala",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-raca-b-4/tiefling-alfaiate.webp"
+  },
+  {
+   "id": "tiefling-duelista",
+   "nome": "Duelista infernal",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-raca-b-4/tiefling-duelista.webp"
+  },
+  {
+   "id": "tiefling-ocultista",
+   "nome": "Ocultista",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-raca-b-4/tiefling-ocultista.webp"
+  },
+  {
+   "id": "meio-orc-chefe",
+   "nome": "Chefe de guerra",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-raca-c-1/meio-orc-chefe.webp"
+  },
+  {
+   "id": "meio-orc-pedreiro",
+   "nome": "Trabalhador",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-raca-c-1/meio-orc-pedreiro.webp"
+  },
+  {
+   "id": "meio-orc-arena",
+   "nome": "Lutador da arena",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-raca-c-1/meio-orc-arena.webp"
+  },
+  {
+   "id": "meio-orc-guardiao",
+   "nome": "Guardião da tribo",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-raca-c-1/meio-orc-guardiao.webp"
+  },
+  {
+   "id": "armadura-acolchoada",
+   "nome": "Armadura acolchoada",
+   "tipo": "armadura",
+   "arquivo": "camadas-gemini/fila/roupas-raca-c-2/armadura-acolchoada.webp"
+  },
+  {
+   "id": "armadura-couro-batido",
+   "nome": "Couro batido",
+   "tipo": "armadura",
+   "arquivo": "camadas-gemini/fila/roupas-raca-c-2/armadura-couro-batido.webp"
+  },
+  {
+   "id": "armadura-gibao",
+   "nome": "Gibão de peles",
+   "tipo": "armadura",
+   "arquivo": "camadas-gemini/fila/roupas-raca-c-2/armadura-gibao.webp"
+  },
+  {
+   "id": "armadura-camisao",
+   "nome": "Camisão de malha",
+   "tipo": "armadura",
+   "arquivo": "camadas-gemini/fila/roupas-raca-c-2/armadura-camisao.webp"
+  },
+  {
+   "id": "armadura-brunea",
+   "nome": "Brunea",
+   "tipo": "armadura",
+   "arquivo": "camadas-gemini/fila/roupas-raca-c-3/armadura-brunea.webp"
+  },
+  {
+   "id": "armadura-peitoral",
+   "nome": "Peitoral",
+   "tipo": "armadura",
+   "arquivo": "camadas-gemini/fila/roupas-raca-c-3/armadura-peitoral.webp"
+  },
+  {
+   "id": "armadura-meia-placa",
+   "nome": "Meia armadura",
+   "tipo": "armadura",
+   "arquivo": "camadas-gemini/fila/roupas-raca-c-3/armadura-meia-placa.webp"
+  },
+  {
+   "id": "armadura-anelada",
+   "nome": "Cota de anéis",
+   "tipo": "armadura",
+   "arquivo": "camadas-gemini/fila/roupas-raca-c-3/armadura-anelada.webp"
+  },
+  {
+   "id": "armadura-talas",
+   "nome": "Armadura de talas",
+   "tipo": "armadura",
+   "arquivo": "camadas-gemini/fila/roupas-raca-c-4/armadura-talas.webp"
+  },
+  {
+   "id": "armadura-completa",
+   "nome": "Armadura de placas",
+   "tipo": "armadura",
+   "arquivo": "camadas-gemini/fila/roupas-raca-c-4/armadura-completa.webp"
+  },
+  {
+   "id": "armadura-gotica",
+   "nome": "Armadura gótica",
+   "tipo": "armadura",
+   "arquivo": "camadas-gemini/fila/roupas-raca-c-4/armadura-gotica.webp"
+  },
+  {
+   "id": "armadura-cerimonial",
+   "nome": "Armadura cerimonial",
+   "tipo": "armadura",
+   "arquivo": "camadas-gemini/fila/roupas-raca-c-4/armadura-cerimonial.webp"
+  },
+  {
+   "id": "arm-dragao-vermelho",
+   "nome": "Armadura do dragão vermelho",
+   "tipo": "armadura",
+   "arquivo": "camadas-gemini/fila/armaduras-a-1/arm-dragao-vermelho.webp"
+  },
+  {
+   "id": "arm-dragao-azul",
+   "nome": "Armadura do dragão azul",
+   "tipo": "armadura",
+   "arquivo": "camadas-gemini/fila/armaduras-a-1/arm-dragao-azul.webp"
+  },
+  {
+   "id": "arm-dragao-branco",
+   "nome": "Armadura do dragão branco",
+   "tipo": "armadura",
+   "arquivo": "camadas-gemini/fila/armaduras-a-1/arm-dragao-branco.webp"
+  },
+  {
+   "id": "arm-dragao-negro",
+   "nome": "Armadura do dragão negro",
+   "tipo": "armadura",
+   "arquivo": "camadas-gemini/fila/armaduras-a-1/arm-dragao-negro.webp"
+  },
+  {
+   "id": "arm-magma",
+   "nome": "Armadura de magma",
+   "tipo": "armadura",
+   "arquivo": "camadas-gemini/fila/armaduras-a-2/arm-magma.webp"
+  },
+  {
+   "id": "arm-gelo",
+   "nome": "Armadura glacial",
+   "tipo": "armadura",
+   "arquivo": "camadas-gemini/fila/armaduras-a-2/arm-gelo.webp"
+  },
+  {
+   "id": "arm-trovao",
+   "nome": "Armadura do trovão",
+   "tipo": "armadura",
+   "arquivo": "camadas-gemini/fila/armaduras-a-2/arm-trovao.webp"
+  },
+  {
+   "id": "arm-natureza",
+   "nome": "Armadura de casca",
+   "tipo": "armadura",
+   "arquivo": "camadas-gemini/fila/armaduras-a-2/arm-natureza.webp"
+  },
+  {
+   "id": "arm-coral",
+   "nome": "Armadura de coral",
+   "tipo": "armadura",
+   "arquivo": "camadas-gemini/fila/armaduras-a-3/arm-coral.webp"
+  },
+  {
+   "id": "arm-ossos",
+   "nome": "Armadura de ossos",
+   "tipo": "armadura",
+   "arquivo": "camadas-gemini/fila/armaduras-a-3/arm-ossos.webp"
+  },
+  {
+   "id": "arm-cristal",
+   "nome": "Armadura de cristal",
+   "tipo": "armadura",
+   "arquivo": "camadas-gemini/fila/armaduras-a-3/arm-cristal.webp"
+  },
+  {
+   "id": "arm-sombras",
+   "nome": "Armadura das sombras",
+   "tipo": "armadura",
+   "arquivo": "camadas-gemini/fila/armaduras-a-3/arm-sombras.webp"
+  },
+  {
+   "id": "arm-celestial",
+   "nome": "Armadura celestial",
+   "tipo": "armadura",
+   "arquivo": "camadas-gemini/fila/armaduras-a-4/arm-celestial.webp"
+  },
+  {
+   "id": "arm-infernal",
+   "nome": "Armadura infernal",
+   "tipo": "armadura",
+   "arquivo": "camadas-gemini/fila/armaduras-a-4/arm-infernal.webp"
+  },
+  {
+   "id": "arm-relogio",
+   "nome": "Armadura mecânica",
+   "tipo": "armadura",
+   "arquivo": "camadas-gemini/fila/armaduras-a-4/arm-relogio.webp"
+  },
+  {
+   "id": "arm-estelar",
+   "nome": "Armadura estelar",
+   "tipo": "armadura",
+   "arquivo": "camadas-gemini/fila/armaduras-a-4/arm-estelar.webp"
+  },
+  {
+   "id": "arm-leao",
+   "nome": "Armadura do leão",
+   "tipo": "armadura",
+   "arquivo": "camadas-gemini/fila/armaduras-b-1/arm-leao.webp"
+  },
+  {
+   "id": "arm-lobo",
+   "nome": "Armadura do lobo",
+   "tipo": "armadura",
+   "arquivo": "camadas-gemini/fila/armaduras-b-1/arm-lobo.webp"
+  },
+  {
+   "id": "arm-aguia",
+   "nome": "Armadura da águia",
+   "tipo": "armadura",
+   "arquivo": "camadas-gemini/fila/armaduras-b-1/arm-aguia.webp"
+  },
+  {
+   "id": "arm-urso",
+   "nome": "Armadura do urso",
+   "tipo": "armadura",
+   "arquivo": "camadas-gemini/fila/armaduras-b-1/arm-urso.webp"
+  },
+  {
+   "id": "arm-serpente",
+   "nome": "Armadura da serpente",
+   "tipo": "armadura",
+   "arquivo": "camadas-gemini/fila/armaduras-b-2/arm-serpente.webp"
+  },
+  {
+   "id": "arm-aranha",
+   "nome": "Armadura da aranha",
+   "tipo": "armadura",
+   "arquivo": "camadas-gemini/fila/armaduras-b-2/arm-aranha.webp"
+  },
+  {
+   "id": "arm-escorpiao",
+   "nome": "Armadura do escorpião",
+   "tipo": "armadura",
+   "arquivo": "camadas-gemini/fila/armaduras-b-2/arm-escorpiao.webp"
+  },
+  {
+   "id": "arm-corvo",
+   "nome": "Armadura do corvo",
+   "tipo": "armadura",
+   "arquivo": "camadas-gemini/fila/armaduras-b-2/arm-corvo.webp"
+  },
+  {
+   "id": "arm-romana",
+   "nome": "Armadura do legionário",
+   "tipo": "armadura",
+   "arquivo": "camadas-gemini/fila/armaduras-b-3/arm-romana.webp"
+  },
+  {
+   "id": "arm-grega",
+   "nome": "Armadura do hoplita",
+   "tipo": "armadura",
+   "arquivo": "camadas-gemini/fila/armaduras-b-3/arm-grega.webp"
+  },
+  {
+   "id": "arm-viking",
+   "nome": "Armadura do saqueador",
+   "tipo": "armadura",
+   "arquivo": "camadas-gemini/fila/armaduras-b-3/arm-viking.webp"
+  },
+  {
+   "id": "arm-samurai",
+   "nome": "Armadura do daimiô",
+   "tipo": "armadura",
+   "arquivo": "camadas-gemini/fila/armaduras-b-3/arm-samurai.webp"
+  },
+  {
+   "id": "arm-persa",
+   "nome": "Armadura do sultão",
+   "tipo": "armadura",
+   "arquivo": "camadas-gemini/fila/armaduras-b-4/arm-persa.webp"
+  },
+  {
+   "id": "arm-asteca",
+   "nome": "Armadura do sol antigo",
+   "tipo": "armadura",
+   "arquivo": "camadas-gemini/fila/armaduras-b-4/arm-asteca.webp"
+  },
+  {
+   "id": "arm-pirata",
+   "nome": "Casaco do almirante",
+   "tipo": "armadura",
+   "arquivo": "camadas-gemini/fila/armaduras-b-4/arm-pirata.webp"
+  },
+  {
+   "id": "arm-inquisidor",
+   "nome": "Armadura do inquisidor",
+   "tipo": "armadura",
+   "arquivo": "camadas-gemini/fila/armaduras-b-4/arm-inquisidor.webp"
+  },
+  {
+   "id": "arm-real",
+   "nome": "Armadura real",
+   "tipo": "armadura",
+   "arquivo": "camadas-gemini/fila/armaduras-c-1/arm-real.webp"
+  },
+  {
+   "id": "arm-guarda-real",
+   "nome": "Guarda real",
+   "tipo": "armadura",
+   "arquivo": "camadas-gemini/fila/armaduras-c-1/arm-guarda-real.webp"
+  },
+  {
+   "id": "arm-guarda-cidade",
+   "nome": "Guarda da cidade",
+   "tipo": "armadura",
+   "arquivo": "camadas-gemini/fila/armaduras-c-1/arm-guarda-cidade.webp"
+  },
+  {
+   "id": "arm-carrasco",
+   "nome": "Traje do carrasco",
+   "tipo": "armadura",
+   "arquivo": "camadas-gemini/fila/armaduras-c-1/arm-carrasco.webp"
+  },
+  {
+   "id": "arm-alquimista",
+   "nome": "Traje do alquimista",
+   "tipo": "armadura",
+   "arquivo": "camadas-gemini/fila/armaduras-c-2/arm-alquimista.webp"
+  },
+  {
+   "id": "arm-necromante",
+   "nome": "Manto do necromante",
+   "tipo": "armadura",
+   "arquivo": "camadas-gemini/fila/armaduras-c-2/arm-necromante.webp"
+  },
+  {
+   "id": "arm-druida",
+   "nome": "Manto do druida",
+   "tipo": "armadura",
+   "arquivo": "camadas-gemini/fila/armaduras-c-2/arm-druida.webp"
+  },
+  {
+   "id": "arm-monge",
+   "nome": "Hábito do monge guerreiro",
+   "tipo": "armadura",
+   "arquivo": "camadas-gemini/fila/armaduras-c-2/arm-monge.webp"
+  },
+  {
+   "id": "arm-assassino",
+   "nome": "Traje do assassino",
+   "tipo": "armadura",
+   "arquivo": "camadas-gemini/fila/armaduras-c-3/arm-assassino.webp"
+  },
+  {
+   "id": "arm-explorador",
+   "nome": "Traje do explorador",
+   "tipo": "armadura",
+   "arquivo": "camadas-gemini/fila/armaduras-c-3/arm-explorador.webp"
+  },
+  {
+   "id": "arm-mineiro",
+   "nome": "Traje do mineiro",
+   "tipo": "armadura",
+   "arquivo": "camadas-gemini/fila/armaduras-c-3/arm-mineiro.webp"
+  },
+  {
+   "id": "arm-goblin",
+   "nome": "Armadura de sucata",
+   "tipo": "armadura",
+   "arquivo": "camadas-gemini/fila/armaduras-c-3/arm-goblin.webp"
+  },
+  {
+   "id": "arm-orc",
+   "nome": "Armadura orc",
+   "tipo": "armadura",
+   "arquivo": "camadas-gemini/fila/armaduras-c-4/arm-orc.webp"
+  },
+  {
+   "id": "arm-ana-pesada",
+   "nome": "Couraça dos reis anões",
+   "tipo": "armadura",
+   "arquivo": "camadas-gemini/fila/armaduras-c-4/arm-ana-pesada.webp"
+  },
+  {
+   "id": "arm-elfica-ouro",
+   "nome": "Armadura élfica dourada",
+   "tipo": "armadura",
+   "arquivo": "camadas-gemini/fila/armaduras-c-4/arm-elfica-ouro.webp"
+  },
+  {
+   "id": "arm-santuario",
+   "nome": "Armadura do santuário",
+   "tipo": "armadura",
+   "arquivo": "camadas-gemini/fila/armaduras-c-4/arm-santuario.webp"
+  }
+ ]
+}

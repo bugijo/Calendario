@@ -1,0 +1,59 @@
+{
+  "tipo": "corpos",
+  "folha": "_folha.png",
+  "base": "_base.png",
+  "alinhamento": [
+    [
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0
+    ]
+  ],
+  "quadro": [
+    680,
+    1530
+  ],
+  "pecas": {
+    "patrulheiro-floresta": {
+      "arquivo": "patrulheiro-floresta.webp",
+      "escala": 1.0,
+      "deslocamento": [
+        -19.0,
+        0.0
+      ],
+      "pixels": 293774
+    },
+    "patrulheiro-neve": {
+      "arquivo": "patrulheiro-neve.webp",
+      "escala": 1.0,
+      "deslocamento": [
+        -19.0,
+        0.0
+      ],
+      "pixels": 328384
+    },
+    "patrulheiro-deserto": {
+      "arquivo": "patrulheiro-deserto.webp",
+      "escala": 1.0,
+      "deslocamento": [
+        -19.0,
+        0.0
+      ],
+      "pixels": 306912
+    },
+    "patrulheiro-monstros": {
+      "arquivo": "patrulheiro-monstros.webp",
+      "escala": 1.0,
+      "deslocamento": [
+        -19.0,
+        0.0
+      ],
+      "pixels": 374623
+    }
+  }
+}

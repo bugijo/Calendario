@@ -335,11 +335,11 @@ def gravar(rgba, destino):
     Image.fromarray(rgba.astype(np.uint8), "RGBA").save(destino, "WEBP", quality=90, method=4)
 
 
-def recortar(tipo, base_p, folha_p, destino, nomes, corpo_p=CORPO_PADRAO):
+def recortar(tipo, base_p, folha_p, destino, nomes, corpo_p=CORPO_PADRAO, ajustar=True):
     destino = Path(destino)
     destino.mkdir(parents=True, exist_ok=True)
     base = carregar_rgb(base_p)
-    folha, W = alinhar(base, carregar_rgb(folha_p))
+    folha, W = alinhar(base, carregar_rgb(folha_p)) if ajustar else (carregar_rgb(folha_p), np.eye(2, 3))
     fundo = cor_fundo(base)
     h, w, _ = base.shape
     m = np.zeros((h, w), bool) if tipo == "especies" else mascara_peca(base, folha, tipo)

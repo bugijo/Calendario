@@ -29,6 +29,7 @@ def juntar():
                     erros.append(f"{arq.name}: {k} repetido: {item['id']}")
                 vistos[k].add(item["id"])
                 tudo[k].append({**item, "pacote": pac["id"]} if k == "pecas" else item)
+    soltas = {t["id"] for t in tudo["tipos"] if t.get("ajuste") == "mao"}  # arma e escudo: imagem solta, com ponto de pega
     for p in tudo["pecas"]:
         if p["tipo"] not in vistos["tipos"]:
             erros.append(f"{p['id']}: tipo desconhecido {p['tipo']}")
@@ -38,8 +39,12 @@ def juntar():
         arq = ARTE / p["arquivo"]
         if not arq.exists():
             erros.append(f"{p['id']}: arquivo nao existe {p['arquivo']}")
+        elif p["tipo"] in soltas:
+            erros += [f"{p['id']}: falta {c}" for c in ("metros", "pega") if c not in p]
         elif Image.open(arq).size != QUADRO:
             erros.append(f"{p['id']}: precisa ter {QUADRO[0]}x{QUADRO[1]}")
+    for c in tudo["classes"]:
+        erros += [f"classe {c['id']}: kit desconhecido {x}" for x in c.get("kit", {}).values() if x and x not in vistos["pecas"]]
     for e in tudo["especies"]:
         for t in vistos["tipos"]:
             if e["padrao"].get(t) and e["padrao"][t] not in vistos["pecas"]:

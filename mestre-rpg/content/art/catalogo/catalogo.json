@@ -16,7 +16,42 @@
     "#2f6d4a",
     "#3a5fa8",
     "#6a3f8c",
-    "#e8e4da"
+    "#e8e4da",
+    "#b9c2cc",
+    "#a86a35",
+    "#c4623a",
+    "#7a4f30",
+    "#9fd6e6",
+    "#4d5c55",
+    "#241f2e",
+    "#4fb58a",
+    "#1f7f8c",
+    "#cf6f96",
+    "#e0662a",
+    "#c9ad7a",
+    "#232f5c"
+   ],
+   "nomes": [
+    "Ouro",
+    "Aço negro",
+    "Rubro",
+    "Floresta",
+    "Real",
+    "Arcano",
+    "Marfim",
+    "Prata",
+    "Bronze",
+    "Cobre",
+    "Couro",
+    "Mitral",
+    "Adamante",
+    "Obsidiana",
+    "Jade",
+    "Mar",
+    "Rosa",
+    "Brasa",
+    "Areia",
+    "Noite"
    ]
   },
   {
@@ -66,6 +101,114 @@
     "#d9a83c",
     "#f2ede2"
    ]
+  },
+  {
+   "id": "arma",
+   "nome": "Mão direita",
+   "aba": "arma",
+   "ordem": 60,
+   "ajuste": "mao",
+   "lado": -1,
+   "mistura": 0.6,
+   "opcional": true,
+   "paleta": [
+    "#d9a83c",
+    "#3b3f4a",
+    "#8c2f2f",
+    "#2f6d4a",
+    "#3a5fa8",
+    "#6a3f8c",
+    "#e8e4da",
+    "#b9c2cc",
+    "#a86a35",
+    "#c4623a",
+    "#7a4f30",
+    "#9fd6e6",
+    "#4d5c55",
+    "#241f2e",
+    "#4fb58a",
+    "#1f7f8c",
+    "#cf6f96",
+    "#e0662a",
+    "#c9ad7a",
+    "#232f5c"
+   ],
+   "nomes": [
+    "Ouro",
+    "Aço negro",
+    "Rubro",
+    "Floresta",
+    "Real",
+    "Arcano",
+    "Marfim",
+    "Prata",
+    "Bronze",
+    "Cobre",
+    "Couro",
+    "Mitral",
+    "Adamante",
+    "Obsidiana",
+    "Jade",
+    "Mar",
+    "Rosa",
+    "Brasa",
+    "Areia",
+    "Noite"
+   ]
+  },
+  {
+   "id": "escudo",
+   "nome": "Mão esquerda",
+   "aba": "arma",
+   "ordem": 61,
+   "ajuste": "mao",
+   "lado": 1,
+   "mistura": 0.6,
+   "opcional": true,
+   "paleta": [
+    "#d9a83c",
+    "#3b3f4a",
+    "#8c2f2f",
+    "#2f6d4a",
+    "#3a5fa8",
+    "#6a3f8c",
+    "#e8e4da",
+    "#b9c2cc",
+    "#a86a35",
+    "#c4623a",
+    "#7a4f30",
+    "#9fd6e6",
+    "#4d5c55",
+    "#241f2e",
+    "#4fb58a",
+    "#1f7f8c",
+    "#cf6f96",
+    "#e0662a",
+    "#c9ad7a",
+    "#232f5c"
+   ],
+   "nomes": [
+    "Ouro",
+    "Aço negro",
+    "Rubro",
+    "Floresta",
+    "Real",
+    "Arcano",
+    "Marfim",
+    "Prata",
+    "Bronze",
+    "Cobre",
+    "Couro",
+    "Mitral",
+    "Adamante",
+    "Obsidiana",
+    "Jade",
+    "Mar",
+    "Rosa",
+    "Brasa",
+    "Areia",
+    "Noite"
+   ]
   }
  ],
  "corpos": [
@@ -83,35 +226,67 @@
  "classes": [
   {
    "id": "guerreiro",
-   "nome": "Guerreiro"
+   "nome": "Guerreiro",
+   "kit": {
+    "arma": "espada-longa",
+    "escudo": "escudo-heater"
+   }
   },
   {
    "id": "ladino",
-   "nome": "Ladino"
+   "nome": "Ladino",
+   "kit": {
+    "arma": "adaga",
+    "escudo": null
+   }
   },
   {
    "id": "mago",
-   "nome": "Mago"
+   "nome": "Mago",
+   "kit": {
+    "arma": "cajado-cristal",
+    "escudo": null
+   }
   },
   {
    "id": "clerigo",
-   "nome": "Clérigo"
+   "nome": "Clérigo",
+   "kit": {
+    "arma": "maca",
+    "escudo": "escudo-sagrado"
+   }
   },
   {
    "id": "bruxo",
-   "nome": "Bruxo"
+   "nome": "Bruxo",
+   "kit": {
+    "arma": "cajado-olho",
+    "escudo": null
+   }
   },
   {
    "id": "paladino",
-   "nome": "Paladino"
+   "nome": "Paladino",
+   "kit": {
+    "arma": "espada-sagrada",
+    "escudo": "escudo-espelho"
+   }
   },
   {
    "id": "patrulheiro",
-   "nome": "Patrulheiro"
+   "nome": "Patrulheiro",
+   "kit": {
+    "arma": "arco-longo",
+    "escudo": null
+   }
   },
   {
    "id": "bardo",
-   "nome": "Bardo"
+   "nome": "Bardo",
+   "kit": {
+    "arma": "rapieira",
+    "escudo": "alaude"
+   }
   }
  ],
  "especies": [
@@ -2142,6 +2317,3530 @@
    "cobre": true,
    "pacote": "lote-04",
    "mini": "catalogo/mini/roupa-meio-orc-cacador.webp"
+  },
+  {
+   "id": "adaga",
+   "nome": "Adaga",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/adaga.webp",
+   "metros": 0.42,
+   "pega": [
+    0.5,
+    0.84
+   ],
+   "giro": 14,
+   "ganho": 1.0,
+   "pacote": "fila",
+   "mini": "catalogo/mini/adaga.webp"
+  },
+  {
+   "id": "punhal-curvo",
+   "nome": "Punhal curvo",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/punhal-curvo.webp",
+   "metros": 0.42,
+   "pega": [
+    0.5,
+    0.84
+   ],
+   "giro": 14,
+   "ganho": 1.0,
+   "pacote": "fila",
+   "mini": "catalogo/mini/punhal-curvo.webp"
+  },
+  {
+   "id": "faca-arremesso",
+   "nome": "Faca de arremesso",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/faca-arremesso.webp",
+   "metros": 0.42,
+   "pega": [
+    0.5,
+    0.84
+   ],
+   "giro": 14,
+   "ganho": 1.1,
+   "pacote": "fila",
+   "mini": "catalogo/mini/faca-arremesso.webp"
+  },
+  {
+   "id": "espada-curta",
+   "nome": "Espada curta",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/espada-curta.webp",
+   "metros": 0.72,
+   "pega": [
+    0.5,
+    0.87
+   ],
+   "giro": 14,
+   "ganho": 1.0,
+   "pacote": "fila",
+   "mini": "catalogo/mini/espada-curta.webp"
+  },
+  {
+   "id": "espada-longa",
+   "nome": "Espada longa",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/espada-longa.webp",
+   "metros": 1.02,
+   "pega": [
+    0.5,
+    0.88
+   ],
+   "giro": 14,
+   "ganho": 1.0,
+   "pacote": "fila",
+   "mini": "catalogo/mini/espada-longa.webp"
+  },
+  {
+   "id": "espada-bastarda",
+   "nome": "Espada bastarda",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/espada-bastarda.webp",
+   "metros": 1.02,
+   "pega": [
+    0.5,
+    0.88
+   ],
+   "giro": 14,
+   "ganho": 1.0,
+   "pacote": "fila",
+   "mini": "catalogo/mini/espada-bastarda.webp"
+  },
+  {
+   "id": "montante",
+   "nome": "Montante",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/montante.webp",
+   "metros": 1.4,
+   "pega": [
+    0.5,
+    0.86
+   ],
+   "giro": 10,
+   "ganho": 1.0,
+   "pacote": "fila",
+   "mini": "catalogo/mini/montante.webp"
+  },
+  {
+   "id": "rapieira",
+   "nome": "Rapieira",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/rapieira.webp",
+   "metros": 1.02,
+   "pega": [
+    0.5,
+    0.88
+   ],
+   "giro": 14,
+   "ganho": 1.07,
+   "pacote": "fila",
+   "mini": "catalogo/mini/rapieira.webp"
+  },
+  {
+   "id": "cimitarra",
+   "nome": "Cimitarra",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/cimitarra.webp",
+   "metros": 1.02,
+   "pega": [
+    0.5,
+    0.88
+   ],
+   "giro": 14,
+   "ganho": 1.0,
+   "pacote": "fila",
+   "mini": "catalogo/mini/cimitarra.webp"
+  },
+  {
+   "id": "sabre",
+   "nome": "Sabre",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/sabre.webp",
+   "metros": 1.02,
+   "pega": [
+    0.5,
+    0.88
+   ],
+   "giro": 14,
+   "ganho": 1.0,
+   "pacote": "fila",
+   "mini": "catalogo/mini/sabre.webp"
+  },
+  {
+   "id": "katana",
+   "nome": "Katana",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/katana.webp",
+   "metros": 1.02,
+   "pega": [
+    0.5,
+    0.88
+   ],
+   "giro": 14,
+   "ganho": 1.05,
+   "pacote": "fila",
+   "mini": "catalogo/mini/katana.webp"
+  },
+  {
+   "id": "falchion",
+   "nome": "Falchion",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/falchion.webp",
+   "metros": 1.02,
+   "pega": [
+    0.5,
+    0.88
+   ],
+   "giro": 14,
+   "ganho": 1.05,
+   "pacote": "fila",
+   "mini": "catalogo/mini/falchion.webp"
+  },
+  {
+   "id": "gladio",
+   "nome": "Gládio",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/gladio.webp",
+   "metros": 0.72,
+   "pega": [
+    0.5,
+    0.87
+   ],
+   "giro": 14,
+   "ganho": 1.0,
+   "pacote": "fila",
+   "mini": "catalogo/mini/gladio.webp"
+  },
+  {
+   "id": "espada-enferrujada",
+   "nome": "Espada enferrujada",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/espada-enferrujada.webp",
+   "metros": 1.02,
+   "pega": [
+    0.5,
+    0.88
+   ],
+   "giro": 14,
+   "ganho": 1.32,
+   "pacote": "fila",
+   "mini": "catalogo/mini/espada-enferrujada.webp"
+  },
+  {
+   "id": "machadinha",
+   "nome": "Machadinha",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/machadinha.webp",
+   "metros": 0.5,
+   "pega": [
+    0.5,
+    0.82
+   ],
+   "giro": 14,
+   "ganho": 1.2,
+   "pacote": "fila",
+   "mini": "catalogo/mini/machadinha.webp"
+  },
+  {
+   "id": "machado-batalha",
+   "nome": "Machado de batalha",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/machado-batalha.webp",
+   "metros": 0.85,
+   "pega": [
+    0.5,
+    0.78
+   ],
+   "giro": 14,
+   "ganho": 1.45,
+   "pacote": "fila",
+   "mini": "catalogo/mini/machado-batalha.webp"
+  },
+  {
+   "id": "machado-duplo",
+   "nome": "Machado duplo",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/machado-duplo.webp",
+   "metros": 1,
+   "pega": [
+    0.5,
+    0.78
+   ],
+   "giro": 12,
+   "ganho": 1.16,
+   "pacote": "fila",
+   "mini": "catalogo/mini/machado-duplo.webp"
+  },
+  {
+   "id": "machado-anao",
+   "nome": "Machado anão",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/machado-anao.webp",
+   "metros": 0.85,
+   "pega": [
+    0.5,
+    0.78
+   ],
+   "giro": 14,
+   "ganho": 1.24,
+   "pacote": "fila",
+   "mini": "catalogo/mini/machado-anao.webp"
+  },
+  {
+   "id": "clava",
+   "nome": "Clava",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/clava.webp",
+   "metros": 0.75,
+   "pega": [
+    0.5,
+    0.85
+   ],
+   "giro": 14,
+   "ganho": 1.56,
+   "pacote": "fila",
+   "mini": "catalogo/mini/clava.webp"
+  },
+  {
+   "id": "clava-pregos",
+   "nome": "Clava com pregos",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/clava-pregos.webp",
+   "metros": 0.75,
+   "pega": [
+    0.5,
+    0.85
+   ],
+   "giro": 14,
+   "ganho": 1.47,
+   "pacote": "fila",
+   "mini": "catalogo/mini/clava-pregos.webp"
+  },
+  {
+   "id": "maca",
+   "nome": "Maça",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/maca.webp",
+   "metros": 0.75,
+   "pega": [
+    0.5,
+    0.85
+   ],
+   "giro": 14,
+   "ganho": 1.48,
+   "pacote": "fila",
+   "mini": "catalogo/mini/maca.webp"
+  },
+  {
+   "id": "estrela-manha",
+   "nome": "Estrela da manhã",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/estrela-manha.webp",
+   "metros": 0.75,
+   "pega": [
+    0.5,
+    0.85
+   ],
+   "giro": 14,
+   "ganho": 1.36,
+   "pacote": "fila",
+   "mini": "catalogo/mini/estrela-manha.webp"
+  },
+  {
+   "id": "mangual",
+   "nome": "Mangual",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/mangual.webp",
+   "metros": 0.8,
+   "pega": [
+    0.3,
+    0.8
+   ],
+   "giro": 10,
+   "ganho": 1.47,
+   "pacote": "fila",
+   "mini": "catalogo/mini/mangual.webp"
+  },
+  {
+   "id": "martelo-leve",
+   "nome": "Martelo leve",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/martelo-leve.webp",
+   "metros": 0.5,
+   "pega": [
+    0.5,
+    0.82
+   ],
+   "giro": 14,
+   "ganho": 1.13,
+   "pacote": "fila",
+   "mini": "catalogo/mini/martelo-leve.webp"
+  },
+  {
+   "id": "martelo-guerra",
+   "nome": "Martelo de guerra",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/martelo-guerra.webp",
+   "metros": 0.85,
+   "pega": [
+    0.5,
+    0.78
+   ],
+   "giro": 14,
+   "ganho": 1.36,
+   "pacote": "fila",
+   "mini": "catalogo/mini/martelo-guerra.webp"
+  },
+  {
+   "id": "marreta",
+   "nome": "Marreta",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/marreta.webp",
+   "metros": 1,
+   "pega": [
+    0.5,
+    0.78
+   ],
+   "giro": 12,
+   "ganho": 1.46,
+   "pacote": "fila",
+   "mini": "catalogo/mini/marreta.webp"
+  },
+  {
+   "id": "lanca",
+   "nome": "Lança",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/lanca.webp",
+   "metros": 1.6,
+   "pega": [
+    0.5,
+    0.66
+   ],
+   "giro": 5,
+   "ganho": 1.27,
+   "pacote": "fila",
+   "mini": "catalogo/mini/lanca.webp"
+  },
+  {
+   "id": "tridente",
+   "nome": "Tridente",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/tridente.webp",
+   "metros": 1.6,
+   "pega": [
+    0.5,
+    0.66
+   ],
+   "giro": 5,
+   "ganho": 1.27,
+   "pacote": "fila",
+   "mini": "catalogo/mini/tridente.webp"
+  },
+  {
+   "id": "alabarda",
+   "nome": "Alabarda",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/alabarda.webp",
+   "metros": 1.6,
+   "pega": [
+    0.5,
+    0.66
+   ],
+   "giro": 5,
+   "ganho": 1.11,
+   "pacote": "fila",
+   "mini": "catalogo/mini/alabarda.webp"
+  },
+  {
+   "id": "glaive",
+   "nome": "Glaive",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/glaive.webp",
+   "metros": 1.6,
+   "pega": [
+    0.5,
+    0.66
+   ],
+   "giro": 5,
+   "ganho": 1.14,
+   "pacote": "fila",
+   "mini": "catalogo/mini/glaive.webp"
+  },
+  {
+   "id": "foice-guerra",
+   "nome": "Foice de guerra",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/foice-guerra.webp",
+   "metros": 1.6,
+   "pega": [
+    0.5,
+    0.66
+   ],
+   "giro": 5,
+   "espelho": true,
+   "ganho": 1.33,
+   "pacote": "fila",
+   "mini": "catalogo/mini/foice-guerra.webp"
+  },
+  {
+   "id": "picareta",
+   "nome": "Picareta de mineiro",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/picareta.webp",
+   "metros": 0.85,
+   "pega": [
+    0.5,
+    0.78
+   ],
+   "giro": 14,
+   "ganho": 1.3,
+   "pacote": "fila",
+   "mini": "catalogo/mini/picareta.webp"
+  },
+  {
+   "id": "espada-fogo",
+   "nome": "Espada flamejante",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/espada-fogo.webp",
+   "metros": 1.02,
+   "pega": [
+    0.5,
+    0.88
+   ],
+   "giro": 14,
+   "ganho": 1.0,
+   "pacote": "fila",
+   "mini": "catalogo/mini/espada-fogo.webp"
+  },
+  {
+   "id": "espada-gelo",
+   "nome": "Espada de gelo",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/espada-gelo.webp",
+   "metros": 1.02,
+   "pega": [
+    0.5,
+    0.88
+   ],
+   "giro": 14,
+   "ganho": 1.0,
+   "pacote": "fila",
+   "mini": "catalogo/mini/espada-gelo.webp"
+  },
+  {
+   "id": "espada-relampago",
+   "nome": "Espada do relâmpago",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/espada-relampago.webp",
+   "metros": 1.02,
+   "pega": [
+    0.5,
+    0.88
+   ],
+   "giro": 14,
+   "ganho": 1.0,
+   "pacote": "fila",
+   "mini": "catalogo/mini/espada-relampago.webp"
+  },
+  {
+   "id": "espada-sagrada",
+   "nome": "Espada sagrada",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/espada-sagrada.webp",
+   "metros": 1.02,
+   "pega": [
+    0.5,
+    0.88
+   ],
+   "giro": 14,
+   "ganho": 1.0,
+   "pacote": "fila",
+   "mini": "catalogo/mini/espada-sagrada.webp"
+  },
+  {
+   "id": "espada-sombria",
+   "nome": "Espada sombria",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/espada-sombria.webp",
+   "metros": 1.02,
+   "pega": [
+    0.5,
+    0.88
+   ],
+   "giro": 14,
+   "ganho": 2.35,
+   "pacote": "fila",
+   "mini": "catalogo/mini/espada-sombria.webp"
+  },
+  {
+   "id": "espada-lunar",
+   "nome": "Lâmina lunar",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/espada-lunar.webp",
+   "metros": 1.02,
+   "pega": [
+    0.5,
+    0.88
+   ],
+   "giro": 14,
+   "ganho": 1.03,
+   "pacote": "fila",
+   "mini": "catalogo/mini/espada-lunar.webp"
+  },
+  {
+   "id": "espada-dragao",
+   "nome": "Espada do dragão",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/espada-dragao.webp",
+   "metros": 1.02,
+   "pega": [
+    0.5,
+    0.88
+   ],
+   "giro": 14,
+   "ganho": 1.63,
+   "pacote": "fila",
+   "mini": "catalogo/mini/espada-dragao.webp"
+  },
+  {
+   "id": "espada-osso",
+   "nome": "Espada de osso",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/espada-osso.webp",
+   "metros": 1.02,
+   "pega": [
+    0.5,
+    0.88
+   ],
+   "giro": 14,
+   "ganho": 1.0,
+   "pacote": "fila",
+   "mini": "catalogo/mini/espada-osso.webp"
+  },
+  {
+   "id": "espada-cristal",
+   "nome": "Espada de cristal",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/espada-cristal.webp",
+   "metros": 1.02,
+   "pega": [
+    0.5,
+    0.88
+   ],
+   "giro": 14,
+   "ganho": 1.0,
+   "pacote": "fila",
+   "mini": "catalogo/mini/espada-cristal.webp"
+  },
+  {
+   "id": "espada-serrilhada",
+   "nome": "Espada serrilhada",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/espada-serrilhada.webp",
+   "metros": 1.02,
+   "pega": [
+    0.5,
+    0.88
+   ],
+   "giro": 14,
+   "ganho": 1.47,
+   "pacote": "fila",
+   "mini": "catalogo/mini/espada-serrilhada.webp"
+  },
+  {
+   "id": "espada-real",
+   "nome": "Espada real",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/espada-real.webp",
+   "metros": 1.02,
+   "pega": [
+    0.5,
+    0.88
+   ],
+   "giro": 14,
+   "ganho": 1.01,
+   "pacote": "fila",
+   "mini": "catalogo/mini/espada-real.webp"
+  },
+  {
+   "id": "espada-runas",
+   "nome": "Espada rúnica",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/espada-runas.webp",
+   "metros": 1.02,
+   "pega": [
+    0.5,
+    0.88
+   ],
+   "giro": 14,
+   "ganho": 1.24,
+   "pacote": "fila",
+   "mini": "catalogo/mini/espada-runas.webp"
+  },
+  {
+   "id": "adaga-veneno",
+   "nome": "Adaga venenosa",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/adaga-veneno.webp",
+   "metros": 0.42,
+   "pega": [
+    0.5,
+    0.84
+   ],
+   "giro": 14,
+   "ganho": 1.48,
+   "pacote": "fila",
+   "mini": "catalogo/mini/adaga-veneno.webp"
+  },
+  {
+   "id": "adaga-sombras",
+   "nome": "Adaga das sombras",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/adaga-sombras.webp",
+   "metros": 0.42,
+   "pega": [
+    0.5,
+    0.84
+   ],
+   "giro": 14,
+   "ganho": 1.94,
+   "pacote": "fila",
+   "mini": "catalogo/mini/adaga-sombras.webp"
+  },
+  {
+   "id": "adaga-ritual",
+   "nome": "Adaga ritual",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/adaga-ritual.webp",
+   "metros": 0.42,
+   "pega": [
+    0.5,
+    0.84
+   ],
+   "giro": 14,
+   "ganho": 1.26,
+   "pacote": "fila",
+   "mini": "catalogo/mini/adaga-ritual.webp"
+  },
+  {
+   "id": "adaga-elfica",
+   "nome": "Adaga élfica",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/adaga-elfica.webp",
+   "metros": 0.42,
+   "pega": [
+    0.5,
+    0.84
+   ],
+   "giro": 14,
+   "ganho": 1.02,
+   "pacote": "fila",
+   "mini": "catalogo/mini/adaga-elfica.webp"
+  },
+  {
+   "id": "machado-fogo",
+   "nome": "Machado de magma",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/machado-fogo.webp",
+   "metros": 0.85,
+   "pega": [
+    0.5,
+    0.78
+   ],
+   "giro": 14,
+   "ganho": 1.81,
+   "pacote": "fila",
+   "mini": "catalogo/mini/machado-fogo.webp"
+  },
+  {
+   "id": "machado-gelo",
+   "nome": "Machado glacial",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/machado-gelo.webp",
+   "metros": 0.85,
+   "pega": [
+    0.5,
+    0.78
+   ],
+   "giro": 14,
+   "ganho": 1.0,
+   "pacote": "fila",
+   "mini": "catalogo/mini/machado-gelo.webp"
+  },
+  {
+   "id": "machado-orc",
+   "nome": "Machado orc",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/machado-orc.webp",
+   "metros": 0.85,
+   "pega": [
+    0.5,
+    0.78
+   ],
+   "giro": 14,
+   "ganho": 1.51,
+   "pacote": "fila",
+   "mini": "catalogo/mini/machado-orc.webp"
+  },
+  {
+   "id": "machado-real",
+   "nome": "Machado do rei anão",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/machado-real.webp",
+   "metros": 0.85,
+   "pega": [
+    0.5,
+    0.78
+   ],
+   "giro": 14,
+   "ganho": 1.1,
+   "pacote": "fila",
+   "mini": "catalogo/mini/machado-real.webp"
+  },
+  {
+   "id": "martelo-trovao",
+   "nome": "Martelo do trovão",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/martelo-trovao.webp",
+   "metros": 0.85,
+   "pega": [
+    0.5,
+    0.78
+   ],
+   "giro": 14,
+   "ganho": 1.35,
+   "pacote": "fila",
+   "mini": "catalogo/mini/martelo-trovao.webp"
+  },
+  {
+   "id": "martelo-forja",
+   "nome": "Martelo da forja",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/martelo-forja.webp",
+   "metros": 0.85,
+   "pega": [
+    0.5,
+    0.78
+   ],
+   "giro": 14,
+   "ganho": 1.64,
+   "pacote": "fila",
+   "mini": "catalogo/mini/martelo-forja.webp"
+  },
+  {
+   "id": "martelo-pedra",
+   "nome": "Martelo de pedra",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/martelo-pedra.webp",
+   "metros": 0.85,
+   "pega": [
+    0.5,
+    0.78
+   ],
+   "giro": 14,
+   "ganho": 1.43,
+   "pacote": "fila",
+   "mini": "catalogo/mini/martelo-pedra.webp"
+  },
+  {
+   "id": "maca-solar",
+   "nome": "Maça solar",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/maca-solar.webp",
+   "metros": 0.75,
+   "pega": [
+    0.5,
+    0.85
+   ],
+   "giro": 14,
+   "ganho": 1.14,
+   "pacote": "fila",
+   "mini": "catalogo/mini/maca-solar.webp"
+  },
+  {
+   "id": "maca-cranio",
+   "nome": "Maça da caveira",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/maca-cranio.webp",
+   "metros": 0.75,
+   "pega": [
+    0.5,
+    0.85
+   ],
+   "giro": 14,
+   "ganho": 1.66,
+   "pacote": "fila",
+   "mini": "catalogo/mini/maca-cranio.webp"
+  },
+  {
+   "id": "lanca-dragao",
+   "nome": "Lança do dragão",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/lanca-dragao.webp",
+   "metros": 1.6,
+   "pega": [
+    0.5,
+    0.66
+   ],
+   "giro": 5,
+   "ganho": 1.71,
+   "pacote": "fila",
+   "mini": "catalogo/mini/lanca-dragao.webp"
+  },
+  {
+   "id": "lanca-luz",
+   "nome": "Lança de luz",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/lanca-luz.webp",
+   "metros": 1.6,
+   "pega": [
+    0.5,
+    0.66
+   ],
+   "giro": 5,
+   "ganho": 1.0,
+   "pacote": "fila",
+   "mini": "catalogo/mini/lanca-luz.webp"
+  },
+  {
+   "id": "lanca-tribal",
+   "nome": "Lança tribal",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/lanca-tribal.webp",
+   "metros": 1.6,
+   "pega": [
+    0.5,
+    0.66
+   ],
+   "giro": 5,
+   "ganho": 1.49,
+   "pacote": "fila",
+   "mini": "catalogo/mini/lanca-tribal.webp"
+  },
+  {
+   "id": "tridente-mar",
+   "nome": "Tridente do mar",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/tridente-mar.webp",
+   "metros": 1.6,
+   "pega": [
+    0.5,
+    0.66
+   ],
+   "giro": 5,
+   "ganho": 1.27,
+   "pacote": "fila",
+   "mini": "catalogo/mini/tridente-mar.webp"
+  },
+  {
+   "id": "foice-ceifador",
+   "nome": "Foice do ceifador",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/foice-ceifador.webp",
+   "metros": 1.6,
+   "pega": [
+    0.5,
+    0.66
+   ],
+   "giro": 5,
+   "espelho": true,
+   "ganho": 2.02,
+   "pacote": "fila",
+   "mini": "catalogo/mini/foice-ceifador.webp"
+  },
+  {
+   "id": "alabarda-guarda",
+   "nome": "Alabarda da guarda real",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/alabarda-guarda.webp",
+   "metros": 1.6,
+   "pega": [
+    0.5,
+    0.66
+   ],
+   "giro": 5,
+   "ganho": 1.37,
+   "pacote": "fila",
+   "mini": "catalogo/mini/alabarda-guarda.webp"
+  },
+  {
+   "id": "chicote",
+   "nome": "Chicote",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/chicote.webp",
+   "metros": 0.5,
+   "pega": [
+    0.5,
+    0.9
+   ],
+   "giro": 0,
+   "ganho": 2.6,
+   "pacote": "fila",
+   "mini": "catalogo/mini/chicote.webp"
+  },
+  {
+   "id": "arco-curto",
+   "nome": "Arco curto",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/arco-curto.webp",
+   "metros": 0.95,
+   "pega": [
+    0.13,
+    0.5
+   ],
+   "giro": 0,
+   "espelho": true,
+   "ganho": 1.28,
+   "pacote": "fila",
+   "mini": "catalogo/mini/arco-curto.webp"
+  },
+  {
+   "id": "arco-longo",
+   "nome": "Arco longo",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/arco-longo.webp",
+   "metros": 1.25,
+   "pega": [
+    0.13,
+    0.5
+   ],
+   "giro": 0,
+   "espelho": true,
+   "ganho": 1.44,
+   "pacote": "fila",
+   "mini": "catalogo/mini/arco-longo.webp"
+  },
+  {
+   "id": "arco-elfico",
+   "nome": "Arco élfico",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/arco-elfico.webp",
+   "metros": 1.25,
+   "pega": [
+    0.13,
+    0.5
+   ],
+   "giro": 0,
+   "espelho": true,
+   "ganho": 1.58,
+   "pacote": "fila",
+   "mini": "catalogo/mini/arco-elfico.webp"
+  },
+  {
+   "id": "arco-osso",
+   "nome": "Arco de osso",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/arco-osso.webp",
+   "metros": 1.25,
+   "pega": [
+    0.13,
+    0.5
+   ],
+   "giro": 0,
+   "espelho": true,
+   "ganho": 1.0,
+   "pacote": "fila",
+   "mini": "catalogo/mini/arco-osso.webp"
+  },
+  {
+   "id": "arco-fogo",
+   "nome": "Arco de fogo",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/arco-fogo.webp",
+   "metros": 1.25,
+   "pega": [
+    0.13,
+    0.5
+   ],
+   "giro": 0,
+   "espelho": true,
+   "ganho": 1.0,
+   "pacote": "fila",
+   "mini": "catalogo/mini/arco-fogo.webp"
+  },
+  {
+   "id": "arco-gelo",
+   "nome": "Arco de gelo",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/arco-gelo.webp",
+   "metros": 1.25,
+   "pega": [
+    0.13,
+    0.5
+   ],
+   "giro": 0,
+   "espelho": true,
+   "ganho": 1.0,
+   "pacote": "fila",
+   "mini": "catalogo/mini/arco-gelo.webp"
+  },
+  {
+   "id": "arco-composto",
+   "nome": "Arco recurvo",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/arco-composto.webp",
+   "metros": 1.25,
+   "pega": [
+    0.13,
+    0.5
+   ],
+   "giro": 0,
+   "espelho": true,
+   "ganho": 2.08,
+   "pacote": "fila",
+   "mini": "catalogo/mini/arco-composto.webp"
+  },
+  {
+   "id": "arco-sombrio",
+   "nome": "Arco sombrio",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/arco-sombrio.webp",
+   "metros": 1.25,
+   "pega": [
+    0.13,
+    0.5
+   ],
+   "giro": 0,
+   "espelho": true,
+   "ganho": 2.31,
+   "pacote": "fila",
+   "mini": "catalogo/mini/arco-sombrio.webp"
+  },
+  {
+   "id": "besta-leve",
+   "nome": "Besta leve",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/besta-leve.webp",
+   "metros": 0.8,
+   "pega": [
+    0.5,
+    0.85
+   ],
+   "giro": 8,
+   "ganho": 1.34,
+   "pacote": "fila",
+   "mini": "catalogo/mini/besta-leve.webp"
+  },
+  {
+   "id": "besta-pesada",
+   "nome": "Besta pesada",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/besta-pesada.webp",
+   "metros": 0.8,
+   "pega": [
+    0.5,
+    0.85
+   ],
+   "giro": 8,
+   "ganho": 1.45,
+   "pacote": "fila",
+   "mini": "catalogo/mini/besta-pesada.webp"
+  },
+  {
+   "id": "besta-mao",
+   "nome": "Besta de mão",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/besta-mao.webp",
+   "metros": 0.45,
+   "pega": [
+    0.5,
+    0.85
+   ],
+   "giro": 8,
+   "ganho": 1.43,
+   "pacote": "fila",
+   "mini": "catalogo/mini/besta-mao.webp"
+  },
+  {
+   "id": "azagaia",
+   "nome": "Azagaia",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/azagaia.webp",
+   "metros": 1.4,
+   "pega": [
+    0.5,
+    0.55
+   ],
+   "giro": 0,
+   "ganho": 1.37,
+   "pacote": "fila",
+   "mini": "catalogo/mini/azagaia.webp"
+  },
+  {
+   "id": "cajado-carvalho",
+   "nome": "Cajado de carvalho",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/cajado-carvalho.webp",
+   "metros": 1.25,
+   "pega": [
+    0.5,
+    0.7
+   ],
+   "giro": 5,
+   "ganho": 1.76,
+   "pacote": "fila",
+   "mini": "catalogo/mini/cajado-carvalho.webp"
+  },
+  {
+   "id": "cajado-cristal",
+   "nome": "Cajado de cristal azul",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/cajado-cristal.webp",
+   "metros": 1.25,
+   "pega": [
+    0.5,
+    0.7
+   ],
+   "giro": 5,
+   "ganho": 1.23,
+   "pacote": "fila",
+   "mini": "catalogo/mini/cajado-cristal.webp"
+  },
+  {
+   "id": "cajado-fogo",
+   "nome": "Cajado do fogo",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/cajado-fogo.webp",
+   "metros": 1.25,
+   "pega": [
+    0.5,
+    0.7
+   ],
+   "giro": 5,
+   "ganho": 1.22,
+   "pacote": "fila",
+   "mini": "catalogo/mini/cajado-fogo.webp"
+  },
+  {
+   "id": "cajado-gelo",
+   "nome": "Cajado do gelo",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/cajado-gelo.webp",
+   "metros": 1.25,
+   "pega": [
+    0.5,
+    0.7
+   ],
+   "giro": 5,
+   "ganho": 1.0,
+   "pacote": "fila",
+   "mini": "catalogo/mini/cajado-gelo.webp"
+  },
+  {
+   "id": "cajado-natureza",
+   "nome": "Cajado da natureza",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/cajado-natureza.webp",
+   "metros": 1.25,
+   "pega": [
+    0.5,
+    0.7
+   ],
+   "giro": 5,
+   "ganho": 1.54,
+   "pacote": "fila",
+   "mini": "catalogo/mini/cajado-natureza.webp"
+  },
+  {
+   "id": "cajado-caveira",
+   "nome": "Cajado da caveira",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/cajado-caveira.webp",
+   "metros": 1.25,
+   "pega": [
+    0.5,
+    0.7
+   ],
+   "giro": 5,
+   "ganho": 1.3,
+   "pacote": "fila",
+   "mini": "catalogo/mini/cajado-caveira.webp"
+  },
+  {
+   "id": "cajado-serpente",
+   "nome": "Cajado da serpente",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/cajado-serpente.webp",
+   "metros": 1.25,
+   "pega": [
+    0.5,
+    0.7
+   ],
+   "giro": 5,
+   "ganho": 1.28,
+   "pacote": "fila",
+   "mini": "catalogo/mini/cajado-serpente.webp"
+  },
+  {
+   "id": "cajado-sol",
+   "nome": "Cajado do sol",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/cajado-sol.webp",
+   "metros": 1.25,
+   "pega": [
+    0.5,
+    0.7
+   ],
+   "giro": 5,
+   "ganho": 1.0,
+   "pacote": "fila",
+   "mini": "catalogo/mini/cajado-sol.webp"
+  },
+  {
+   "id": "cajado-lua",
+   "nome": "Cajado da lua",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/cajado-lua.webp",
+   "metros": 1.25,
+   "pega": [
+    0.5,
+    0.7
+   ],
+   "giro": 5,
+   "ganho": 1.12,
+   "pacote": "fila",
+   "mini": "catalogo/mini/cajado-lua.webp"
+  },
+  {
+   "id": "cajado-olho",
+   "nome": "Cajado do olho",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/cajado-olho.webp",
+   "metros": 1.25,
+   "pega": [
+    0.5,
+    0.7
+   ],
+   "giro": 5,
+   "ganho": 1.72,
+   "pacote": "fila",
+   "mini": "catalogo/mini/cajado-olho.webp"
+  },
+  {
+   "id": "bordao",
+   "nome": "Bordão",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/bordao.webp",
+   "metros": 1.25,
+   "pega": [
+    0.5,
+    0.7
+   ],
+   "giro": 5,
+   "ganho": 1.58,
+   "pacote": "fila",
+   "mini": "catalogo/mini/bordao.webp"
+  },
+  {
+   "id": "varinha",
+   "nome": "Varinha simples",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/varinha.webp",
+   "metros": 0.4,
+   "pega": [
+    0.5,
+    0.85
+   ],
+   "giro": 16,
+   "ganho": 1.56,
+   "pacote": "fila",
+   "mini": "catalogo/mini/varinha.webp"
+  },
+  {
+   "id": "varinha-estrela",
+   "nome": "Varinha estelar",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/varinha-estrela.webp",
+   "metros": 0.4,
+   "pega": [
+    0.5,
+    0.85
+   ],
+   "giro": 16,
+   "ganho": 1.0,
+   "pacote": "fila",
+   "mini": "catalogo/mini/varinha-estrela.webp"
+  },
+  {
+   "id": "varinha-osso",
+   "nome": "Varinha de osso",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/varinha-osso.webp",
+   "metros": 0.4,
+   "pega": [
+    0.5,
+    0.85
+   ],
+   "giro": 16,
+   "ganho": 1.0,
+   "pacote": "fila",
+   "mini": "catalogo/mini/varinha-osso.webp"
+  },
+  {
+   "id": "varinha-dragao",
+   "nome": "Varinha do dragão",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/varinha-dragao.webp",
+   "metros": 0.4,
+   "pega": [
+    0.5,
+    0.85
+   ],
+   "giro": 16,
+   "ganho": 1.74,
+   "pacote": "fila",
+   "mini": "catalogo/mini/varinha-dragao.webp"
+  },
+  {
+   "id": "cetro",
+   "nome": "Cetro real",
+   "tipo": "arma",
+   "arquivo": "biblioteca/arma/cetro.webp",
+   "metros": 0.55,
+   "pega": [
+    0.5,
+    0.8
+   ],
+   "giro": 14,
+   "ganho": 1.33,
+   "pacote": "fila",
+   "mini": "catalogo/mini/cetro.webp"
+  },
+  {
+   "id": "broquel",
+   "nome": "Broquel",
+   "tipo": "escudo",
+   "arquivo": "biblioteca/escudo/broquel.webp",
+   "metros": 0.42,
+   "pega": [
+    0.5,
+    0.5
+   ],
+   "giro": 0,
+   "frente": true,
+   "ganho": 1.19,
+   "pacote": "fila",
+   "mini": "catalogo/mini/broquel.webp"
+  },
+  {
+   "id": "escudo-madeira",
+   "nome": "Escudo de madeira",
+   "tipo": "escudo",
+   "arquivo": "biblioteca/escudo/escudo-madeira.webp",
+   "metros": 0.74,
+   "pega": [
+    0.5,
+    0.5
+   ],
+   "giro": 0,
+   "frente": true,
+   "ganho": 1.49,
+   "pacote": "fila",
+   "mini": "catalogo/mini/escudo-madeira.webp"
+  },
+  {
+   "id": "escudo-viking",
+   "nome": "Escudo nórdico",
+   "tipo": "escudo",
+   "arquivo": "biblioteca/escudo/escudo-viking.webp",
+   "metros": 0.74,
+   "pega": [
+    0.5,
+    0.5
+   ],
+   "giro": 0,
+   "frente": true,
+   "ganho": 1.29,
+   "pacote": "fila",
+   "mini": "catalogo/mini/escudo-viking.webp"
+  },
+  {
+   "id": "escudo-torre",
+   "nome": "Escudo de torre",
+   "tipo": "escudo",
+   "arquivo": "biblioteca/escudo/escudo-torre.webp",
+   "metros": 1.05,
+   "pega": [
+    0.5,
+    0.5
+   ],
+   "giro": 0,
+   "frente": true,
+   "ganho": 1.35,
+   "pacote": "fila",
+   "mini": "catalogo/mini/escudo-torre.webp"
+  },
+  {
+   "id": "escudo-heater",
+   "nome": "Escudo de cavaleiro",
+   "tipo": "escudo",
+   "arquivo": "biblioteca/escudo/escudo-heater.webp",
+   "metros": 0.74,
+   "pega": [
+    0.5,
+    0.5
+   ],
+   "giro": 0,
+   "frente": true,
+   "ganho": 1.46,
+   "pacote": "fila",
+   "mini": "catalogo/mini/escudo-heater.webp"
+  },
+  {
+   "id": "escudo-gota",
+   "nome": "Escudo gota",
+   "tipo": "escudo",
+   "arquivo": "biblioteca/escudo/escudo-gota.webp",
+   "metros": 0.74,
+   "pega": [
+    0.5,
+    0.5
+   ],
+   "giro": 0,
+   "frente": true,
+   "ganho": 1.28,
+   "pacote": "fila",
+   "mini": "catalogo/mini/escudo-gota.webp"
+  },
+  {
+   "id": "escudo-sagrado",
+   "nome": "Escudo sagrado",
+   "tipo": "escudo",
+   "arquivo": "biblioteca/escudo/escudo-sagrado.webp",
+   "metros": 0.74,
+   "pega": [
+    0.5,
+    0.5
+   ],
+   "giro": 0,
+   "frente": true,
+   "ganho": 1.0,
+   "pacote": "fila",
+   "mini": "catalogo/mini/escudo-sagrado.webp"
+  },
+  {
+   "id": "escudo-anao",
+   "nome": "Escudo anão",
+   "tipo": "escudo",
+   "arquivo": "biblioteca/escudo/escudo-anao.webp",
+   "metros": 0.74,
+   "pega": [
+    0.5,
+    0.5
+   ],
+   "giro": 0,
+   "frente": true,
+   "ganho": 1.26,
+   "pacote": "fila",
+   "mini": "catalogo/mini/escudo-anao.webp"
+  },
+  {
+   "id": "escudo-elfico",
+   "nome": "Escudo élfico",
+   "tipo": "escudo",
+   "arquivo": "biblioteca/escudo/escudo-elfico.webp",
+   "metros": 0.74,
+   "pega": [
+    0.5,
+    0.5
+   ],
+   "giro": 0,
+   "frente": true,
+   "ganho": 1.07,
+   "pacote": "fila",
+   "mini": "catalogo/mini/escudo-elfico.webp"
+  },
+  {
+   "id": "escudo-orc",
+   "nome": "Escudo orc",
+   "tipo": "escudo",
+   "arquivo": "biblioteca/escudo/escudo-orc.webp",
+   "metros": 0.74,
+   "pega": [
+    0.5,
+    0.5
+   ],
+   "giro": 0,
+   "frente": true,
+   "ganho": 1.66,
+   "pacote": "fila",
+   "mini": "catalogo/mini/escudo-orc.webp"
+  },
+  {
+   "id": "escudo-dragao",
+   "nome": "Escudo de escamas",
+   "tipo": "escudo",
+   "arquivo": "biblioteca/escudo/escudo-dragao.webp",
+   "metros": 0.74,
+   "pega": [
+    0.5,
+    0.5
+   ],
+   "giro": 0,
+   "frente": true,
+   "ganho": 1.76,
+   "pacote": "fila",
+   "mini": "catalogo/mini/escudo-dragao.webp"
+  },
+  {
+   "id": "escudo-gelo",
+   "nome": "Escudo de gelo",
+   "tipo": "escudo",
+   "arquivo": "biblioteca/escudo/escudo-gelo.webp",
+   "metros": 0.74,
+   "pega": [
+    0.5,
+    0.5
+   ],
+   "giro": 0,
+   "frente": true,
+   "ganho": 1.0,
+   "pacote": "fila",
+   "mini": "catalogo/mini/escudo-gelo.webp"
+  },
+  {
+   "id": "escudo-fogo",
+   "nome": "Escudo de brasa",
+   "tipo": "escudo",
+   "arquivo": "biblioteca/escudo/escudo-fogo.webp",
+   "metros": 0.74,
+   "pega": [
+    0.5,
+    0.5
+   ],
+   "giro": 0,
+   "frente": true,
+   "ganho": 2.26,
+   "pacote": "fila",
+   "mini": "catalogo/mini/escudo-fogo.webp"
+  },
+  {
+   "id": "escudo-caveira",
+   "nome": "Escudo da caveira",
+   "tipo": "escudo",
+   "arquivo": "biblioteca/escudo/escudo-caveira.webp",
+   "metros": 0.74,
+   "pega": [
+    0.5,
+    0.5
+   ],
+   "giro": 0,
+   "frente": true,
+   "ganho": 1.79,
+   "pacote": "fila",
+   "mini": "catalogo/mini/escudo-caveira.webp"
+  },
+  {
+   "id": "escudo-espelho",
+   "nome": "Escudo espelhado",
+   "tipo": "escudo",
+   "arquivo": "biblioteca/escudo/escudo-espelho.webp",
+   "metros": 0.74,
+   "pega": [
+    0.5,
+    0.5
+   ],
+   "giro": 0,
+   "frente": true,
+   "ganho": 1.08,
+   "pacote": "fila",
+   "mini": "catalogo/mini/escudo-espelho.webp"
+  },
+  {
+   "id": "escudo-tartaruga",
+   "nome": "Escudo de casco",
+   "tipo": "escudo",
+   "arquivo": "biblioteca/escudo/escudo-tartaruga.webp",
+   "metros": 0.74,
+   "pega": [
+    0.5,
+    0.5
+   ],
+   "giro": 0,
+   "frente": true,
+   "ganho": 1.47,
+   "pacote": "fila",
+   "mini": "catalogo/mini/escudo-tartaruga.webp"
+  },
+  {
+   "id": "escudo-goblin",
+   "nome": "Escudo goblin",
+   "tipo": "escudo",
+   "arquivo": "biblioteca/escudo/escudo-goblin.webp",
+   "metros": 0.74,
+   "pega": [
+    0.5,
+    0.5
+   ],
+   "giro": 0,
+   "frente": true,
+   "ganho": 1.41,
+   "pacote": "fila",
+   "mini": "catalogo/mini/escudo-goblin.webp"
+  },
+  {
+   "id": "escudo-leao",
+   "nome": "Escudo do leão",
+   "tipo": "escudo",
+   "arquivo": "biblioteca/escudo/escudo-leao.webp",
+   "metros": 0.74,
+   "pega": [
+    0.5,
+    0.5
+   ],
+   "giro": 0,
+   "frente": true,
+   "ganho": 1.15,
+   "pacote": "fila",
+   "mini": "catalogo/mini/escudo-leao.webp"
+  },
+  {
+   "id": "escudo-lua",
+   "nome": "Escudo da lua",
+   "tipo": "escudo",
+   "arquivo": "biblioteca/escudo/escudo-lua.webp",
+   "metros": 0.74,
+   "pega": [
+    0.5,
+    0.5
+   ],
+   "giro": 0,
+   "frente": true,
+   "ganho": 2.26,
+   "pacote": "fila",
+   "mini": "catalogo/mini/escudo-lua.webp"
+  },
+  {
+   "id": "escudo-real",
+   "nome": "Escudo real",
+   "tipo": "escudo",
+   "arquivo": "biblioteca/escudo/escudo-real.webp",
+   "metros": 0.74,
+   "pega": [
+    0.5,
+    0.5
+   ],
+   "giro": 0,
+   "frente": true,
+   "ganho": 1.64,
+   "pacote": "fila",
+   "mini": "catalogo/mini/escudo-real.webp"
+  },
+  {
+   "id": "alaude",
+   "nome": "Alaúde",
+   "tipo": "escudo",
+   "arquivo": "biblioteca/escudo/alaude.webp",
+   "metros": 0.8,
+   "pega": [
+    0.5,
+    0.35
+   ],
+   "giro": 0,
+   "frente": true,
+   "ganho": 1.11,
+   "pacote": "fila",
+   "mini": "catalogo/mini/alaude.webp"
+  },
+  {
+   "id": "harpa",
+   "nome": "Harpa",
+   "tipo": "escudo",
+   "arquivo": "biblioteca/escudo/harpa.webp",
+   "metros": 0.6,
+   "pega": [
+    0.2,
+    0.5
+   ],
+   "giro": 0,
+   "frente": true,
+   "ganho": 1.15,
+   "pacote": "fila",
+   "mini": "catalogo/mini/harpa.webp"
+  },
+  {
+   "id": "flauta",
+   "nome": "Flauta",
+   "tipo": "escudo",
+   "arquivo": "biblioteca/escudo/flauta.webp",
+   "metros": 0.5,
+   "pega": [
+    0.5,
+    0.5
+   ],
+   "giro": 0,
+   "ganho": 1.36,
+   "pacote": "fila",
+   "mini": "catalogo/mini/flauta.webp"
+  },
+  {
+   "id": "tambor",
+   "nome": "Tambor",
+   "tipo": "escudo",
+   "arquivo": "biblioteca/escudo/tambor.webp",
+   "metros": 0.42,
+   "pega": [
+    0.5,
+    0.5
+   ],
+   "giro": 0,
+   "frente": true,
+   "ganho": 1.41,
+   "pacote": "fila",
+   "mini": "catalogo/mini/tambor.webp"
+  },
+  {
+   "id": "gaita-fole",
+   "nome": "Gaita de foles",
+   "tipo": "escudo",
+   "arquivo": "biblioteca/escudo/gaita-fole.webp",
+   "metros": 0.42,
+   "pega": [
+    0.5,
+    0.5
+   ],
+   "giro": 0,
+   "frente": true,
+   "ganho": 1.88,
+   "pacote": "fila",
+   "mini": "catalogo/mini/gaita-fole.webp"
+  },
+  {
+   "id": "trompa",
+   "nome": "Trompa de guerra",
+   "tipo": "escudo",
+   "arquivo": "biblioteca/escudo/trompa.webp",
+   "metros": 0.42,
+   "pega": [
+    0.5,
+    0.5
+   ],
+   "giro": 0,
+   "frente": true,
+   "ganho": 1.2,
+   "pacote": "fila",
+   "mini": "catalogo/mini/trompa.webp"
+  },
+  {
+   "id": "violino",
+   "nome": "Violino",
+   "tipo": "escudo",
+   "arquivo": "biblioteca/escudo/violino.webp",
+   "metros": 0.8,
+   "pega": [
+    0.5,
+    0.35
+   ],
+   "giro": 0,
+   "frente": true,
+   "ganho": 1.58,
+   "pacote": "fila",
+   "mini": "catalogo/mini/violino.webp"
+  },
+  {
+   "id": "pandeiro",
+   "nome": "Pandeiro",
+   "tipo": "escudo",
+   "arquivo": "biblioteca/escudo/pandeiro.webp",
+   "metros": 0.42,
+   "pega": [
+    0.5,
+    0.5
+   ],
+   "giro": 0,
+   "frente": true,
+   "ganho": 1.0,
+   "pacote": "fila",
+   "mini": "catalogo/mini/pandeiro.webp"
+  },
+  {
+   "id": "tocha",
+   "nome": "Tocha acesa",
+   "tipo": "escudo",
+   "arquivo": "biblioteca/escudo/tocha.webp",
+   "metros": 0.7,
+   "pega": [
+    0.2,
+    0.82
+   ],
+   "giro": 0,
+   "ganho": 1.18,
+   "pacote": "fila",
+   "mini": "catalogo/mini/tocha.webp"
+  },
+  {
+   "id": "lanterna",
+   "nome": "Lanterna",
+   "tipo": "escudo",
+   "arquivo": "biblioteca/escudo/lanterna.webp",
+   "metros": 0.4,
+   "pega": [
+    0.5,
+    0.07
+   ],
+   "giro": 0,
+   "ganho": 1.68,
+   "pacote": "fila",
+   "mini": "catalogo/mini/lanterna.webp"
+  },
+  {
+   "id": "simbolo-sagrado",
+   "nome": "Símbolo sagrado",
+   "tipo": "escudo",
+   "arquivo": "biblioteca/escudo/simbolo-sagrado.webp",
+   "metros": 0.4,
+   "pega": [
+    0.5,
+    0.08
+   ],
+   "giro": 0,
+   "ganho": 1.01,
+   "pacote": "fila",
+   "mini": "catalogo/mini/simbolo-sagrado.webp"
+  },
+  {
+   "id": "orbe",
+   "nome": "Orbe arcano",
+   "tipo": "escudo",
+   "arquivo": "biblioteca/escudo/orbe.webp",
+   "metros": 0.28,
+   "pega": [
+    0.5,
+    0.8
+   ],
+   "giro": 0,
+   "frente": true,
+   "ganho": 1.17,
+   "pacote": "fila",
+   "mini": "catalogo/mini/orbe.webp"
+  },
+  {
+   "id": "guerreiro-gladiador",
+   "nome": "Gladiador",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-classe-a-1/guerreiro-gladiador.webp",
+   "ganho": 1.97,
+   "cobre": true,
+   "classes": [
+    "guerreiro"
+   ],
+   "pacote": "fila",
+   "mini": "catalogo/mini/guerreiro-gladiador.webp"
+  },
+  {
+   "id": "guerreiro-mercenario",
+   "nome": "Mercenário",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-classe-a-1/guerreiro-mercenario.webp",
+   "ganho": 2.36,
+   "cobre": true,
+   "classes": [
+    "guerreiro"
+   ],
+   "pacote": "fila",
+   "mini": "catalogo/mini/guerreiro-mercenario.webp"
+  },
+  {
+   "id": "guerreiro-samurai",
+   "nome": "Guerreiro do leste",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-classe-a-1/guerreiro-samurai.webp",
+   "ganho": 2.57,
+   "cobre": true,
+   "classes": [
+    "guerreiro"
+   ],
+   "pacote": "fila",
+   "mini": "catalogo/mini/guerreiro-samurai.webp"
+  },
+  {
+   "id": "guerreiro-nortista",
+   "nome": "Nortista",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-classe-a-1/guerreiro-nortista.webp",
+   "ganho": 1.92,
+   "cobre": true,
+   "classes": [
+    "guerreiro"
+   ],
+   "pacote": "fila",
+   "mini": "catalogo/mini/guerreiro-nortista.webp"
+  },
+  {
+   "id": "guerreiro-duelista",
+   "nome": "Duelista",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-classe-a-2/guerreiro-duelista.webp",
+   "ganho": 2.94,
+   "cobre": true,
+   "classes": [
+    "guerreiro"
+   ],
+   "pacote": "fila",
+   "mini": "catalogo/mini/guerreiro-duelista.webp"
+  },
+  {
+   "id": "ladino-acrobata",
+   "nome": "Acrobata",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-classe-a-2/ladino-acrobata.webp",
+   "ganho": 3.0,
+   "cobre": true,
+   "classes": [
+    "ladino"
+   ],
+   "pacote": "fila",
+   "mini": "catalogo/mini/ladino-acrobata.webp"
+  },
+  {
+   "id": "ladino-espiao",
+   "nome": "Espião",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-classe-a-2/ladino-espiao.webp",
+   "ganho": 2.3,
+   "cobre": true,
+   "classes": [
+    "ladino"
+   ],
+   "pacote": "fila",
+   "mini": "catalogo/mini/ladino-espiao.webp"
+  },
+  {
+   "id": "ladino-pirata",
+   "nome": "Corsário",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-classe-a-2/ladino-pirata.webp",
+   "ganho": 2.05,
+   "cobre": true,
+   "pele": {
+    "bracos": [
+     697,
+     773
+    ]
+   },
+   "classes": [
+    "ladino"
+   ],
+   "pacote": "fila",
+   "mini": "catalogo/mini/ladino-pirata.webp"
+  },
+  {
+   "id": "ladino-sombra",
+   "nome": "Sombra",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-classe-a-3/ladino-sombra.webp",
+   "ganho": 3.0,
+   "cobre": true,
+   "classes": [
+    "ladino"
+   ],
+   "pacote": "fila",
+   "mini": "catalogo/mini/ladino-sombra.webp"
+  },
+  {
+   "id": "ladino-rua",
+   "nome": "Ladrão de rua",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-classe-a-3/ladino-rua.webp",
+   "ganho": 1.91,
+   "cobre": true,
+   "classes": [
+    "ladino"
+   ],
+   "pacote": "fila",
+   "mini": "catalogo/mini/ladino-rua.webp"
+  },
+  {
+   "id": "mago-gelo",
+   "nome": "Mago do gelo",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-classe-a-3/mago-gelo.webp",
+   "ganho": 1.0,
+   "cobre": true,
+   "classes": [
+    "mago"
+   ],
+   "pacote": "fila",
+   "mini": "catalogo/mini/mago-gelo.webp"
+  },
+  {
+   "id": "mago-fogo",
+   "nome": "Mago do fogo",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-classe-a-3/mago-fogo.webp",
+   "ganho": 1.78,
+   "cobre": true,
+   "classes": [
+    "mago"
+   ],
+   "pacote": "fila",
+   "mini": "catalogo/mini/mago-fogo.webp"
+  },
+  {
+   "id": "mago-estrelas",
+   "nome": "Astrólogo",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-classe-a-4/mago-estrelas.webp",
+   "ganho": 2.57,
+   "cobre": true,
+   "classes": [
+    "mago"
+   ],
+   "pacote": "fila",
+   "mini": "catalogo/mini/mago-estrelas.webp"
+  },
+  {
+   "id": "mago-aprendiz",
+   "nome": "Aprendiz",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-classe-a-4/mago-aprendiz.webp",
+   "ganho": 1.46,
+   "cobre": true,
+   "classes": [
+    "mago"
+   ],
+   "pacote": "fila",
+   "mini": "catalogo/mini/mago-aprendiz.webp"
+  },
+  {
+   "id": "mago-batalha",
+   "nome": "Mago de batalha",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-classe-a-4/mago-batalha.webp",
+   "ganho": 2.19,
+   "cobre": true,
+   "classes": [
+    "mago"
+   ],
+   "pacote": "fila",
+   "mini": "catalogo/mini/mago-batalha.webp"
+  },
+  {
+   "id": "clerigo-guerra",
+   "nome": "Clérigo da guerra",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-classe-a-4/clerigo-guerra.webp",
+   "ganho": 1.51,
+   "cobre": true,
+   "classes": [
+    "clerigo"
+   ],
+   "pacote": "fila",
+   "mini": "catalogo/mini/clerigo-guerra.webp"
+  },
+  {
+   "id": "clerigo-vida",
+   "nome": "Clérigo da vida",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-classe-b-1/clerigo-vida.webp",
+   "ganho": 1.0,
+   "cobre": true,
+   "classes": [
+    "clerigo"
+   ],
+   "pacote": "fila",
+   "mini": "catalogo/mini/clerigo-vida.webp"
+  },
+  {
+   "id": "clerigo-morte",
+   "nome": "Clérigo do luto",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-classe-b-1/clerigo-morte.webp",
+   "ganho": 3.0,
+   "cobre": true,
+   "classes": [
+    "clerigo"
+   ],
+   "pacote": "fila",
+   "mini": "catalogo/mini/clerigo-morte.webp"
+  },
+  {
+   "id": "clerigo-mar",
+   "nome": "Clérigo do mar",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-classe-b-1/clerigo-mar.webp",
+   "ganho": 1.33,
+   "cobre": true,
+   "classes": [
+    "clerigo"
+   ],
+   "pacote": "fila",
+   "mini": "catalogo/mini/clerigo-mar.webp"
+  },
+  {
+   "id": "clerigo-peregrino",
+   "nome": "Peregrino",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-classe-b-1/clerigo-peregrino.webp",
+   "ganho": 1.58,
+   "cobre": true,
+   "classes": [
+    "clerigo"
+   ],
+   "pacote": "fila",
+   "mini": "catalogo/mini/clerigo-peregrino.webp"
+  },
+  {
+   "id": "patrulheiro-floresta",
+   "nome": "Guardião da floresta",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-classe-b-2/patrulheiro-floresta.webp",
+   "ganho": 1.96,
+   "cobre": true,
+   "classes": [
+    "patrulheiro"
+   ],
+   "pacote": "fila",
+   "mini": "catalogo/mini/patrulheiro-floresta.webp"
+  },
+  {
+   "id": "patrulheiro-neve",
+   "nome": "Rastreador da neve",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-classe-b-2/patrulheiro-neve.webp",
+   "ganho": 1.0,
+   "cobre": true,
+   "classes": [
+    "patrulheiro"
+   ],
+   "pacote": "fila",
+   "mini": "catalogo/mini/patrulheiro-neve.webp"
+  },
+  {
+   "id": "patrulheiro-deserto",
+   "nome": "Rastreador do deserto",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-classe-b-2/patrulheiro-deserto.webp",
+   "ganho": 1.11,
+   "cobre": true,
+   "classes": [
+    "patrulheiro"
+   ],
+   "pacote": "fila",
+   "mini": "catalogo/mini/patrulheiro-deserto.webp"
+  },
+  {
+   "id": "patrulheiro-monstros",
+   "nome": "Caçador de monstros",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-classe-b-2/patrulheiro-monstros.webp",
+   "ganho": 3.0,
+   "cobre": true,
+   "classes": [
+    "patrulheiro"
+   ],
+   "pacote": "fila",
+   "mini": "catalogo/mini/patrulheiro-monstros.webp"
+  },
+  {
+   "id": "patrulheiro-feras",
+   "nome": "Senhor das feras",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-classe-b-3/patrulheiro-feras.webp",
+   "ganho": 1.74,
+   "cobre": true,
+   "pele": {
+    "bracos": [
+     440,
+     668
+    ]
+   },
+   "classes": [
+    "patrulheiro"
+   ],
+   "pacote": "fila",
+   "mini": "catalogo/mini/patrulheiro-feras.webp"
+  },
+  {
+   "id": "paladino-sol",
+   "nome": "Paladino do sol",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-classe-b-3/paladino-sol.webp",
+   "ganho": 1.12,
+   "cobre": true,
+   "classes": [
+    "paladino"
+   ],
+   "pacote": "fila",
+   "mini": "catalogo/mini/paladino-sol.webp"
+  },
+  {
+   "id": "paladino-prata",
+   "nome": "Paladino de prata",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-classe-b-3/paladino-prata.webp",
+   "ganho": 1.03,
+   "cobre": true,
+   "classes": [
+    "paladino"
+   ],
+   "pacote": "fila",
+   "mini": "catalogo/mini/paladino-prata.webp"
+  },
+  {
+   "id": "paladino-verde",
+   "nome": "Cavaleiro verde",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-classe-b-3/paladino-verde.webp",
+   "ganho": 1.74,
+   "cobre": true,
+   "classes": [
+    "paladino"
+   ],
+   "pacote": "fila",
+   "mini": "catalogo/mini/paladino-verde.webp"
+  },
+  {
+   "id": "paladino-vinganca",
+   "nome": "Paladino da vingança",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-classe-b-4/paladino-vinganca.webp",
+   "ganho": 2.3,
+   "cobre": true,
+   "classes": [
+    "paladino"
+   ],
+   "pacote": "fila",
+   "mini": "catalogo/mini/paladino-vinganca.webp"
+  },
+  {
+   "id": "paladino-inverno",
+   "nome": "Cavaleiro do inverno",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-classe-b-4/paladino-inverno.webp",
+   "ganho": 1.0,
+   "cobre": true,
+   "classes": [
+    "paladino"
+   ],
+   "pacote": "fila",
+   "mini": "catalogo/mini/paladino-inverno.webp"
+  },
+  {
+   "id": "bardo-trovador",
+   "nome": "Trovador",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-classe-b-4/bardo-trovador.webp",
+   "ganho": 1.4,
+   "cobre": true,
+   "classes": [
+    "bardo"
+   ],
+   "pacote": "fila",
+   "mini": "catalogo/mini/bardo-trovador.webp"
+  },
+  {
+   "id": "bardo-corte",
+   "nome": "Bardo da corte",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-classe-b-4/bardo-corte.webp",
+   "ganho": 3.0,
+   "cobre": true,
+   "classes": [
+    "bardo"
+   ],
+   "pacote": "fila",
+   "mini": "catalogo/mini/bardo-corte.webp"
+  },
+  {
+   "id": "bardo-cigano",
+   "nome": "Bardo viajante",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-classe-c-1/bardo-cigano.webp",
+   "ganho": 1.56,
+   "cobre": true,
+   "classes": [
+    "bardo"
+   ],
+   "pacote": "fila",
+   "mini": "catalogo/mini/bardo-cigano.webp"
+  },
+  {
+   "id": "bardo-nortista",
+   "nome": "Escaldo",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-classe-c-1/bardo-nortista.webp",
+   "ganho": 1.91,
+   "cobre": true,
+   "classes": [
+    "bardo"
+   ],
+   "pacote": "fila",
+   "mini": "catalogo/mini/bardo-nortista.webp"
+  },
+  {
+   "id": "bardo-mascarado",
+   "nome": "Bardo mascarado",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-classe-c-1/bardo-mascarado.webp",
+   "ganho": 2.23,
+   "cobre": true,
+   "classes": [
+    "bardo"
+   ],
+   "pacote": "fila",
+   "mini": "catalogo/mini/bardo-mascarado.webp"
+  },
+  {
+   "id": "bruxo-feerico",
+   "nome": "Bruxo feérico",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-classe-c-1/bruxo-feerico.webp",
+   "ganho": 2.27,
+   "cobre": true,
+   "classes": [
+    "bruxo"
+   ],
+   "pacote": "fila",
+   "mini": "catalogo/mini/bruxo-feerico.webp"
+  },
+  {
+   "id": "bruxo-abissal",
+   "nome": "Bruxo abissal",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-classe-c-2/bruxo-abissal.webp",
+   "ganho": 3.0,
+   "cobre": true,
+   "classes": [
+    "bruxo"
+   ],
+   "pacote": "fila",
+   "mini": "catalogo/mini/bruxo-abissal.webp"
+  },
+  {
+   "id": "bruxo-infernal",
+   "nome": "Bruxo infernal",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-classe-c-2/bruxo-infernal.webp",
+   "ganho": 2.93,
+   "cobre": true,
+   "classes": [
+    "bruxo"
+   ],
+   "pacote": "fila",
+   "mini": "catalogo/mini/bruxo-infernal.webp"
+  },
+  {
+   "id": "bruxo-estelar",
+   "nome": "Bruxo estelar",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-classe-c-2/bruxo-estelar.webp",
+   "ganho": 3.0,
+   "cobre": true,
+   "classes": [
+    "bruxo"
+   ],
+   "pacote": "fila",
+   "mini": "catalogo/mini/bruxo-estelar.webp"
+  },
+  {
+   "id": "bruxo-ossos",
+   "nome": "Bruxo dos ossos",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-classe-c-2/bruxo-ossos.webp",
+   "ganho": 1.91,
+   "cobre": true,
+   "classes": [
+    "bruxo"
+   ],
+   "pacote": "fila",
+   "mini": "catalogo/mini/bruxo-ossos.webp"
+  },
+  {
+   "id": "humano-cavaleiro",
+   "nome": "Cavaleiro do reino",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-classe-c-3/humano-cavaleiro.webp",
+   "ganho": 1.7,
+   "cobre": true,
+   "racas": [
+    "humano"
+   ],
+   "pacote": "fila",
+   "mini": "catalogo/mini/humano-cavaleiro.webp"
+  },
+  {
+   "id": "humano-pescador",
+   "nome": "Pescador",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-classe-c-3/humano-pescador.webp",
+   "ganho": 2.02,
+   "cobre": true,
+   "racas": [
+    "humano"
+   ],
+   "pacote": "fila",
+   "mini": "catalogo/mini/humano-pescador.webp"
+  },
+  {
+   "id": "humano-erudito",
+   "nome": "Erudito",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-classe-c-3/humano-erudito.webp",
+   "ganho": 2.38,
+   "cobre": true,
+   "racas": [
+    "humano"
+   ],
+   "pacote": "fila",
+   "mini": "catalogo/mini/humano-erudito.webp"
+  },
+  {
+   "id": "humano-cacador",
+   "nome": "Caçador",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-classe-c-3/humano-cacador.webp",
+   "ganho": 2.13,
+   "cobre": true,
+   "racas": [
+    "humano"
+   ],
+   "pacote": "fila",
+   "mini": "catalogo/mini/humano-cacador.webp"
+  },
+  {
+   "id": "anao-runas",
+   "nome": "Guardião das runas",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-classe-c-4/anao-runas.webp",
+   "ganho": 1.78,
+   "cobre": true,
+   "racas": [
+    "anao"
+   ],
+   "pacote": "fila",
+   "mini": "catalogo/mini/anao-runas.webp"
+  },
+  {
+   "id": "anao-cervejeiro",
+   "nome": "Cervejeiro",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-classe-c-4/anao-cervejeiro.webp",
+   "ganho": 2.08,
+   "cobre": true,
+   "pele": {
+    "bracos": [
+     627,
+     773
+    ]
+   },
+   "racas": [
+    "anao"
+   ],
+   "pacote": "fila",
+   "mini": "catalogo/mini/anao-cervejeiro.webp"
+  },
+  {
+   "id": "anao-engenheiro",
+   "nome": "Engenheiro",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-classe-c-4/anao-engenheiro.webp",
+   "ganho": 2.15,
+   "cobre": true,
+   "racas": [
+    "anao"
+   ],
+   "pacote": "fila",
+   "mini": "catalogo/mini/anao-engenheiro.webp"
+  },
+  {
+   "id": "anao-rei",
+   "nome": "Realeza anã",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-classe-c-4/anao-rei.webp",
+   "ganho": 2.61,
+   "cobre": true,
+   "racas": [
+    "anao"
+   ],
+   "pacote": "fila",
+   "mini": "catalogo/mini/anao-rei.webp"
+  },
+  {
+   "id": "elfo-inverno",
+   "nome": "Elfo do inverno",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-raca-b-1/elfo-inverno.webp",
+   "ganho": 1.0,
+   "cobre": true,
+   "racas": [
+    "elfo"
+   ],
+   "pacote": "fila",
+   "mini": "catalogo/mini/elfo-inverno.webp"
+  },
+  {
+   "id": "elfo-outono",
+   "nome": "Elfo do outono",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-raca-b-1/elfo-outono.webp",
+   "ganho": 2.03,
+   "cobre": true,
+   "racas": [
+    "elfo"
+   ],
+   "pacote": "fila",
+   "mini": "catalogo/mini/elfo-outono.webp"
+  },
+  {
+   "id": "elfo-lamina",
+   "nome": "Dançarino das lâminas",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-raca-b-1/elfo-lamina.webp",
+   "ganho": 1.21,
+   "cobre": true,
+   "racas": [
+    "elfo"
+   ],
+   "pacote": "fila",
+   "mini": "catalogo/mini/elfo-lamina.webp"
+  },
+  {
+   "id": "elfo-erudito",
+   "nome": "Erudito élfico",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-raca-b-1/elfo-erudito.webp",
+   "ganho": 1.79,
+   "cobre": true,
+   "racas": [
+    "elfo"
+   ],
+   "pacote": "fila",
+   "mini": "catalogo/mini/elfo-erudito.webp"
+  },
+  {
+   "id": "halfling-padeiro",
+   "nome": "Padeiro",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-raca-b-2/halfling-padeiro.webp",
+   "ganho": 1.0,
+   "cobre": true,
+   "pele": {
+    "bracos": [
+     637,
+     773
+    ]
+   },
+   "racas": [
+    "halfling"
+   ],
+   "pacote": "fila",
+   "mini": "catalogo/mini/halfling-padeiro.webp"
+  },
+  {
+   "id": "halfling-aventureiro",
+   "nome": "Aventureiro halfling",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-raca-b-2/halfling-aventureiro.webp",
+   "ganho": 1.43,
+   "cobre": true,
+   "racas": [
+    "halfling"
+   ],
+   "pacote": "fila",
+   "mini": "catalogo/mini/halfling-aventureiro.webp"
+  },
+  {
+   "id": "halfling-prefeito",
+   "nome": "Prefeito halfling",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-raca-b-2/halfling-prefeito.webp",
+   "ganho": 2.78,
+   "cobre": true,
+   "racas": [
+    "halfling"
+   ],
+   "pacote": "fila",
+   "mini": "catalogo/mini/halfling-prefeito.webp"
+  },
+  {
+   "id": "halfling-pastor",
+   "nome": "Pastor",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-raca-b-2/halfling-pastor.webp",
+   "ganho": 1.8,
+   "cobre": true,
+   "racas": [
+    "halfling"
+   ],
+   "pacote": "fila",
+   "mini": "catalogo/mini/halfling-pastor.webp"
+  },
+  {
+   "id": "draconato-bronze",
+   "nome": "Couraça de bronze",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-raca-b-3/draconato-bronze.webp",
+   "ganho": 1.67,
+   "cobre": true,
+   "racas": [
+    "draconato"
+   ],
+   "pacote": "fila",
+   "mini": "catalogo/mini/draconato-bronze.webp"
+  },
+  {
+   "id": "draconato-monge",
+   "nome": "Monge dracônico",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-raca-b-3/draconato-monge.webp",
+   "ganho": 1.36,
+   "cobre": true,
+   "racas": [
+    "draconato"
+   ],
+   "pacote": "fila",
+   "mini": "catalogo/mini/draconato-monge.webp"
+  },
+  {
+   "id": "draconato-azul",
+   "nome": "Lanceiro azul",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-raca-b-3/draconato-azul.webp",
+   "ganho": 2.31,
+   "cobre": true,
+   "racas": [
+    "draconato"
+   ],
+   "pacote": "fila",
+   "mini": "catalogo/mini/draconato-azul.webp"
+  },
+  {
+   "id": "draconato-ancestral",
+   "nome": "Ancestral",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-raca-b-3/draconato-ancestral.webp",
+   "ganho": 3.0,
+   "cobre": true,
+   "racas": [
+    "draconato"
+   ],
+   "pacote": "fila",
+   "mini": "catalogo/mini/draconato-ancestral.webp"
+  },
+  {
+   "id": "tiefling-cigana",
+   "nome": "Andarilho carmim",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-raca-b-4/tiefling-cigana.webp",
+   "ganho": 2.72,
+   "cobre": true,
+   "racas": [
+    "tiefling"
+   ],
+   "pacote": "fila",
+   "mini": "catalogo/mini/tiefling-cigana.webp"
+  },
+  {
+   "id": "tiefling-alfaiate",
+   "nome": "Traje de gala",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-raca-b-4/tiefling-alfaiate.webp",
+   "ganho": 3.0,
+   "cobre": true,
+   "racas": [
+    "tiefling"
+   ],
+   "pacote": "fila",
+   "mini": "catalogo/mini/tiefling-alfaiate.webp"
+  },
+  {
+   "id": "tiefling-duelista",
+   "nome": "Duelista infernal",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-raca-b-4/tiefling-duelista.webp",
+   "ganho": 2.94,
+   "cobre": true,
+   "racas": [
+    "tiefling"
+   ],
+   "pacote": "fila",
+   "mini": "catalogo/mini/tiefling-duelista.webp"
+  },
+  {
+   "id": "tiefling-ocultista",
+   "nome": "Ocultista",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-raca-b-4/tiefling-ocultista.webp",
+   "ganho": 2.61,
+   "cobre": true,
+   "racas": [
+    "tiefling"
+   ],
+   "pacote": "fila",
+   "mini": "catalogo/mini/tiefling-ocultista.webp"
+  },
+  {
+   "id": "meio-orc-chefe",
+   "nome": "Chefe de guerra",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-raca-c-1/meio-orc-chefe.webp",
+   "ganho": 1.91,
+   "cobre": true,
+   "racas": [
+    "meio-orc"
+   ],
+   "pacote": "fila",
+   "mini": "catalogo/mini/meio-orc-chefe.webp"
+  },
+  {
+   "id": "meio-orc-pedreiro",
+   "nome": "Trabalhador",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-raca-c-1/meio-orc-pedreiro.webp",
+   "ganho": 1.58,
+   "cobre": true,
+   "pele": {
+    "bracos": [
+     646,
+     773
+    ]
+   },
+   "racas": [
+    "meio-orc"
+   ],
+   "pacote": "fila",
+   "mini": "catalogo/mini/meio-orc-pedreiro.webp"
+  },
+  {
+   "id": "meio-orc-arena",
+   "nome": "Lutador da arena",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-raca-c-1/meio-orc-arena.webp",
+   "ganho": 1.47,
+   "cobre": true,
+   "racas": [
+    "meio-orc"
+   ],
+   "pacote": "fila",
+   "mini": "catalogo/mini/meio-orc-arena.webp"
+  },
+  {
+   "id": "meio-orc-guardiao",
+   "nome": "Guardião da tribo",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-raca-c-1/meio-orc-guardiao.webp",
+   "ganho": 1.66,
+   "cobre": true,
+   "pele": {
+    "bracos": [
+     416,
+     668
+    ]
+   },
+   "racas": [
+    "meio-orc"
+   ],
+   "pacote": "fila",
+   "mini": "catalogo/mini/meio-orc-guardiao.webp"
+  },
+  {
+   "id": "armadura-acolchoada",
+   "nome": "Armadura acolchoada",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-raca-c-2/armadura-acolchoada.webp",
+   "ganho": 1.12,
+   "cobre": true,
+   "campanha": true,
+   "pacote": "fila",
+   "mini": "catalogo/mini/armadura-acolchoada.webp"
+  },
+  {
+   "id": "armadura-couro-batido",
+   "nome": "Couro batido",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-raca-c-2/armadura-couro-batido.webp",
+   "ganho": 2.17,
+   "cobre": true,
+   "campanha": true,
+   "pacote": "fila",
+   "mini": "catalogo/mini/armadura-couro-batido.webp"
+  },
+  {
+   "id": "armadura-gibao",
+   "nome": "Gibão de peles",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-raca-c-2/armadura-gibao.webp",
+   "ganho": 1.74,
+   "cobre": true,
+   "campanha": true,
+   "pacote": "fila",
+   "mini": "catalogo/mini/armadura-gibao.webp"
+  },
+  {
+   "id": "armadura-camisao",
+   "nome": "Camisão de malha",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-raca-c-2/armadura-camisao.webp",
+   "ganho": 1.86,
+   "cobre": true,
+   "campanha": true,
+   "pacote": "fila",
+   "mini": "catalogo/mini/armadura-camisao.webp"
+  },
+  {
+   "id": "armadura-brunea",
+   "nome": "Brunea",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-raca-c-3/armadura-brunea.webp",
+   "ganho": 1.56,
+   "cobre": true,
+   "campanha": true,
+   "pacote": "fila",
+   "mini": "catalogo/mini/armadura-brunea.webp"
+  },
+  {
+   "id": "armadura-peitoral",
+   "nome": "Peitoral",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-raca-c-3/armadura-peitoral.webp",
+   "ganho": 1.62,
+   "cobre": true,
+   "campanha": true,
+   "pacote": "fila",
+   "mini": "catalogo/mini/armadura-peitoral.webp"
+  },
+  {
+   "id": "armadura-meia-placa",
+   "nome": "Meia armadura",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-raca-c-3/armadura-meia-placa.webp",
+   "ganho": 1.29,
+   "cobre": true,
+   "campanha": true,
+   "pacote": "fila",
+   "mini": "catalogo/mini/armadura-meia-placa.webp"
+  },
+  {
+   "id": "armadura-anelada",
+   "nome": "Cota de anéis",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-raca-c-3/armadura-anelada.webp",
+   "ganho": 2.09,
+   "cobre": true,
+   "campanha": true,
+   "pacote": "fila",
+   "mini": "catalogo/mini/armadura-anelada.webp"
+  },
+  {
+   "id": "armadura-talas",
+   "nome": "Armadura de talas",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-raca-c-4/armadura-talas.webp",
+   "ganho": 1.79,
+   "cobre": true,
+   "campanha": true,
+   "pacote": "fila",
+   "mini": "catalogo/mini/armadura-talas.webp"
+  },
+  {
+   "id": "armadura-completa",
+   "nome": "Armadura de placas",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-raca-c-4/armadura-completa.webp",
+   "ganho": 1.28,
+   "cobre": true,
+   "campanha": true,
+   "pacote": "fila",
+   "mini": "catalogo/mini/armadura-completa.webp"
+  },
+  {
+   "id": "armadura-gotica",
+   "nome": "Armadura gótica",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-raca-c-4/armadura-gotica.webp",
+   "ganho": 1.31,
+   "cobre": true,
+   "campanha": true,
+   "pacote": "fila",
+   "mini": "catalogo/mini/armadura-gotica.webp"
+  },
+  {
+   "id": "armadura-cerimonial",
+   "nome": "Armadura cerimonial",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/roupas-raca-c-4/armadura-cerimonial.webp",
+   "ganho": 1.77,
+   "cobre": true,
+   "campanha": true,
+   "pacote": "fila",
+   "mini": "catalogo/mini/armadura-cerimonial.webp"
+  },
+  {
+   "id": "arm-dragao-vermelho",
+   "nome": "Armadura do dragão vermelho",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/armaduras-a-1/arm-dragao-vermelho.webp",
+   "ganho": 2.08,
+   "cobre": true,
+   "campanha": true,
+   "pacote": "fila",
+   "mini": "catalogo/mini/arm-dragao-vermelho.webp"
+  },
+  {
+   "id": "arm-dragao-azul",
+   "nome": "Armadura do dragão azul",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/armaduras-a-1/arm-dragao-azul.webp",
+   "ganho": 1.77,
+   "cobre": true,
+   "campanha": true,
+   "pacote": "fila",
+   "mini": "catalogo/mini/arm-dragao-azul.webp"
+  },
+  {
+   "id": "arm-dragao-branco",
+   "nome": "Armadura do dragão branco",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/armaduras-a-1/arm-dragao-branco.webp",
+   "ganho": 1.0,
+   "cobre": true,
+   "campanha": true,
+   "pacote": "fila",
+   "mini": "catalogo/mini/arm-dragao-branco.webp"
+  },
+  {
+   "id": "arm-dragao-negro",
+   "nome": "Armadura do dragão negro",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/armaduras-a-1/arm-dragao-negro.webp",
+   "ganho": 2.96,
+   "cobre": true,
+   "campanha": true,
+   "pacote": "fila",
+   "mini": "catalogo/mini/arm-dragao-negro.webp"
+  },
+  {
+   "id": "arm-magma",
+   "nome": "Armadura de magma",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/armaduras-a-2/arm-magma.webp",
+   "ganho": 2.52,
+   "cobre": true,
+   "campanha": true,
+   "pacote": "fila",
+   "mini": "catalogo/mini/arm-magma.webp"
+  },
+  {
+   "id": "arm-gelo",
+   "nome": "Armadura glacial",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/armaduras-a-2/arm-gelo.webp",
+   "ganho": 1.04,
+   "cobre": true,
+   "campanha": true,
+   "pacote": "fila",
+   "mini": "catalogo/mini/arm-gelo.webp"
+  },
+  {
+   "id": "arm-trovao",
+   "nome": "Armadura do trovão",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/armaduras-a-2/arm-trovao.webp",
+   "ganho": 1.72,
+   "cobre": true,
+   "campanha": true,
+   "pacote": "fila",
+   "mini": "catalogo/mini/arm-trovao.webp"
+  },
+  {
+   "id": "arm-natureza",
+   "nome": "Armadura de casca",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/armaduras-a-2/arm-natureza.webp",
+   "ganho": 1.9,
+   "cobre": true,
+   "campanha": true,
+   "pacote": "fila",
+   "mini": "catalogo/mini/arm-natureza.webp"
+  },
+  {
+   "id": "arm-coral",
+   "nome": "Armadura de coral",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/armaduras-a-3/arm-coral.webp",
+   "ganho": 1.24,
+   "cobre": true,
+   "pele": {
+    "pernas": [
+     951,
+     1155
+    ]
+   },
+   "campanha": true,
+   "pacote": "fila",
+   "mini": "catalogo/mini/arm-coral.webp"
+  },
+  {
+   "id": "arm-ossos",
+   "nome": "Armadura de ossos",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/armaduras-a-3/arm-ossos.webp",
+   "ganho": 1.46,
+   "cobre": true,
+   "campanha": true,
+   "pacote": "fila",
+   "mini": "catalogo/mini/arm-ossos.webp"
+  },
+  {
+   "id": "arm-cristal",
+   "nome": "Armadura de cristal",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/armaduras-a-3/arm-cristal.webp",
+   "ganho": 1.08,
+   "cobre": true,
+   "campanha": true,
+   "pacote": "fila",
+   "mini": "catalogo/mini/arm-cristal.webp"
+  },
+  {
+   "id": "arm-sombras",
+   "nome": "Armadura das sombras",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/armaduras-a-3/arm-sombras.webp",
+   "ganho": 3.0,
+   "cobre": true,
+   "campanha": true,
+   "pacote": "fila",
+   "mini": "catalogo/mini/arm-sombras.webp"
+  },
+  {
+   "id": "arm-celestial",
+   "nome": "Armadura celestial",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/armaduras-a-4/arm-celestial.webp",
+   "ganho": 1.0,
+   "cobre": true,
+   "campanha": true,
+   "pacote": "fila",
+   "mini": "catalogo/mini/arm-celestial.webp"
+  },
+  {
+   "id": "arm-infernal",
+   "nome": "Armadura infernal",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/armaduras-a-4/arm-infernal.webp",
+   "ganho": 2.72,
+   "cobre": true,
+   "campanha": true,
+   "pacote": "fila",
+   "mini": "catalogo/mini/arm-infernal.webp"
+  },
+  {
+   "id": "arm-relogio",
+   "nome": "Armadura mecânica",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/armaduras-a-4/arm-relogio.webp",
+   "ganho": 1.44,
+   "cobre": true,
+   "campanha": true,
+   "pacote": "fila",
+   "mini": "catalogo/mini/arm-relogio.webp"
+  },
+  {
+   "id": "arm-estelar",
+   "nome": "Armadura estelar",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/armaduras-a-4/arm-estelar.webp",
+   "ganho": 3.0,
+   "cobre": true,
+   "campanha": true,
+   "pacote": "fila",
+   "mini": "catalogo/mini/arm-estelar.webp"
+  },
+  {
+   "id": "arm-leao",
+   "nome": "Armadura do leão",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/armaduras-b-1/arm-leao.webp",
+   "ganho": 1.28,
+   "cobre": true,
+   "campanha": true,
+   "pacote": "fila",
+   "mini": "catalogo/mini/arm-leao.webp"
+  },
+  {
+   "id": "arm-lobo",
+   "nome": "Armadura do lobo",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/armaduras-b-1/arm-lobo.webp",
+   "ganho": 1.48,
+   "cobre": true,
+   "campanha": true,
+   "pacote": "fila",
+   "mini": "catalogo/mini/arm-lobo.webp"
+  },
+  {
+   "id": "arm-aguia",
+   "nome": "Armadura da águia",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/armaduras-b-1/arm-aguia.webp",
+   "ganho": 1.64,
+   "cobre": true,
+   "campanha": true,
+   "pacote": "fila",
+   "mini": "catalogo/mini/arm-aguia.webp"
+  },
+  {
+   "id": "arm-urso",
+   "nome": "Armadura do urso",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/armaduras-b-1/arm-urso.webp",
+   "ganho": 2.12,
+   "cobre": true,
+   "campanha": true,
+   "pacote": "fila",
+   "mini": "catalogo/mini/arm-urso.webp"
+  },
+  {
+   "id": "arm-serpente",
+   "nome": "Armadura da serpente",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/armaduras-b-2/arm-serpente.webp",
+   "ganho": 2.27,
+   "cobre": true,
+   "campanha": true,
+   "pacote": "fila",
+   "mini": "catalogo/mini/arm-serpente.webp"
+  },
+  {
+   "id": "arm-aranha",
+   "nome": "Armadura da aranha",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/armaduras-b-2/arm-aranha.webp",
+   "ganho": 3.0,
+   "cobre": true,
+   "campanha": true,
+   "pacote": "fila",
+   "mini": "catalogo/mini/arm-aranha.webp"
+  },
+  {
+   "id": "arm-escorpiao",
+   "nome": "Armadura do escorpião",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/armaduras-b-2/arm-escorpiao.webp",
+   "ganho": 1.23,
+   "cobre": true,
+   "campanha": true,
+   "pacote": "fila",
+   "mini": "catalogo/mini/arm-escorpiao.webp"
+  },
+  {
+   "id": "arm-corvo",
+   "nome": "Armadura do corvo",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/armaduras-b-2/arm-corvo.webp",
+   "ganho": 3.0,
+   "cobre": true,
+   "campanha": true,
+   "pacote": "fila",
+   "mini": "catalogo/mini/arm-corvo.webp"
+  },
+  {
+   "id": "arm-romana",
+   "nome": "Armadura do legionário",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/armaduras-b-3/arm-romana.webp",
+   "ganho": 1.83,
+   "cobre": true,
+   "pele": {
+    "bracos": [
+     572,
+     686
+    ]
+   },
+   "campanha": true,
+   "pacote": "fila",
+   "mini": "catalogo/mini/arm-romana.webp"
+  },
+  {
+   "id": "arm-grega",
+   "nome": "Armadura do hoplita",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/armaduras-b-3/arm-grega.webp",
+   "ganho": 1.74,
+   "cobre": true,
+   "pele": {
+    "bracos": [
+     564,
+     689
+    ]
+   },
+   "campanha": true,
+   "pacote": "fila",
+   "mini": "catalogo/mini/arm-grega.webp"
+  },
+  {
+   "id": "arm-viking",
+   "nome": "Armadura do saqueador",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/armaduras-b-3/arm-viking.webp",
+   "ganho": 1.91,
+   "cobre": true,
+   "campanha": true,
+   "pacote": "fila",
+   "mini": "catalogo/mini/arm-viking.webp"
+  },
+  {
+   "id": "arm-samurai",
+   "nome": "Armadura do daimiô",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/armaduras-b-3/arm-samurai.webp",
+   "ganho": 2.72,
+   "cobre": true,
+   "campanha": true,
+   "pacote": "fila",
+   "mini": "catalogo/mini/arm-samurai.webp"
+  },
+  {
+   "id": "arm-persa",
+   "nome": "Armadura do sultão",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/armaduras-b-4/arm-persa.webp",
+   "ganho": 1.68,
+   "cobre": true,
+   "campanha": true,
+   "pacote": "fila",
+   "mini": "catalogo/mini/arm-persa.webp"
+  },
+  {
+   "id": "arm-asteca",
+   "nome": "Armadura do sol antigo",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/armaduras-b-4/arm-asteca.webp",
+   "ganho": 1.69,
+   "cobre": true,
+   "pele": {
+    "bracos": [
+     454,
+     688
+    ]
+   },
+   "campanha": true,
+   "pacote": "fila",
+   "mini": "catalogo/mini/arm-asteca.webp"
+  },
+  {
+   "id": "arm-pirata",
+   "nome": "Casaco do almirante",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/armaduras-b-4/arm-pirata.webp",
+   "ganho": 3.0,
+   "cobre": true,
+   "campanha": true,
+   "pacote": "fila",
+   "mini": "catalogo/mini/arm-pirata.webp"
+  },
+  {
+   "id": "arm-inquisidor",
+   "nome": "Armadura do inquisidor",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/armaduras-b-4/arm-inquisidor.webp",
+   "ganho": 2.49,
+   "cobre": true,
+   "campanha": true,
+   "pacote": "fila",
+   "mini": "catalogo/mini/arm-inquisidor.webp"
+  },
+  {
+   "id": "arm-real",
+   "nome": "Armadura real",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/armaduras-c-1/arm-real.webp",
+   "ganho": 1.23,
+   "cobre": true,
+   "campanha": true,
+   "pacote": "fila",
+   "mini": "catalogo/mini/arm-real.webp"
+  },
+  {
+   "id": "arm-guarda-real",
+   "nome": "Guarda real",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/armaduras-c-1/arm-guarda-real.webp",
+   "ganho": 2.1,
+   "cobre": true,
+   "campanha": true,
+   "pacote": "fila",
+   "mini": "catalogo/mini/arm-guarda-real.webp"
+  },
+  {
+   "id": "arm-guarda-cidade",
+   "nome": "Guarda da cidade",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/armaduras-c-1/arm-guarda-cidade.webp",
+   "ganho": 1.79,
+   "cobre": true,
+   "campanha": true,
+   "pacote": "fila",
+   "mini": "catalogo/mini/arm-guarda-cidade.webp"
+  },
+  {
+   "id": "arm-carrasco",
+   "nome": "Traje do carrasco",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/armaduras-c-1/arm-carrasco.webp",
+   "ganho": 3.0,
+   "cobre": true,
+   "campanha": true,
+   "pacote": "fila",
+   "mini": "catalogo/mini/arm-carrasco.webp"
+  },
+  {
+   "id": "arm-alquimista",
+   "nome": "Traje do alquimista",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/armaduras-c-2/arm-alquimista.webp",
+   "ganho": 1.81,
+   "cobre": true,
+   "campanha": true,
+   "pacote": "fila",
+   "mini": "catalogo/mini/arm-alquimista.webp"
+  },
+  {
+   "id": "arm-necromante",
+   "nome": "Manto do necromante",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/armaduras-c-2/arm-necromante.webp",
+   "ganho": 2.66,
+   "cobre": true,
+   "campanha": true,
+   "pacote": "fila",
+   "mini": "catalogo/mini/arm-necromante.webp"
+  },
+  {
+   "id": "arm-druida",
+   "nome": "Manto do druida",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/armaduras-c-2/arm-druida.webp",
+   "ganho": 1.76,
+   "cobre": true,
+   "campanha": true,
+   "pacote": "fila",
+   "mini": "catalogo/mini/arm-druida.webp"
+  },
+  {
+   "id": "arm-monge",
+   "nome": "Hábito do monge guerreiro",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/armaduras-c-2/arm-monge.webp",
+   "ganho": 1.63,
+   "cobre": true,
+   "pele": {
+    "bracos": [
+     419,
+     735
+    ],
+    "pernas": [
+     1370,
+     1426
+    ]
+   },
+   "campanha": true,
+   "pacote": "fila",
+   "mini": "catalogo/mini/arm-monge.webp"
+  },
+  {
+   "id": "arm-assassino",
+   "nome": "Traje do assassino",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/armaduras-c-3/arm-assassino.webp",
+   "ganho": 1.89,
+   "cobre": true,
+   "campanha": true,
+   "pacote": "fila",
+   "mini": "catalogo/mini/arm-assassino.webp"
+  },
+  {
+   "id": "arm-explorador",
+   "nome": "Traje do explorador",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/armaduras-c-3/arm-explorador.webp",
+   "ganho": 1.31,
+   "cobre": true,
+   "pele": {
+    "bracos": [
+     637,
+     773
+    ]
+   },
+   "campanha": true,
+   "pacote": "fila",
+   "mini": "catalogo/mini/arm-explorador.webp"
+  },
+  {
+   "id": "arm-mineiro",
+   "nome": "Traje do mineiro",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/armaduras-c-3/arm-mineiro.webp",
+   "ganho": 1.77,
+   "cobre": true,
+   "campanha": true,
+   "pacote": "fila",
+   "mini": "catalogo/mini/arm-mineiro.webp"
+  },
+  {
+   "id": "arm-goblin",
+   "nome": "Armadura de sucata",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/armaduras-c-3/arm-goblin.webp",
+   "ganho": 1.81,
+   "cobre": true,
+   "campanha": true,
+   "pacote": "fila",
+   "mini": "catalogo/mini/arm-goblin.webp"
+  },
+  {
+   "id": "arm-orc",
+   "nome": "Armadura orc",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/armaduras-c-4/arm-orc.webp",
+   "ganho": 2.22,
+   "cobre": true,
+   "pele": {
+    "bracos": [
+     542,
+     679
+    ]
+   },
+   "campanha": true,
+   "pacote": "fila",
+   "mini": "catalogo/mini/arm-orc.webp"
+  },
+  {
+   "id": "arm-ana-pesada",
+   "nome": "Couraça dos reis anões",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/armaduras-c-4/arm-ana-pesada.webp",
+   "ganho": 1.52,
+   "cobre": true,
+   "campanha": true,
+   "pacote": "fila",
+   "mini": "catalogo/mini/arm-ana-pesada.webp"
+  },
+  {
+   "id": "arm-elfica-ouro",
+   "nome": "Armadura élfica dourada",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/armaduras-c-4/arm-elfica-ouro.webp",
+   "ganho": 1.1,
+   "cobre": true,
+   "campanha": true,
+   "pacote": "fila",
+   "mini": "catalogo/mini/arm-elfica-ouro.webp"
+  },
+  {
+   "id": "arm-santuario",
+   "nome": "Armadura do santuário",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/fila/armaduras-c-4/arm-santuario.webp",
+   "ganho": 1.32,
+   "cobre": true,
+   "campanha": true,
+   "pacote": "fila",
+   "mini": "catalogo/mini/arm-santuario.webp"
   }
  ]
 }

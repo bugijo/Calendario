@@ -2,24 +2,26 @@
   "id": "base",
   "nome": "Base do jogo",
   "tipos": [
-    {"id": "roupa", "nome": "Roupa", "aba": "roupa", "ordem": 10, "ajuste": "corpo", "mistura": 0.65, "opcional": true, "paleta": ["#d9a83c", "#3b3f4a", "#8c2f2f", "#2f6d4a", "#3a5fa8", "#6a3f8c", "#e8e4da"]},
+    {"id": "roupa", "nome": "Roupa", "aba": "roupa", "ordem": 10, "ajuste": "corpo", "mistura": 0.65, "opcional": true, "paleta": ["#d9a83c", "#3b3f4a", "#8c2f2f", "#2f6d4a", "#3a5fa8", "#6a3f8c", "#e8e4da", "#b9c2cc", "#a86a35", "#c4623a", "#7a4f30", "#9fd6e6", "#4d5c55", "#241f2e", "#4fb58a", "#1f7f8c", "#cf6f96", "#e0662a", "#c9ad7a", "#232f5c"], "nomes": ["Ouro", "Aço negro", "Rubro", "Floresta", "Real", "Arcano", "Marfim", "Prata", "Bronze", "Cobre", "Couro", "Mitral", "Adamante", "Obsidiana", "Jade", "Mar", "Rosa", "Brasa", "Areia", "Noite"]},
     {"id": "cabeca", "nome": "Formato da cabeça", "aba": "rosto", "ordem": 20, "ajuste": "cabeca", "pele": true},
     {"id": "cabelo", "nome": "Cabelo", "aba": "cabelo", "ordem": 40, "ajuste": "cabeca", "mistura": 0.92, "opcional": true, "paleta": ["#a3301f", "#e0762a", "#e9bf55", "#c79a62", "#7b4a2a", "#4a2f20", "#2b2624", "#8f959c", "#dfe3e6", "#8e44ad", "#2f7fc0", "#2f9e5b", "#d1608f"]},
-    {"id": "chifre", "nome": "Chifres", "aba": "cabelo", "ordem": 50, "ajuste": "cabeca", "mistura": 0.85, "opcional": true, "paleta": ["#2b2624", "#5a4636", "#8c2f2f", "#d9a83c", "#f2ede2"]}
+    {"id": "chifre", "nome": "Chifres", "aba": "cabelo", "ordem": 50, "ajuste": "cabeca", "mistura": 0.85, "opcional": true, "paleta": ["#2b2624", "#5a4636", "#8c2f2f", "#d9a83c", "#f2ede2"]},
+    {"id": "arma", "nome": "Mão direita", "aba": "arma", "ordem": 60, "ajuste": "mao", "lado": -1, "mistura": 0.6, "opcional": true, "paleta": ["#d9a83c", "#3b3f4a", "#8c2f2f", "#2f6d4a", "#3a5fa8", "#6a3f8c", "#e8e4da", "#b9c2cc", "#a86a35", "#c4623a", "#7a4f30", "#9fd6e6", "#4d5c55", "#241f2e", "#4fb58a", "#1f7f8c", "#cf6f96", "#e0662a", "#c9ad7a", "#232f5c"], "nomes": ["Ouro", "Aço negro", "Rubro", "Floresta", "Real", "Arcano", "Marfim", "Prata", "Bronze", "Cobre", "Couro", "Mitral", "Adamante", "Obsidiana", "Jade", "Mar", "Rosa", "Brasa", "Areia", "Noite"]},
+    {"id": "escudo", "nome": "Mão esquerda", "aba": "arma", "ordem": 61, "ajuste": "mao", "lado": 1, "mistura": 0.6, "opcional": true, "paleta": ["#d9a83c", "#3b3f4a", "#8c2f2f", "#2f6d4a", "#3a5fa8", "#6a3f8c", "#e8e4da", "#b9c2cc", "#a86a35", "#c4623a", "#7a4f30", "#9fd6e6", "#4d5c55", "#241f2e", "#4fb58a", "#1f7f8c", "#cf6f96", "#e0662a", "#c9ad7a", "#232f5c"], "nomes": ["Ouro", "Aço negro", "Rubro", "Floresta", "Real", "Arcano", "Marfim", "Prata", "Bronze", "Cobre", "Couro", "Mitral", "Adamante", "Obsidiana", "Jade", "Mar", "Rosa", "Brasa", "Areia", "Noite"]}
   ],
   "corpos": [
     {"id": "feminino", "nome": "Feminino", "pasta": "prototipo-camadas/elastico/"},
     {"id": "masculino", "nome": "Masculino", "pasta": "camadas-gemini/corpos-masculinos/"}
   ],
   "classes": [
-    {"id": "guerreiro", "nome": "Guerreiro"},
-    {"id": "ladino", "nome": "Ladino"},
-    {"id": "mago", "nome": "Mago"},
-    {"id": "clerigo", "nome": "Clérigo"},
-    {"id": "bruxo", "nome": "Bruxo"},
-    {"id": "paladino", "nome": "Paladino"},
-    {"id": "patrulheiro", "nome": "Patrulheiro"},
-    {"id": "bardo", "nome": "Bardo"}
+    {"id": "guerreiro", "nome": "Guerreiro", "kit": {"arma": "espada-longa", "escudo": "escudo-heater"}},
+    {"id": "ladino", "nome": "Ladino", "kit": {"arma": "adaga", "escudo": null}},
+    {"id": "mago", "nome": "Mago", "kit": {"arma": "cajado-cristal", "escudo": null}},
+    {"id": "clerigo", "nome": "Clérigo", "kit": {"arma": "maca", "escudo": "escudo-sagrado"}},
+    {"id": "bruxo", "nome": "Bruxo", "kit": {"arma": "cajado-olho", "escudo": null}},
+    {"id": "paladino", "nome": "Paladino", "kit": {"arma": "espada-sagrada", "escudo": "escudo-espelho"}},
+    {"id": "patrulheiro", "nome": "Patrulheiro", "kit": {"arma": "arco-longo", "escudo": null}},
+    {"id": "bardo", "nome": "Bardo", "kit": {"arma": "rapieira", "escudo": "alaude"}}
   ],
   "especies": [
     {"id": "humano", "nome": "Humano", "altura": [0.86, 1.02, 0.97], "peles": ["#f7d7bd", "#f0be96", "#d99c6c", "#b87748", "#8a5433", "#5b3621"], "padrao": {"cabeca": "cabeca-humano"}},

@@ -81,7 +81,7 @@ armadura-peitoral | Peitoral | polished steel breastplate over brown cloth
 armadura-meia-placa | Meia armadura | half plate armor with visible straps
 armadura-anelada | Cota de anéis | ring mail with big iron rings sewn on leather
 armadura-talas | Armadura de talas | splint armor with vertical metal strips
-armadura-placas | Armadura de placas | full steel plate armor
+armadura-completa | Armadura de placas | full steel plate armor
 armadura-gotica | Armadura gótica | fluted gothic plate armor
 armadura-cerimonial | Armadura cerimonial | engraved parade armor with gold inlay
 @ armaduras-a | roupa | 8x2 | verde

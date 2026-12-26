@@ -9,7 +9,7 @@ const PRESETS = [["Muito magro", -1.3, 0], ["Magro", -1, 0], ["Seco", -.6, .5], 
   ["Cheinho", .25, 0], ["Encorpado", .5, 0], ["Robusto", .75, 0], ["Gordo", 1, 0], ["Muito gordo", 1.25, 0],
   ["Troncudo", .3, .6], ["Parrudo", .5, .8], ["Pesado", .8, .5], ["Brutamontes", 1, 1.2]];
 const OLHOS = ["#6b4a2b", "#3b2a1e", "#4c8a55", "#3f7fb5", "#8a949e", "#c08a2a", "#e0b030", "#b03030", "#8a55c0"];
-const ABAS = [["origem", "Espécie e classe"], ["corpo", "Corpo"], ["rosto", "Rosto"], ["cabelo", "Cabelo"], ["roupa", "Roupa"], ["voz", "Voz"]];
+const ABAS = [["origem", "Espécie e classe"], ["corpo", "Corpo"], ["rosto", "Rosto"], ["cabelo", "Cabelo"], ["roupa", "Roupa"], ["arma", "Armas"], ["voz", "Voz"]];
 // campo: [rótulo, mínimo, máximo, valor padrão]
 const FAIXAS = {
   altura: ["Altura", .5, 1.1, 1], peso: ["Peso", -1.3, 1.25, 0], musculo: ["Músculos", 0, 1.3, 0],
@@ -22,13 +22,13 @@ const PARTES = [ // parte do rosto, rótulo, opções, controles que aparecem ju
   ["olhos", "Olhos", Rosto.OLHOS, ["olhoDist", "olhoY", "olhoTam"]], ["sobrancelha", "Sobrancelhas", Rosto.SOBRANCELHAS, ["sobrY"]],
   ["nariz", "Nariz", Rosto.NARIZES, ["narizY", "narizTam"]], ["boca", "Boca", Rosto.BOCAS, ["bocaY", "bocaTam"]],
   ["presas", "Presas", Rosto.PRESAS, []], ["barba", "Barba", Rosto.BARBAS, []]];
-const MARGEM = 170, LT = 800;  // folga em cima (altos e chifrudos) e largura da tela do corpo
+const MARGEM = 170, LT = 1000, MAO = 838, METRO = 760;  // folga em cima (altos e chifrudos) e largura da tela do corpo
 let cat, L, A, PASSO, conjuntos = {}, e, aba = "origem", filtroRoupa = "todas", agendado = false, quadro = 0, linhas = [];
 let passado = [], futuro = [], ultimo = "";
 
 const por = (lista, id) => cat[lista].find(x => x.id === id);
 const esp = () => por("especies", e.especie), peca = id => por("pecas", id);
-const FILTROS = { todas: () => true, classe: p => p.classes?.includes(e.classe), raca: p => p.racas?.includes(e.especie) };
+const FILTROS = { todas: () => true, classe: p => p.classes?.includes(e.classe), raca: p => p.racas?.includes(e.especie), campanha: p => p.campanha };
 const visiveis = t => doTipo(t.id).filter(t.id === "roupa" ? FILTROS[filtroRoupa] : FILTROS.todas);
 const serve = (p, s = esp()) => (!p.especies || p.especies.includes(s.id)) && !(s.semCabelo && p.tipo === "cabelo");
 const doTipo = t => cat.pecas.filter(p => p.tipo === t && serve(p));
@@ -93,13 +93,13 @@ function esticar(img, de, para) {
 }
 /** Apaga a cabeça do corpo (ela é uma camada própria) e, sob roupa fechada, tudo menos pescoço e mãos. */
 function recortarCorpo(img, para, coberto) {
-  const d = img.data;
+  const d = img.data, entre = (f, y) => f && y >= f[0] && y <= f[1], { bracos, pernas } = coberto?.pele ?? {};  // pele que esta roupa deixa à mostra
   for (let y = 0; y < A; y++) {
-    const m = para[Math.min(Math.round(y / PASSO), para.length - 1)], maos = y > 740 && y < 960;
+    const m = para[Math.min(Math.round(y / PASSO), para.length - 1)], maos = y > 740 && y < 960 || entre(bracos, y), solta = entre(pernas, y);
     const e1 = (m[1] + m[2]) / 2, d1 = (m[5] + m[6]) / 2;
     for (let x = 0; x < L; x++) {
       const dx = Math.abs(x - L / 2);
-      if (y < 300 || y < 322 && dx > 40 || coberto && y >= 330 && !(y < 430 && dx < 100 || maos && (x < e1 || x > d1))) d[(y * L + x) * 4 + 3] = 0;
+      if (y < 300 || y < 322 && dx > 40 || coberto && !solta && y >= 330 && !(y < 430 && dx < 100 || maos && (x < e1 || x > d1))) d[(y * L + x) * 4 + 3] = 0;
     }
   }
   return img;
@@ -136,10 +136,17 @@ function pintar(img, t, p) {
 async function montar() {
   const marcas = conjuntos[e.corpo], w = pesos(), para = alvo(w, marcas), usadas = escolhidas();
   const corpo = por("corpos", e.corpo), base = Object.keys(w).reduce((a, b) => w[b] > w[a] ? b : a);
-  const forma = [e.corpo, e.peso, e.musculo].join(), coberto = usadas.some(([, p]) => p.cobre);
-  const camadas = [{ ordem: 0, img: await guardar(["corpo", forma, e.pele, coberto].join(), async () =>
+  const forma = [e.corpo, e.peso, e.musculo].join(), coberto = usadas.map(([, p]) => p).find(p => p.cobre);
+  const camadas = [{ ordem: 0, img: await guardar(["corpo", forma, e.pele, coberto ? JSON.stringify(coberto.pele ?? 1) : 0].join(), async () =>
     tela(recortarCorpo(pintarPele(esticar(await pixels(`${corpo.pasta}corpo-${base}.webp`), marcas[base], para), e.pele), para, coberto))) }];
+  const naMao = [];
   for (const [t, p] of usadas) {
+    if (t.ajuste === "mao") {
+      const m = para[Math.round(MAO / PASSO)], [a, b, c] = t.lado < 0 ? [m[0], m[1], m[2]] : [m[7], m[6], m[5]];
+      naMao.push({ p, lado: t.lado, x: (a + b) / 2, fora: a, dentro: (b + c) / 2,
+        img: await guardar([p.id, e.cores[t.id]].join(), async () => tela(pintar(copia(await pixels(p.arquivo)), t, p))) });
+      continue;
+    }
     const cor = t.pele ? e.pele : e.cores[t.id], c = { ordem: t.ordem, tipo: t, peca: p };
     c.img = await guardar([p.id, cor, t.ajuste === "corpo" ? forma : ""].join(), async () => {
       const px = await pixels(p.arquivo);
@@ -148,7 +155,7 @@ async function montar() {
     if (p.grande) c.grande = await guardar(["g", p.id, cor].join(), async () => tela(pintar(copia(await pixels(p.grande.arquivo)), t, p)));
     camadas.push(c);
   }
-  return { camadas, gordo: w.gordo };
+  return { camadas, naMao, gordo: w.gordo };
 }
 function empilhar(c, { camadas }, nitido) {
   const cabelo = camadas.find(x => x.tipo?.id === "cabelo")?.peca, cab = camadas.find(x => x.tipo?.id === "cabeca");
@@ -176,24 +183,38 @@ function proporcao(gordo) {
 }
 async function desenhar() {
   agendado = false;
-  const vez = ++quadro, m = await montar();
+  const vez = ++quadro, m = await montar(), m0 = m;
   if (vez !== quadro) return;  // chegou mudança mais nova enquanto a imagem carregava
   const inteiro = nova(L, A), pr = proporcao(m.gordo); empilhar(inteiro.getContext("2d"), m);
   const alt = [0]; for (let y = 0; y < A; y++) alt.push(alt[y] + pr.y(y));
   const chao = A + MARGEM - 60, topo = chao - alt[1470], t = $("tela").getContext("2d");
   t.clearRect(0, 0, LT, A + MARGEM); t.imageSmoothingQuality = "high";
   linhas = new Array(A + MARGEM).fill(null);
+  const linha = y => { const [src, k] = linhas[y]; t.drawImage(inteiro, 0, Math.min(src, A - 1), L, Math.min(1 / pr.y(src), A - src), LT / 2 - L / 2 * k, y, L * k, 1); };
   for (let y = Math.max(0, Math.ceil(topo)), s = 0; y < A + MARGEM; y++) {
     while (s < A - 1 && alt[s + 1] <= y - topo) s++;
     if (s >= A - 1) break;
     const src = s + (y - topo - alt[s]) / (alt[s + 1] - alt[s]), k = pr.x(src);
     linhas[y] = [src, k];
-    t.drawImage(inteiro, 0, Math.min(src, A - 1), L, Math.min(1 / pr.y(src), A - src), LT / 2 - L / 2 * k, y, L * k, 1);
+    linha(y);
   }
+  for (const m of m0.naMao) empunhar(t, m, linha, y => topo + alt[y], pr.x(MAO));
   const b = $("busto"), h = b.getContext("2d"), z = b.width / 290, lx = pr.cx / (e.altura * (esp().proporcao?.cabeca ?? 1) * e.cabeca);
   h.setTransform(1, 0, 0, 1, 0, 0); h.clearRect(0, 0, b.width, b.height); h.imageSmoothingQuality = "high";
   h.setTransform(z * lx, 0, 0, z, b.width / 2 - L / 2 * z * lx, -80 * z);
   b.escala = [z * lx, z]; empilhar(h, m, true);
+}
+/** Arma ou escudo: entra reto (não estica com o corpo), com a pega no punho; depois a mão é redesenhada por cima. */
+function empunhar(t, { p, img, lado, x, fora, dentro }, linha, emY, k) {
+  const h = p.metros * METRO * e.altura ** .7, w = h * img.width / img.height, X = v => LT / 2 + (v - L / 2) * k;
+  t.save(); t.translate(X(x), emY(MAO)); t.rotate(lado * (p.giro ?? 0) * Math.PI / 180);
+  if (p.espelho) t.scale(-1, 1);  // corda do arco e lâmina da foice para fora, longe do rosto
+  t.drawImage(img, -p.pega[0] * w, -p.pega[1] * h, w, h); t.restore();
+  if (p.frente) return;
+  const y0 = Math.round(emY(MAO - 34)), y1 = Math.round(emY(MAO + 72)), a = X(fora - lado * -26), b = X(dentro);
+  t.save(); t.beginPath(); t.roundRect(Math.min(a, b), y0, Math.abs(b - a), y1 - y0, 14); t.clip();
+  for (let y = y0; y < y1; y++) if (linhas[y]) linha(y);
+  t.restore();
 }
 const pedir = () => { if (!agendado) { agendado = true; requestAnimationFrame(() => desenhar().catch(falhou)); } };
 const falhou = x => { console.error(x); $("dica").textContent = "Não consegui carregar uma imagem. Recarregue a página."; };
@@ -260,6 +281,7 @@ const limites = f => f === "altura" ? esp().altura : [FAIXAS[f][1], FAIXAS[f][2]
 function padrao(especie) {
   const s = por("especies", especie), novo = { especie, classe: "guerreiro", corpo: "feminino", pele: s.peles[1], olho: OLHOS[0], orelhas: false, voz: 0,
     sobrancelha: 1, olhos: 1, nariz: 1, boca: 0, barba: 0, presas: 0, pecas: { roupa: "roupa-guerreiro", cabelo: "cabelo-rabo-alto" }, cores: { cabelo: "#7b4a2a" } };
+  Object.assign(novo.pecas, por("classes", novo.classe).kit);
   for (const f in FAIXAS) novo[f] = FAIXAS[f][3];
   novo.altura = s.altura[2];
   return comEspecie(novo, especie, true);
@@ -288,11 +310,12 @@ function consertar(s) {
 const el = (tag, props = {}, ...filhos) => { const x = Object.assign(document.createElement(tag), props); x.append(...filhos); return x; };
 const botao = (texto, ligado, acao, props) => { const b = el("button", { type: "button", textContent: texto, ...props, onclick: acao }); if (ligado !== null) b.setAttribute("aria-pressed", ligado); return b; };
 const titulo = t => el("h2", { textContent: t });
-function cores(rotulo, lista, atual, acao, original) {
+function cores(rotulo, lista, atual, acao, original, nomes) {
   const d = el("div", { className: "op" });
   for (const c of original ? [null, ...lista] : lista) {
+    const nome = nomes?.[lista.indexOf(c)] ?? c;
     const b = botao("", (atual ?? null) === c, () => { acao(c); mudou(); }, { className: "cor" });
-    b.setAttribute("aria-label", c ? `${rotulo} ${c}` : `${rotulo}: original`); b.title = c ?? "Cor original";
+    b.setAttribute("aria-label", c ? `${rotulo} ${nome}` : `${rotulo}: original`); b.title = nome ?? "Cor original";
     b.style.background = c || "conic-gradient(#c0392b,#f1c40f,#27ae60,#2980b9,#8e44ad,#c0392b)"; d.append(b);
   }
   return d;
@@ -325,14 +348,14 @@ function miniaturas(k, total) {
 }
 const tiposDa = a => cat.tipos.filter(t => t.aba === a).flatMap(t => {
   if (!doTipo(t.id).length) return [];
-  return [...(t.paleta ? [titulo(`Cor: ${t.nome.toLowerCase()}`), cores(t.nome, t.paleta, e.cores[t.id], c => { e.cores[t.id] = c; }, true)] : []), titulo(`${t.nome} (${visiveis(t).length})`), pecas(t)];
+  return [...(t.paleta ? [titulo(`Cor: ${t.nome.toLowerCase()}`), cores(t.nome, t.paleta, e.cores[t.id], c => { e.cores[t.id] = c; }, true, t.nomes)] : []), titulo(`${t.nome} (${visiveis(t).length})`), pecas(t)];
 });
 const marca = (texto, ligado, acao) => { const i = el("input", { type: "checkbox", checked: ligado }); i.onchange = () => acao(i.checked); return el("label", { className: "marca" }, i, texto); };
 const PAINEIS = {
   origem: () => [titulo("Espécie"), el("div", { className: "op" }, ...cat.especies.map(s => botao(s.nome, e.especie === s.id, () => { e = comEspecie(e, s.id); mudou(); }))),
     titulo("Corpo"), el("div", { className: "op" }, ...cat.corpos.map(c => botao(c.nome, e.corpo === c.id, () => { e.corpo = c.id; mudou(); }))),
     titulo("Classe"), el("div", { className: "op" }, ...cat.classes.map(c => botao(c.nome, e.classe === c.id, () => {
-      e.classe = c.id; const r = cat.pecas.find(p => p.tipo === "roupa" && p.classes?.includes(c.id)); if (r) e.pecas.roupa = r.id; mudou(); })))],
+      e.classe = c.id; const r = cat.pecas.find(p => p.tipo === "roupa" && p.classes?.includes(c.id)); if (r) e.pecas.roupa = r.id; Object.assign(e.pecas, c.kit); mudou(); })))],
   corpo: () => [titulo("Tipo de corpo"), el("div", { className: "op" }, ...PRESETS.map(v => botao(v[0], e.peso === v[1] && e.musculo === v[2], () => { e.peso = v[1]; e.musculo = v[2]; mudou(); }))),
     titulo("Ajuste fino"), ...["altura", "peso", "musculo", "cabeca", "ombros", "quadril", "pernas"].map(faixa),
     titulo("Pele"), cores("Pele", esp().peles, e.pele, c => { e.pele = c; })],
@@ -343,8 +366,9 @@ const PAINEIS = {
   },
   cabelo: () => [...tiposDa("cabelo"), ...(esp().semCabelo ? [el("p", { className: "nota", textContent: "Esta espécie não tem cabelo. Chifres e barbatanas ficam na aba Rosto." })] :
     [marca("Orelhas por cima do cabelo", e.orelhas, v => { e.orelhas = v; registrar(); pedir(); })])],
-  roupa: () => [titulo("Mostrar"), el("div", { className: "op" }, ...[["todas", "Todas"], ["classe", por("classes", e.classe).nome], ["raca", esp().nome]].map(([id, nome]) =>
+  roupa: () => [titulo("Mostrar"), el("div", { className: "op" }, ...[["todas", "Todas"], ["classe", por("classes", e.classe).nome], ["raca", esp().nome], ["campanha", "Armaduras de campanha"]].map(([id, nome]) =>
     botao(nome, filtroRoupa === id, () => { filtroRoupa = id; painel(); }))), ...tiposDa("roupa")],
+  arma: () => tiposDa("arma"),
   voz: () => [titulo("Voz"), el("div", { className: "op" }, ...Vozes.LISTA.map((v, i) => botao(v.nome, e.voz === i, () => { e.voz = i; mudou(); falar(); }))),
     faixa("tom"), faixa("ritmo"), botao("Ouvir de novo", null, falar), el("p", { id: "fala", ariaLive: "polite" })] };
 let abaMostrada = null;
@@ -380,6 +404,7 @@ const sorteios = {
   },
   cabelo: () => sortearPecas("cabelo"),
   roupa: () => { sortearPecas("roupa"); if (Math.random() < .6) e.cores.roupa = null; },
+  arma: () => { sortearPecas("arma"); if (Math.random() < .5) e.pecas.escudo = null; for (const t of ["arma", "escudo"]) if (Math.random() < .7) e.cores[t] = null; },
   voz: () => { e.voz = ate(Vozes.LISTA.length); perto("tom"); perto("ritmo"); } };
 function sortearPecas(a) {
   for (const t of cat.tipos.filter(t => t.aba === a)) { const l = doTipo(t.id); if (l.length) e.pecas[t.id] = um(l).id; if (t.paleta) e.cores[t.id] = um([null, ...t.paleta]); }
