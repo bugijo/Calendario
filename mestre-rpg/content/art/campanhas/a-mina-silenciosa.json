@@ -1,0 +1,172 @@
+{
+ "campanha": "a-mina-silenciosa",
+ "nota": "Liga os ids da campanha a biblioteca de arte. Valores de cena: [tipo, id] e o ambiente sonoro.",
+ "capa": [
+  "cena",
+  "entrada-mina"
+ ],
+ "mapas": [
+  "mapa-vila",
+  "mapa-taverna",
+  "mapa-mina-entrada",
+  "mapa-mina-tuneis",
+  "mapa-toca-goblin",
+  "mapa-santuario"
+ ],
+ "npcs": {
+  "marta": [
+   "npc",
+   "marta"
+  ],
+  "bruno": [
+   "npc",
+   "bruno"
+  ],
+  "grakk": [
+   "monstro",
+   "goblin-chefe"
+  ],
+  "tome": [
+   "npc",
+   "tome"
+  ]
+ },
+ "enemies": {
+  "goblin-sentinela": [
+   "monstro",
+   "goblin-sentinela"
+  ],
+  "goblin": [
+   "monstro",
+   "goblin"
+  ],
+  "grakk": [
+   "monstro",
+   "goblin-chefe"
+  ],
+  "rastejante": [
+   "monstro",
+   "rastejante"
+  ]
+ },
+ "items": {
+  "pocao-cura": [
+   "item",
+   "pocao-cura"
+  ],
+  "mapa-mina": [
+   "item",
+   "mapa-mina"
+  ],
+  "amuleto-pedra": [
+   "item",
+   "amuleto-pedra"
+  ]
+ },
+ "scenes": {
+  "taverna": {
+   "imagem": [
+    "cena",
+    "taverna"
+   ]
+  },
+  "vila": {
+   "imagem": [
+    "cena",
+    "vila"
+   ]
+  },
+  "entrada-mina": {
+   "imagem": [
+    "cena",
+    "entrada-mina"
+   ]
+  },
+  "combate-sentinela": {
+   "imagem": [
+    "cena",
+    "entrada-mina"
+   ],
+   "som": "batalha"
+  },
+  "tunel": {
+   "imagem": [
+    "cena",
+    "tunel"
+   ]
+  },
+  "acampamento": {
+   "imagem": [
+    "cena",
+    "camara-goblin"
+   ]
+  },
+  "combate-chefe": {
+   "imagem": [
+    "cena",
+    "camara-goblin"
+   ],
+   "som": "batalha"
+  },
+  "acordo-grakk": {
+   "imagem": [
+    "cena",
+    "ponte-abismo"
+   ]
+  },
+  "libertacao": {
+   "imagem": [
+    "cena",
+    "camara-goblin"
+   ],
+   "som": "mina"
+  },
+  "capturado": {
+   "imagem": [
+    "cena",
+    "masmorra"
+   ],
+   "som": "masmorra"
+  },
+  "santuario": {
+   "imagem": [
+    "cena",
+    "santuario"
+   ]
+  },
+  "combate-final": {
+   "imagem": [
+    "cena",
+    "santuario"
+   ],
+   "som": "caverna"
+  },
+  "final-heroico": {
+   "imagem": [
+    "cena",
+    "taverna"
+   ],
+   "som": "taverna"
+  },
+  "final-fuga": {
+   "imagem": [
+    "cena",
+    "saida-mina"
+   ]
+  },
+  "final-sombrio": {
+   "imagem": [
+    "cena",
+    "acampamento"
+   ],
+   "som": "acampamento"
+  },
+  "final-incompleto": {
+   "imagem": [
+    "cena",
+    "vila"
+   ],
+   "som": "noite"
+  }
+ }
+}

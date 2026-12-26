@@ -104,3 +104,7 @@ Mesma base e mesmo texto das folhas de roupa, com "full outfit of ... culture, w
 Resultado: todas aceitas na primeira imagem gerada. No humano, o primeiro envio não saiu (o clique abriu o editor do Gemini) e foi repetido.
 
 No catálogo, `racas` marca o estilo da raça, mas qualquer personagem pode vestir; `especies` é que restringe o uso.
+
+## Fila de folhas (26/12/2026)
+
+Os 34 pedidos em grade (várias peças por imagem) estão em `fila/*.txt`; `python3 tools/arte/fila.py estado` mostra o que já foi feito e `fila.py pedido <folha>` remonta o texto exato enviado ao Gemini. A harpia de `monstros-04` foi descartada e refeita em `monstros-06`.

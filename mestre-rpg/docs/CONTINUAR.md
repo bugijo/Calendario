@@ -26,7 +26,8 @@ Contexto: RPG de texto para celular com Mestre de IA (narrativa híbrida: roteir
   com 7 espécies, 8 classes, 2 corpos, abas com miniaturas, arrastar no rosto e no corpo, desfazer/refazer e sorteio.
 - Tudo vem de `content/art/catalogo/`; metas e como incluir peças em `docs/GUIA-ARTE.md`.
 - Testes: `python3 tools/arte/test_catalogar.py` e `test_recortar_folha.py` (precisam de numpy, scipy, Pillow, opencv).
-- Falta: mais roupas por classe e raça, itens/monstros/mapas, levar o criador ao app.
+- Feito em 26/12/2026: 34 folhas da fila do Gemini (roupas, armaduras, armas na mão, itens, monstros, NPCs, cenas, cidades, mapas), página `content/art/biblioteca/` e sons por código. Contagem em `docs/GUIA-ARTE.md`.
+- Falta: levar criador, biblioteca e sons ao app; o jogo (`web/`) ainda não mostra essas imagens.
 
 ## Estado atual
 - Motor em TypeScript pronto e testado (`npm install && npm test` → 18 testes; `npm run jogar` joga no terminal).

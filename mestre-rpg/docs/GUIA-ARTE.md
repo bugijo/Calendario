@@ -55,12 +55,28 @@ Regra para peças pintáveis: gerar em tom **claro e neutro** (cinza claro ou lo
 | Olhos | 30 | 30 (desenhados por código) |
 | Narizes | 30 | 30 (idem) |
 | Bocas | 50 | 50 (idem) |
-| Roupas iniciais por classe | 50 | 3 modelos por classe (24), mais 2 armaduras gerais, com 7 cores |
-| Roupas por raça | 50 | 4 modelos por raça (28), com 7 cores; as de classe também servem em todas |
-| Armaduras de campanha | 1.000 | 0 |
-| Itens, armas, NPCs, monstros, mapas | tudo que a campanha usa | 0 no catálogo |
+| Roupas iniciais por classe | 50 | 8 desenhos por classe × 21 cores (original + 20 acabamentos) = 168 combinações |
+| Roupas por raça | 50 | 8 desenhos por raça × 21 cores = 168 combinações; as de classe também servem em todas |
+| Armaduras de campanha | 1.000 | 60 desenhos × 21 cores = 1.260 combinações |
+| Armas e objetos de mão | muitas | 96 armas (92 empunháveis) e 32 escudos, instrumentos e luzes, também com 20 acabamentos |
+| Itens | tudo que a campanha usa | 128 |
+| Monstros | idem | 107 |
+| NPCs | idem | 54 |
+| Cenas, cidades e mapas | idem | 27, 18 e 24 |
 | Vozes balbuciadas | algumas | 8 (com tom e velocidade) |
-| Sons de monstros e cidades | sim | 0 |
+| Sons | monstros e cidades | 107 criaturas, 23 ambientes e 17 ações, feitos por código |
+
+As combinações são o mesmo desenho em outra cor, não desenhos novos.
+
+## Biblioteca geral e campanhas
+- `content/art/biblioteca/` (abrir `biblioteca/` no servidor local): tudo com busca, acabamentos e sons. A lista é `biblioteca.json`.
+- `content/art/campanhas/<campanha>.json` liga NPCs, inimigos, itens e cenas da campanha às imagens e ao ambiente sonoro.
+- `content/art/sons/sons.js`: monstro novo = uma linha em `CRIATURAS`; lugar novo cai no ambiente pelo começo do id, em `LUGARES`.
+
+Lote novo pela fila (o caminho mais rápido):
+1. Escrever a folha em `content/art/folhas-gemini/fila/*.txt` e pegar o texto com `python3 tools/arte/fila.py pedido`.
+2. `fila.py receber <folha> <imagem>` guarda e recorta; `biblioteca.py` e depois `catalogar.py` publicam.
+3. Testes: `test_biblioteca.py`, `test_catalogar.py`, `test_recortar_folha.py` e `node tools/arte/test_sons.mjs`.
 
 Plano combinado: desenhar poucos modelos e multiplicar por cor e enfeite. O básico vem no app e o resto desce com cada campanha.
 

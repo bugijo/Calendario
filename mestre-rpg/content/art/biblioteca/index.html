@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Biblioteca do Mestre RPG</title>
+<style>
+:root { color-scheme: dark; --ouro: #e3b45c; --fundo: #15181e; --caixa: #22262e; --linha: #3a414d; }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; font: 16px/1.45 system-ui, sans-serif; background: var(--fundo); color: #e8e6e1; }
+main { max-width: 1240px; margin: auto; padding: 16px; }
+h1 { font-size: 22px; margin: 0; flex: 1 1 200px; }
+header, nav { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+a { color: var(--ouro); }
+button, input { background: #2c323c; color: inherit; border: 1px solid #4a5361; border-radius: 8px; min-height: 44px; padding: 7px 12px; font: inherit; font-size: 15px; }
+button { cursor: pointer; }
+button[aria-pressed=true] { background: var(--ouro); color: var(--fundo); border-color: var(--ouro); font-weight: 600; }
+:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+#busca { flex: 1 1 220px; }
+#lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px; }
+#lista.larga { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+.ficha { display: grid; gap: 6px; justify-items: center; align-content: start; padding: 8px; font-size: 14px; line-height: 1.25; background: var(--caixa); border-color: var(--linha); }
+.ficha img { width: 100%; height: 150px; object-fit: contain; }
+.ficha.som { min-height: 64px; align-content: center; }
+#nada { color: #b3aea3; }
+dialog { background: var(--caixa); color: inherit; border: 1px solid var(--linha); border-radius: 12px; padding: 16px; width: min(900px, 94vw); }
+dialog::backdrop { background: #000a; }
+dialog img, dialog canvas { display: block; max-width: 100%; max-height: 62vh; margin: 10px auto; }
+.op { display: flex; flex-wrap: wrap; gap: 6px; }
+.cor { width: 44px; padding: 0; border-radius: 50%; }
+.cor[aria-pressed=true] { outline: 3px solid #fff; background: var(--c); }
+</style>
+<main>
+  <header><h1>Biblioteca</h1><a href="../prototipo-camadas/">Criar personagem</a><button id="parar">Parar som</button></header>
+  <nav id="tipos" aria-label="Tipo"></nav>
+  <header><input id="busca" type="search" placeholder="Buscar pelo nome" aria-label="Buscar pelo nome"><span id="conta" role="status"></span></header>
+  <div id="lista"></div>
+  <p id="nada" hidden>Nada encontrado. Tente outro nome ou escolha outro tipo.</p>
+</main>
+<dialog id="ver" aria-labelledby="nome"><header><h1 id="nome"></h1><button id="fechar">Fechar</button></header><div id="corpo"></div></dialog>
+<script src="../sons/sons.js"></script>
+<script src="biblioteca.js"></script>
+</html>

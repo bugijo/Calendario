@@ -26,9 +26,9 @@ mangual | Mangual | flail with chain and spiked ball
 martelo-leve | Martelo leve | light hammer
 martelo-guerra | Martelo de guerra | war hammer
 marreta | Marreta | giant two-handed maul
-lanca | Lança | spear
-tridente | Tridente | trident
-alabarda | Alabarda | halberd
+lanca | Lança | spear | corta=24
+tridente | Tridente | trident | corta=24
+alabarda | Alabarda | halberd | corta=24
 glaive | Glaive | glaive polearm
 foice-guerra | Foice de guerra | war scythe
 picareta | Picareta de mineiro | miner's pickaxe

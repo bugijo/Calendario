@@ -377,7 +377,7 @@
     0.66
    ],
    "giro": 5,
-   "ganho": 1.11
+   "ganho": 1.1
   },
   {
    "id": "glaive",
@@ -390,7 +390,7 @@
     0.66
    ],
    "giro": 5,
-   "ganho": 1.14
+   "ganho": 1.15
   },
   {
    "id": "foice-guerra",

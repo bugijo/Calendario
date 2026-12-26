@@ -2749,7 +2749,7 @@
     0.66
    ],
    "giro": 5,
-   "ganho": 1.11,
+   "ganho": 1.1,
    "pacote": "fila",
    "mini": "catalogo/mini/alabarda.webp"
   },
@@ -2764,7 +2764,7 @@
     0.66
    ],
    "giro": 5,
-   "ganho": 1.14,
+   "ganho": 1.15,
    "pacote": "fila",
    "mini": "catalogo/mini/glaive.webp"
   },

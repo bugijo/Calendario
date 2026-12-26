@@ -111,7 +111,8 @@ def separar(rgb, f):
     tinta = rgb.max(axis=2) < 115
     fora = ndimage.binary_propagation(semente, mask=(a < .5) & ~tinta)
     # brilho forte so perto do fundo: mais longe que isso e cor clara da peca que vazou por uma falha do contorno
-    fora = ndimage.binary_dilation(fora, iterations=2 if f["tipo"] in ("monstro", "npc") else 10, mask=(a < .9) & ~tinta) | fora
+    miolo = (yy > 40) & (yy < h - 40)  # cabo cortado na beira da folha fica sem contorno: ali o brilho nao entra
+    fora = ndimage.binary_dilation(fora, iterations=2 if f["tipo"] in ("monstro", "npc") else 10, mask=(a < .9) & ~tinta & miolo) | fora
     fora = ndimage.binary_dilation(fora, iterations=2)
     alfa = np.where(fora, a, 1).astype(np.float32)
     cor = np.where(fora[..., None], limpa, rgb)
@@ -178,6 +179,8 @@ def recortar(f, imagem):
                 faltas.append(p["id"])
                 continue
             q = peca_solta(m, alfa, cor)
+            if p.get("corta"):  # cabo que sai da folha termina manchado: tira a ponta
+                q = q.crop((0, 0, q.width, q.height - int(p["corta"])))
             q.save(destino, "WEBP", quality=90)
         prontas.append((p, q))
     cel = 200
