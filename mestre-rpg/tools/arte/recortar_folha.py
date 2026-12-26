@@ -107,8 +107,14 @@ def pele_grande(base, folha, pele):
     """Perna, braco ou barriga de fora: area grande com o mesmo tom de pele da base."""
     tom = np.median(base[eh_pele(base)], axis=0)
     rot, n = ndimage.label(pele)
-    ok = [i for i, tam in enumerate(ndimage.sum(pele, rot, range(1, n + 1)), 1)
-          if tam > 2500 and np.abs(np.median(folha[rot == i], axis=0) - tom).max() < 18]
+    ok = []
+    for i, tam in enumerate(ndimage.sum(pele, rot, range(1, n + 1)), 1):
+        if tam < 800:
+            continue
+        r, g, b = cor = np.median(folha[rot == i], axis=0)
+        na_sombra = g / b < 1.27 and r / g > 1.2  # couro, areia e dourado tem bem menos azul
+        if na_sombra or tam > 2500 and np.abs(cor - tom).max() < 18:
+            ok.append(i)
     return np.isin(rot, ok)
 
 
@@ -125,6 +131,9 @@ def mascara_roupa(base, folha):
     r, g, b = folha[..., 0], folha[..., 1], folha[..., 2]
     # pele: rosada (dourado tem muito menos azul que verde; tecido creme e metal quase nao tem cor)
     pele = (r > 165) & (g > 100) & (b > 65) & (g - b < 50) & (r - g > 28)
+    # xadrez e estampa: o tom rosado encosta direto no vermelho; pele tem sempre contorno preto no meio
+    encosta = pele & ndimage.binary_dilation((r > 130) & (r - g > 75), iterations=2)
+    pele &= ~(ndimage.uniform_filter(encosta.astype(np.float32), 41) > .12)
     onde = ndimage.binary_dilation(eh_pele(base), iterations=12)
     pele = tirar_pequenos(ndimage.binary_opening(pele & onde, iterations=1), 60)
     pele = tirar_pequenos(ndimage.binary_propagation(pele & zona_de_pele(base), mask=pele), 300) | pele_grande(base, folha, pele)  # brilho dourado solto nao e pele

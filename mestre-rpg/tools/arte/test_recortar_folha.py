@@ -140,6 +140,16 @@ def test_tecido_verde_e_bronze_saem_sem_furos():
         assert peito.mean() > 0.995, (nome, peito.mean())
 
 
+def test_xadrez_rosado_fica_e_braco_de_fora_sai():
+    b, f = _folha("roupas-raca-halfling.jpg", "base-4-corpos-sem-rosto-verde.png")
+    w = b.shape[1] // 4
+    m = R.mascara_peca(b, f, "corpos")[:, w:2 * w]
+    assert m[660:720, 145:170].mean() > 0.97, m[660:720, 145:170].mean()  # manga do taverneiro
+    b, f = _folha("roupas-raca-draconato.jpg", "base-4-corpos-sem-rosto-verde.png")
+    m = R.mascara_peca(b, f, "corpos")[:, 2 * w:3 * w]
+    assert not m[495:505, 205:215].any()  # pele entre a manta e as faixas do nomade
+
+
 def test_mecha_sobre_a_regata_sai_inteira():
     b, f = _folha("cabelos-03.jpg", "base-8-cabecas-sem-rosto-verde.png")
     h, w = b.shape[0] // 2, b.shape[1] // 4

@@ -1,0 +1,59 @@
+{
+  "tipo": "corpos",
+  "folha": "roupas-raca-elfo.jpg",
+  "base": "base-4-corpos-sem-rosto-verde.png",
+  "alinhamento": [
+    [
+      0.9983999729156494,
+      -0.004800000227987766,
+      7.827600002288818
+    ],
+    [
+      -0.0005000000237487257,
+      0.9984999895095825,
+      0.18410000205039978
+    ]
+  ],
+  "quadro": [
+    680,
+    1530
+  ],
+  "pecas": {
+    "roupa-elfo-batedor": {
+      "arquivo": "roupa-elfo-batedor.webp",
+      "escala": 1.0,
+      "deslocamento": [
+        -19.0,
+        0.0
+      ],
+      "pixels": 287280
+    },
+    "roupa-elfo-nobre": {
+      "arquivo": "roupa-elfo-nobre.webp",
+      "escala": 1.0,
+      "deslocamento": [
+        -19.0,
+        0.0
+      ],
+      "pixels": 360499
+    },
+    "roupa-elfo-guarda": {
+      "arquivo": "roupa-elfo-guarda.webp",
+      "escala": 1.0,
+      "deslocamento": [
+        -19.0,
+        0.0
+      ],
+      "pixels": 293825
+    },
+    "roupa-elfo-lua": {
+      "arquivo": "roupa-elfo-lua.webp",
+      "escala": 1.0,
+      "deslocamento": [
+        -19.0,
+        0.0
+      ],
+      "pixels": 361397
+    }
+  }
+}

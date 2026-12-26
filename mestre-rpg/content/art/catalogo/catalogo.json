@@ -1778,6 +1778,370 @@
      201.34
     ]
    }
+  },
+  {
+   "id": "roupa-humano-campones",
+   "nome": "Camponês",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/roupas-raca-humano/roupa-humano-campones.webp",
+   "racas": [
+    "humano"
+   ],
+   "ganho": 1.8,
+   "cobre": true,
+   "pacote": "lote-04",
+   "mini": "catalogo/mini/roupa-humano-campones.webp"
+  },
+  {
+   "id": "roupa-humano-mercador",
+   "nome": "Mercador",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/roupas-raca-humano/roupa-humano-mercador.webp",
+   "racas": [
+    "humano"
+   ],
+   "ganho": 1.8,
+   "cobre": true,
+   "pacote": "lote-04",
+   "mini": "catalogo/mini/roupa-humano-mercador.webp"
+  },
+  {
+   "id": "roupa-humano-nobre",
+   "nome": "Nobre humano",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/roupas-raca-humano/roupa-humano-nobre.webp",
+   "racas": [
+    "humano"
+   ],
+   "ganho": 2.8,
+   "cobre": true,
+   "pacote": "lote-04",
+   "mini": "catalogo/mini/roupa-humano-nobre.webp"
+  },
+  {
+   "id": "roupa-humano-marinheiro",
+   "nome": "Marinheiro",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/roupas-raca-humano/roupa-humano-marinheiro.webp",
+   "racas": [
+    "humano"
+   ],
+   "ganho": 2.4,
+   "cobre": true,
+   "pacote": "lote-04",
+   "mini": "catalogo/mini/roupa-humano-marinheiro.webp"
+  },
+  {
+   "id": "roupa-anao-ferreiro",
+   "nome": "Ferreiro anão",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/roupas-raca-anao/roupa-anao-ferreiro.webp",
+   "racas": [
+    "anao"
+   ],
+   "ganho": 2,
+   "cobre": true,
+   "pacote": "lote-04",
+   "mini": "catalogo/mini/roupa-anao-ferreiro.webp"
+  },
+  {
+   "id": "roupa-anao-guarda",
+   "nome": "Guarda da montanha",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/roupas-raca-anao/roupa-anao-guarda.webp",
+   "racas": [
+    "anao"
+   ],
+   "ganho": 1.6,
+   "cobre": true,
+   "pacote": "lote-04",
+   "mini": "catalogo/mini/roupa-anao-guarda.webp"
+  },
+  {
+   "id": "roupa-anao-minerador",
+   "nome": "Minerador",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/roupas-raca-anao/roupa-anao-minerador.webp",
+   "racas": [
+    "anao"
+   ],
+   "ganho": 2.1,
+   "cobre": true,
+   "pacote": "lote-04",
+   "mini": "catalogo/mini/roupa-anao-minerador.webp"
+  },
+  {
+   "id": "roupa-anao-anciao",
+   "nome": "Ancião do clã",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/roupas-raca-anao/roupa-anao-anciao.webp",
+   "racas": [
+    "anao"
+   ],
+   "ganho": 2.4,
+   "cobre": true,
+   "pacote": "lote-04",
+   "mini": "catalogo/mini/roupa-anao-anciao.webp"
+  },
+  {
+   "id": "roupa-elfo-batedor",
+   "nome": "Batedor da floresta",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/roupas-raca-elfo/roupa-elfo-batedor.webp",
+   "racas": [
+    "elfo"
+   ],
+   "ganho": 2.3,
+   "cobre": true,
+   "pacote": "lote-04",
+   "mini": "catalogo/mini/roupa-elfo-batedor.webp"
+  },
+  {
+   "id": "roupa-elfo-nobre",
+   "nome": "Nobre élfico",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/roupas-raca-elfo/roupa-elfo-nobre.webp",
+   "racas": [
+    "elfo"
+   ],
+   "ganho": 1.3,
+   "cobre": true,
+   "pacote": "lote-04",
+   "mini": "catalogo/mini/roupa-elfo-nobre.webp"
+  },
+  {
+   "id": "roupa-elfo-guarda",
+   "nome": "Guarda dourado",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/roupas-raca-elfo/roupa-elfo-guarda.webp",
+   "racas": [
+    "elfo"
+   ],
+   "ganho": 1.5,
+   "cobre": true,
+   "pacote": "lote-04",
+   "mini": "catalogo/mini/roupa-elfo-guarda.webp"
+  },
+  {
+   "id": "roupa-elfo-lua",
+   "nome": "Sacerdócio da lua",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/roupas-raca-elfo/roupa-elfo-lua.webp",
+   "racas": [
+    "elfo"
+   ],
+   "ganho": 2.8,
+   "cobre": true,
+   "pacote": "lote-04",
+   "mini": "catalogo/mini/roupa-elfo-lua.webp"
+  },
+  {
+   "id": "roupa-halfling-jardineiro",
+   "nome": "Jardinagem",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/roupas-raca-halfling/roupa-halfling-jardineiro.webp",
+   "racas": [
+    "halfling"
+   ],
+   "ganho": 1.8,
+   "cobre": true,
+   "pacote": "lote-04",
+   "mini": "catalogo/mini/roupa-halfling-jardineiro.webp"
+  },
+  {
+   "id": "roupa-halfling-taverneiro",
+   "nome": "Taverna",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/roupas-raca-halfling/roupa-halfling-taverneiro.webp",
+   "racas": [
+    "halfling"
+   ],
+   "ganho": 1.6,
+   "cobre": true,
+   "pacote": "lote-04",
+   "mini": "catalogo/mini/roupa-halfling-taverneiro.webp"
+  },
+  {
+   "id": "roupa-halfling-festa",
+   "nome": "Roupa de festa",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/roupas-raca-halfling/roupa-halfling-festa.webp",
+   "racas": [
+    "halfling"
+   ],
+   "ganho": 1.6,
+   "cobre": true,
+   "pacote": "lote-04",
+   "mini": "catalogo/mini/roupa-halfling-festa.webp"
+  },
+  {
+   "id": "roupa-halfling-gatuno",
+   "nome": "Gatuno",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/roupas-raca-halfling/roupa-halfling-gatuno.webp",
+   "racas": [
+    "halfling"
+   ],
+   "ganho": 2.3,
+   "cobre": true,
+   "pacote": "lote-04",
+   "mini": "catalogo/mini/roupa-halfling-gatuno.webp"
+  },
+  {
+   "id": "roupa-draconato-escamas",
+   "nome": "Armadura de escamas",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/roupas-raca-draconato/roupa-draconato-escamas.webp",
+   "racas": [
+    "draconato"
+   ],
+   "ganho": 2.5,
+   "cobre": true,
+   "pacote": "lote-04",
+   "mini": "catalogo/mini/roupa-draconato-escamas.webp"
+  },
+  {
+   "id": "roupa-draconato-chama",
+   "nome": "Manto da chama",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/roupas-raca-draconato/roupa-draconato-chama.webp",
+   "racas": [
+    "draconato"
+   ],
+   "ganho": 1.9,
+   "cobre": true,
+   "pacote": "lote-04",
+   "mini": "catalogo/mini/roupa-draconato-chama.webp"
+  },
+  {
+   "id": "roupa-draconato-deserto",
+   "nome": "Nômade do deserto",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/roupas-raca-draconato/roupa-draconato-deserto.webp",
+   "racas": [
+    "draconato"
+   ],
+   "ganho": 1.6,
+   "cobre": true,
+   "pacote": "lote-04",
+   "mini": "catalogo/mini/roupa-draconato-deserto.webp"
+  },
+  {
+   "id": "roupa-draconato-enviado",
+   "nome": "Enviado real",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/roupas-raca-draconato/roupa-draconato-enviado.webp",
+   "racas": [
+    "draconato"
+   ],
+   "ganho": 2.3,
+   "cobre": true,
+   "pacote": "lote-04",
+   "mini": "catalogo/mini/roupa-draconato-enviado.webp"
+  },
+  {
+   "id": "roupa-tiefling-artista",
+   "nome": "Artista de rua",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/roupas-raca-tiefling/roupa-tiefling-artista.webp",
+   "racas": [
+    "tiefling"
+   ],
+   "ganho": 2.3,
+   "cobre": true,
+   "pacote": "lote-04",
+   "mini": "catalogo/mini/roupa-tiefling-artista.webp"
+  },
+  {
+   "id": "roupa-tiefling-nobre",
+   "nome": "Nobre infernal",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/roupas-raca-tiefling/roupa-tiefling-nobre.webp",
+   "racas": [
+    "tiefling"
+   ],
+   "ganho": 3,
+   "cobre": true,
+   "pacote": "lote-04",
+   "mini": "catalogo/mini/roupa-tiefling-nobre.webp"
+  },
+  {
+   "id": "roupa-tiefling-vidente",
+   "nome": "Vidente",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/roupas-raca-tiefling/roupa-tiefling-vidente.webp",
+   "racas": [
+    "tiefling"
+   ],
+   "ganho": 2.8,
+   "cobre": true,
+   "pacote": "lote-04",
+   "mini": "catalogo/mini/roupa-tiefling-vidente.webp"
+  },
+  {
+   "id": "roupa-tiefling-guarda",
+   "nome": "Guarda infernal",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/roupas-raca-tiefling/roupa-tiefling-guarda.webp",
+   "racas": [
+    "tiefling"
+   ],
+   "ganho": 2.8,
+   "cobre": true,
+   "pacote": "lote-04",
+   "mini": "catalogo/mini/roupa-tiefling-guarda.webp"
+  },
+  {
+   "id": "roupa-meio-orc-tribal",
+   "nome": "Tribal com ossos",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/roupas-raca-meio-orc/roupa-meio-orc-tribal.webp",
+   "racas": [
+    "meio-orc"
+   ],
+   "ganho": 2.3,
+   "cobre": true,
+   "pacote": "lote-04",
+   "mini": "catalogo/mini/roupa-meio-orc-tribal.webp"
+  },
+  {
+   "id": "roupa-meio-orc-xama",
+   "nome": "Xamã",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/roupas-raca-meio-orc/roupa-meio-orc-xama.webp",
+   "racas": [
+    "meio-orc"
+   ],
+   "ganho": 2.3,
+   "cobre": true,
+   "pacote": "lote-04",
+   "mini": "catalogo/mini/roupa-meio-orc-xama.webp"
+  },
+  {
+   "id": "roupa-meio-orc-mercenario",
+   "nome": "Ferro remendado",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/roupas-raca-meio-orc/roupa-meio-orc-mercenario.webp",
+   "racas": [
+    "meio-orc"
+   ],
+   "ganho": 1.8,
+   "cobre": true,
+   "pacote": "lote-04",
+   "mini": "catalogo/mini/roupa-meio-orc-mercenario.webp"
+  },
+  {
+   "id": "roupa-meio-orc-cacador",
+   "nome": "Couro de caça",
+   "tipo": "roupa",
+   "arquivo": "camadas-gemini/roupas-raca-meio-orc/roupa-meio-orc-cacador.webp",
+   "racas": [
+    "meio-orc"
+   ],
+   "ganho": 2,
+   "cobre": true,
+   "pacote": "lote-04",
+   "mini": "catalogo/mini/roupa-meio-orc-cacador.webp"
   }
  ]
 }

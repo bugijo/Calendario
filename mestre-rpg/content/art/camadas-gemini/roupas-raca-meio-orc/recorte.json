@@ -1,0 +1,59 @@
+{
+  "tipo": "corpos",
+  "folha": "roupas-raca-meio-orc.jpg",
+  "base": "base-4-corpos-sem-rosto-verde.png",
+  "alinhamento": [
+    [
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0
+    ]
+  ],
+  "quadro": [
+    680,
+    1530
+  ],
+  "pecas": {
+    "roupa-meio-orc-tribal": {
+      "arquivo": "roupa-meio-orc-tribal.webp",
+      "escala": 1.0,
+      "deslocamento": [
+        -19.0,
+        0.0
+      ],
+      "pixels": 315158
+    },
+    "roupa-meio-orc-xama": {
+      "arquivo": "roupa-meio-orc-xama.webp",
+      "escala": 1.0,
+      "deslocamento": [
+        -19.0,
+        0.0
+      ],
+      "pixels": 310727
+    },
+    "roupa-meio-orc-mercenario": {
+      "arquivo": "roupa-meio-orc-mercenario.webp",
+      "escala": 1.0,
+      "deslocamento": [
+        -19.0,
+        0.0
+      ],
+      "pixels": 303206
+    },
+    "roupa-meio-orc-cacador": {
+      "arquivo": "roupa-meio-orc-cacador.webp",
+      "escala": 1.0,
+      "deslocamento": [
+        -19.0,
+        0.0
+      ],
+      "pixels": 295724
+    }
+  }
+}

@@ -26,7 +26,7 @@ Contexto: RPG de texto para celular com Mestre de IA (narrativa híbrida: roteir
   com 7 espécies, 8 classes, 2 corpos, abas com miniaturas, arrastar no rosto e no corpo, desfazer/refazer e sorteio.
 - Tudo vem de `content/art/catalogo/`; metas e como incluir peças em `docs/GUIA-ARTE.md`.
 - Testes: `python3 tools/arte/test_catalogar.py` e `test_recortar_folha.py` (precisam de numpy, scipy, Pillow, opencv).
-- Falta: mais roupas por classe, roupas próprias por raça, itens/monstros/mapas, levar o criador ao app.
+- Falta: mais roupas por classe e raça, itens/monstros/mapas, levar o criador ao app.
 
 ## Estado atual
 - Motor em TypeScript pronto e testado (`npm install && npm test` → 18 testes; `npm run jogar` joga no terminal).

@@ -1,0 +1,59 @@
+{
+  "tipo": "corpos",
+  "folha": "roupas-raca-halfling.jpg",
+  "base": "base-4-corpos-sem-rosto-verde.png",
+  "alinhamento": [
+    [
+      0.9961000084877014,
+      -0.021199999377131462,
+      23.09510040283203
+    ],
+    [
+      0.00279999990016222,
+      0.9961000084877014,
+      -4.360199928283691
+    ]
+  ],
+  "quadro": [
+    680,
+    1530
+  ],
+  "pecas": {
+    "roupa-halfling-jardineiro": {
+      "arquivo": "roupa-halfling-jardineiro.webp",
+      "escala": 1.0,
+      "deslocamento": [
+        -19.0,
+        0.0
+      ],
+      "pixels": 290257
+    },
+    "roupa-halfling-taverneiro": {
+      "arquivo": "roupa-halfling-taverneiro.webp",
+      "escala": 1.0,
+      "deslocamento": [
+        -19.0,
+        0.0
+      ],
+      "pixels": 315238
+    },
+    "roupa-halfling-festa": {
+      "arquivo": "roupa-halfling-festa.webp",
+      "escala": 1.0,
+      "deslocamento": [
+        -19.0,
+        0.0
+      ],
+      "pixels": 306045
+    },
+    "roupa-halfling-gatuno": {
+      "arquivo": "roupa-halfling-gatuno.webp",
+      "escala": 1.0,
+      "deslocamento": [
+        -19.0,
+        0.0
+      ],
+      "pixels": 311517
+    }
+  }
+}

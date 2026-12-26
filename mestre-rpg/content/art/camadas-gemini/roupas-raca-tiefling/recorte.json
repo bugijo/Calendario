@@ -1,0 +1,59 @@
+{
+  "tipo": "corpos",
+  "folha": "roupas-raca-tiefling.jpg",
+  "base": "base-4-corpos-sem-rosto-verde.png",
+  "alinhamento": [
+    [
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0
+    ]
+  ],
+  "quadro": [
+    680,
+    1530
+  ],
+  "pecas": {
+    "roupa-tiefling-artista": {
+      "arquivo": "roupa-tiefling-artista.webp",
+      "escala": 1.0,
+      "deslocamento": [
+        -19.0,
+        0.0
+      ],
+      "pixels": 279257
+    },
+    "roupa-tiefling-nobre": {
+      "arquivo": "roupa-tiefling-nobre.webp",
+      "escala": 1.0,
+      "deslocamento": [
+        -19.0,
+        0.0
+      ],
+      "pixels": 300098
+    },
+    "roupa-tiefling-vidente": {
+      "arquivo": "roupa-tiefling-vidente.webp",
+      "escala": 1.0,
+      "deslocamento": [
+        -19.0,
+        0.0
+      ],
+      "pixels": 305008
+    },
+    "roupa-tiefling-guarda": {
+      "arquivo": "roupa-tiefling-guarda.webp",
+      "escala": 1.0,
+      "deslocamento": [
+        -19.0,
+        0.0
+      ],
+      "pixels": 295638
+    }
+  }
+}

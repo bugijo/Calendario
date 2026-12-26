@@ -88,3 +88,19 @@ Mesmo texto dos pedidos 4 (cabelos) e 5 (roupas) acima, trocando só a lista num
 - **roupas-06**: 1) warlock: crimson and black high-collar long coat with flame patterns, black trousers; 2) paladin: silver half plate armor over a cream and navy tunic, with a winged emblem on the chest; 3) ranger: tan hunter tunic with leather bracers, leaf-shaped leather shoulder pads and brown trousers; 4) bard: black and white harlequin diamond-pattern noble doublet with red details and black trousers.
 
 Resultado: 1 tentativa cada, todas aceitas. Tecido verde sobre fundo verde funciona, desde que tenha contorno preto fechado.
+
+## Lote 4 (25/12/2026): roupas típicas por raça
+
+Mesma base e mesmo texto das folhas de roupa, com "full outfit of ... culture, with long sleeves, long trousers and boots, fitted to the body". Um arquivo por raça, `roupas-raca-<raça>.jpg`:
+
+- **humano** (medieval kingdoms): village farmer; town merchant; noble; sailor.
+- **anao** (angular geometric knotwork and runes): blacksmith; mountain guard; miner; clan elder.
+- **elfo** (flowing organic lines and leaf motifs): forest scout; court noble; elven guard; moon priest.
+- **halfling** (cozy rural): gardener; innkeeper; festival clothes; burglar.
+- **draconato** (scale textures and dragon motifs, no horns, no tail): clan warrior; flame priest; desert nomad; royal envoy.
+- **tiefling** (mysterious gothic, no horns, no tail): street performer; infernal noble; fortune teller; hellguard.
+- **meio-orc** (rugged tribal): tribal warrior; shaman; mercenary; hunter.
+
+Resultado: todas aceitas na primeira imagem gerada. No humano, o primeiro envio não saiu (o clique abriu o editor do Gemini) e foi repetido.
+
+No catálogo, `racas` marca o estilo da raça, mas qualquer personagem pode vestir; `especies` é que restringe o uso.

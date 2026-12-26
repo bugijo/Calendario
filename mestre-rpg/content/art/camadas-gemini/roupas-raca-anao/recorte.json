@@ -1,0 +1,59 @@
+{
+  "tipo": "corpos",
+  "folha": "roupas-raca-anao.jpg",
+  "base": "base-4-corpos-sem-rosto-verde.png",
+  "alinhamento": [
+    [
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0
+    ]
+  ],
+  "quadro": [
+    680,
+    1530
+  ],
+  "pecas": {
+    "roupa-anao-ferreiro": {
+      "arquivo": "roupa-anao-ferreiro.webp",
+      "escala": 1.0,
+      "deslocamento": [
+        -19.0,
+        0.0
+      ],
+      "pixels": 300621
+    },
+    "roupa-anao-guarda": {
+      "arquivo": "roupa-anao-guarda.webp",
+      "escala": 1.0,
+      "deslocamento": [
+        -19.0,
+        0.0
+      ],
+      "pixels": 327049
+    },
+    "roupa-anao-minerador": {
+      "arquivo": "roupa-anao-minerador.webp",
+      "escala": 1.0,
+      "deslocamento": [
+        -19.0,
+        0.0
+      ],
+      "pixels": 332062
+    },
+    "roupa-anao-anciao": {
+      "arquivo": "roupa-anao-anciao.webp",
+      "escala": 1.0,
+      "deslocamento": [
+        -19.0,
+        0.0
+      ],
+      "pixels": 330232
+    }
+  }
+}

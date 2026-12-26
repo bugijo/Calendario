@@ -23,11 +23,13 @@ const PARTES = [ // parte do rosto, rótulo, opções, controles que aparecem ju
   ["nariz", "Nariz", Rosto.NARIZES, ["narizY", "narizTam"]], ["boca", "Boca", Rosto.BOCAS, ["bocaY", "bocaTam"]],
   ["presas", "Presas", Rosto.PRESAS, []], ["barba", "Barba", Rosto.BARBAS, []]];
 const MARGEM = 170, LT = 800;  // folga em cima (altos e chifrudos) e largura da tela do corpo
-let cat, L, A, PASSO, conjuntos = {}, e, aba = "origem", soDaClasse = false, agendado = false, quadro = 0, linhas = [];
+let cat, L, A, PASSO, conjuntos = {}, e, aba = "origem", filtroRoupa = "todas", agendado = false, quadro = 0, linhas = [];
 let passado = [], futuro = [], ultimo = "";
 
 const por = (lista, id) => cat[lista].find(x => x.id === id);
 const esp = () => por("especies", e.especie), peca = id => por("pecas", id);
+const FILTROS = { todas: () => true, classe: p => p.classes?.includes(e.classe), raca: p => p.racas?.includes(e.especie) };
+const visiveis = t => doTipo(t.id).filter(t.id === "roupa" ? FILTROS[filtroRoupa] : FILTROS.todas);
 const serve = (p, s = esp()) => (!p.especies || p.especies.includes(s.id)) && !(s.semCabelo && p.tipo === "cabelo");
 const doTipo = t => cat.pecas.filter(p => p.tipo === t && serve(p));
 const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
@@ -308,9 +310,7 @@ function pecas(t) {
     g.append(b);
   };
   if (t.opcional) por1(null, "Nenhum", null);
-  let lista = doTipo(t.id);
-  if (soDaClasse && t.id === "roupa") lista = lista.filter(p => !p.classes || p.classes.includes(e.classe));
-  lista.forEach(p => por1(p.id, p.nome, p.mini));
+  visiveis(t).forEach(p => por1(p.id, p.nome, p.mini));
   return g;
 }
 function miniaturas(k, total) {
@@ -325,7 +325,7 @@ function miniaturas(k, total) {
 }
 const tiposDa = a => cat.tipos.filter(t => t.aba === a).flatMap(t => {
   if (!doTipo(t.id).length) return [];
-  return [...(t.paleta ? [titulo(`Cor: ${t.nome.toLowerCase()}`), cores(t.nome, t.paleta, e.cores[t.id], c => { e.cores[t.id] = c; }, true)] : []), titulo(`${t.nome} (${doTipo(t.id).length})`), pecas(t)];
+  return [...(t.paleta ? [titulo(`Cor: ${t.nome.toLowerCase()}`), cores(t.nome, t.paleta, e.cores[t.id], c => { e.cores[t.id] = c; }, true)] : []), titulo(`${t.nome} (${visiveis(t).length})`), pecas(t)];
 });
 const marca = (texto, ligado, acao) => { const i = el("input", { type: "checkbox", checked: ligado }); i.onchange = () => acao(i.checked); return el("label", { className: "marca" }, i, texto); };
 const PAINEIS = {
@@ -343,7 +343,8 @@ const PAINEIS = {
   },
   cabelo: () => [...tiposDa("cabelo"), ...(esp().semCabelo ? [el("p", { className: "nota", textContent: "Esta espécie não tem cabelo. Chifres e barbatanas ficam na aba Rosto." })] :
     [marca("Orelhas por cima do cabelo", e.orelhas, v => { e.orelhas = v; registrar(); pedir(); })])],
-  roupa: () => [marca(`Só roupas de ${por("classes", e.classe).nome}`, soDaClasse, v => { soDaClasse = v; painel(); }), ...tiposDa("roupa")],
+  roupa: () => [titulo("Mostrar"), el("div", { className: "op" }, ...[["todas", "Todas"], ["classe", por("classes", e.classe).nome], ["raca", esp().nome]].map(([id, nome]) =>
+    botao(nome, filtroRoupa === id, () => { filtroRoupa = id; painel(); }))), ...tiposDa("roupa")],
   voz: () => [titulo("Voz"), el("div", { className: "op" }, ...Vozes.LISTA.map((v, i) => botao(v.nome, e.voz === i, () => { e.voz = i; mudou(); falar(); }))),
     faixa("tom"), faixa("ritmo"), botao("Ouvir de novo", null, falar), el("p", { id: "fala", ariaLive: "polite" })] };
 let abaMostrada = null;

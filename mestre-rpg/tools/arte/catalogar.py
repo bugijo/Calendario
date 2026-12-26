@@ -32,8 +32,9 @@ def juntar():
     for p in tudo["pecas"]:
         if p["tipo"] not in vistos["tipos"]:
             erros.append(f"{p['id']}: tipo desconhecido {p['tipo']}")
-        for campo in ("especies", "classes"):
-            erros += [f"{p['id']}: {campo} desconhecida {x}" for x in p.get(campo, []) if x not in vistos[campo]]
+        # especies: so elas podem usar; racas: estilo daquela raca, mas qualquer uma veste
+        for campo, lista in (("especies", "especies"), ("racas", "especies"), ("classes", "classes")):
+            erros += [f"{p['id']}: {campo} desconhecida {x}" for x in p.get(campo, []) if x not in vistos[lista]]
         arq = ARTE / p["arquivo"]
         if not arq.exists():
             erros.append(f"{p['id']}: arquivo nao existe {p['arquivo']}")

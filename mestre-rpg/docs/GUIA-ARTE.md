@@ -56,7 +56,7 @@ Regra para peças pintáveis: gerar em tom **claro e neutro** (cinza claro ou lo
 | Narizes | 30 | 30 (idem) |
 | Bocas | 50 | 50 (idem) |
 | Roupas iniciais por classe | 50 | 3 modelos por classe (24), mais 2 armaduras gerais, com 7 cores |
-| Roupas por raça | 50 | 0 próprias (as de classe servem em todas) |
+| Roupas por raça | 50 | 4 modelos por raça (28), com 7 cores; as de classe também servem em todas |
 | Armaduras de campanha | 1.000 | 0 |
 | Itens, armas, NPCs, monstros, mapas | tudo que a campanha usa | 0 no catálogo |
 | Vozes balbuciadas | algumas | 8 (com tom e velocidade) |
@@ -69,6 +69,7 @@ Plano combinado: desenhar poucos modelos e multiplicar por cor e enfeite. O bás
 2. Criar `content/art/catalogo/pacotes/<nome>.json` (um por lote ou campanha) com uma linha por peça:
    `{"id", "nome", "tipo", "arquivo", "classes"?, "especies"?, "ganho"?, "cobre"?}`. O pacote também pode trazer `tipos` (camada nova,
    como capa ou capacete), `classes`, `especies` e `corpos`.
+   `racas` marca o estilo de uma raça (filtro da aba Roupa), mas todas vestem; `especies` restringe o uso.
 3. Rodar `python3 tools/arte/catalogar.py`: confere tudo, faz as miniaturas e gera `catalogo.json`. A peça aparece no criador.
 - `ganho` clareia a tinta em peça escura (couro preto ~3, prata ~1,3). `cobre: true` esconde a regata sob roupa fechada.
 - `id` nunca muda e opções do rosto (`rosto.js`) só entram no fim da lista: personagem salvo guarda essas referências.
