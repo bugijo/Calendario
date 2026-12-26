@@ -1,0 +1,114 @@
+@ monstros-01 | monstro | 6x3 | magenta
+goblin | Goblin | goblin with a crude short sword
+goblin-sentinela | Goblin sentinela | goblin scout with spear and horn
+goblin-chefe | Chefe goblin | fat goblin boss with scrap crown and club
+goblin-xama | Xamã goblin | goblin shaman with skull staff
+hobgoblin | Hobgoblin | armored disciplined hobgoblin soldier
+bugbear | Bugbear | big hairy bugbear with morning star
+kobold | Kobold | small dragon-like kobold with dagger
+orc | Orc | orc warrior with axe
+orc-berserker | Orc berserker | raging orc with two axes and war paint
+ogro | Ogro | huge ogre with tree club
+troll | Troll | tall lanky troll with long claws
+gnoll | Gnoll | hyena-headed gnoll with flail
+homem-lagarto | Homem-lagarto | lizardfolk with bone shield and spear
+kuo-toa | Homem-peixe | fishfolk with trident
+minotauro | Minotauro | minotaur with great axe
+ciclope | Ciclope | cyclops giant with boulder
+gigante-pedra | Gigante de pedra | grey stone giant
+gigante-gelo | Gigante de gelo | frost giant with blue beard
+@ monstros-02 | monstro | 6x3 | magenta
+esqueleto | Esqueleto | skeleton warrior with rusty sword
+esqueleto-arqueiro | Esqueleto arqueiro | skeleton archer
+zumbi | Zumbi | shambling zombie in torn clothes
+carnical | Carniçal | hunched ghoul with long tongue
+mumia | Múmia | bandaged mummy
+espectro | Espectro | floating hooded wraith
+fantasma | Fantasma | pale translucent ghost woman
+banshee | Banshee | screaming banshee with flowing hair
+vampiro | Vampiro | elegant vampire lord with cape
+lich | Lich | skeletal lich with crown and staff
+cavaleiro-morte | Cavaleiro da morte | undead knight in black armor with blue flame eyes
+ceifador | Ceifador | grim reaper with scythe
+diabrete | Diabrete | tiny red winged imp
+demonio-fogo | Demônio de fogo | horned fire demon with wings
+succubus | Diaba alada | fully clothed armored winged devil warrior woman
+cao-infernal | Cão infernal | hellhound with flames
+sombra | Sombra | living shadow creature with white eyes
+gargula | Gárgula | stone gargoyle with wings
+@ monstros-03 | monstro | 6x3 | magenta
+lobo | Lobo | grey wolf snarling
+lobo-atroz | Lobo atroz | giant black dire wolf
+urso | Urso | brown bear roaring
+urso-coruja | Urso-coruja | owlbear
+javali | Javali | wild boar
+rato-gigante | Rato gigante | giant rat
+morcego-gigante | Morcego gigante | giant bat with open wings
+aranha-gigante | Aranha gigante | giant hairy spider
+escorpiao-gigante | Escorpião gigante | giant scorpion
+cobra-gigante | Cobra gigante | giant coiled snake
+crocodilo | Crocodilo | crocodile
+aguia-gigante | Águia gigante | giant eagle
+grifo | Grifo | griffon
+hipogrifo | Hipogrifo | hippogriff
+pegaso | Pégaso | white pegasus
+unicornio | Unicórnio | unicorn
+cavalo | Cavalo de guerra | saddled war horse
+tigre-dente-sabre | Tigre-dente-de-sabre | sabertooth tiger
+@ monstros-04 | monstro | 6x3 | magenta
+dragao-vermelho | Dragão vermelho | red dragon breathing fire
+dragao-azul | Dragão azul | blue dragon with horn
+dragao-verde | Dragão verde | green dragon
+dragao-negro | Dragão negro | black dragon with curved horns
+dragao-branco | Dragão branco | white ice dragon
+dragao-dourado | Dragão dourado | golden dragon
+filhote-dragao | Filhote de dragão | cute baby red dragon
+serpe | Serpe | wyvern with stinger tail
+hidra | Hidra | five-headed hydra
+quimera | Quimera | chimera with lion goat and dragon heads
+manticora | Mantícora | manticore
+basilisco | Basilisco | eight-legged basilisk lizard
+cocatriz | Cocatriz | cockatrice rooster lizard
+medusa | Medusa | medusa with snake hair, fully clothed
+harpia | Harpia | harpy with feathered body, torso covered by leather armor | refazer=1
+fenix | Fênix | phoenix on fire
+kraken | Kraken | kraken with tentacles
+verme-gigante | Verme gigante | giant sand worm with teeth
+@ monstros-05 | monstro | 6x3 | magenta
+rastejante | Rastejante das Profundezas | pale blind many-legged cave crawler with mandibles and glowing blue crystal growths
+gosma | Gosma | green slime blob
+cubo-gelatinoso | Cubo gelatinoso | translucent teal gelatinous cube with bones inside
+mimico | Mímico | mimic treasure chest with teeth and tongue
+observador | Tirano de olhos | floating round eye monster with many small eye tentacles, original design
+ente | Ente | walking tree treant
+planta-carnivora | Planta carnívora | carnivorous plant monster
+homem-cogumelo | Homem-cogumelo | mushroom person
+golem-pedra | Golem de pedra | stone golem with runes
+golem-ferro | Golem de ferro | iron golem
+golem-carne | Golem de carne | stitched flesh golem
+elemental-fogo | Elemental do fogo | fire elemental
+elemental-agua | Elemental da água | water elemental
+elemental-terra | Elemental da terra | earth elemental with rocks
+elemental-ar | Elemental do ar | air elemental whirlwind
+armadura-viva | Armadura animada | empty animated suit of armor
+espantalho | Espantalho | evil scarecrow with sickle
+fada-sombria | Fada sombria | dark fairy with moth wings, fully clothed
+@ monstros-06 | monstro | 6x3 | magenta
+harpia | Harpia | harpy warrior with feathered wings and bird legs, wearing full leather armor and tunic
+goblin-lobo | Goblin montado em lobo | goblin riding a wolf
+goblin-bombardeiro | Goblin bombardeiro | goblin holding a lit round bomb
+orc-xama | Xamã orc | orc shaman with bone staff and totems
+elfo-negro | Elfo das profundezas | grey-skinned white-haired deep elf with twin swords
+aranha-humana | Aranha-centauro | spider-bodied armored warrior
+lobisomem | Lobisomem | werewolf howling
+homem-rato | Homem-rato | ratfolk rogue with dagger
+centauro | Centauro | centaur archer in leather armor
+satiro | Sátiro | satyr with pan flute and tunic
+sereia-guerreira | Tritão guerreiro | armored merman with spear and fish tail
+sapo-gigante | Sapo gigante | giant toad
+besouro-gigante | Besouro gigante | giant armored beetle
+corvo-gigante | Corvo gigante | giant raven
+cervo-espectral | Cervo espectral | ghostly blue stag
+dragao-esqueleto | Dragão esqueleto | skeletal undead dragon
+golem-cristal | Golem de cristal | blue crystal golem
+tita-ancestral | Titã ancestral | ancient stone and moss titan with glowing eyes

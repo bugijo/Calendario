@@ -1,0 +1,57 @@
+@ npcs-01 | npc | 6x3 | magenta
+marta | Marta | tough middle-aged human tavern keeper woman with apron, worried
+bruno | Bruno | huge silent human blacksmith man with leather apron
+tome | Tomé | young curious human miner man with helmet and lantern, scared
+capataz | Capataz da mina | stern old mine foreman with moustache
+prefeito | Prefeito | plump village mayor with chain of office
+guarda | Guarda da vila | town guard man with kettle helmet and spear
+guarda-capita | Capitã da guarda | female guard captain with scar and red cape
+sacerdotisa | Sacerdotisa | kind old priestess in white and gold
+curandeira | Curandeira | herbalist woman with satchel of herbs
+mercador | Mercador | traveling merchant man with big backpack
+mercadora | Mercadora | rich merchant woman with turban and rings
+estalajadeiro | Estalajadeiro | cheerful bald innkeeper with mug
+barda | Barda | bard woman with lute
+mendigo | Mendigo | old beggar with bowl
+crianca-menino | Menino da vila | village boy with wooden sword
+crianca-menina | Menina da vila | village girl with a rag doll
+fazendeiro | Fazendeiro | farmer with straw hat and pitchfork
+pescador | Pescador | old fisherman with pipe and net
+@ npcs-02 | npc | 6x3 | magenta
+rei | Rei | old king with crown and ermine cape
+rainha | Rainha | elegant queen with crown
+princesa | Princesa | adventurous princess in riding clothes
+principe | Príncipe | arrogant young prince
+conselheiro | Conselheiro real | sly royal advisor in black robe
+mago-ancio | Mago ancião | old wizard with long white beard and staff
+bruxa | Bruxa | swamp witch with crooked hat
+necromante | Necromante | pale necromancer with skull
+cultista | Cultista | hooded cultist with dagger
+assassina | Assassina | masked assassin woman with daggers
+bandido | Bandido | bandit with bandana and crossbow
+chefe-bandidos | Chefe dos bandidos | bandit leader woman with eyepatch
+pirata | Capitão pirata | pirate captain with hat and cutlass
+marinheira | Marinheira | sailor woman with rope
+cacador | Caçador de recompensas | bounty hunter with long coat
+cavaleiro | Cavaleiro | knight in shining armor
+bobo | Bobo da corte | court jester
+carrasco | Carrasco | hooded executioner with axe
+@ npcs-03 | npc | 6x3 | magenta
+anao-ferreiro | Mestre ferreiro anão | dwarf master smith with braided beard
+ana-cervejeira | Cervejeira anã | dwarf brewer woman with barrel
+anao-rei | Rei anão | dwarf king on duty with golden axe
+elfa-arqueira | Arqueira élfica | elf archer woman
+elfo-sabio | Sábio élfico | ancient elf sage with book
+elfa-rainha | Rainha dos elfos | elf queen with leaf crown
+halfling-cozinheira | Cozinheira halfling | halfling cook woman with ladle
+halfling-ladrao | Ladrão halfling | halfling thief man with coin
+meio-orc-gladiadora | Gladiadora meio-orc | half-orc gladiator woman
+meio-orc-xama | Xamã meio-orc | half-orc shaman man with bone staff
+tiefling-cartomante | Cartomante tiefling | purple tiefling fortune teller woman with cards
+tiefling-contrabandista | Contrabandista tiefling | red tiefling smuggler man
+draconato-guarda | Guarda draconato | bronze dragonborn guard
+draconata-sacerdotisa | Sacerdotisa draconata | blue dragonborn priestess woman
+gnomo-inventor | Gnomo inventor | gnome inventor with goggles and gears
+druida | Druida | druid with antlers headdress and owl
+monge | Monge | bald martial monk
+espirito-floresta | Espírito da floresta | glowing forest spirit with deer mask

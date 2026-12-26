@@ -1,0 +1,137 @@
+# campo extra classes=... ou racas=... vai para o catalogo; armaduras de campanha nao tem dono
+@ roupas-classe-a | roupa | 8x2 | verde
+guerreiro-gladiador | Gladiador | gladiator leather and bronze armor with one big shoulder plate and cloth trousers | classes=guerreiro
+guerreiro-mercenario | Mercenário | mercenary brigandine in dark brown with steel studs | classes=guerreiro
+guerreiro-samurai | Guerreiro do leste | eastern lamellar armor in red and black | classes=guerreiro
+guerreiro-nortista | Nortista | northern warrior tunic with fur trim and chainmail | classes=guerreiro
+guerreiro-duelista | Duelista | elegant duelist jacket in navy with leather bracers | classes=guerreiro
+ladino-acrobata | Acrobata | tight acrobat outfit in dark green and black | classes=ladino
+ladino-espiao | Espião | grey spy long coat with many hidden pockets | classes=ladino
+ladino-pirata | Corsário | corsair striped shirt, red sash and brown vest | classes=ladino
+ladino-sombra | Sombra | all-black shadow assassin suit with silver buckles | classes=ladino
+ladino-rua | Ladrão de rua | patched street thief clothes in brown and beige | classes=ladino
+mago-gelo | Mago do gelo | pale blue ice mage robe with snowflake embroidery | classes=mago
+mago-fogo | Mago do fogo | orange and red fire mage robe with flame hem | classes=mago
+mago-estrelas | Astrólogo | midnight robe covered in golden stars and moons | classes=mago
+mago-aprendiz | Aprendiz | simple grey apprentice robe with rope belt | classes=mago
+mago-batalha | Mago de batalha | purple battle mage coat with steel chest plate | classes=mago
+clerigo-guerra | Clérigo da guerra | heavy plate over red vestments with hammer emblem | classes=clerigo
+@ roupas-classe-b | roupa | 8x2 | verde
+clerigo-vida | Clérigo da vida | cream and leaf-green healer vestments | classes=clerigo
+clerigo-morte | Clérigo do luto | black and silver mourning vestments | classes=clerigo
+clerigo-mar | Clérigo do mar | teal and white vestments with wave pattern | classes=clerigo
+clerigo-peregrino | Peregrino | humble brown pilgrim robe with shells | classes=clerigo
+patrulheiro-floresta | Guardião da floresta | leather armor covered in leaf pattern, moss green | classes=patrulheiro
+patrulheiro-neve | Rastreador da neve | white and grey winter fur outfit | classes=patrulheiro
+patrulheiro-deserto | Rastreador do deserto | sand coloured wrapped desert ranger outfit | classes=patrulheiro
+patrulheiro-monstros | Caçador de monstros | black leather long coat with silver studs and vials | classes=patrulheiro
+patrulheiro-feras | Senhor das feras | hide and fur outfit with claw necklace | classes=patrulheiro
+paladino-sol | Paladino do sol | golden full plate with sun engravings | classes=paladino
+paladino-prata | Paladino de prata | polished silver plate with white tabard | classes=paladino
+paladino-verde | Cavaleiro verde | green enamelled plate with vine engravings | classes=paladino
+paladino-vinganca | Paladino da vingança | dark plate with crimson sash and spikes | classes=paladino
+paladino-inverno | Cavaleiro do inverno | ice blue plate with white fur collar | classes=paladino
+bardo-trovador | Trovador | bright green and yellow troubadour outfit with puffed sleeves | classes=bardo
+bardo-corte | Bardo da corte | black velvet court suit with silver lace | classes=bardo
+@ roupas-classe-c | roupa | 8x2 | verde
+bardo-cigano | Bardo viajante | colourful patchwork traveling performer vest and wide trousers | classes=bardo
+bardo-nortista | Escaldo | skald blue tunic with fur and rune belt | classes=bardo
+bardo-mascarado | Bardo mascarado | purple and gold carnival costume | classes=bardo
+bruxo-feerico | Bruxo feérico | teal moth-wing patterned fey coat | classes=bruxo
+bruxo-abissal | Bruxo abissal | black coat with tentacle embroidery and green trim | classes=bruxo
+bruxo-infernal | Bruxo infernal | dark red leather coat with horned buckles | classes=bruxo
+bruxo-estelar | Bruxo estelar | deep blue robe with cosmic swirls | classes=bruxo
+bruxo-ossos | Bruxo dos ossos | ragged grey robe with bone armor pieces | classes=bruxo
+humano-cavaleiro | Cavaleiro do reino | knight chainmail with red and yellow heraldic tabard | racas=humano
+humano-pescador | Pescador | fisherman sweater, waxed vest and high boots | racas=humano
+humano-erudito | Erudito | scholar dark coat with ink stained apron | racas=humano
+humano-cacador | Caçador | hunter outfit with green wool and leather vest | racas=humano
+anao-runas | Guardião das runas | heavy bronze armor with glowing blue runes | racas=anao
+anao-cervejeiro | Cervejeiro | brewer shirt with leather apron and rolled hems | racas=anao
+anao-engenheiro | Engenheiro | engineer outfit with tool belts and brass plates | racas=anao
+anao-rei | Realeza anã | royal dwarven robe in crimson and gold with geometric trim | racas=anao
+@ roupas-raca-b | roupa | 8x2 | verde
+elfo-inverno | Elfo do inverno | white and silver flowing elven coat | racas=elfo
+elfo-outono | Elfo do outono | autumn leaf tunic in orange and brown | racas=elfo
+elfo-lamina | Dançarino das lâminas | light elven silver armor with teal cloth | racas=elfo
+elfo-erudito | Erudito élfico | long green elven scholar robe with gold vines | racas=elfo
+halfling-padeiro | Padeiro | baker shirt, white apron and brown trousers | racas=halfling
+halfling-aventureiro | Aventureiro halfling | cozy traveler waistcoat in mustard with scarf | racas=halfling
+halfling-prefeito | Prefeito halfling | fancy plum suit with brass buttons and waistcoat | racas=halfling
+halfling-pastor | Pastor | shepherd wool vest and plaid shirt | racas=halfling
+draconato-bronze | Couraça de bronze | bronze scale plate with dragon chest emblem | racas=draconato
+draconato-monge | Monge dracônico | saffron monk robe with scale sash | racas=draconato
+draconato-azul | Lanceiro azul | blue scaled lancer armor | racas=draconato
+draconato-ancestral | Ancestral | ceremonial black and gold robe with claw motifs | racas=draconato
+tiefling-cigana | Andarilho carmim | crimson traveler outfit with golden chains | racas=tiefling
+tiefling-alfaiate | Traje de gala | black gothic gala suit with violet brocade | racas=tiefling
+tiefling-duelista | Duelista infernal | dark leather armor with ember red seams | racas=tiefling
+tiefling-ocultista | Ocultista | indigo occult robe with silver sigils | racas=tiefling
+@ roupas-raca-c | roupa | 8x2 | verde
+meio-orc-chefe | Chefe de guerra | warchief armor with big fur mantle and iron belt | racas=meio-orc
+meio-orc-pedreiro | Trabalhador | rough worker shirt with heavy leather belt | racas=meio-orc
+meio-orc-arena | Lutador da arena | arena fighter wraps, padded trousers and long sleeve shirt | racas=meio-orc
+meio-orc-guardiao | Guardião da tribo | hide armor with red war paint pattern and bone buttons | racas=meio-orc
+armadura-acolchoada | Armadura acolchoada | quilted beige gambeson armor
+armadura-couro-batido | Couro batido | studded leather armor
+armadura-gibao | Gibão de peles | thick hide armor
+armadura-camisao | Camisão de malha | long chainmail shirt with leather belt
+armadura-brunea | Brunea | scale mail armor of overlapping steel scales
+armadura-peitoral | Peitoral | polished steel breastplate over brown cloth
+armadura-meia-placa | Meia armadura | half plate armor with visible straps
+armadura-anelada | Cota de anéis | ring mail with big iron rings sewn on leather
+armadura-talas | Armadura de talas | splint armor with vertical metal strips
+armadura-placas | Armadura de placas | full steel plate armor
+armadura-gotica | Armadura gótica | fluted gothic plate armor
+armadura-cerimonial | Armadura cerimonial | engraved parade armor with gold inlay
+@ armaduras-a | roupa | 8x2 | verde
+arm-dragao-vermelho | Armadura do dragão vermelho | red dragon scale armor with claw pauldrons
+arm-dragao-azul | Armadura do dragão azul | blue dragon scale armor with lightning motifs
+arm-dragao-branco | Armadura do dragão branco | white dragon scale armor with ice spikes
+arm-dragao-negro | Armadura do dragão negro | black dragon scale armor with horn pauldrons
+arm-magma | Armadura de magma | black rock armor with glowing lava cracks
+arm-gelo | Armadura glacial | blue crystal ice armor
+arm-trovao | Armadura do trovão | dark steel armor with glowing lightning lines
+arm-natureza | Armadura de casca | living bark armor with leaves
+arm-coral | Armadura de coral | sea armor of coral and shells
+arm-ossos | Armadura de ossos | armor made of bones and skull belt
+arm-cristal | Armadura de cristal | pink crystal armor
+arm-sombras | Armadura das sombras | black smoky armor with purple edges
+arm-celestial | Armadura celestial | white and gold angelic armor with feather engravings
+arm-infernal | Armadura infernal | spiked dark red infernal armor
+arm-relogio | Armadura mecânica | brass clockwork armor with gears
+arm-estelar | Armadura estelar | midnight armor with glowing constellations
+@ armaduras-b | roupa | 8x2 | verde
+arm-leao | Armadura do leão | golden armor with lion head chest and shoulders
+arm-lobo | Armadura do lobo | grey steel armor with wolf head shoulders and fur
+arm-aguia | Armadura da águia | bronze armor with eagle wing pauldrons
+arm-urso | Armadura do urso | brown heavy armor with bear fur and claws
+arm-serpente | Armadura da serpente | green scaled armor with snake motifs
+arm-aranha | Armadura da aranha | black chitin armor with web pattern
+arm-escorpiao | Armadura do escorpião | tan chitin armor with segmented plates
+arm-corvo | Armadura do corvo | black feathered light armor
+arm-romana | Armadura do legionário | roman style segmented armor with red cloth
+arm-grega | Armadura do hoplita | bronze muscle cuirass with blue cloth
+arm-viking | Armadura do saqueador | raider chainmail with fur and iron bands
+arm-samurai | Armadura do daimiô | ornate eastern armor in black and gold
+arm-persa | Armadura do sultão | ornate desert plate and mail with purple silk
+arm-asteca | Armadura do sol antigo | jungle warrior armor with jade and gold discs
+arm-pirata | Casaco do almirante | admiral naval coat with gold epaulettes
+arm-inquisidor | Armadura do inquisidor | black plate with white cloth and silver seals
+@ armaduras-c | roupa | 8x2 | verde
+arm-real | Armadura real | king's golden plate with red velvet
+arm-guarda-real | Guarda real | royal guard blue enamel plate with gold trim
+arm-guarda-cidade | Guarda da cidade | city watch chainmail with green surcoat
+arm-carrasco | Traje do carrasco | black leather executioner outfit with straps
+arm-alquimista | Traje do alquimista | alchemist leather coat with vials and thick apron
+arm-necromante | Manto do necromante | necromancer robe with skull clasps and green glow lines
+arm-druida | Manto do druida | druid robe with leaves, feathers and wooden beads
+arm-monge | Hábito do monge guerreiro | orange and brown martial monk outfit with wraps
+arm-assassino | Traje do assassino | white and grey assassin outfit with red sash
+arm-explorador | Traje do explorador | khaki explorer outfit with bags and rope
+arm-mineiro | Traje do mineiro | reinforced miner outfit with leather patches
+arm-goblin | Armadura de sucata | scrap metal goblin armor
+arm-orc | Armadura orc | crude black iron orc armor with spikes
+arm-ana-pesada | Couraça dos reis anões | massive dwarven plate with gold geometric patterns
+arm-elfica-ouro | Armadura élfica dourada | elegant golden elven plate with leaf shapes
+arm-santuario | Armadura do santuário | grey stone armor with glowing blue crystal veins

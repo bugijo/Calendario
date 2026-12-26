@@ -1,0 +1,78 @@
+@ cenas-01 | cena | 3x3 | nenhum
+taverna | Taverna Caneca Rachada | cozy medieval tavern interior at night with fireplace, almost empty
+vila | Vila de Pedravale | muddy street of a stone mountain village with a dark mine mouth on the hillside
+entrada-mina | Entrada da mina | mine entrance with small footprints in the mud
+tunel | Túnel da mina | narrow stone tunnel with a glow at the end
+acampamento | Acampamento na encosta | night camp on a hillside with a small bonfire
+santuario | Santuário do cristal | underground sanctuary with a giant blue crystal
+camara-goblin | Toca dos goblins | messy goblin den in a cave with loot
+ponte-abismo | Ponte sobre o abismo | rope bridge over a dark underground chasm
+saida-mina | Saída da mina ao amanhecer | sunrise seen from the mine exit over the valley
+@ cenas-02 | cena | 3x3 | nenhum
+floresta | Floresta | sunny ancient forest path
+floresta-sombria | Floresta sombria | dark twisted haunted forest with fog
+pantano | Pântano | swamp with a witch hut on stilts
+deserto | Deserto | desert dunes with buried ruins
+montanha-neve | Montanha nevada | snowy mountain pass with blizzard
+praia | Praia | tropical beach with shipwreck
+caverna-lago | Lago subterrâneo | underground lake with glowing mushrooms
+vulcao | Vulcão | volcano interior with lava rivers
+campo-batalha | Campo de batalha | old battlefield with broken banners at dusk
+@ cenas-03 | cena | 3x3 | nenhum
+castelo-trono | Sala do trono | throne room of a castle
+masmorra | Masmorra | dungeon corridor with cells and torches
+cripta | Cripta | crypt with stone coffins and candles
+biblioteca | Biblioteca arcana | huge wizard library with floating books
+laboratorio | Laboratório de alquimia | alchemist laboratory
+templo | Templo | bright temple interior with sun window
+templo-ruinas | Templo em ruínas | jungle temple ruins
+navio | Convés do navio | deck of a sailing ship in a storm
+covil-dragao | Covil do dragão | dragon lair with mountain of gold
+@ cidades-01 | cidade | 3x3 | nenhum
+capital-humana | Capital humana | grand human medieval capital with castle and walls, wide view
+cidade-anao | Cidade anã | dwarven city carved inside a mountain with forges
+cidade-elfica | Cidade élfica | elven city in giant trees with waterfalls
+vila-halfling | Vila halfling | round-door hillside halfling village with gardens, original design
+cidade-porto | Cidade portuária | busy port city with ships
+cidade-deserto | Cidade do deserto | desert city with domes and bazaar
+cidade-draconata | Cidadela draconata | dragonborn citadel on red cliffs with dragon statues
+bairro-tiefling | Bairro tiefling | gothic lantern-lit tiefling quarter at night
+fortaleza-orc | Fortaleza orc | orc war camp fortress with palisades and bones
+@ cidades-02 | cidade | 3x3 | nenhum
+mercado | Mercado | crowded town market square by day, seen from afar
+porto-noite | Porto à noite | harbor docks at night with fog
+rua-nobre | Bairro nobre | rich district street with mansions
+favela | Bairro pobre | poor crooked alley district
+praca-fonte | Praça da fonte | town square with fountain and guild hall
+ferraria | Ferraria | blacksmith workshop interior
+loja-magia | Loja de magia | magic shop interior full of artifacts
+arena | Arena | gladiator arena
+cidade-voadora | Cidade voadora | floating sky city of mages
+@ mapas-01 | mapa | 3x2 | nenhum
+mapa-taverna | Taverna | battle map of a tavern interior with tables and bar
+mapa-vila | Vila | battle map of a small village crossroads with houses
+mapa-mina-entrada | Entrada da mina | battle map of a mine entrance with rails and carts
+mapa-mina-tuneis | Túneis da mina | battle map of branching mine tunnels
+mapa-toca-goblin | Toca dos goblins | battle map of a goblin cave camp
+mapa-santuario | Santuário do cristal | battle map of an underground shrine with a blue crystal in the center
+@ mapas-02 | mapa | 3x2 | nenhum
+mapa-estrada | Estrada na floresta | battle map of a forest road with a broken wagon
+mapa-clareira | Clareira | battle map of a forest clearing with a stone circle
+mapa-ponte | Ponte do rio | battle map of a river with a stone bridge
+mapa-pantano | Pântano | battle map of a swamp with walkways
+mapa-acampamento | Acampamento | battle map of a military camp with tents
+mapa-ruinas | Ruínas | battle map of overgrown ruins
+@ mapas-03 | mapa | 3x2 | nenhum
+mapa-masmorra | Masmorra | battle map of dungeon rooms and corridors
+mapa-cripta | Cripta | battle map of a crypt with coffins
+mapa-castelo | Salão do castelo | battle map of a castle great hall with throne
+mapa-templo | Templo | battle map of a temple with altar and columns
+mapa-navio | Navio | battle map of a sailing ship deck surrounded by sea
+mapa-covil | Covil do dragão | battle map of a lava cave with a gold hoard
+@ mapas-04 | mapa | 3x2 | nenhum
+mapa-regiao | Região de Pedravale | parchment regional map with mountains, forest, village and mine icons
+mapa-continente | Continente | parchment fantasy world map of a continent with mountains, forests, deserts and seas
+mapa-capital | Planta da capital | top-down city map of a walled medieval capital
+mapa-porto | Planta da cidade portuária | top-down city map of a port city
+mapa-ilhas | Arquipélago | parchment map of a pirate archipelago
+mapa-subterraneo | Mundo subterrâneo | map of a vast cavern underworld with fungus forests and a lake

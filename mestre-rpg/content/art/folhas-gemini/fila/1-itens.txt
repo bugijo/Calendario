@@ -1,0 +1,265 @@
+# folha | tipo | colunas x linhas | fundo        (cada linha seguinte: id | nome | descricao em ingles)
+@ armas-01 | arma | 8x4 | verde
+adaga | Adaga | plain steel dagger
+punhal-curvo | Punhal curvo | curved dagger with bone grip
+faca-arremesso | Faca de arremesso | slim throwing knife
+espada-curta | Espada curta | short sword
+espada-longa | Espada longa | long sword with straight guard
+espada-bastarda | Espada bastarda | bastard sword with leather grip
+montante | Montante | huge two-handed greatsword
+rapieira | Rapieira | rapier with basket hilt
+cimitarra | Cimitarra | scimitar
+sabre | Sabre | cavalry sabre
+katana | Katana | katana
+falchion | Falchion | broad falchion
+gladio | Gládio | roman gladius
+espada-enferrujada | Espada enferrujada | rusty chipped sword
+machadinha | Machadinha | small hatchet
+machado-batalha | Machado de batalha | single-bladed battle axe
+machado-duplo | Machado duplo | double-bladed great axe
+machado-anao | Machado anão | dwarven axe with geometric runes
+clava | Clava | wooden club
+clava-pregos | Clava com pregos | wooden club with iron nails
+maca | Maça | flanged steel mace
+estrela-manha | Estrela da manhã | morning star with spikes
+mangual | Mangual | flail with chain and spiked ball
+martelo-leve | Martelo leve | light hammer
+martelo-guerra | Martelo de guerra | war hammer
+marreta | Marreta | giant two-handed maul
+lanca | Lança | spear
+tridente | Tridente | trident
+alabarda | Alabarda | halberd
+glaive | Glaive | glaive polearm
+foice-guerra | Foice de guerra | war scythe
+picareta | Picareta de mineiro | miner's pickaxe
+@ armas-02 | arma | 8x4 | verde
+espada-fogo | Espada flamejante | magic long sword with blade on fire
+espada-gelo | Espada de gelo | magic sword with blue ice crystal blade
+espada-relampago | Espada do relâmpago | magic sword with crackling lightning | vao=1
+espada-sagrada | Espada sagrada | holy golden sword with winged guard and glowing white blade
+espada-sombria | Espada sombria | cursed black sword with purple smoke
+espada-lunar | Lâmina lunar | elven curved silver moon sword
+espada-dragao | Espada do dragão | sword with dragon head guard and red scales
+espada-osso | Espada de osso | sword carved from a giant bone
+espada-cristal | Espada de cristal | sword with pink crystal blade
+espada-serrilhada | Espada serrilhada | orcish jagged cleaver sword
+espada-real | Espada real | royal sword with rubies and gold
+espada-runas | Espada rúnica | steel sword with glowing orange runes
+adaga-veneno | Adaga venenosa | dagger dripping purple poison
+adaga-sombras | Adaga das sombras | black dagger with violet glowing edge
+adaga-ritual | Adaga ritual | wavy ritual kris dagger with red gem
+adaga-elfica | Adaga élfica | elven leaf-shaped dagger
+machado-fogo | Machado de magma | battle axe with molten lava cracks
+machado-gelo | Machado glacial | battle axe with ice blade
+machado-orc | Machado orc | brutal orc axe with bone and leather
+machado-real | Machado do rei anão | golden dwarven king axe with blue gems
+martelo-trovao | Martelo do trovão | short war hammer with lightning
+martelo-forja | Martelo da forja | glowing hot forge hammer
+martelo-pedra | Martelo de pedra | hammer with a big carved stone head
+maca-solar | Maça solar | golden mace with sun shaped head
+maca-cranio | Maça da caveira | mace with a skull head
+lanca-dragao | Lança do dragão | ornate red and gold dragon lance
+lanca-luz | Lança de luz | spear with glowing radiant tip
+lanca-tribal | Lança tribal | tribal spear with feathers and flint tip
+tridente-mar | Tridente do mar | teal and gold sea trident with pearls
+foice-ceifador | Foice do ceifador | black reaper scythe with purple glow
+alabarda-guarda | Alabarda da guarda real | ornate golden halberd with red tassel
+chicote | Chicote | coiled leather whip with handle at the bottom | vao=1
+@ armas-03 | arma | 8x4 | verde
+arco-curto | Arco curto | short bow with string
+arco-longo | Arco longo | long bow with string
+arco-elfico | Arco élfico | elven bow carved with leaves and golden string
+arco-osso | Arco de osso | bow made of bones
+arco-fogo | Arco de fogo | magic bow with flames | vao=1
+arco-gelo | Arco de gelo | magic bow made of ice
+arco-composto | Arco recurvo | recurve bow with red wraps
+arco-sombrio | Arco sombrio | black thorny bow with purple string | vao=1
+besta-leve | Besta leve | light crossbow seen from above, pointing up
+besta-pesada | Besta pesada | heavy steel crossbow seen from above, pointing up
+besta-mao | Besta de mão | small hand crossbow seen from above, pointing up
+bolsa-tiracolo | Bolsa a tiracolo | leather sling
+aljava | Aljava com flechas | leather quiver full of arrows
+flechas | Feixe de flechas | bundle of arrows
+virotes | Virotes | bundle of crossbow bolts
+azagaia | Azagaia | javelin
+cajado-carvalho | Cajado de carvalho | gnarled oak wizard staff
+cajado-cristal | Cajado de cristal azul | staff with a blue crystal on top
+cajado-fogo | Cajado do fogo | staff with a flaming orb on top
+cajado-gelo | Cajado do gelo | staff with an ice snowflake crystal on top
+cajado-natureza | Cajado da natureza | living wood staff with leaves and flowers
+cajado-caveira | Cajado da caveira | dark staff with a skull on top
+cajado-serpente | Cajado da serpente | staff with a golden snake coiled around
+cajado-sol | Cajado do sol | white staff with golden sun on top
+cajado-lua | Cajado da lua | silver staff with crescent moon on top
+cajado-olho | Cajado do olho | purple staff with an arcane eye on top | vao=1
+bordao | Bordão | simple wooden quarterstaff with iron caps
+varinha | Varinha simples | simple wooden wand
+varinha-estrela | Varinha estelar | wand with a glowing star
+varinha-osso | Varinha de osso | wand carved from bone
+varinha-dragao | Varinha do dragão | red wand with a dragon claw holding a gem
+cetro | Cetro real | golden royal scepter with ruby
+@ escudos-01 | escudo | 8x4 | verde
+broquel | Broquel | small round steel buckler
+escudo-madeira | Escudo de madeira | round wooden shield with iron rim
+escudo-viking | Escudo nórdico | round shield painted red and white
+escudo-torre | Escudo de torre | tall rectangular tower shield
+escudo-heater | Escudo de cavaleiro | knight heater shield blue with white lion
+escudo-gota | Escudo gota | kite shield green and gold
+escudo-sagrado | Escudo sagrado | white and gold shield with sun emblem
+escudo-anao | Escudo anão | dwarven hexagonal steel shield with runes
+escudo-elfico | Escudo élfico | elven leaf-shaped silver shield
+escudo-orc | Escudo orc | crude orc shield with spikes and bone
+escudo-dragao | Escudo de escamas | shield made of red dragon scales
+escudo-gelo | Escudo de gelo | shield of blue ice
+escudo-fogo | Escudo de brasa | black shield with ember cracks
+escudo-caveira | Escudo da caveira | black shield with a skull emblem
+escudo-espelho | Escudo espelhado | mirror polished shield with gold rim
+escudo-tartaruga | Escudo de casco | shield made of a turtle shell
+escudo-goblin | Escudo goblin | goblin shield of scrap planks
+escudo-leao | Escudo do leão | round golden shield with embossed lion head
+escudo-lua | Escudo da lua | midnight blue round shield with crescent moon
+escudo-real | Escudo real | red royal shield with golden crown
+alaude | Alaúde | lute
+harpa | Harpa | small golden harp
+flauta | Flauta | wooden flute
+tambor | Tambor | hand drum
+gaita-fole | Gaita de foles | bagpipes
+trompa | Trompa de guerra | war horn with gold bands
+violino | Violino | fiddle with bow
+pandeiro | Pandeiro | tambourine
+tocha | Tocha acesa | burning torch
+lanterna | Lanterna | lit iron lantern
+simbolo-sagrado | Símbolo sagrado | golden sun holy symbol on a chain
+orbe | Orbe arcano | crystal ball orb with purple mist
+@ itens-01 | item | 8x4 | verde
+mochila | Mochila | adventurer backpack with bedroll
+corda | Corda | coiled hemp rope
+gancho | Gancho de escalada | grappling hook with rope
+pe-de-cabra | Pé de cabra | crowbar
+saco-dormir | Saco de dormir | rolled bedroll
+barraca | Barraca | small canvas tent
+cantil | Cantil | leather waterskin
+racao | Ração de viagem | wrapped trail rations
+isqueiro | Pederneira | flint and steel
+vela | Vela | candle on a small holder
+espelho | Espelho de aço | small hand mirror
+gazua | Ferramentas de ladrão | thieves lockpicks in a leather roll
+kit-cura | Kit de primeiros socorros | healer kit bag with bandages
+kit-alquimia | Kit de alquimia | alchemist set with flasks and burner
+kit-ferreiro | Ferramentas de ferreiro | smith tools hammer and tongs
+kit-disfarce | Kit de disfarce | disguise kit with masks and makeup
+kit-herbalismo | Kit de herbalismo | herbalism pouch with herbs and mortar
+algemas | Algemas | iron manacles
+corrente | Corrente | iron chain
+armadilha | Armadilha de caça | bear trap
+estrepes | Estrepes | pile of iron caltrops
+rede | Rede | fishing net bundle
+vara-pesca | Vara de pescar | fishing rod
+pa | Pá | shovel
+martelo-pitoes | Martelo e pítons | small hammer and iron pitons
+ampulheta | Ampulheta | hourglass
+luneta | Luneta | brass spyglass
+bussola | Bússola | brass compass
+sino | Sino | small bronze bell
+apito | Apito | bone whistle
+dados | Dados | set of polyhedral dice
+baralho | Baralho | deck of old playing cards
+@ itens-02 | item | 8x4 | verde
+pocao-cura | Poção de cura | round bottle red healing potion with a heart tag
+pocao-cura-maior | Poção de cura maior | large ornate red potion with gold cap
+pocao-mana | Poção arcana | blue glowing potion
+pocao-invisibilidade | Poção de invisibilidade | almost transparent potion with silver swirl
+pocao-forca | Poção de força do gigante | orange potion in a sturdy bottle with rope
+pocao-velocidade | Poção de velocidade | yellow potion with lightning swirl
+pocao-voo | Poção de voo | light blue potion with a feather
+pocao-respirar | Poção de respirar na água | teal potion with bubbles and shell stopper
+pocao-resistencia | Poção de resistência | bronze coloured potion with a shield charm
+pocao-crescimento | Poção de crescimento | purple potion in a long neck bottle
+veneno | Veneno | black vial with skull label
+antidoto | Antídoto | white milky vial with leaf label
+fogo-alquimico | Fogo alquímico | flask with burning orange liquid
+acido | Frasco de ácido | flask with bubbling yellow acid
+agua-benta | Água benta | crystal vial with clear water and golden cross-shaped star
+oleo | Frasco de óleo | clay oil jar
+pao | Pão | loaf of bread
+queijo | Queijo | wheel of cheese with a slice cut
+carne | Carne assada | roasted meat leg
+peixe | Peixe | fresh fish
+maca-fruta | Maçã | red apple
+uvas | Uvas | bunch of purple grapes
+torta | Torta | berry pie
+ensopado | Ensopado | bowl of hot stew
+cerveja | Caneca de cerveja | wooden mug of beer with foam
+vinho | Vinho | bottle of red wine
+hidromel | Hidromel | clay jug of honey mead
+cogumelo | Cogumelo brilhante | glowing blue mushroom
+erva-cura | Erva medicinal | bundle of healing herbs with white flowers
+flor-lunar | Flor lunar | glowing moon flower
+raiz | Raiz de mandrágora | mandrake root with a face
+ovo-dragao | Ovo de dragão | red dragon egg with scales
+@ itens-03 | item | 8x4 | verde
+moedas-ouro | Moedas de ouro | pile of gold coins
+moedas-prata | Moedas de prata | pile of silver coins
+bolsa-moedas | Bolsa de moedas | leather coin pouch
+bau | Baú | closed wooden treasure chest
+bau-tesouro | Baú do tesouro | open treasure chest full of gold
+rubi | Rubi | cut ruby gem
+safira | Safira | cut sapphire gem
+esmeralda | Esmeralda | cut dark emerald gem
+diamante | Diamante | brilliant diamond
+ametista | Ametista | raw amethyst crystal cluster
+perola | Pérola | pearl in an open shell
+barra-ouro | Barra de ouro | gold bar
+anel-ouro | Anel de ouro | plain gold ring
+anel-fogo | Anel do fogo | ring with a flaming red gem
+anel-protecao | Anel de proteção | silver ring with a blue shield gem
+anel-invisivel | Anel da invisibilidade | dark ring with glowing runes
+colar-perolas | Colar de pérolas | pearl necklace
+amuleto-pedra | Amuleto de pedra-viva | stone amulet with a glowing light blue crystal shard on a cord
+amuleto-saude | Amuleto da saúde | golden amulet with red heart gem
+amuleto-olho | Amuleto do olho | amulet with an eye
+coroa | Coroa | golden crown with jewels
+tiara | Tiara élfica | elven silver tiara
+elmo-aco | Elmo de aço | steel knight helmet
+elmo-chifres | Elmo com chifres | horned barbarian helmet
+capuz | Capuz | dark leather hood
+chapeu-mago | Chapéu de mago | pointed blue wizard hat with stars
+luvas | Luvas de couro | pair of leather gloves
+manoplas | Manoplas da força | pair of ornate steel gauntlets with red gems
+botas | Botas de couro | pair of leather boots
+botas-aladas | Botas aladas | pair of boots with small wings
+capa | Capa de viagem | brown travel cloak on display
+capa-elfica | Capa élfica | elegant grey-blue elven cloak with leaf brooch
+@ itens-04 | item | 8x4 | verde
+livro-magias | Grimório | thick spellbook with arcane symbol
+livro-negro | Livro proibido | black book bound with chains and an eye
+livro-sagrado | Livro sagrado | white holy book with golden sun
+diario | Diário | worn leather journal
+pergaminho | Pergaminho | rolled parchment scroll with red seal
+pergaminho-magico | Pergaminho mágico | open scroll with glowing blue runes
+mapa-mina | Mapa da mina | old hand drawn map of mine tunnels
+mapa-tesouro | Mapa do tesouro | treasure map with a red X
+carta | Carta lacrada | sealed letter with wax
+cartaz | Cartaz de procurado | wanted poster with a blank silhouette
+pena-tinta | Pena e tinteiro | quill and ink bottle
+chave-ferro | Chave de ferro | old iron key
+chave-ouro | Chave de ouro | ornate golden key
+chave-osso | Chave de osso | skeleton key made of bone
+molho-chaves | Molho de chaves | ring with many keys
+cadeado | Cadeado | heavy iron padlock
+cristal-azul | Cristal do santuário | big glowing blue crystal shard
+pedra-runica | Pedra rúnica | carved rune stone glowing
+estatueta | Estatueta antiga | small ancient stone idol
+mascara | Máscara tribal | wooden tribal mask
+cranio | Crânio | human skull
+osso | Ossos | pile of bones
+garra | Garra de monstro | big monster claw
+presa | Presa de fera | big fang on a cord
+pena-grifo | Pena de grifo | golden griffon feather
+escama-dragao | Escama de dragão | single big red dragon scale
+teia | Teia de aranha | spool of giant spider silk
+olho-frasco | Olho no frasco | monster eye in a jar
+minerio | Minério de ferro | chunk of iron ore
+lampada | Lâmpada mágica | golden magic oil lamp
+saco-magico | Bolsa sem fundo | magic bag of holding with swirling stars inside
+bola-cristal | Bola de cristal | crystal ball on a carved stand
