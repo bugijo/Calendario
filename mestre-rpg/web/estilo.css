@@ -1,7 +1,7 @@
 /*
  * Estilo da versão de teste. Paleta escura e terrosa (docs/GUIA-ARTE.md, estilo A).
  * Os valores são escolhas minhas dentro da paleta descrita no guia (o guia não traz hex).
- * Sem animações. Imagens em /arte/ (content/art); cenas em 16:9.
+ * Imagens em /arte/ (content/art); cenas em 16:9.
  */
 :root {
   --fundo: #1d1813;
@@ -15,6 +15,8 @@
   --primario: #7a4f22;      /* botão principal, texto claro por cima */
   --erro: #ffa592;
   --ok: #c2d997;
+  color-scheme: dark;
+  scrollbar-color: var(--borda) transparent;
 }
 
 *,
@@ -88,8 +90,6 @@ h3 { font-size: 1.1rem; margin-bottom: 8px; }
   margin: 0;
 }
 
-.jogada { color: var(--texto-suave); border-left: 3px solid var(--destaque); padding-left: 10px; font-size: 0.95rem; }
-
 /* Formulários */
 label {
   font-weight: 600;
@@ -97,8 +97,7 @@ label {
 }
 
 input,
-select,
-textarea {
+select {
   width: 100%;
   min-height: 44px;
   padding: 10px 12px;
@@ -110,16 +109,11 @@ textarea {
   font-size: 16px;           /* evita zoom automático no iPhone */
 }
 
-textarea { resize: vertical; min-height: 88px; }
-
-#botao-som { flex: none; }
-
 /* Foco visível em tudo que é interativo */
 button:focus-visible,
 a:focus-visible,
 input:focus-visible,
-select:focus-visible,
-textarea:focus-visible {
+select:focus-visible {
   outline: 3px solid var(--destaque);
   outline-offset: 2px;
 }
@@ -155,20 +149,113 @@ button:disabled {
   opacity: 0.6;
 }
 
-/* Cena */
-#sec-jogo { display: grid; gap: 14px; }
-.cena-figura { margin: 0; }
+/* Jogo: tela cheia, só o miolo rola */
+body.jogando { overflow: hidden; }
+.jogando .topo { display: none; }
+.jogando main { max-width: none; padding: 0; display: block; }
+#sec-jogo { position: relative; height: 100vh; height: 100dvh; max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 8px; padding: max(8px, env(safe-area-inset-top)) 10px max(8px, env(safe-area-inset-bottom)); }
+#fundo-tela { position: fixed; inset: -40px; z-index: -1; background: var(--fundo) center / cover; filter: blur(22px) brightness(.32) saturate(1.1); }
+.jogando #aviso { position: fixed; z-index: 5; top: 76px; left: 50%; transform: translateX(-50%); width: min(640px, 92vw); }
 
-.cena-figura { display: grid; gap: 8px; }
-.cena-figura .botao { justify-self: start; }
+.hud { display: flex; align-items: center; gap: 8px; flex: none; }
+.hud .botao { padding: 8px 10px; background: rgb(43 35 28 / .85); }
+.hud-heroi { position: relative; flex: none; width: 52px; height: 52px; padding: 0; border: 2px solid var(--destaque); border-radius: 50%; background: var(--entrada); cursor: pointer; }
+.hud-heroi img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; border-radius: 50%; display: block; }
+.hud-nivel { position: absolute; right: -6px; bottom: -4px; min-width: 22px; height: 22px; line-height: 22px; border-radius: 11px; background: var(--destaque); color: #1d1813; font-weight: 700; font-size: .8rem; text-align: center; }
+.hud-meio { position: relative; flex: 1; min-width: 0; font-size: .85rem; }
+.hud-lugar { margin: 0; font-family: Georgia, serif; color: var(--destaque); font-size: 1rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hud-ouro { position: absolute; right: 0; bottom: 18px; font-size: .85rem; font-weight: 700; color: var(--destaque); }
+
 .cena {
   position: relative;
+  flex: none;
+  align-self: center;
+  width: min(100%, calc(44dvh * 16 / 9));
   aspect-ratio: 16 / 9;
   overflow: hidden;
   border: 1px solid var(--borda);
-  border-radius: 8px;
+  border-radius: 10px;
   background: var(--entrada);
 }
+.iniciativa { position: absolute; top: 6px; left: 6px; right: 6px; display: flex; gap: 4px; margin: 0; padding: 0; list-style: none; font-size: .75rem; }
+.iniciativa li { padding: 2px 8px; border-radius: 10px; background: rgb(15 11 8 / .78); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.iniciativa .eu { background: var(--primario); }
+.iniciativa small { margin-left: 4px; color: var(--texto-suave); }
+
+.rolagem { scrollbar-width: thin; position: relative; flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: grid; align-content: start; gap: 12px; padding: 4px 2px; }
+.narrativa { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 14px; background: rgb(25 20 15 / .82); border-radius: 10px; }
+.narrativa p { margin: 0; overflow-wrap: anywhere; }
+.narrativa > :not(.chip) { flex: 1 0 100%; }
+.prosa { white-space: pre-line; font-family: Georgia, "Times New Roman", serif; font-size: 1.06rem; line-height: 1.6; }
+.prosa span { animation: aparece .45s both; }
+.prosa.lida { color: var(--texto-suave); }
+.inteira .prosa span, .prosa.lida span { animation: none; }
+@keyframes aparece { from { opacity: 0; } }
+.narrativa > .dito { flex: 0 1 auto; margin-left: auto; max-width: 85%; padding: 6px 12px; border-radius: 12px 12px 2px 12px; background: var(--primario); }
+.lance { font-size: .9rem; color: var(--texto-suave); }
+.lance.certo { color: var(--ok); }
+.lance.errado { color: var(--erro); }
+.chip { padding: 2px 10px; border-radius: 12px; border: 1px solid var(--destaque); color: var(--destaque); font-size: .88rem; font-weight: 600; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.doca { flex: none; display: grid; gap: 8px; }
+.ocupado .doca, .ocupado .opcoes { opacity: .55; }
+.livre { display: flex; gap: 8px; }
+.livre input { flex: 1; min-width: 0; border-radius: 22px; padding-inline: 16px; }
+.livre .botao { border-radius: 50%; width: 46px; padding: 0; flex: none; }
+.subir { background: var(--destaque); color: #1d1813; border-color: var(--destaque); }
+
+/* Luta */
+#combate { display: grid; gap: 8px; }
+.inimigos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 6px; }
+.inimigo { width: 100%; height: 100%; text-align: left; font: inherit; font-size: .88rem; color: var(--texto); background: rgb(43 35 28 / .9); border: 2px solid var(--borda); border-radius: 8px; padding: 6px 10px; cursor: pointer; }
+.inimigo[aria-pressed="true"] { border-color: var(--destaque); box-shadow: 0 0 0 1px var(--destaque); }
+.inimigo small { display: block; color: var(--texto-suave); }
+.aviso-sopro { display: block; color: var(--erro); }
+#combate-efeitos { margin: 0; }
+.combate-acoes { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.combate-acoes.gaveta { max-height: 34dvh; overflow-y: auto; }
+.combate-acoes .inteiro { grid-column: 1 / -1; }
+.combate-acoes .botao { justify-content: flex-start; gap: 8px; text-align: left; line-height: 1.25; }
+.combate-acoes img { width: 32px; height: 32px; object-fit: contain; }
+.botao small { display: block; font-weight: 400; font-size: .84rem; color: var(--texto-suave); }
+
+/* Janelas */
+.janela { width: min(560px, 94vw); max-height: 92dvh; padding: 16px; overflow-y: auto; background: var(--painel); color: var(--texto); border: 1px solid var(--destaque); border-radius: 12px; }
+.janela[open] { display: grid; gap: 12px; }
+.janela::backdrop, .dado::backdrop { background: rgb(0 0 0 / .72); }
+.janela p { margin: 0; }
+.janela h3 { margin: 4px 0 0; }
+#form-nivel { display: grid; gap: 12px; }
+.escolhas { border: 0; margin: 0; padding: 0; min-width: 0; }
+.escolhas legend { padding: 0; margin-bottom: 6px; font-weight: 700; color: var(--destaque); }
+.escolhas-grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 6px; }
+.escolhas-lista { display: grid; gap: 6px; }
+.escolha { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 10px; font-weight: 400; background: var(--entrada); border: 1px solid var(--borda); border-radius: 8px; cursor: pointer; }
+.escolha input { width: 20px; min-height: 20px; height: 20px; flex: none; accent-color: var(--destaque); }
+.escolha small { display: block; color: var(--texto-suave); }
+.escolha:has(:checked) { border-color: var(--destaque); background: var(--painel-2); }
+.escolha:has(:disabled) { opacity: .5; }
+
+/* Dado */
+.dado { width: min(340px, 90vw); padding: 20px; text-align: center; background: var(--painel); color: var(--texto); border: 2px solid var(--destaque); border-radius: 16px; cursor: pointer; }
+.dado h2 { font-size: 1.2rem; }
+.dado-rolar { position: relative; width: 150px; height: 165px; padding: 0; border: 0; background: none; cursor: pointer; color: var(--texto); }
+.dado-rolar:focus-visible { outline: none; }
+.dado-rolar svg { width: 100%; height: 100%; }
+.dado .face { fill: var(--primario); stroke: var(--destaque); stroke-width: 3; stroke-linejoin: round; }
+.dado .aresta { fill: none; stroke: var(--destaque); stroke-width: 1.2; opacity: .6; }
+#dado-numero { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-58%); font: 700 2.3rem Georgia, serif; text-shadow: 0 2px 4px #000; }
+.rolando .dado-rolar { animation: tomba .32s linear infinite; }
+@keyframes tomba { 25% { transform: rotate(14deg) translateY(-8px); } 75% { transform: rotate(-14deg) translateY(4px); } }
+.deu-certo .face { fill: #4d6a2c; }
+.deu-errado .face { fill: #7c3224; }
+.dado-conta { min-height: 1.6em; margin: 6px 0 0; font-weight: 700; font-size: 1.1rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .prosa span, .rolando .dado-rolar { animation: none; }
+}
+
 .cena-fundo { width: 100%; height: 100%; object-fit: cover; display: block; }
 /* Figuras animadas (animador.js) por cima do fundo; sem WebGL2 valem as .boneco paradas. */
 .cena-animada { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
@@ -186,7 +273,7 @@ button:disabled {
 .capa { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; margin-bottom: 12px; }
 
 /* Ficha do herói */
-.ficha { grid-template-columns: 96px minmax(0, 1fr); align-items: start; }
+.ficha { display: grid; gap: 12px; grid-template-columns: 96px minmax(0, 1fr); align-items: start; }
 .ficha h2 { overflow-wrap: anywhere; }
 .heroi-rosto { width: 96px; height: 112px; object-fit: contain; background: var(--entrada); border-radius: 6px; }
 .vida { display: grid; gap: 2px; }
@@ -201,10 +288,6 @@ button:disabled {
 .barra-criar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 8px; }
 .barra-criar input { flex: 1 1 160px; width: auto; }
 #criador { display: block; width: 100%; height: calc(100dvh - 84px); min-height: 520px; border: 1px solid var(--borda); border-radius: 8px; background: #15181e; }
-#combate-acoes { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); }
-.usar-item { justify-content: flex-start; display: flex; align-items: center; gap: 8px; text-align: left; }
-.usar-item img { width: 36px; height: 36px; object-fit: contain; }
-.usar-item small { display: block; font-weight: 400; color: var(--texto-suave); }
 .fora-da-tela { position: fixed; left: -9999px; width: 900px; height: 900px; border: 0; }
 
 .itens .botao { padding: 4px 10px; }
@@ -215,25 +298,8 @@ button:disabled {
 #mapa::backdrop { background: rgb(0 0 0 / .7); }
 #mapa img { display: block; width: 100%; max-height: 78vh; object-fit: contain; margin-bottom: 8px; }
 
-/* Opções */
-.acoes {
-  border: 0;
-  margin: 0;
-  padding: 0;
-  min-width: 0;
-  display: grid;
-  gap: 16px;
-}
-
-#bloco-opcoes {
-  display: grid;
-  gap: 8px;
-}
-
-.opcoes {
-  display: grid;
-  gap: 8px;
-}
+/* Sugestões */
+.opcoes { display: grid; gap: 8px; }
 
 .opcao {
   width: 100%;
@@ -243,12 +309,6 @@ button:disabled {
   align-items: flex-start;
   gap: 2px;
   overflow-wrap: anywhere;
-}
-
-.opcao-extra {
-  font-size: 0.9rem;
-  color: var(--texto-suave);
-  font-weight: 400;
 }
 
 .lista-simples {
@@ -288,8 +348,6 @@ button:disabled {
   overflow-wrap: anywhere;
 }
 
-.rodape { display: grid; gap: 8px; }
-
 .linha-botoes {
   display: flex;
   flex-wrap: wrap;
@@ -318,3 +376,15 @@ button:disabled {
 .final-numeros dt { color: var(--texto-suave); font-size: 0.85rem; }
 .final-numeros dd { margin: 0; font-size: 1.25rem; font-weight: 700; color: var(--destaque); }
 .final-historia { margin: 0; padding-left: 20px; }
+
+#heroi-itens:empty::after { content: "Vazia"; color: var(--texto-suave); }
+
+/* Celular deitado: cena de um lado, texto e ações do outro */
+@media (max-height: 540px) and (orientation: landscape) {
+  #sec-jogo { max-width: none; display: grid; grid-template: "hud rolagem" auto "cena rolagem" minmax(0, 1fr) "cena doca" auto / minmax(0, 1fr) minmax(0, 1fr); }
+  .hud { grid-area: hud; }
+  .cena { grid-area: cena; width: min(100%, calc((100dvh - 80px) * 16 / 9)); align-self: start; justify-self: center; }
+  .rolagem { grid-area: rolagem; }
+  .doca { grid-area: doca; }
+  .combate-acoes.gaveta { max-height: 44dvh; }
+}

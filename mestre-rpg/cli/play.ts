@@ -17,9 +17,9 @@ import {
   createHero,
   getView,
   handleFreeText,
+  subirNivel,
   MAX_INPUT_CHARS,
   MemoryCache,
-  MemoryQuota,
   newGame,
   providerFromEnv,
   type GameContext,
@@ -102,10 +102,8 @@ async function main() {
   const campaign = Object.values(campaigns)[0]!;
   const ruleset = rulesets[campaign.rulesetId]!;
   const ctx: GameContext = { campaign, ruleset };
-  const quota = new MemoryQuota();
   const cache = new MemoryCache();
   const provider = providerFromEnv();
-  const userId = "jogador-local";
 
   let state: GameState;
   if (args.has("--continuar") && existsSync(SAVE_FILE)) {
@@ -125,7 +123,7 @@ async function main() {
     state = started.state;
     printEvents(started.events);
   }
-  console.log(c.dim(`\n(Mestre de IA: ${provider.name}. Comandos: /ficha /acordos /anuncio /sair. Texto livre: escreva o que quiser, até ${MAX_INPUT_CHARS} caracteres.)`));
+  console.log(c.dim(`\n(Mestre: ${provider?.name ?? "local"}. Comandos: /ficha /acordos /sair. Texto livre: escreva o que quiser, até ${MAX_INPUT_CHARS} caracteres.)`));
 
   for (;;) {
     save(state);
@@ -137,20 +135,35 @@ async function main() {
       break;
     }
 
+    if (view.nivel && !view.combat) {
+      const { atributos, habilidades } = view.nivel;
+      console.log(c.gold(`\n⭐ Você subiu de nível! Escolha um atributo:`));
+      atributos.forEach((a, i) => console.log(`  ${i + 1}. ${a.nome} ${a.antes} → ${a.depois}`));
+      const atributo = atributos[Number(await ask("> ")) - 1]?.id ?? "";
+      if (habilidades.length) console.log(c.gold("E uma habilidade:"));
+      habilidades.forEach((h, i) => console.log(`  ${i + 1}. ${h.nome}: ${h.descricao}`));
+      const habilidade = habilidades.length ? habilidades[Number(await ask("> ")) - 1]?.id ?? "" : undefined;
+      try {
+        const r = subirNivel(ctx, state, { atributo, habilidade });
+        state = r.state;
+        printEvents(r.events);
+      } catch (e) {
+        console.log(c.gold((e as Error).message));
+      }
+      continue;
+    }
+
     if (view.combat) {
       console.log(c.red(`\n${view.combat.enemies.map((e) => `${e.name} [${"█".repeat(Math.ceil((e.hp / e.maxHp) * 10)).padEnd(10, "░")}] ${e.hp}/${e.maxHp}`).join("   ")}`));
       console.log(`Você: ${state.hero.hp}/${state.hero.maxHp} PV`);
-      view.combat.actions.forEach((a, i) => console.log(`  ${i + 1}. ${{ atacar: "⚔️  Atacar", pocao: "🧪 Beber poção", fugir: "🏃 Fugir" }[a] ?? `🎒 ${view.combat!.itens.find((i) => i.acao === a)?.nome ?? a}`}`));
+      view.combat.actions.forEach((a, i) => console.log(`  ${i + 1}. ${{ atacar: "⚔️  Atacar", pocao: "🧪 Beber poção", fugir: "🏃 Fugir", iniciar: "⏩ Deixar os mais rápidos agirem" }[a] ?? view.habilidades.filter((h) => h.acao === a).map((h) => `✨ ${h.nome} (${h.restam}): ${h.descricao}`)[0] ?? `🎒 ${view.combat!.itens.find((i) => i.acao === a)?.nome ?? a}`}`));
     } else {
       console.log("");
       view.options.forEach((o, i) => {
         const extra = o.locked ? c.gold(` 🔒 ${o.lockReason}`) : o.check ? c.dim(` 🎲 ${o.check}`) : "";
         console.log(`  ${i + 1}. ${o.locked ? c.dim(o.label) : o.label}${extra}`);
       });
-      if (view.freeTextAvailable) {
-        const q = await quota.status(userId);
-        console.log(c.dim(`  ✍️  ou escreva sua própria ação (${q.dailyLeft} grátis hoje${q.bonus ? ` + ${q.bonus} extras` : ""})`));
-      }
+      console.log(c.dim("  ✍️  ou escreva sua própria ação"));
     }
 
     const input = await ask("\n> ");
@@ -163,10 +176,6 @@ async function main() {
     }
     if (input === "/acordos") {
       console.log(state.agreements.length ? state.agreements.map((a) => `📜 [${a.status}] ${a.text}`).join("\n") : c.dim("Nenhum acordo."));
-      continue;
-    }
-    if (input === "/anuncio") {
-      console.log((await quota.grantAd(userId)) ? c.green("📺 (anúncio simulado) +1 ação livre!") : c.dim("Limite de anúncios de hoje atingido."));
       continue;
     }
 
@@ -193,13 +202,13 @@ async function main() {
         continue;
       }
       // Texto livre.
-      const out = await handleFreeText(ctx, state, input, { provider, quota, cache, userId });
+      const out = await handleFreeText(ctx, state, input, { provider, cache });
       if (out.kind === "recusado") {
         console.log(c.gold(out.message));
         continue;
       }
-      if (out.kind === "encaixe") console.log(c.dim("(o Mestre entendeu como uma das opções: nenhum crédito gasto)"));
-      if (out.kind === "mestre" && out.fromCache) console.log(c.dim("(resposta reaproveitada do cache)"));
+      if (out.kind === "encaixe") console.log(c.dim("(o Mestre entendeu como uma das opções)"));
+      if (out.kind === "mestre" && out.origem === "cache") console.log(c.dim("(resposta reaproveitada do cache)"));
       state = out.result.state;
       printEvents(out.result.events);
     } catch (err) {

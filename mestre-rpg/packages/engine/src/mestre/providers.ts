@@ -28,17 +28,14 @@ const SKILL_HINTS: [string, string[]][] = [
   ["medicina", ["curar", "ferid", "trata", "bande"]],
 ];
 
-/** Mestre falso, para testar o fluxo sem chave de API e sem gastar nada. */
+/** Mestre falso, para testar o caminho da IA sem chave de API e sem gastar nada. O jogo sem IA usa local.ts. */
 export class MockProvider implements MestreProvider {
   name = "simulado";
   async complete(prompt: MestrePrompt): Promise<string> {
     const action = /"""([\s\S]*)"""/.exec(prompt.user)?.[1]?.trim() ?? "";
-    const returnIds = /ou um destes ids: ([^.]+)\./.exec(prompt.system)?.[1]?.split(",").map((s) => s.trim()) ?? [];
-    const last = prompt.system.includes("ÚLTIMA troca livre");
     const words = tokens(action);
     const skill = SKILL_HINTS.find(([, hints]) => words.some((w) => hints.some((h) => w.startsWith(h))))?.[0];
-    const proxima = last && returnIds[0] ? returnIds[0] : "ficar";
-    const tail = proxima === "ficar" ? " O que você faz agora?" : " A cena muda ao seu redor.";
+    const proxima = "ficar", tail = " O que você faz agora?";
     if (skill) {
       return JSON.stringify({
         intencao: action.slice(0, 60),
@@ -154,10 +151,10 @@ export class OpenRouterProvider implements MestreProvider {
   }
 }
 
-/** Escolhe o provedor pelas variáveis de ambiente; sem chave, usa o simulado. */
-export function providerFromEnv(): MestreProvider {
+/** Escolhe o provedor pelas variáveis de ambiente; sem chave, `undefined`: responde o Mestre local. */
+export function providerFromEnv(): MestreProvider | undefined {
   if (process.env.OPENROUTER_API_KEY) return new OpenRouterProvider(process.env.OPENROUTER_API_KEY);
   if (process.env.GEMINI_API_KEY) return new GeminiProvider(process.env.GEMINI_API_KEY);
   if (process.env.ANTHROPIC_API_KEY) return new AnthropicProvider(process.env.ANTHROPIC_API_KEY);
-  return new MockProvider();
+  return undefined;
 }

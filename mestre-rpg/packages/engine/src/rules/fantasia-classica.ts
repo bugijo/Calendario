@@ -1,5 +1,6 @@
 import type { Ruleset } from "../types.ts";
 import { acervoFantasia } from "./fantasia-acervo.ts";
+import { habilidadesFantasia } from "./fantasia-habilidades.ts";
 
 /**
  * Tema 1: Fantasia Clássica. Compatível com o SRD 5.x (CC-BY-4.0).
@@ -13,6 +14,7 @@ export const fantasiaClassica: Ruleset = {
   name: "Fantasia Clássica",
   proficiencyBonus: 2,
   acervo: acervoFantasia,
+  habilidades: habilidadesFantasia,
   attributes: [
     { id: "FOR", name: "Força" },
     { id: "DES", name: "Destreza" },

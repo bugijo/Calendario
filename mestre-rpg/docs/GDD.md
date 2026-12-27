@@ -13,7 +13,7 @@ Um RPG de texto para celular em que você joga **campanhas escritas com cuidado*
 
 | Problema deles | Nossa resposta |
 |---|---|
-| Poucas ações grátis por dia (≈20) | **Ações rápidas ilimitadas.** Só o texto livre tem limite. |
+| Poucas ações grátis por dia (≈20) | **Sem limite de jogadas**, nem nas ações prontas nem no texto livre. |
 | O narrador esquece acordos | **Estado estruturado no banco** (acordos, relações, fatos), enviado à IA a cada jogada |
 | A história não anda e fica repetitiva | **Roteiro com marcos.** A IA faz desvios curtos e devolve o jogador ao roteiro. |
 | Bugs que travam ("continuar" não funciona) | **Ponto de salvamento a cada jogada, estado imutável, validador de campanha e teste de estresse** |
@@ -80,8 +80,7 @@ Arquivo JSON (`content/campaigns/*.json`), com tipos em `packages/engine/src/typ
 ```json
 "freeText": {
   "dmNotes": "Segredos e fatos que a IA precisa saber (o jogador não vê).",
-  "returnTo": ["cena-a", "cena-b"],
-  "maxDetour": 3
+  "returnTo": ["cena-a", "cena-b"]
 }
 ```
 
@@ -110,20 +109,27 @@ Arquivo JSON (`content/campaigns/*.json`), com tipos em `packages/engine/src/typ
 
 **Fim de partida:** `view.ending.resumo` traz números, promessas e opiniões. Recomeçar (`POST /partidas/:campanha/recomecar`) usa o mesmo herói no nível 1, com o visual em que foi criado.
 
-**Equilíbrio** (`npm run equilibrio`, medido em 26/12/2026, 400 lutas por caso, herói do mesmo nível, sozinho e sem poção): vitória média de 91% no nível 1, 88% no 2, 79% no 3, 75% no 4, 79% no 5, 74% no 6, 34% no 7 e 5% no 8. Os níveis 7 e 8 são chefes: com armadura +3, arma +2 e quatro poções fortes, sobe para 63% a 100%. O herói vai só até o nível 6 e seu ataque não cresce com o nível.
+**Equilíbrio** (`npm run equilibrio`, medido em 26/12/2026, 400 lutas por caso, herói do mesmo nível, sozinho e sem poção): vitória média de 91% no nível 1, 88% no 2, 79% no 3, 75% no 4, 79% no 5, 74% no 6, 34% no 7 e 5% no 8. Os níveis 7 e 8 são chefes: com armadura +3, arma +2 e quatro poções fortes, sobe para 63% a 100%. O herói vai só até o nível 6.
+
+**Combate por turnos, habilidades e nível** (27/12/2026, `combate.ts`, `rules/fantasia-habilidades.ts`): iniciativa no começo da luta, alvo à escolha, uma habilidade inicial por classe e outra a cada nível, com usos que voltam a cada luta. Níveis em 40, 120, 240, 400 e 600 XP; cada um dá +2 num atributo e uma habilidade.
+Medido com 300 partidas por classe, jogador simulado que usa as habilidades (`npm run percursos`): nível 3,5 no fim, 3,3 a 3,8 lutas por partida, 80% de vitória contra Grakk e 88% contra a Guardiã (PV de 30 para 42).
+As porcentagens de 26/12 acima são de antes das habilidades. Remedido com 200 lutas por monstro: média de 93% a 98% nos níveis 1 a 6. **Os monstros fora da Mina ficaram fáceis demais e precisam de novo ajuste antes da próxima campanha.**
 
 ## 6. O Mestre de IA
 
-### 6.1 Os 3 degraus do texto livre
-1. **Encaixar** (local, grátis, **não gasta crédito**): se o que o jogador escreveu equivale a uma opção existente, ela é executada. Hoje usa palavras e radicais; em produção, pode usar embeddings.
+### 6.1 Os 4 degraus do texto livre (sem limite de jogadas, em todas as cenas)
+1. **Encaixar** (local, grátis): se o que o jogador escreveu equivale a uma opção existente, ela é executada. Hoje usa palavras e radicais; em produção, pode usar embeddings.
 2. **Reaproveitar** (cache): mesma cena + mesma intenção + mesmo estado relevante → resposta já gerada. O prompt proíbe usar o nome do herói na narração para permitir esse reaproveitamento.
-3. **Improvisar** (IA): gera a resposta e devolve o jogador a uma das cenas de `returnTo`.
+3. **Improvisar** (IA): gera a resposta e pode levar o jogador a uma das cenas de `returnTo`.
+4. **Mestre local** (`mestre/local.ts`): sem IA, com erro dela ou com o teto de gasto do dia atingido, responde com frases prontas e teste de perícia. O jogador nunca é barrado. Limite: reconhece o tipo da ação por palavras-chave, não os detalhes.
+
+Em luta, o texto vira a ação mais parecida (habilidade, item, fuga ou ataque).
 
 ### 6.2 Regras que a IA segue (e que o motor confere)
 - A IA **não decide** sucesso: ela pede teste (perícia + CD) e escreve **sucesso e falha numa chamada só**. O motor rola.
 - **Validação de tudo que volta:** cena de retorno fora da lista vira "ficar"; relação limitada a ±10; ouro de −10 a +5; PV de −4 a 0 (a IA não cura); flags só as listadas em `aiAllowedFlags`; itens só podem ser **gastos**, nunca criados; NPC precisa existir; narração com limite de tamanho.
-- **Desvio limitado:** depois de `maxDetour` trocas, o motor força a volta ao roteiro e a cena passa a pedir uma decisão.
-- **Erro da IA nunca custa crédito:** são 2 tentativas, e se falhar, o jogador recebe uma mensagem amigável e nada é descontado.
+- **Sem prêmio infinito:** XP e relação do Mestre local só nas 2 primeiras ações livres de cada visita à cena; ouro da IA também. As jogadas continuam livres.
+- **Erro da IA não aparece para o jogador:** são 2 tentativas e depois responde o Mestre local.
 
 ### 6.3 Memória (a correção do "narrador esquece")
 A cada jogada o prompt leva: ficha do herói, inventário, **acordos ativos/cumpridos/quebrados**, **relação com cada NPC (−100 a +100)**, fatos que já aconteceram (flags), cena atual + notas secretas do Mestre e só os 6 últimos acontecimentos. A memória fica no **banco**, não no histórico do chat, então não se perde e o custo por chamada não cresce.
@@ -140,21 +146,19 @@ A cada jogada o prompt leva: ficha do herói, inventário, **acordos ativos/cump
 | Item | Grátis | Pago (sugestão de preço, a validar) |
 |---|---|---|
 | Ações rápidas | Ilimitadas | n/a |
-| Texto livre | 15 por dia, até 200 caracteres | Pacotes: 50 por R$ 4,90 · 150 por R$ 9,90 · 500 por R$ 24,90 |
-| Texto livre por anúncio | +1 por anúncio, até 5 por dia | n/a |
+| Texto livre | Ilimitado | n/a |
 | Campanhas | Tutorial + curtas | R$ 9,90 a R$ 19,90 cada; pacote de temporada com desconto |
 | Classes/raças premium | 4 + 4 | R$ 7,90 cada ou R$ 24,90 o pacote |
 | Ações especiais (refazer uma rolagem, "Intervenção divina") | 1 por campanha | Pacotes pequenos |
 | Retrato do herói (IA) | 1 | Novas versões e estilos |
-| Assinatura "Aventureiro" (opcional, depois) | n/a | Texto livre ampliado + 1 campanha paga por mês |
+| Assinatura "Aventureiro" (opcional, depois) | n/a | Mestre com IA melhor + 1 campanha paga por mês |
 
-**Ordem de compra esperada:** jogador experimenta → termina 2 ou 3 campanhas grátis → gosta do herói → compra uma campanha ou uma classe. Pacotes de texto livre são receita secundária.
+**Ordem de compra esperada:** jogador experimenta → termina 2 ou 3 campanhas grátis → gosta do herói → compra uma campanha ou uma classe.
 
 ### 7.2 Controle de custo (não pagar para os outros jogarem)
-- Cota e contadores **no servidor**.
+- Gasto de IA contado **no servidor**. Decisão de 27/12/2026: o teto protege o caixa, não limita o jogador; ao atingir, entra o Mestre local.
 - **Teto de gasto de IA por usuário por dia**, mesmo para quem pagou (proteção contra bug e abuso).
-- Limite de 200 caracteres na entrada e de tamanho na resposta.
-- Teto diário de anúncios recompensados.
+- Limite de 400 caracteres na entrada e de tamanho na resposta.
 - Combate e botões **nunca** chamam IA.
 - Encaixe e cache cortam boa parte das chamadas.
 - **Fórmula de custo mensal** (preencher com os preços da API no dia):
@@ -172,7 +176,7 @@ A cada jogada o prompt leva: ficha do herói, inventário, **acordos ativos/cump
 - **Herói persistente:** nível, itens, companheiros e títulos ("Herói de Pedravale") passam entre campanhas.
 - **Estalagem (base):** baú entre heróis, ferreiro, companheiros.
 - **Eventos sazonais** com recompensas cosméticas (o concorrente faz isso bem).
-- **Notificações com moderação:** "campanha nova", "suas ações livres renovaram".
+- **Notificações com moderação:** "campanha nova".
 - **Depois:** companheiros com cenas pessoais, relacionamentos, cooperativo assíncrono (até 4 jogadores, rodadas que esperam todos).
 
 ## 9. Vários temas (fantasia → paranormal → ...)
@@ -185,7 +189,7 @@ O motor não sabe o que é "fantasia". Tudo que é temático fica num **Ruleset*
    └─ usa o MESMO pacote do motor (packages/engine) para jogar offline/instantâneo
  Servidor (Supabase: login, Postgres, Edge Functions em TypeScript)
    ├─ save do jogo (estado JSON por herói/campanha, a cada jogada)
-   ├─ cota de texto livre, compras (Google Play Billing / App Store), anúncios recompensados (verificação no servidor)
+   ├─ teto de gasto de IA, compras (Google Play Billing / App Store)
    ├─ Mestre de IA (Edge Function → provedor de IA); cache em tabela
    └─ conferência de rolagens (dados com semente: dá para reproduzir qualquer jogada)
  Conteúdo: campanhas JSON + arte, baixadas pelo app (atualiza sem nova versão na loja)
@@ -209,7 +213,7 @@ O motor não sabe o que é "fantasia". Tudo que é temático fica num **Ruleset*
 | Custo de IA explodir | Teto por usuário, alerta de custo, encaixe + cache, combate sem IA |
 | Qualidade da IA em PT-BR | Medir na fase 1, guardar bons exemplos, escolher o modelo pela qualidade em PT |
 | Pouco conteúdo (campanha escrita dá trabalho) | Pipeline com IA rascunhando + validador; campanhas grátis curtas |
-| Jogador "quebrar" a história pelo texto livre | Validação de efeitos, `returnTo`, `maxDetour`, flags permitidas |
+| Jogador "quebrar" a história pelo texto livre | Validação de efeitos, `returnTo`, flags permitidas |
 | Bugs de progresso | Validador, teste de estresse, estado imutável, save por jogada |
 
 ## 13. Roadmap
@@ -218,9 +222,9 @@ O motor não sabe o que é "fantasia". Tudo que é temático fica num **Ruleset*
 |---|---|---|
 | 0 | Motor + formato de campanha + validador + Mestre de IA (3 degraus) + campanha de exemplo + jogo no terminal + testes | ✅ feito |
 | 1 | App Expo jogável offline com a campanha de exemplo (telas: herói, cena, combate, ficha, acordos) | próximo |
-| 2 | Supabase: login anônimo, save na nuvem, cota no servidor, Edge Function do Mestre com IA real | |
+| 2 | Supabase: login anônimo, save na nuvem, teto de IA no servidor, Edge Function do Mestre com IA real | |
 | 3 | Guia de arte + retratos por peças + arte da campanha | |
-| 4 | Loja (campanha paga, classes/raças), anúncio recompensado | |
+| 4 | Loja (campanha paga, classes/raças) | |
 | 5 | Campanha tutorial + 3 grátis + 1 paga → teste fechado (beta) | |
 | 6 | Lançamento; depois companheiros, cooperativo assíncrono e o tema 2 (paranormal) | |
 

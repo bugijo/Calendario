@@ -274,7 +274,88 @@
    "cajado-cristal"
   ]
  },
- "scenes": {
+ "lugares": {
+    "Taverna de Pedravale": [
+      "taverna",
+      "final-heroico",
+      "final-incompleto",
+      "final-so-um"
+    ],
+    "Vila de Pedravale": [
+      "vila",
+      "menina",
+      "capataz",
+      "capataz-confessa",
+      "final-paz"
+    ],
+    "Casa da curandeira": [
+      "curandeira"
+    ],
+    "Entrada da mina": [
+      "entrada-mina",
+      "combate-sentinela",
+      "saida",
+      "final-fuga"
+    ],
+    "Túneis da mina": [
+      "tunel",
+      "desabamento"
+    ],
+    "Acampamento de Grakk": [
+      "acampamento",
+      "combate-chefe",
+      "acordo-grakk",
+      "libertacao",
+      "resgate-tardio"
+    ],
+    "Jaula dos goblins": [
+      "capturado"
+    ],
+    "Santuário das profundezas": [
+      "santuario",
+      "combate-final",
+      "cristal-escuro",
+      "cristal-calmo"
+    ],
+    "Encosta da montanha": [
+      "final-sombrio",
+      "final-ganancia"
+    ],
+    "Depósito abandonado": [
+      "deposito",
+      "combate-ratos",
+      "deposito-livre"
+    ],
+    "Toca dos goblins": [
+      "toca",
+      "combate-mimico"
+    ],
+    "Ponte sobre o abismo": [
+      "ponte",
+      "combate-morcegos"
+    ],
+    "Lago subterrâneo": [
+      "lago",
+      "socorro"
+    ],
+    "Ninho da aranha": [
+      "ninho",
+      "combate-aranha",
+      "casulo"
+    ],
+    "Cripta antiga": [
+      "cripta",
+      "combate-ossos",
+      "porta-guardiao",
+      "combate-guardiao"
+    ],
+    "Forja de Pedravale": [
+      "forja-ana",
+      "forja-ferro",
+      "forja-cristal"
+    ]
+  },
+  "scenes": {
   "taverna": {
    "fala": "marta",
    "imagem": [

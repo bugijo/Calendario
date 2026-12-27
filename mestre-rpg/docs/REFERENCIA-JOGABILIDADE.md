@@ -26,7 +26,7 @@ Não jogado: tela de missão concluída, outra missão, cooperativo, loja de ite
 7. Mural de missões curtas.
 
 Manter: cenário por cena, criador visual, animação, finais escritos, sem limite nas ações prontas.
-Estado: proposta aguardando aprovação; nenhum código mudou.
+Estado em 27/12/2026: itens 1, 2, 3 e 5 feitos, com texto livre ilimitado em todas as cenas. Itens 4 (IA de verdade), 6 e 7 não aprovados.
 
 ## Visto depois, sem gastar ações (27/12/2026)
 - Descansar no Quarto: de graça, conta uns segundos, recupera vida, habilidades e companheiros.

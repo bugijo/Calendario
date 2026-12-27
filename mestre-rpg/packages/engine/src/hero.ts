@@ -17,6 +17,9 @@ const PRIORITY: Record<string, string[]> = {
   bardo: ["CAR", "DES", "CON", "INT", "SAB", "FOR"],
 };
 
+/** Armadura de saída: placas, malha do clérigo ou, para os outros, roupa leve (12 + Destreza). */
+const ARMADURA_PESADA: Record<string, number> = { guerreiro: 15, paladino: 15, clerigo: 13 };
+
 export interface HeroInput {
   name: string;
   classId: string;
@@ -51,8 +54,8 @@ export function createHero(ruleset: Ruleset, input: HeroInput): Hero {
   const con = attributeModifier(attributes.CON ?? 10);
   const maxHp = cls.hitDie + con + 4; // um pouco mais de vida no nível 1: menos frustração no início
   const des = attributeModifier(attributes.DES ?? 10);
-  // Armadura de saída: placas (15), malha do clérigo (13) ou roupa leve (12 + Destreza). O escudo soma por fora, em equipamento().
-  const placas = { guerreiro: 15, paladino: 15, clerigo: 13 }[cls.id];
+  // O escudo soma por fora, em equipamento().
+  const armadura = ARMADURA_PESADA[cls.id];
 
   return {
     name,
@@ -64,9 +67,10 @@ export function createHero(ruleset: Ruleset, input: HeroInput): Hero {
     skills: [...new Set([...cls.skills, ...(race.skills ?? [])])],
     maxHp,
     hp: maxHp,
-    defense: placas ?? 12 + des,
+    defense: armadura ?? 12 + des,
     gold: 10,
     inventory: [],
+    habilidades: habilidadesIniciais(ruleset, cls.id),
     ...(input.aparencia ? { aparencia: input.aparencia } : {}),
   };
 }
@@ -136,8 +140,8 @@ export function skillBonus(ruleset: Ruleset, hero: Hero, skillId: string): numbe
   return mod + (hero.skills.includes(skillId) ? ruleset.proficiencyBonus : 0);
 }
 
-/** XP necessário para cada nível (curto: campanhas grátis já sobem 1 nível). */
-export const XP_TABLE = [0, 100, 300, 600, 1000, 1500];
+/** XP necessário para cada nível. O primeiro vem cedo de propósito. */
+export const XP_TABLE = [0, 40, 120, 240, 400, 600];
 
 export function levelForXp(xp: number): number {
   let level = 1;
@@ -145,4 +149,49 @@ export function levelForXp(xp: number): number {
     if (xp >= need) level = i + 1;
   });
   return level;
+}
+
+// ───────────────────────── Habilidades e subida de nível ─────────────────────────
+
+const habilidadesIniciais = (ruleset: Ruleset, classId: string) =>
+  Object.entries(ruleset.habilidades ?? {}).filter(([, h]) => h.inicial && h.classes.includes(classId)).map(([id]) => id);
+
+export const habilidadesDe = (ruleset: Ruleset, hero: Hero): string[] => hero.habilidades ?? habilidadesIniciais(ruleset, hero.classId);
+
+/** Cada nível dá +2 num atributo, para o modificador sempre subir. */
+const AUMENTO = 2, ATRIBUTO_MAXIMO = 20;
+
+/** O que o herói pode escolher agora. `undefined` quando não subiu de nível. */
+export function escolhasDeNivel(ruleset: Ruleset, hero: Hero) {
+  if (!hero.pontos) return undefined;
+  const tem = habilidadesDe(ruleset, hero);
+  return {
+    escolhas: hero.pontos,
+    atributos: ruleset.attributes.map(({ id, name }) => {
+      const antes = hero.attributes[id] ?? 10;
+      return { id, nome: name, antes, depois: Math.max(antes, Math.min(ATRIBUTO_MAXIMO, antes + AUMENTO)) };
+    }),
+    habilidades: Object.entries(ruleset.habilidades ?? {})
+      .filter(([id, h]) => h.classes.includes(hero.classId) && !tem.includes(id) && (h.nivel ?? 1) <= hero.level)
+      .map(([id, { nome, descricao }]) => ({ id, nome, descricao })),
+  };
+}
+
+/** Aplica a escolha no herói recebido. Lança se a escolha não existir. */
+export function aplicarNivel(ruleset: Ruleset, hero: Hero, escolha: { atributo: string; habilidade?: string }): void {
+  const pode = escolhasDeNivel(ruleset, hero);
+  if (!pode) throw new Error("Não há nível para escolher.");
+  const atributo = pode.atributos.find((a) => a.id === escolha.atributo);
+  if (!atributo || (atributo.depois === atributo.antes && pode.atributos.some((a) => a.depois > a.antes))) throw new Error("Escolha um atributo que ainda possa subir.");
+  if (pode.habilidades.length ? !pode.habilidades.some((h) => h.id === escolha.habilidade) : escolha.habilidade) throw new Error("Escolha uma habilidade da lista.");
+  const subiu = attributeModifier(atributo.depois) - attributeModifier(atributo.antes);
+  hero.attributes[atributo.id] = atributo.depois;
+  // Constituição vale para todos os níveis; Destreza só defende quem usa roupa leve.
+  if (atributo.id === "CON") {
+    hero.maxHp += subiu * hero.level;
+    hero.hp += subiu * hero.level;
+  }
+  if (atributo.id === "DES" && !ARMADURA_PESADA[hero.classId]) hero.defense += subiu;
+  if (escolha.habilidade) hero.habilidades = [...habilidadesDe(ruleset, hero), escolha.habilidade];
+  hero.pontos = hero.pontos! - 1;
 }

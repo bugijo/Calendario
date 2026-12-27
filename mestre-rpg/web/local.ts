@@ -3,9 +3,9 @@
  * Só entra no aplicativo de teste (tools/apk/montar.sh compila isto para local.js).
  *
  * Aqui a regra "o estado vem sempre do servidor" não vale: quem tem o aparelho pode mexer na partida.
- * Serve para testar. A versão da loja precisa do servidor para compras, cota e IA.
+ * Serve para testar. A versão da loja precisa do servidor para compras e IA. Sem IA, o texto livre usa as frases locais do motor.
  */
-import { MemoryCache, MemoryQuota, MockProvider, fantasiaClassica, type GameState } from "../packages/engine/src/index.ts";
+import { MemoryCache, fantasiaClassica, type GameState } from "../packages/engine/src/index.ts";
 import { MemoryAiUsage } from "../packages/backend/src/memoria.ts";
 import { atender } from "../packages/backend/src/rotas.ts";
 import { createBackend } from "../packages/backend/src/service.ts";
@@ -38,10 +38,8 @@ class LocalSaveStore implements SaveStore {
 const { classes, races } = fantasiaClassica;
 const backend = createBackend({
   saves: new LocalSaveStore(),
-  quota: new MemoryQuota(),
   cache: new MemoryCache(),
   usage: new MemoryAiUsage(),
-  provider: new MockProvider(),
   config: { dailyAiBudgetCents: 0, costPerCallCents: 0 },
   unlocks: [...classes.map((c) => `classe:${c.id}`), ...races.map((r) => `raca:${r.id}`)],
 });

@@ -30,14 +30,25 @@ export interface DiceRoll {
   total: number;
 }
 
-/** Aceita "d20", "1d8", "2d6+3", "1d4-1". */
-export function roll(rng: RngState, notation: string): DiceRoll {
+function ler(notation: string) {
   const m = /^\s*(\d*)d(\d+)\s*([+-]\s*\d+)?\s*$/i.exec(notation);
   if (!m) throw new Error(`Notação de dado inválida: "${notation}"`);
   const count = m[1] ? Number(m[1]) : 1;
   const sides = Number(m[2]);
   const modifier = m[3] ? Number(m[3].replace(/\s/g, "")) : 0;
   if (count < 1 || count > 100 || sides < 2) throw new Error(`Dado fora do limite: "${notation}"`);
+  return { count, sides, modifier };
+}
+
+/** Menor e maior resultado possível. */
+export function limites(notation: string): [number, number] {
+  const { count, sides, modifier } = ler(notation);
+  return [count + modifier, count * sides + modifier];
+}
+
+/** Aceita "d20", "1d8", "2d6+3", "1d4-1". */
+export function roll(rng: RngState, notation: string): DiceRoll {
+  const { count, sides, modifier } = ler(notation);
   const rolls = Array.from({ length: count }, () => rollDie(rng, sides));
   return { notation, rolls, modifier, total: rolls.reduce((a, b) => a + b, 0) + modifier };
 }

@@ -21,6 +21,8 @@ export interface Ruleset {
   proficiencyBonus: number;
   /** Fichas prontas do tema: monstros, armas, escudos e itens. Os ids são os mesmos da arte. */
   acervo?: Acervo;
+  /** Habilidades de combate do tema, por id. */
+  habilidades?: Record<string, HabilidadeDef>;
 }
 
 export interface Acervo {
@@ -71,6 +73,29 @@ export interface ClassDef {
   description: string;
 }
 
+/** Habilidade de combate: gasta a vez e um uso. Pode juntar golpe, dano certo, cura e efeito. */
+export interface HabilidadeDef {
+  nome: string;
+  descricao: string;
+  /** Classes que podem ter. */
+  classes: string[];
+  /** Já vem com o herói novo. */
+  inicial?: boolean;
+  /** A partir de que nível dá para escolher (padrão 1). */
+  nivel?: number;
+  /** Usos por luta. */
+  usos: number;
+  /** Ataque com a arma: dano e acerto a mais, mais de uma vez, ou um contra cada inimigo. */
+  golpe?: { dano?: string; acerto?: number; vezes?: number; todos?: boolean };
+  /** Dano que não precisa acertar. */
+  dano?: string;
+  tipo?: TipoDano;
+  /** O dano pega todos os inimigos. */
+  todos?: boolean;
+  cura?: string;
+  efeito?: EfeitoDef;
+}
+
 export interface RaceDef {
   id: string;
   name: string;
@@ -99,6 +124,10 @@ export interface Hero {
   defense: number;
   gold: number;
   inventory: string[];
+  /** Habilidades de combate. Partida antiga não tem: valem as iniciais da classe. */
+  habilidades?: string[];
+  /** Níveis que subiu e ainda não escolheu o que ganhar. */
+  pontos?: number;
   /** Visual do criador. A IA não lê; o motor só olha a roupa, para o bônus da armadura (defesaTotal). */
   aparencia?: Aparencia;
 }
@@ -207,7 +236,7 @@ export interface Scene {
   variacoes?: { requires: Condition; text: string }[];
   onEnter?: Effect[];
   options?: Option[];
-  /** Configuração do texto livre nesta cena. Sem isso: texto livre desligado. */
+  /** O que o Mestre de IA sabe desta cena. Sem isso ele improvisa só com o texto dela. */
   freeText?: FreeTextConfig;
   combat?: CombatDef;
   ending?: { kind: "vitoria" | "derrota" | "neutro"; title: string };
@@ -218,8 +247,6 @@ export interface FreeTextConfig {
   dmNotes: string;
   /** Para onde a IA pode devolver o jogador. */
   returnTo: string[];
-  /** Máximo de trocas de texto livre antes de forçar a volta ao roteiro. */
-  maxDetour: number;
 }
 
 export interface Option {
@@ -300,7 +327,7 @@ export interface GameState {
   /** -100 a +100 por NPC. */
   relations: Record<string, number>;
   agreements: Agreement[];
-  /** Quantas trocas de texto livre seguidas na cena atual. */
+  /** Quantas trocas de texto livre seguidas na cena atual. Só conta: não limita. */
   detourCount: number;
   combat?: CombatState;
   /** Semente + contador: dados reproduzíveis (anti-trapaça e depuração). */
@@ -326,6 +353,15 @@ export interface ResumoDaAventura {
 export interface CombatState {
   enemies: { id: string; name: string; hp: number; maxHp: number; /** Encheu o peito: sopra na próxima vez dele. */ soproPronto?: boolean }[];
   round: number;
+  /** Quem age antes, do maior para o menor. Partida antiga não tem: o herói começa. */
+  ordem?: { quem: "heroi" | number; valor: number }[];
+  /** Há inimigo mais rápido que o herói e ele ainda não agiu. */
+  espera?: boolean;
+  /** Usos gastos de cada habilidade nesta luta. */
+  usos?: Record<string, number>;
+  /** Dano que o herói causou e sofreu, para o resumo. */
+  causado?: number;
+  sofrido?: number;
   /** O que o herói bebeu ou usou e ainda vale. */
   efeitos?: (EfeitoDef & { nome: string; restam: number })[];
 }
@@ -338,8 +374,32 @@ export type Lance =
   | { tipo: "cura"; quanto: number; hp: number }
   | { tipo: "fuga"; ok: boolean };
 
+/** Rolagem de d20 do herói, em dados, para a tela mostrar o dado. */
+export interface Dado {
+  titulo: string;
+  d20: number;
+  bonus: number;
+  total: number;
+  /** Número a alcançar e o que ele é. */
+  alvo: number;
+  contra: string;
+  ok: boolean;
+  critico?: boolean;
+}
+
+/** Resumo de uma luta vencida. */
+export interface ResumoDaLuta {
+  inimigos: string[];
+  rodadas: number;
+  causado: number;
+  sofrido: number;
+  ganhos: string[];
+}
+
 export interface LogEntry {
   lance?: Lance;
+  dado?: Dado;
+  luta?: ResumoDaLuta;
   turn: number;
   kind: "cena" | "acao" | "rolagem" | "mestre" | "combate" | "sistema";
   text: string;
@@ -360,10 +420,16 @@ export interface SceneView {
     /** Itens que dá para usar agora (a ação também está em `actions`). */
     itens: { acao: string; nome: string; descricao: string; quantos: number }[];
     efeitos: string[];
+    ordem: { quem: "heroi" | number; valor: number }[];
+    /** Os inimigos mais rápidos agem primeiro: a única ação é `iniciar`. */
+    espera: boolean;
   };
+  habilidades: { id: string; acao: string; nome: string; descricao: string; usos: number; restam: number }[];
+  /** Subiu de nível e ainda não escolheu. */
+  nivel?: { escolhas: number; atributos: { id: string; nome: string; antes: number; depois: number }[]; habilidades: { id: string; nome: string; descricao: string }[] };
   /** Itens do herói, na ordem do inventário. `veste` e `arma` são peças do criador. */
   inventario: { id: string; nome: string; descricao: string; veste?: string; arma?: string }[];
   /** O golpe do herói com o que está na mão. */
-  ataque: { nome: string; dano: string; acerto: number; tipo: TipoDano; nota?: string };
+  ataque: { nome: string; dano: string; /** Do menor ao maior dano sem crítico. */ faixa: [number, number]; acerto: number; tipo: TipoDano; nota?: string };
   ending?: { kind: string; title: string; resumo: ResumoDaAventura };
 }

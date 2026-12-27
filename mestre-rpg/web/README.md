@@ -34,5 +34,5 @@ O backend não envia cabeçalhos CORS, e o navegador bloqueia a chamada se a pá
 ## Animação
 - Fundo vivo, gestos e falas: `cenario()` e `mostrarFala()` em `app.js`; texto com travessão faz o NPC da cena falar.
 - Altura das figuras: `animacoes/figuras.json`. `metros` na arte da campanha só serve para mudar a de alguém.
-- O motor manda cada golpe em dados (`lance` no evento); `animarLances` mostra um por um antes de escrever o resultado. Tocar na cena acelera.
+- O motor manda cada golpe em dados (`lance` no evento); `mostrarEventos` mostra dado e golpe, um por um, antes de escrever o resultado. Tocar na cena acelera.
 - Sem WebGL2, ou se algo falhar, as figuras ficam paradas como antes. Com "reduzir movimento" ligado no aparelho, também não anima.

@@ -108,7 +108,7 @@
     "goblin-sentinela": { "base": "goblin-sentinela", "name": "Goblin sentinela", "hp": 7, "defense": 13, "attackBonus": 3, "damage": "1d6" },
     "goblin": { "base": "goblin", "name": "Goblin", "hp": 7, "defense": 12, "attackBonus": 3, "damage": "1d6" },
     "grakk": { "base": "goblin-chefe", "name": "Grakk, chefe goblin", "hp": 15, "defense": 14, "attackBonus": 4, "damage": "1d8" },
-    "rastejante": { "base": "rastejante", "resiste": [], "name": "Guardiã das Profundezas", "hp": 30, "defense": 13, "attackBonus": 5, "damage": "1d8+2" },
+    "rastejante": { "base": "rastejante", "resiste": [], "name": "Guardiã das Profundezas", "hp": 42, "defense": 13, "attackBonus": 5, "damage": "1d8+2" },
     "rato": { "base": "rato-gigante", "name": "Rato gigante", "hp": 6, "defense": 12, "attackBonus": 3, "damage": "1d4" },
     "morcego": { "base": "morcego-gigante", "name": "Morcego gigante", "hp": 5, "defense": 13, "attackBonus": 3, "damage": "1d4" },
     "aranha": { "base": "aranha-gigante", "name": "Aranha gigante", "hp": 15, "defense": 13, "attackBonus": 4, "damage": "1d6" },
@@ -187,8 +187,7 @@
       ],
       "freeText": {
         "dmNotes": "Marta sabe: os mineiros ouviram 'cantoria estranha' nas galerias fundas na semana passada; o capataz guardava um mapa em casa; o ferreiro Bruno vende poções. Ela não sabe nada dos goblins. Qualquer conversa deve terminar com o herói aceitando ou recusando a missão.",
-        "returnTo": ["vila"],
-        "maxDetour": 3
+        "returnTo": ["vila"]
       }
     },
     "vila": {
@@ -308,8 +307,7 @@
       ],
       "freeText": {
         "dmNotes": "Moradores assustados, ninguém quer ir junto. Bruno, se perguntado, diz que viu pegadas pequenas e descalças perto da mina (goblins). Inês cuida de feridos e vende remédio. Lia espera o pai, Chico, que é mineiro. Osório, o capataz, esconde que lascou o cristal do santuário. Não dê equipamentos de graça.",
-        "returnTo": ["entrada-mina", "curandeira", "menina", "capataz"],
-        "maxDetour": 3
+        "returnTo": ["entrada-mina", "curandeira", "menina", "capataz"]
       },
       "variacoes": [
         { "requires": {"notFlag": "falou_lia"}, "text": "Uma menina abraçada a uma boneca de pano encara a entrada da mina sem piscar." },
@@ -402,8 +400,7 @@
       ],
       "freeText": {
         "dmNotes": "O sentinela é covarde e burro. Se subornado com comida ou ouro (pequena quantia), deixa passar e conta que o chefe Grakk mandou cavar para fugir de uma criatura do fundo (pode ligar a flag sabe_da_criatura). Barulho alto alerta os goblins.",
-        "returnTo": ["tunel", "combate-sentinela"],
-        "maxDetour": 2
+        "returnTo": ["tunel", "combate-sentinela"]
       }
     },
     "combate-sentinela": {
@@ -494,8 +491,7 @@
       ],
       "freeText": {
         "dmNotes": "Os goblins (esquerda) mantêm os mineiros cavando um túnel de fuga. O brilho (direita) vem de um santuário anão antigo com um cristal, depois de uma ponte, um lago e uma cripta; Tomé foi lá por curiosidade e está em transe. A criatura do fundo é atraída pelo cristal. O depósito tem ferramentas e ratos gigantes.",
-        "returnTo": ["acampamento", "ponte"],
-        "maxDetour": 2
+        "returnTo": ["acampamento", "ponte"]
       },
       "variacoes": [
         {
@@ -576,8 +572,7 @@
       ],
       "freeText": {
         "dmNotes": "Grakk é covarde, ganancioso e morre de medo da Coisa do fundo (a criatura). Ele mantém os mineiros para cavar uma saída nova. Aceita trocas que o livrem da criatura. Tomé NÃO está aqui: desceu até o brilho ontem e não voltou (os mineiros sabem disso). Ameaças sem força levam à luta.",
-        "returnTo": ["combate-chefe", "acordo-grakk"],
-        "maxDetour": 3
+        "returnTo": ["combate-chefe", "acordo-grakk"]
       }
     },
     "combate-chefe": {
@@ -681,8 +676,7 @@
       ],
       "freeText": {
         "dmNotes": "O herói está amarrado; ações físicas são limitadas. O vigia é preguiçoso e guloso. Uma falha grave leva o herói a ser oferecido à Coisa (lago subterrâneo).",
-        "returnTo": ["libertacao", "lago"],
-        "maxDetour": 2
+        "returnTo": ["libertacao", "lago"]
       }
     },
     "santuario": {
@@ -796,8 +790,7 @@
       ],
       "freeText": {
         "dmNotes": "O cristal é um artefato anão que acalma a Guardiã (a criatura). Osório, o capataz, lascou a pedra: a música ficou errada, enlouqueceu a criatura e enfeitiçou Tomé. Barulho alto ou luz forte assustam a criatura por um instante. Acalmar o cristal (música, magia, conserto) resolve sem luta. Resolver tudo de graça não vale: exija teste ou leve à luta.",
-        "returnTo": ["combate-final", "cristal-calmo"],
-        "maxDetour": 3
+        "returnTo": ["combate-final", "cristal-calmo"]
       },
       "variacoes": [
         { "requires": {"item": "cristal-azul"}, "text": "No seu bolso, a lasca começa a vibrar. A falha no cristal tem exatamente o formato dela." },
@@ -968,8 +961,7 @@
       ],
       "freeText": {
         "dmNotes": "Inês é a curandeira, casada com Bruno. Sabe de ferimentos, venenos e ervas. Já tratou mineiros com zumbido no ouvido depois de ouvirem a cantoria. Quer um cogumelo brilhante do lago subterrâneo. Não dá remédio de graça.",
-        "returnTo": ["vila"],
-        "maxDetour": 2
+        "returnTo": ["vila"]
       }
     },
     "menina": {
@@ -1080,8 +1072,7 @@
       ],
       "freeText": {
         "dmNotes": "Osório mandou cavar até uma porta anã e bateu com a picareta no cristal para levar uma lasca. Desde então a pedra canta desafinada e os homens sumiram. Ele tem a lasca em casa. Só confessa se for pressionado com jeito ou se virem o diário.",
-        "returnTo": ["vila"],
-        "maxDetour": 2
+        "returnTo": ["vila"]
       }
     },
     "capataz-confessa": {
@@ -1322,8 +1313,7 @@
       ],
       "freeText": {
         "dmNotes": "Ponte de corda velha sobre um abismo, com morcegos gigantes dormindo no teto. Barulho comum acorda os morcegos; som muito agudo espanta. Do outro lado fica o lago subterrâneo.",
-        "returnTo": ["lago", "combate-morcegos"],
-        "maxDetour": 2
+        "returnTo": ["lago", "combate-morcegos"]
       }
     },
     "combate-morcegos": {
@@ -1418,8 +1408,7 @@
       ],
       "freeText": {
         "dmNotes": "O Velho Musgo é um homem-cogumelo calmo e literal. Sabe que a criatura é a Guardiã do cristal, que a música quebrou quando lascaram a pedra e que a cantiga antiga a acalma. Não gosta de pressa. No corredor de teias há uma aranha gigante e um mineiro preso, Chico. A escadaria leva à cripta dos anões.",
-        "returnTo": ["cripta", "ninho"],
-        "maxDetour": 3
+        "returnTo": ["cripta", "ninho"]
       }
     },
     "socorro": {
@@ -1584,8 +1573,7 @@
       ],
       "freeText": {
         "dmNotes": "Cripta de um rei anão. A porta do fundo leva ao santuário e é guardada por uma armadura encantada. As runas da porta ensinam a música que acalma a Guardiã. No sarcófago do rei há uma armadura; quem pede licença é bem recebido, quem saqueia enfrenta dois esqueletos. O arco leva à forja do eco de Borin.",
-        "returnTo": ["porta-guardiao", "forja-ana"],
-        "maxDetour": 2
+        "returnTo": ["porta-guardiao", "forja-ana"]
       }
     },
     "combate-ossos": {
@@ -1695,8 +1683,7 @@
       ],
       "freeText": {
         "dmNotes": "Borin é o eco de um ferreiro anão, rabugento e orgulhoso do ofício. Forja uma arma só, com minério de ferro ou com a lasca do cristal. Se usar a lasca, não dá mais para consertar o cristal. Sabe que martelo e fogo racham a casca da Guardiã.",
-        "returnTo": ["cripta"],
-        "maxDetour": 2
+        "returnTo": ["cripta"]
       }
     },
     "forja-ferro": {

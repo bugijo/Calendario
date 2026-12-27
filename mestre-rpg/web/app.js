@@ -27,8 +27,8 @@ const RACAS = LOCAL?.racas ?? [["humano", "Humano"], ["anao", "Anão"], ["elfo",
 const ARTE = "/arte/";
 const CHAVE_SOM = "mestre-rpg.som";
 const CHAVE_FOTO = "mestre-rpg.foto";
+const CHAVE_DADO = "mestre-rpg.dado";
 const SOM_SOPRO = { gelo: "magia-gelo", raio: "magia-raio" };
-const ACOES_COMBATE = { atacar: "Atacar", fugir: "Fugir" };
 // Tipo do dano: nome na tela, som do golpe e cor de quem ataca de longe.
 const DANO = {
   corte: ["corte", "espada", "#e8d9a8"], perfuracao: ["perfuração", "espada", "#e8d9a8"], impacto: ["impacto", "impacto", "#d8c7ff"],
@@ -42,7 +42,10 @@ const HUMANO = 1.75; // metros: altura de um humano em pé
 const PALCO_COMUM = { horizonte: 40, chao: [[[4, 86], [96, 86], [98, 98], [2, 98]]], luz: ["esquerda", "#fff", "#b5aca6"] };
 
 const el = (id) => document.getElementById(id);
-const estado = { userId: null, version: null, quota: null, registro: [], arte: null, heroi: null, ambiente: null };
+const esperar = (ms) => new Promise((ok) => setTimeout(ok, ms));
+/** Cria um elemento com propriedades e filhos. Texto entra sempre como texto, nunca como HTML. */
+const novo = (tag, props = {}, ...filhos) => { const e = Object.assign(document.createElement(tag), props); e.append(...filhos); return e; };
+const estado = { userId: null, version: null, registro: [], arte: null, heroi: null, ambiente: null };
 
 class ErroApi extends Error {
   constructor(status, mensagem) {
@@ -91,6 +94,8 @@ function mostrarTela(nome) {
   el("sec-criar").hidden = nome !== "criar";
   el("sec-jogo").hidden = nome !== "jogo";
   document.body.classList.toggle("criando", nome === "criar");
+  document.body.classList.toggle("jogando", nome === "jogo");
+  if (nome !== "jogo") fecharJanelas();
   if (nome !== "jogo") ambiente(null);
   el("botao-desistir").hidden = !estado.substituir;
   if (nome === "criar" && !el("criador").src) {
@@ -105,13 +110,23 @@ function aviso(texto, tipo = "info") {
   p.hidden = !texto;
   p.classList.toggle("erro", tipo === "erro");
   p.setAttribute("role", tipo === "erro" ? "alert" : "status");
+  clearTimeout(estado.avisoSome);
+  if (texto && !el("sec-jogo").hidden) estado.avisoSome = setTimeout(() => aviso(""), 6000);
 }
 
+/** Janela aberta cobre o aviso: em erro, fecha antes. */
+const fecharJanelas = () => document.querySelectorAll("dialog[open]").forEach((d) => d.close());
+
+/** Abre uma janela e espera fecharem. */
+const abrirJanela = (id) => new Promise((ok) => {
+  el(id).addEventListener("close", ok, { once: true });
+  el(id).showModal();
+});
+
 function ocupado(flag) {
-  el("acoes").disabled = flag;
-  el("botao-comecar").disabled = flag;
-  for (const b of [...el("combate-acoes").children, el("botao-de-novo"), el("botao-outro-heroi"), el("botao-novo-heroi"), el("botao-recomecar"), el("botao-jogar")]) b.disabled = flag;
-  el("botao-recarregar").disabled = flag;
+  el("doca").inert = el("opcoes").inert = flag;
+  document.body.classList.toggle("ocupado", flag);
+  for (const id of ["botao-comecar", "botao-de-novo", "botao-outro-heroi", "botao-novo-heroi", "botao-recomecar", "botao-jogar", "botao-recarregar", "botao-nivel", "botao-menu", "botao-ficha"]) el(id).disabled = flag;
 }
 
 function pedirIdentificacao(mensagem) {
@@ -125,6 +140,11 @@ function pedirIdentificacao(mensagem) {
 
 async function iniciar() {
   prepararSom();
+  prepararDado();
+  for (const [botao, janela] of [["botao-ficha", "ficha"], ["botao-menu", "menu"], ["botao-nivel", "nivel"]]) el(botao).addEventListener("click", () => el(janela).showModal());
+  for (const b of document.querySelectorAll("[data-fechar]")) b.addEventListener("click", () => b.closest("dialog").close());
+  el("form-nivel").addEventListener("submit", enviarNivel);
+  el("narrativa").addEventListener("click", () => el("narrativa").classList.add("inteira"));
   el("botao-mapa").addEventListener("click", () => el("mapa").showModal());
   el("botao-roupa").addEventListener("click", abrirGuardaRoupa);
   el("roupa-cancelar").addEventListener("click", () => el("guarda-roupa").close());
@@ -142,7 +162,7 @@ async function iniciar() {
   el("form-identificacao").addEventListener("submit", enviarIdentificacao);
   el("form-criar").addEventListener("submit", enviarCriacao);
   el("form-livre").addEventListener("submit", enviarTextoLivre);
-  el("botao-recarregar").addEventListener("click", () => carregarPartida());
+  el("botao-recarregar").addEventListener("click", () => { fecharJanelas(); carregarPartida(); });
   el("botao-trocar").addEventListener("click", trocarIdentificacao);
 
   el("botao-de-novo").addEventListener("click", jogarDeNovo);
@@ -177,6 +197,7 @@ function definirUsuario(id) {
 function trocarIdentificacao() {
   localStorage.removeItem(CHAVE_ID);
   estado.registro = [];
+  estado.cena = undefined;
   pedirIdentificacao("Informe o identificador de teste.");
 }
 
@@ -196,7 +217,6 @@ async function carregarPartida() {
   try {
     const partida = await api("GET", `/partidas/${CAMPANHA}`);
     aplicarPartida(partida);
-    await atualizarCota();
   } catch (e) {
     tratarErro(e, "criar");
   } finally {
@@ -212,6 +232,7 @@ function aplicarPartida(partida) {
 
 /** Erro comum: 401 pede identificação; 409 recarrega a partida; 404 leva à criação. */
 function tratarErro(e, telaSem404 = null) {
+  fecharJanelas();
   if (e.status === 401) {
     pedirIdentificacao("Identificação recusada. Informe um identificador válido.");
     return;
@@ -255,10 +276,10 @@ async function enviarCriacao(evento) {
     });
     estado.substituir = null;
     estado.registro = [];
+    estado.cena = undefined;
     guardarFoto(aparencia, await criador.fotos());
     aplicarPartida(partida);
     aviso("");
-    await atualizarCota();
   } catch (e) {
     tratarErro(e);
   } finally {
@@ -268,6 +289,7 @@ async function enviarCriacao(evento) {
 
 /** Mesmo herói, do começo. Partida antiga não guardou o visual inicial: aí vai para o criador. */
 async function jogarDeNovo() {
+  fecharJanelas();
   ocupado(true);
   try {
     const partida = await api("POST", `/partidas/${CAMPANHA}/recomecar`, { version: estado.version });
@@ -275,7 +297,6 @@ async function jogarDeNovo() {
     estado.cena = undefined;
     aplicarPartida(partida);
     aviso("");
-    scrollTo(0, 0);
   } catch (e) {
     if (e.status === 400) criarOutro();
     else tratarErro(e);
@@ -292,19 +313,32 @@ function criarOutro() {
 }
 
 const escolher = (op) => jogar("escolha", { optionId: op.id }, op.label);
-const combater = (acao) => jogar("combate", { acao });
+const combater = (acao) => jogar("combate", { acao, ...(estado.alvo !== undefined && { alvo: estado.alvo }) });
 
+/** Uma jogada: manda, mostra dado e golpes na ordem e só então a cena nova. Devolve se valeu. */
 async function jogar(rota, corpo, fala) {
   ocupado(true);
   try {
     if (fala) falar(fala);
     const resposta = await api("POST", `/partidas/${CAMPANHA}/${rota}`, { ...corpo, version: estado.version });
-    estado.version = resposta.version;
-    registrar(resposta.events);
-    renderCena(resposta, resposta.events, await animarLances(resposta.events));
+    if (resposta.kind === "recusado") {
+      aviso(resposta.message || "Essa ação não foi aceita. Tente outra forma de escrever.", "erro");
+      return false;
+    }
+    const partida = resposta.save ?? resposta;
+    estado.version = partida.version;
     aviso("");
+    registrar(partida.events);
+    const animou = await mostrarEventos(partida.events);
+    const { luta } = partida.events.find((ev) => ev.luta) ?? {};
+    if (luta) await mostrarVitoria(luta);
+    const tinha = estado.pontos ?? 0;
+    renderCena(partida, partida.events, animou);
+    if (partida.view.nivel?.escolhas > tinha && !partida.view.combat) el("nivel").showModal();
+    return true;
   } catch (e) {
     tratarErro(e);
+    return false;
   } finally {
     ocupado(false);
   }
@@ -312,117 +346,207 @@ async function jogar(rota, corpo, fala) {
 
 async function enviarTextoLivre(evento) {
   evento.preventDefault();
-  const texto = el("texto-livre").value.trim();
-  if (!texto) {
-    aviso("Escreva a ação antes de enviar.", "erro");
-    return;
-  }
-  ocupado(true);
-  try {
-    const resposta = await api("POST", `/partidas/${CAMPANHA}/texto-livre`, {
-      texto,
-      version: estado.version,
-    });
-    if (resposta.kind === "recusado") {
-      // Sem crédito, ou teto diário, ou texto não entendido: a partida não muda.
-      aviso(resposta.message || "Essa ação não foi aceita. Tente outra forma de escrever.", "erro");
-    } else {
-      estado.version = resposta.save.version;
-      registrar(resposta.save.events);
-      renderCena(resposta.save, resposta.save.events);
-      el("texto-livre").value = "";
-      aviso(resposta.kind === "mestre" ? "O Mestre respondeu à sua ação." : "Ação registrada.");
-    }
-    await atualizarCota();
-  } catch (e) {
-    tratarErro(e);
-  } finally {
-    ocupado(false);
-  }
+  const campo = el("texto-livre"), texto = campo.value.trim();
+  if (!texto || document.body.classList.contains("ocupado")) return;
+  campo.blur(); // o teclado do celular sai da frente da cena
+  if (await jogar("texto-livre", { texto }, texto)) campo.value = "";
 }
 
-// ───────── Cota ─────────
+// ───────── Dado ─────────
 
-async function atualizarCota() {
-  try {
-    estado.quota = await api("GET", "/quota");
-  } catch (e) {
-    estado.quota = null;
-    el("cota").textContent = "Não foi possível ler a cota agora.";
-    return;
-  }
-  const q = estado.quota;
-  el("cota").textContent =
-    `Ações livres de hoje: ${q.dailyLeft} · bônus: ${q.bonus} · anúncios restantes: ${q.adsLeft}`;
-  ajustarTextoLivre();
+const dadoSozinho = () => localStorage.getItem(CHAVE_DADO) === "sozinho";
+const semMovimento = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function prepararDado() {
+  const botao = el("botao-dado");
+  const pintar = () => {
+    botao.setAttribute("aria-pressed", dadoSozinho());
+    botao.textContent = dadoSozinho() ? "Dado: rola sozinho" : "Dado: eu rolo";
+  };
+  botao.addEventListener("click", () => {
+    localStorage.setItem(CHAVE_DADO, dadoSozinho() ? "eu" : "sozinho");
+    pintar();
+  });
+  el("dado").addEventListener("cancel", (ev) => ev.preventDefault()); // Esc não pula: o toque rola
+  pintar();
 }
 
-function semCredito() {
-  return !!estado.quota && estado.quota.dailyLeft + estado.quota.bonus <= 0;
+/** O resultado já veio das regras. O toque só revela. */
+async function mostrarDado({ titulo, d20, bonus, total, alvo, contra, ok, critico }) {
+  const janela = el("dado"), numero = el("dado-numero");
+  const toque = () => new Promise((pronto) => janela.addEventListener("click", pronto, { once: true }));
+  janela.className = "dado";
+  el("dado-titulo").textContent = titulo;
+  el("dado-alvo").textContent = `${contra}: ${alvo}. Precisa de ${Math.min(20, Math.max(2, alvo - bonus))} ou mais no dado.`;
+  numero.textContent = "?";
+  el("dado-conta").textContent = dadoSozinho() ? "" : "Toque para rolar";
+  janela.showModal();
+  if (!dadoSozinho()) await toque();
+  efeito("acao", "dado", 0);
+  el("dado-conta").textContent = "";
+  janela.classList.add("rolando");
+  for (let i = 0; i < 9 && !semMovimento(); i++) {
+    numero.textContent = 1 + Math.floor(Math.random() * 20);
+    await esperar(70);
+  }
+  numero.textContent = d20;
+  janela.classList.remove("rolando");
+  janela.classList.add(ok ? "deu-certo" : "deu-errado");
+  el("dado-conta").textContent = `${d20} ${bonus < 0 ? "−" : "+"} ${Math.abs(bonus)} = ${total}. ${critico && contra === "Defesa" ? "Acerto crítico!" : contra === "Defesa" ? (ok ? "Acertou!" : "Errou.") : ok ? "Sucesso!" : "Falhou."}`;
+  await Promise.race([toque(), esperar(dadoSozinho() ? 900 : 1500)]);
+  janela.close();
+}
+
+/** Resumo da luta: a história só continua no botão. */
+async function mostrarVitoria({ inimigos, rodadas, causado, sofrido, ganhos }) {
+  el("vitoria-quem").textContent = `Você venceu: ${inimigos.join(", ")}.`;
+  el("vitoria-numeros").replaceChildren(...numeros([["Rodadas", rodadas], ["Dano causado", causado], ["Dano sofrido", sofrido]]));
+  el("vitoria-ganhos").replaceChildren(...ganhos.map((g) => novo("span", { className: "chip", textContent: g })));
+  await abrirJanela("vitoria");
+}
+
+const numeros = (pares) => pares.map(([nome, valor]) => novo("div", {}, novo("dt", { textContent: nome }), novo("dd", { textContent: valor })));
+
+// ───────── Subir de nível ─────────
+
+function renderNivel(nivel, heroi) {
+  estado.pontos = nivel?.escolhas ?? 0;
+  el("botao-nivel").hidden = !nivel || estado.emCombate;
+  if (!nivel) return;
+  el("nivel-titulo").textContent = `${heroi.name} chegou ao nível ${heroi.level}!`;
+  const opcao = (name, value, disabled, ...conteudo) => novo("label", { className: "escolha" }, novo("input", { type: "radio", name, value, required: true, disabled }), novo("span", {}, ...conteudo));
+  el("nivel-atributos").replaceChildren(...nivel.atributos.map((a) => opcao("atributo", a.id, a.depois === a.antes, novo("strong", { textContent: a.nome }), ` ${a.antes} → ${a.depois}`)));
+  el("nivel-bloco").hidden = !nivel.habilidades.length;
+  el("nivel-habilidades").replaceChildren(...nivel.habilidades.map((h) => opcao("habilidade", h.id, false, novo("strong", { textContent: h.nome }), novo("small", { textContent: h.descricao }))));
+}
+
+async function enviarNivel(evento) {
+  evento.preventDefault();
+  const dados = Object.fromEntries(new FormData(el("form-nivel")));
+  el("nivel").close();
+  efeito("acao", "subir-nivel", 0);
+  if (await jogar("nivel", dados) && estado.pontos) el("nivel").showModal(); // subiu dois de uma vez
 }
 
 // ───────── Renderização ─────────
+
+/** Blocos do texto: fala do jogador, resposta do Mestre, cena, golpes e ganhos. */
+function blocoDe({ kind, text, dado }) {
+  if (kind === "sistema") return novo("p", { className: "chip", textContent: text });
+  if (kind === "combate" || dado) return novo("p", { className: `lance ${dado ? (dado.ok ? "certo" : "errado") : ""}`, textContent: text });
+  if (kind === "acao") return novo("p", { className: "dito", textContent: text });
+  // Palavra por palavra. O atraso tem teto para texto longo não demorar.
+  const palavras = text.split(/(\s+)/), passo = Math.min(45, 4500 / palavras.length);
+  return novo("p", { className: "prosa" }, ...palavras.map((p, i) => {
+    if (!p.trim()) return p;
+    const span = novo("span", { textContent: p });
+    span.style.animationDelay = `${Math.round(i * passo)}ms`;
+    return span;
+  }));
+}
+
+/** Na mesma cena o texto se acumula, como conversa. Cena nova começa limpa, com o que levou a ela. */
+function renderNarrativa(view, eventos, chegou) {
+  const caixa = el("narrativa"), rolagem = el("rolagem");
+  const lista = eventos.filter((ev) => !ev.luta && !(chegou && ev.kind === "combate" && ev.lance));
+  if (chegou && !lista.some((ev) => ev.text === view.text)) lista.push({ kind: "cena", text: view.text });
+  if (!lista.length) return;
+  caixa.classList.remove("inteira");
+  for (const velho of caixa.querySelectorAll(".prosa")) velho.classList.add("lida");
+  const blocos = lista.map(blocoDe);
+  if (chegou) caixa.replaceChildren(...blocos);
+  else caixa.append(...blocos);
+  rolagem.scrollTop = chegou ? 0 : blocos[0].offsetTop - caixa.offsetTop;
+}
 
 function renderCena({ view, state }, eventos = [], animou = false) {
   const chegou = estado.cena !== view.sceneId;
   const antes = estado.cena ?? view.sceneId;
   estado.cena = view.sceneId;
-  el("cena-texto").textContent = view.text;
-  // O que a última jogada causou (dados, golpes, ganhos), sem repetir a ação e o texto da cena.
-  const jogada = eventos.filter((ev) => ev.kind !== "acao" && ev.text !== view.text).map((ev) => ev.text);
-  el("jogada").textContent = jogada.join("\n");
-  el("jogada").hidden = !jogada.length;
-  renderImagem(view, state);
-  if (!view.combat) mostrarFala([[jogada.join("\n"), antes], [view.text, view.sceneId]]);
   estado.emCombate = !!view.combat;
+  if (!view.combat || chegou) estado.alvo = undefined;
+  renderNarrativa(view, eventos, chegou);
+  renderImagem(view, state);
+  const jogada = eventos.filter((ev) => ev.kind !== "acao" && ev.text !== view.text).map((ev) => ev.text);
+  if (!view.combat) mostrarFala([[jogada.join("\n"), antes], [chegou ? view.text : "", view.sceneId]]);
   renderHeroi(state.hero, view);
+  renderNivel(view.nivel, state.hero);
   sonsDaJogada(view, state, animou ? eventos.filter((ev) => ev.kind !== "combate") : eventos, chegou, eventos.length > 0);
 
-  const fim = !!view.ending;
-  const emCombate = !!view.combat;
-
-  el("final").hidden = !fim;
-  if (fim) renderFinal(view.ending, state.hero);
-
-  el("combate").hidden = !emCombate;
-  if (emCombate) {
-    el("inimigos").replaceChildren(
-      ...[...state.combat.enemies, state.hero].map((quem, i) => {
-        const li = document.createElement("li");
-        li.append(vida(quem.name, quem.hp, quem.maxHp));
-        if (quem.soproPronto && quem.hp > 0) li.append(Object.assign(document.createElement("strong"), { className: "aviso-sopro", textContent: "Encheu o peito: vai soprar!" }));
-        const { fraco, resiste } = view.combat.enemies[i] ?? {};
-        const dicas = quem === state.hero ? view.combat.efeitos : [fraco && `Fraco contra ${tiposDeDano(fraco)}`, resiste && `Resiste a ${tiposDeDano(resiste)}`].filter(Boolean);
-        if (dicas.length) li.append(Object.assign(document.createElement("p"), { className: "ajuda", textContent: dicas.join(". ") + "." }));
-        return li;
-      }),
-    );
-    el("combate-acoes").replaceChildren(
-      ...view.combat.actions.map((acao) => {
-        const botao = document.createElement("button");
-        botao.type = "button";
-        botao.className = acao === "atacar" ? "botao primario" : "botao";
-        const item = view.combat.itens.find((i) => i.acao === acao);
-        if (item) {
-          const id = acao === "pocao" ? "pocao-cura" : acao.slice("item:".length);
-          const ref = estado.arte?.items[id] ?? ["item", id]; // o acervo e a arte usam o mesmo id
-          botao.classList.add("usar-item");
-          const texto = document.createElement("span");
-          texto.append(item.quantos > 1 ? `${item.nome} (${item.quantos})` : item.nome, Object.assign(document.createElement("small"), { textContent: item.descricao }));
-          botao.append(Object.assign(new Image(), { src: figura(ref), alt: "" }), texto);
-        } else botao.textContent = ACOES_COMBATE[acao] ?? acao;
-        botao.addEventListener("click", () => combater(acao));
-        return botao;
-      }),
-    );
-  }
-
-  el("bloco-opcoes").hidden = fim || emCombate;
-  renderOpcoes(fim || emCombate ? [] : view.options);
-
-  el("bloco-livre").hidden = fim || emCombate || !view.freeTextAvailable;
-  ajustarTextoLivre();
+  el("final").hidden = !view.ending;
+  if (view.ending) renderFinal(view.ending, state.hero);
+  el("doca").hidden = !!view.ending;
+  el("combate").hidden = el("iniciativa").hidden = !view.combat;
+  estado.barras = { heroi: el("hud-vida").firstChild };
+  if (view.combat) renderCombate(view, state);
+  renderOpcoes(view.ending || view.combat ? [] : view.options);
   renderRegistro();
+}
+
+// ───────── Combate ─────────
+
+function renderCombate(view, state) {
+  const { combat } = view, inimigos = state.combat.enemies;
+  const vivo = (i) => inimigos[i]?.hp > 0;
+  if (!vivo(estado.alvo)) estado.alvo = inimigos.findIndex((e) => e.hp > 0);
+  el("iniciativa").replaceChildren(...combat.ordem.filter(({ quem }) => quem === "heroi" || vivo(quem)).map(({ quem, valor }) => novo("li", { className: quem === "heroi" ? "eu" : "" }, quem === "heroi" ? "Você" : inimigos[quem].name, novo("small", { textContent: valor }))));
+
+  const varios = inimigos.filter((e) => e.hp > 0).length > 1;
+  el("inimigos").replaceChildren(...inimigos.map((e, i) => {
+    const barra = (estado.barras[i] = vida(e.name, e.hp, e.maxHp));
+    const { fraco, resiste } = combat.enemies[i] ?? {};
+    const dicas = [fraco && `Fraco contra ${tiposDeDano(fraco)}`, resiste && `Resiste a ${tiposDeDano(resiste)}`].filter(Boolean);
+    const cartao = novo("button", { type: "button", className: "inimigo", disabled: e.hp <= 0 }, barra);
+    if (dicas.length) cartao.append(novo("small", { textContent: `${dicas.join(". ")}.` }));
+    if (e.soproPronto && e.hp > 0) cartao.append(novo("strong", { className: "aviso-sopro", textContent: "Encheu o peito: vai soprar!" }));
+    if (varios) cartao.setAttribute("aria-pressed", i === estado.alvo);
+    cartao.addEventListener("click", () => {
+      estado.alvo = i;
+      [...el("inimigos").querySelectorAll("button")].forEach((b, j) => varios && b.setAttribute("aria-pressed", j === i));
+    });
+    return novo("li", {}, cartao);
+  }));
+  el("combate-efeitos").textContent = combat.efeitos.join(" · ");
+  el("combate-efeitos").hidden = !combat.efeitos.length;
+  renderAcoes(view, state);
+}
+
+/** Botão de luta: nome em cima, explicação embaixo. */
+function botaoDeLuta(nome, detalhe, aoTocar, { classe = "", imagem, desligado = false } = {}) {
+  const botao = novo("button", { type: "button", className: `botao ${classe}`, disabled: desligado });
+  if (imagem) botao.append(novo("img", { src: imagem, alt: "" }));
+  botao.append(novo("span", {}, nome, ...(detalhe ? [novo("small", { textContent: detalhe })] : [])));
+  botao.addEventListener("click", aoTocar);
+  return botao;
+}
+
+/** gaveta: nada (ações principais), "habilidades" ou "itens". */
+function renderAcoes(view, state, gaveta) {
+  const { combat, habilidades, ataque } = view, caixa = el("combate-acoes");
+  const abrir = (qual) => () => { renderAcoes(view, state, qual); caixa.querySelector("button")?.focus(); };
+  caixa.classList.toggle("gaveta", !!gaveta);
+  if (combat.espera) {
+    const rapidos = combat.ordem.slice(0, combat.ordem.findIndex((o) => o.quem === "heroi")).map((o) => state.combat.enemies[o.quem].name);
+    caixa.replaceChildren(botaoDeLuta("Continuar", `${rapidos.join(" e ")} ${rapidos.length > 1 ? "agem" : "age"} primeiro`, () => combater("iniciar"), { classe: "primario inteiro" }));
+    return;
+  }
+  if (gaveta) {
+    const lista = gaveta === "habilidades"
+      ? habilidades.map((h) => botaoDeLuta(`${h.nome} (${h.restam} de ${h.usos})`, h.descricao, () => combater(h.acao), { desligado: h.restam <= 0 }))
+      : combat.itens.map((i) => {
+        const id = i.acao === "pocao" ? "pocao-cura" : i.acao.slice("item:".length);
+        return botaoDeLuta(i.quantos > 1 ? `${i.nome} (${i.quantos})` : i.nome, i.descricao, () => combater(i.acao), { imagem: figura(estado.arte?.items[id] ?? ["item", id]) }); // o acervo e a arte usam o mesmo id
+      });
+    caixa.replaceChildren(botaoDeLuta("‹ Voltar", "", abrir()), ...lista);
+    return;
+  }
+  const usos = habilidades.reduce((t, h) => t + h.restam, 0), itens = combat.itens.reduce((t, i) => t + i.quantos, 0);
+  caixa.replaceChildren(
+    botaoDeLuta("Atacar", `${ataque.faixa.join(" a ")} de dano`, () => combater("atacar"), { classe: "primario" }),
+    botaoDeLuta("Habilidades", usos ? `${usos} ${usos === 1 ? "uso" : "usos"}` : "sem usos", abrir("habilidades"), { desligado: !habilidades.length }),
+    botaoDeLuta("Itens", itens || "nenhum", abrir("itens"), { desligado: !itens }),
+    botaoDeLuta("Fugir", combat.actions.includes("fugir") ? "teste de Acrobacia" : "sem saída", () => combater("fugir"), { desligado: !combat.actions.includes("fugir") }),
+  );
 }
 
 /** Resumo da aventura, com os finais já vistos neste aparelho. */
@@ -436,11 +560,7 @@ function renderFinal({ title, resumo }, heroi) {
   }
   el("final-titulo").textContent = `Fim: ${title}`;
   const linha = (tag, texto) => Object.assign(document.createElement(tag), { textContent: texto });
-  el("final-numeros").replaceChildren(...[...resumo.numeros, ["Finais descobertos", `${vistos.size} de ${resumo.totalDeFinais}`]].map(([nome, valor]) => {
-    const div = document.createElement("div");
-    div.append(linha("dt", nome), linha("dd", valor));
-    return div;
-  }));
+  el("final-numeros").replaceChildren(...numeros([...resumo.numeros, ["Finais descobertos", `${vistos.size} de ${resumo.totalDeFinais}`]]));
   el("final-historia").replaceChildren(...resumo.promessas.map((p) => linha("li", `Promessa ${p.situacao}: ${p.texto}`)), ...resumo.opinioes.map((o) => linha("li", o)));
   el("botao-de-novo").textContent = `Jogar de novo com ${heroi.name}`;
 }
@@ -471,6 +591,8 @@ function renderImagem(view, state) {
   const { arte } = estado;
   estado.palco = estado.palcos?.[cena.imagem.join("/")] ?? PALCO_COMUM;
   el("cena-fundo").src = figura(cena.imagem);
+  el("fundo-tela").style.backgroundImage = `url("${figura(cena.imagem)}")`;
+  el("hud-lugar").textContent = Object.entries(arte.lugares ?? {}).find(([, cenas]) => cenas.includes(view.sceneId))?.[0] ?? "";
   // Em combate aparecem os inimigos vivos, cada um no seu lugar; fora dele, quem a imagem não traz desenhado.
   const quem = state.combat ? state.combat.enemies : (cena.pessoas ?? []).map((id) => ({ id, hp: 1 }));
   estado.pessoas = quem.flatMap(({ id, hp, name }, i) => {
@@ -498,7 +620,6 @@ function cenario() {
  */
 async function mostrarFala(partes) {
   const vez = (estado.vezDaFala = {});
-  const esperar = (ms) => new Promise((ok) => setTimeout(ok, ms));
   const [fundo, anim] = await Promise.all([cenario(), animador()]);
   await estado.montagem;
   const falta = ((estado.heroiFalaAte ?? 0) - performance.now()) / 1000;
@@ -581,17 +702,19 @@ function animador() {
   })());
 }
 
-/** Mostra os golpes da rodada, um por um, antes de escrever o resultado. Devolve false se não deu para animar. */
-async function animarLances(eventos) {
-  const lances = eventos.flatMap((ev) => ev.lance ?? []);
-  const anim = lances.length ? await animador() : null;
-  if (!anim?.ativo) return false;
+/** Passa os eventos na ordem: dado do herói, golpe, linha no texto. Devolve false se não deu para animar os golpes. */
+async function mostrarEventos(eventos) {
+  const lances = eventos.some((ev) => ev.lance);
+  const anim = lances ? await animador() : null, ativo = !!anim?.ativo;
   const quem = (q) => (q === "heroi" ? q : `inimigo-${q}`);
-  const barras = el("inimigos").children;
-  const barra = (q, hp) => barras[q === "heroi" ? barras.length - 1 : q]?.firstChild.mudar(hp);
-  estado.lutando = true;
+  const barras = estado.barras ?? {};
+  const barra = (q, hp) => barras[q]?.mudar(hp);
+  const caidos = () => Object.entries(barras).every(([q, b]) => q === "heroi" || b.hp === 0);
+  estado.lutando = ativo;
   try {
-    for (const l of lances) {
+    for (const { dado, lance: l } of eventos) {
+      if (dado) await mostrarDado(dado);
+      if (!l || !ativo) continue;
       if (l.tipo === "cura") {
         efeito("acao", "pocao", 0);
         barra("heroi", l.hp);
@@ -617,26 +740,33 @@ async function animarLances(eventos) {
           if (som === "erro" && l.em === "heroi") efeito("acao", "bloqueio", 0);
           if (som === "cai" && alvo) efeito("criatura", alvo.molde, 0);
         });
-        if (l.hp === 0 && l.de === "heroi" && barras.length > 1 && [...barras].slice(0, -1).every((b) => b.firstChild.hp === 0)) await anim.agir("heroi", "vence");
+        if (l.hp === 0 && l.de === "heroi" && caidos()) await anim.agir("heroi", "vence");
       }
     }
-    return true;
+    return ativo;
   } catch (e) {
     console.error("[animação]", e);
-    return true;
+    return ativo;
   } finally {
     estado.lutando = false;
-    anim.pressa(false);
+    if (el("dado").open) el("dado").close();
+    anim?.pressa(false);
   }
 }
 
-function renderHeroi(heroi, { defense: defesa, ataque, inventario }) {
+function renderHeroi(heroi, { defense: defesa, ataque, inventario, habilidades }) {
   Object.assign(estado, { heroi, inventario });
   const nome = (lista, id) => lista.find(([x]) => x === id)?.[1] ?? id;
   el("heroi-nome").textContent = heroi.name;
   el("heroi-tipo").textContent = `${nome(RACAS, heroi.raceId)} · ${nome(CLASSES, heroi.classId)} · nível ${heroi.level}`;
   el("heroi-vida").replaceChildren(vida("Vida", heroi.hp, heroi.maxHp));
-  el("heroi-ouro").textContent = `Ouro: ${heroi.gold}`;
+  el("heroi-xp").textContent = `${heroi.xp} XP`;
+  el("hud-vida").replaceChildren(vida("Vida", heroi.hp, heroi.maxHp));
+  el("hud-nivel").textContent = heroi.level;
+  el("hud-ouro").textContent = `${heroi.gold} ouro`;
+  const SIGLAS = { FOR: "Força", DES: "Destreza", CON: "Constituição", INT: "Inteligência", SAB: "Sabedoria", CAR: "Carisma" };
+  el("heroi-atributos").replaceChildren(...numeros(Object.entries(heroi.attributes).map(([id, v]) => [SIGLAS[id] ?? id, v])));
+  el("heroi-habilidades").replaceChildren(...habilidades.map((h) => novo("li", {}, novo("strong", { textContent: h.nome }), ` ${h.descricao} ${h.usos} por luta.`)));
   const bonus = defesa - heroi.defense;
   el("heroi-defesa").textContent = `Defesa: ${defesa}${bonus ? ` (+${bonus} de armadura, arma e escudo)` : ""}`;
   el("heroi-ataque").textContent = `Ataque: ${ataque.nome}, ${ataque.dano} de ${tiposDeDano([ataque.tipo])}, +${ataque.acerto} para acertar`;
@@ -702,7 +832,7 @@ async function mostrarFoto(heroi) {
     }
     if (estado.heroi !== heroi) return mostrarFoto(estado.heroi);
   }
-  el("heroi-rosto").src = estado.foto.busto;
+  el("heroi-rosto").src = el("hud-rosto").src = estado.foto.busto;
   el("heroi-rosto").alt = `Rosto de ${heroi.name}`;
   montarCena();
 }
@@ -865,7 +995,6 @@ function resmungar(id, texto, segundos) {
 function somDoEvento(ev) {
   const ataque = ev.lance?.de === "heroi" ? somDoGolpe(ev.lance) : "espada";
   const regras = {
-    rolagem: [[/./, "dado"]],
     combate: [[/ ataca: .*você desvia/, "bloqueio"], [/ ataca: /, "impacto"], [/ACERTO|errou/, ataque], [/^Você (bebe|usa|passa)/, "pocao"]],
     sistema: [[/^\+?-?\d+ de ouro/, "moedas"], [/^\+\d+ PV/, "cura"], [/Subiu para o nível/, "subir-nivel"], [/^\+ /, "bau"]],
   };
@@ -892,48 +1021,12 @@ function sonsDaJogada(view, state, eventos, chegou, jogou) {
 }
 
 function renderOpcoes(opcoes) {
-  const lista = el("opcoes");
-  lista.replaceChildren(
-    ...opcoes.map((op) => {
-      const botao = document.createElement("button");
-      botao.type = "button";
-      botao.className = "botao opcao";
-      botao.disabled = op.locked;
-
-      const texto = document.createElement("span");
-      texto.textContent = op.label;
-      botao.append(texto);
-
-      const extras = [];
-      if (op.check) extras.push(`Teste: ${op.check}`);
-      if (op.locked && op.lockReason) extras.push(`Indisponível: ${op.lockReason}`);
-      for (const extra of extras) {
-        const span = document.createElement("span");
-        span.className = "opcao-extra";
-        span.textContent = extra;
-        botao.append(span);
-      }
-
-      botao.addEventListener("click", () => escolher(op));
-      return botao;
-    }),
-  );
-  if (!opcoes.length && !el("bloco-opcoes").hidden) {
-    const p = document.createElement("p");
-    p.className = "ajuda";
-    p.textContent = "Nenhuma opção disponível agora.";
-    lista.append(p);
-  }
-}
-
-function ajustarTextoLivre() {
-  const bloqueado = semCredito();
-  const campo = el("texto-livre");
-  campo.disabled = bloqueado;
-  el("botao-livre").disabled = bloqueado;
-  el("ajuda-livre").textContent = bloqueado
-    ? "Suas ações livres de hoje acabaram. Escolha uma das opções acima."
-    : "O Mestre responde ao que você escrever e volta ao roteiro.";
+  el("opcoes").replaceChildren(...opcoes.map((op) => {
+    const extras = [op.check && `Teste: ${op.check}`, op.locked && op.lockReason && `Indisponível: ${op.lockReason}`].filter(Boolean);
+    const botao = novo("button", { type: "button", className: "botao opcao", disabled: op.locked }, novo("span", { textContent: op.label }), ...extras.map((t) => novo("small", { textContent: t })));
+    botao.addEventListener("click", () => escolher(op));
+    return botao;
+  }));
 }
 
 function registrar(eventos) {

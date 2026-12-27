@@ -4,11 +4,10 @@ import {
   buildPrompt,
   createHero,
   fantasiaClassica,
+  getView,
   handleFreeText,
   matchOption,
   MemoryCache,
-  MemoryQuota,
-  MockProvider,
   newGame,
   chooseOption,
   type GameContext,
@@ -37,21 +36,14 @@ class StubProvider implements MestreProvider {
   }
 }
 
-const deps = (provider: MestreProvider, quota = new MemoryQuota(), cache = new MemoryCache()) => ({
-  provider,
-  quota,
-  cache,
-  userId: "u1",
-});
+const deps = (provider: MestreProvider, cache = new MemoryCache()) => ({ provider, cache });
 
-test("degrau 1: texto livre que equivale a uma opção vira a opção, sem IA e sem gastar crédito", async () => {
+test("degrau 1: texto livre que equivale a uma opção vira a opção, sem IA", async () => {
   const provider = new StubProvider(["{}"]);
-  const quota = new MemoryQuota();
-  const out = await handleFreeText(ctx, start("vila"), "vou subir até a mina agora", deps(provider, quota));
+  const out = await handleFreeText(ctx, start("vila"), "vou subir até a mina agora", deps(provider));
   assert.equal(out.kind, "encaixe");
   assert.equal(out.kind === "encaixe" && out.optionId, "ir-mina");
   assert.equal(provider.calls, 0);
-  assert.equal((await quota.status("u1")).dailyLeft, 15);
 });
 
 test("matcher: ambíguo ou sem relação não encaixa", () => {
@@ -107,68 +99,67 @@ test("teste pedido pela IA: o motor rola e escolhe o ramo (uma chamada só)", as
   assert.match(out.result.events.find((e) => e.kind === "rolagem")!.text, /CD 25/);
 });
 
-test("IA com defeito: tenta 2 vezes, depois recusa SEM gastar crédito", async () => {
+test("IA com defeito: tenta 2 vezes, depois responde o Mestre local", async () => {
   const provider = new StubProvider(["isso não é json", "nem isso"]);
-  const quota = new MemoryQuota();
-  const out = await handleFreeText(ctx, start("entrada-mina"), "faço uma dança estranha para distrair o goblin", deps(provider, quota));
-  assert.equal(out.kind, "recusado");
-  assert.equal(out.kind === "recusado" && out.reason, "mestre_indisponivel");
+  const out = await handleFreeText(ctx, start("entrada-mina"), "faço uma dança estranha para distrair o goblin", deps(provider));
+  assert.equal(out.kind === "mestre" && out.origem, "local");
   assert.equal(provider.calls, 2);
-  assert.equal((await quota.status("u1")).dailyLeft, 15);
-});
-
-test("cota: acaba, anúncio dá +1 com teto diário, e volta no dia seguinte", async () => {
-  let day = "2026-12-20";
-  const quota = new MemoryQuota({ dailyFree: 2, adsPerDay: 1 }, () => day);
-  const provider = new MockProvider();
-  const d = deps(provider, quota, undefined as never);
-  delete (d as { cache?: unknown }).cache;
-  const say = (s: GameState, t: string) => handleFreeText(ctx, s, t, d);
-  let s = start("taverna");
-  for (const t of ["pergunto sobre a cantoria estranha", "pergunto se ela tem um mapa"]) {
-    const out = await say(s, t);
-    assert.equal(out.kind, "mestre");
-    if (out.kind === "mestre") s = out.result.state;
-  }
-  s = { ...s, detourCount: 0 };
-  const blocked = await say(s, "pergunto sobre os vizinhos dela");
-  assert.equal(blocked.kind === "recusado" && blocked.reason, "sem_creditos");
-  assert.match(blocked.kind === "recusado" ? blocked.message : "", /anúncio/);
-  assert.equal(await quota.grantAd("u1"), true);
-  assert.equal(await quota.grantAd("u1"), false, "teto de anúncios");
-  assert.equal((await say(s, "pergunto sobre os vizinhos dela")).kind, "mestre");
-  day = "2026-12-21";
-  assert.equal((await quota.status("u1")).dailyLeft, 2);
 });
 
 test("degrau 2: a mesma ação no mesmo ponto reaproveita o cache (IA chamada 1 vez)", async () => {
   const provider = new StubProvider([JSON.stringify({ intencao: "x", teste: null, resultado: { narracao: "Marta conta tudo.", proxima: "ficar" } })]);
   const cache = new MemoryCache();
-  const a = await handleFreeText(ctx, start(), "pergunto sobre a cantoria estranha", deps(provider, new MemoryQuota(), cache));
-  const b = await handleFreeText(ctx, start(), "Pergunto sobre a cantoria ESTRANHA!", deps(provider, new MemoryQuota(), cache));
+  const a = await handleFreeText(ctx, start(), "pergunto sobre a cantoria estranha", deps(provider, cache));
+  const b = await handleFreeText(ctx, start(), "Pergunto sobre a cantoria ESTRANHA!", deps(provider, cache));
   assert.equal(provider.calls, 1);
-  assert.equal(a.kind === "mestre" && a.fromCache, false);
-  assert.equal(b.kind === "mestre" && b.fromCache, true);
+  assert.equal(a.kind === "mestre" && a.origem, "ia");
+  assert.equal(b.kind === "mestre" && b.origem, "cache");
 });
 
-test("desvio estourado: a IA não devolveu, o motor força a volta ao roteiro", async () => {
-  const stay = JSON.stringify({ intencao: "x", teste: null, resultado: { narracao: "Você enrola mais um pouco.", proxima: "ficar" } });
-  const provider = new StubProvider([stay]);
-  let s = start("entrada-mina"); // maxDetour = 2
-  for (let i = 0; i < 2; i++) {
-    const out = await handleFreeText(ctx, s, `observo as nuvens pela ${i}a vez`, deps(provider));
-    assert.equal(out.kind, "mestre");
-    if (out.kind === "mestre") s = out.result.state;
+test("sem limite: texto livre em todas as cenas, quantas vezes quiser, sem ser empurrado para fora", async () => {
+  for (const [id, cena] of Object.entries(campaign.scenes)) {
+    if (cena.combat || cena.ending) continue;
+    let s = start(id);
+    for (let i = 0; i < 25; i++) {
+      const out = await handleFreeText(ctx, s, `olho as nuvens pela ${i}a vez`);
+      assert.equal(out.kind === "mestre" && out.origem, "local", id);
+      if (out.kind === "mestre") s = out.result.state;
+    }
+    assert.equal(s.sceneId, id);
+    assert.ok(s.hero.xp <= 4, "o prêmio por improviso acaba nas primeiras");
+    assert.ok(getView(ctx, s).freeTextAvailable && getView(ctx, s).options.length > 0);
   }
-  assert.equal(s.sceneId, "tunel", "voltou para o primeiro retorno permitido");
 });
 
-test("recusas baratas: texto longo, cena sem texto livre", async () => {
+test("Mestre local: reconhece a ação, pede teste e conversa com quem está na cena", async () => {
+  const falar = await handleFreeText(ctx, start("taverna"), "tento acalmar Marta com uma promessa");
+  assert.ok(falar.kind === "mestre");
+  assert.equal(falar.result.events.find((e) => e.dado)?.dado?.titulo, "Persuasão");
+  assert.match(falar.result.events.find((e) => e.kind === "mestre")!.text, /Marta/);
+  assert.notEqual(falar.result.state.relations.marta ?? 0, 0);
+  const danca = await handleFreeText(ctx, start("taverna"), "danço uma valsa sozinho");
+  assert.ok(danca.kind === "mestre" && !danca.result.events.some((e) => e.dado));
+});
+
+test("em luta, o que o jogador escreve vira a ação mais parecida", async () => {
+  const luta = (seed: number) => {
+    const hero = createHero(fantasiaClassica, { name: "Lia", classId: "ladino", raceId: "elfo" });
+    hero.inventory.push("pocao-cura");
+    return chooseOption(ctx, { ...newGame(ctx, hero, seed).state, sceneId: "entrada-mina" }, "atacar-sentinela").state;
+  };
+  const acao = async (texto: string) => { const out = await handleFreeText(ctx, luta(3), texto); assert.ok(out.kind === "combate"); assert.ok(out.result.events.some((e) => e.kind === "acao" && e.text === texto)); return out.acao; };
+  assert.equal(await acao("chuto areia nos olhos dele e avanço"), "atacar");
+  assert.equal(await acao("uso meu ataque furtivo pelas costas"), "hab:ataque-furtivo");
+  assert.equal(await acao("fujo para dentro do mato"), "fugir");
+  assert.equal(await acao("bebo a poção"), "pocao");
+});
+
+test("recusas: só texto vazio, longo demais ou aventura terminada", async () => {
   const p = new StubProvider(["{}"]);
-  const long = await handleFreeText(ctx, start(), "a".repeat(201), deps(p));
-  assert.equal(long.kind === "recusado" && long.reason, "texto_longo");
-  const noFree = await handleFreeText(ctx, start("libertacao"), "olho em volta", deps(p));
-  assert.equal(noFree.kind === "recusado" && noFree.reason, "sem_texto_livre");
+  const motivo = async (s: GameState, t: string) => { const o = await handleFreeText(ctx, s, t, deps(p)); return o.kind === "recusado" && o.reason; };
+  assert.equal(await motivo(start(), "a".repeat(401)), "texto_longo");
+  assert.equal(await motivo(start(), "   "), "texto_vazio");
+  assert.equal(await motivo({ ...start(), finished: { kind: "vitoria", title: "x" } }, "olho em volta"), "aventura_terminada");
   assert.equal(p.calls, 0);
 });
 

@@ -5,7 +5,8 @@
  */
 import { readFileSync } from "node:fs";
 import { campaigns, rulesets } from "../content/index.ts";
-import { chooseOption, combatAction, createHero, getView, newGame, type GameState } from "../packages/engine/src/index.ts";
+import { jogarBem, escolherNivel } from "./tatica.ts";
+import { chooseOption, combatAction, createHero, getView, newGame, subirNivel, type GameState } from "../packages/engine/src/index.ts";
 
 const N = Number(process.argv[2] ?? 300), campaign = campaigns[process.argv[3] ?? "a-mina-silenciosa"]!, ruleset = rulesets[campaign.rulesetId]!, ctx = { campaign, ruleset };
 const kits = Object.fromEntries(JSON.parse(readFileSync(new URL("../content/art/catalogo/catalogo.json", import.meta.url), "utf8")).classes.map((k: any) => [k.id, k.kit]));
@@ -32,13 +33,11 @@ for (const { id: classId } of ruleset.classes) {
     let passo = 0, sorte = i * 31 + 7;
     const acaso = () => (sorte = (sorte * 1103515245 + 12345) % 2147483648) / 2147483648;
     while (!s.finished && passo++ < LIMITE) {
+      for (let e; (e = escolherNivel(ctx, s)); ) s = subirNivel(ctx, s, e).state;
       const v = getView(ctx, s), antes = s.sceneId;
       let r;
       if (v.combat) {
-        const { actions } = v.combat, mal = s.hero.hp <= s.hero.maxHp * 0.45;
-        const curas = actions.filter((a) => (a === "pocao" || campaign.items[a.slice(5)]?.uso?.cura) && a !== "atacar"), ataques = actions.filter((a) => a.startsWith("item:") && !curas.includes(a));
-        const chefe = campaign.enemies[s.combat!.enemies[0]!.id]!.hp >= 30;
-        r = combatAction(ctx, s, mal && curas.length ? curas[0]! : chefe && ataques.length ? ataques[0]! : "atacar");
+        r = combatAction(ctx, s, jogarBem(ctx, s));
         if (!r.state.combat) {
           const l = (lutas[antes] ??= [0, 0]);
           l[0]++;

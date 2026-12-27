@@ -26,7 +26,6 @@ export function buildPrompt(
   const cls = ruleset.classes.find((c) => c.id === hero.classId);
   const race = ruleset.races.find((r) => r.id === hero.raceId);
   const scene = campaign.scenes[state.sceneId]!;
-  const remaining = freeText.maxDetour - state.detourCount - 1;
 
   const system = `Você é o Mestre de um RPG de texto de ${ruleset.name}. Narre em ${language}, em segunda pessoa ("você"), com frases curtas, vivas e concretas. Máximo de ${LIMITS.narrationChars} caracteres por narração.
 
@@ -37,7 +36,7 @@ REGRAS DO MESTRE:
 4. Respeite os ACORDOS ativos e as RELAÇÕES. NPCs lembram do que o herói fez.
 5. NÃO invente itens, ouro grande, aliados poderosos ou atalhos que pulem a história. NÃO revele segredos das notas do Mestre antes da hora.
 6. Recuse com bom humor, dentro da ficção, ações impossíveis ou fora do tom (sem conteúdo explícito).
-7. Conduza de volta ao roteiro: em "proxima" use "ficar" (continua nesta cena) ou um destes ids: ${freeText.returnTo.join(", ")}. ${remaining <= 0 ? "Esta é a ÚLTIMA troca livre nesta cena: use um id de retorno." : `Restam ${remaining} trocas livres nesta cena.`}
+7. Em "proxima" use "ficar" (continua nesta cena)${freeText.returnTo.length ? ` ou, quando a ação levar para lá, um destes ids: ${freeText.returnTo.join(", ")}` : ""}. O jogador pode agir quantas vezes quiser: não o apresse, mas dê pistas do caminho da história.
 8. Termine a narração deixando claro o que o herói pode fazer em seguida.
 9. Não escreva o nome do herói na narração: use sempre "você".
 

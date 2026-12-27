@@ -11,7 +11,7 @@ RPG de texto com **Mestre de IA** e narrativa híbrida: campanhas escritas antes
 
 ```bash
 npm install
-npm run jogar                 # joga no terminal (Mestre simulado, sem custo)
+npm run jogar                 # joga no terminal (Mestre local, sem custo)
 npm run jogar -- --desbloquear   # libera classes/raças premium para testar
 npm run jogar -- --continuar     # continua o último save
 npm run validar               # valida todas as campanhas
@@ -37,16 +37,18 @@ packages/engine/src/
   types.ts            formato de campanha, estado do jogo, regras
   dice.ts             dados com semente (reproduzíveis)
   hero.ts             criação de herói, perícias, níveis
-  engine.ts           cenas, opções, efeitos, testes, combate
+  engine.ts           cenas, opções, efeitos, testes
+  combate.ts          turnos, iniciativa, habilidades, itens
   validate.ts         validador de campanha
   rules/              temas (fantasia-classica.ts; futuro: paranormal.ts)
   mestre/
     matcher.ts        degrau 1: encaixar texto livre numa opção
-    quota.ts          cota diária, anúncios, cache (degrau 2)
+    cache.ts          respostas reaproveitadas (degrau 2)
+    local.ts          Mestre sem IA, sempre disponível (degrau 4)
     prompt.ts         prompt com o estado estruturado (memória)
     protocol.ts       formato da resposta da IA + validação/limites
     providers.ts      Gemini, Claude e simulado
-    freeText.ts       orquestra os 3 degraus
+    freeText.ts       orquestra os 4 degraus
 content/              catálogo de temas e campanhas (JSON)
 cli/                  jogo no terminal e validador
 ```

@@ -63,6 +63,14 @@ export function validateCampaign(c: Campaign, r: Ruleset): ValidationReport {
     }
   };
 
+  for (const [id, h] of Object.entries(r.habilidades ?? {})) {
+    for (const n of [h.golpe?.dano, h.dano, h.cura]) if (n) dado(`habilidade ${id}: dado`, n);
+    if (h.tipo) tipos(`habilidade ${id}`, [h.tipo]);
+    h.classes.forEach((k) => classes.has(k) || errors.push(`habilidade ${id}: classe desconhecida "${k}"`));
+    if (!(h.usos >= 1)) errors.push(`habilidade ${id}: precisa de pelo menos 1 uso.`);
+    if (!h.golpe && !h.dano && !h.cura && !h.efeito) errors.push(`habilidade ${id}: não faz nada.`);
+  }
+
   for (const [id, i] of Object.entries(c.items)) {
     if (i.uso?.cura) dado(`item ${id}: cura`, i.uso.cura);
     if (i.uso?.dano) dado(`item ${id}: dano`, i.uso.dano);
@@ -119,7 +127,6 @@ export function validateCampaign(c: Campaign, r: Ruleset): ValidationReport {
         if (!sceneIds.has(t)) errors.push(`${id}: retorno de texto livre inexistente "${t}"`);
         edges.get(id)!.add(t);
       });
-      if (s.freeText.maxDetour < 1 || s.freeText.maxDetour > 5) warnings.push(`${id}: maxDetour ${s.freeText.maxDetour} (recomendado 1 a 3).`);
     }
   }
 

@@ -195,7 +195,14 @@ test("sopro: avisa numa rodada, sopra na seguinte e o teste de Acrobacia corta o
   for (let seed = 1; seed <= 30; seed++) {
     let { state } = newGame(comDragao, { ...hero("guerreiro", "humano"), hp: 500, maxHp: 500 }, seed);
     state = chooseOption(comDragao, { ...state, sceneId: "santuario" }, "lutar").state;
-    let avisado = false;
+    // Dragão mais rápido que o herói abre a luta enchendo o peito.
+    let avisado = !!state.combat!.espera;
+    if (avisado) {
+      const r = combatAction(comDragao, state, "iniciar");
+      assert.ok(r.events.some((e) => e.lance?.tipo === "folego"));
+      state = r.state;
+    }
+    const abriu = avisado;
     for (let rodada = 1; rodada <= 12 && state.combat; rodada++) {
       const r = combatAction(comDragao, state, "atacar");
       const lances = r.events.flatMap((e) => e.lance ?? []);
@@ -203,7 +210,7 @@ test("sopro: avisa numa rodada, sopra na seguinte e o teste de Acrobacia corta o
       assert.equal(sopros.length, avisado ? 1 : 0, "só sopra depois do aviso");
       for (const l of sopros) if (l.tipo === "golpe") danos.add(l.dano);
       avisado = lances.some((l) => l.tipo === "folego");
-      if (rodada === 1) assert.ok(avisado, "a primeira rodada sempre avisa");
+      if (rodada === 1 && !abriu) assert.ok(avisado, "a primeira rodada sempre avisa");
       assert.ok(!(avisado && sopros.length), "não enche o peito na mesma rodada em que sopra");
       state = r.state;
     }

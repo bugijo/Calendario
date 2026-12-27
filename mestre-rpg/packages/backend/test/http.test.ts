@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { MemoryCache, MemoryQuota, MockProvider } from "../../engine/src/index.ts";
+import { MemoryCache, MockProvider } from "../../engine/src/index.ts";
 import { createBackend } from "../src/service.ts";
 import { MemoryAiUsage, MemorySaveStore } from "../src/memoria.ts";
 import { criarServidor } from "../src/http.ts";
@@ -8,7 +8,6 @@ import { criarServidor } from "../src/http.ts";
 async function subir() {
   const backend = createBackend({
     saves: new MemorySaveStore(),
-    quota: new MemoryQuota(),
     cache: new MemoryCache(),
     usage: new MemoryAiUsage(),
     provider: new MockProvider(),
@@ -30,7 +29,7 @@ const pedir = (base: string, metodo: string, rota: string, user: string | null, 
 test("HTTP: sem identificação é 401; rota inexistente é 404", async () => {
   const s = await subir();
   try {
-    assert.equal((await pedir(s.base, "GET", "/api/quota", null)).status, 401);
+    assert.equal((await pedir(s.base, "GET", "/api/partidas/a-mina-silenciosa", null)).status, 401);
     assert.equal((await pedir(s.base, "GET", "/api/nada", "usuario1")).status, 404);
   } finally {
     await s.close();
@@ -56,8 +55,8 @@ test("HTTP: criar, jogar, conflito de versão e texto livre", async () => {
     const longo = await pedir(s.base, "POST", "/api/partidas/a-mina-silenciosa/texto-livre", "usuario1", { texto: "x".repeat(401), version: 2 });
     assert.equal(longo.status, 400);
 
-    const q = (await (await pedir(s.base, "GET", "/api/quota", "usuario1")).json()) as { dailyLeft: number };
-    assert.equal(q.dailyLeft, 15);
+    const livre = await pedir(s.base, "POST", "/api/partidas/a-mina-silenciosa/texto-livre", "usuario1", { texto: "canto uma canção antiga", version: 2 });
+    assert.equal(((await livre.json()) as { kind: string }).kind, "mestre");
   } finally {
     await s.close();
   }

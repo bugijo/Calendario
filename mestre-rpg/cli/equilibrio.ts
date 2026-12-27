@@ -1,10 +1,11 @@
 /**
  * Simula lutas para calibrar o acervo: `npm run equilibrio [lutas]`.
- * Números medidos por simulação com o mesmo motor do jogo; o herói só ataca (e bebe a poção de cura quando está mal, se tiver).
+ * Números medidos por simulação com o mesmo motor do jogo. O herói escolhe seus níveis e usa habilidades e cura (cli/tatica.ts).
  */
 import { readFileSync } from "node:fs";
 import { campaigns, rulesets } from "../content/index.ts";
-import { combatAction, combatActions, createHero, XP_TABLE, applyEffect, type Campaign, type GameState, type Hero } from "../packages/engine/src/index.ts";
+import { escolherNivel, jogarBem } from "./tatica.ts";
+import { combatAction, createHero, enterScene, subirNivel, XP_TABLE, applyEffect, type Campaign, type GameState, type Hero } from "../packages/engine/src/index.ts";
 
 const N = Number(process.argv[2] ?? 400);
 const ruleset = rulesets["fantasia-classica"]!;
@@ -16,8 +17,12 @@ const unlocks = ruleset.classes.map((c) => `classe:${c.id}`);
 function heroi(classId: string, nivel: number, mao: { arma: string | null; escudo: string | null } = kit[classId]!, itens: string[] = []): Hero {
   const hero = createHero(ruleset, { name: "Teste", classId, raceId: "humano", unlocks, aparencia: { pecas: { arma: mao.arma, escudo: mao.escudo } } as any });
   hero.inventory.push(...itens);
-  if (nivel > 1) applyEffect({ campaign: campaigns["a-mina-silenciosa"]!, ruleset }, { hero, log: [], turn: 0 } as unknown as GameState, { type: "xp", amount: XP_TABLE[Math.min(nivel, XP_TABLE.length) - 1]! }, []);
-  return hero;
+  const ctx = { campaign: campaigns["a-mina-silenciosa"]!, ruleset };
+  let estado = { campaignId: ctx.campaign.id, sceneId: ctx.campaign.start, hero, flags: {}, relations: {}, agreements: [], log: [], turn: 0 } as unknown as GameState;
+  if (nivel > 1) applyEffect(ctx, estado, { type: "xp", amount: XP_TABLE[Math.min(nivel, XP_TABLE.length) - 1]! }, []);
+  for (let e; (e = escolherNivel(ctx, estado)); ) estado = subirNivel(ctx, estado, e).state;
+  estado.hero.hp = estado.hero.maxHp;
+  return estado.hero;
 }
 
 const cura = (acao: string) => !!ruleset.acervo!.itens[acao.replace("item:", "")]?.uso?.cura;
@@ -28,13 +33,11 @@ function lutar(campaign: Campaign, inimigos: string[], hero: Hero, abrir: string
   const c: Campaign = { ...campaign, scenes: { luta: { text: "", combat: { enemies: inimigos, onWin: { goto: "venceu" }, onLose: { goto: "perdeu" } } }, venceu: { text: "" }, perdeu: { text: "" } } as any };
   let vitorias = 0, rodadas = 0;
   for (let seed = 1; seed <= N; seed++) {
-    let state = { campaignId: c.id, sceneId, hero: structuredClone(hero), flags: {}, relations: {}, agreements: [], visited: [], log: [], turn: 0, rng: { seed: seed * 7919, calls: 0 },
-      combat: { round: 0, enemies: inimigos.map((id) => ({ id, name: id, hp: c.enemies[id]!.hp, maxHp: c.enemies[id]!.hp })) } } as unknown as GameState;
-    const fila = abrir.filter((a) => !cura(a)), curas = abrir.filter(cura);
+    let state = { campaignId: c.id, sceneId, hero: structuredClone(hero), flags: {}, relations: {}, agreements: [], log: [], turn: 0, rng: { seed: seed * 7919, calls: 0 } } as unknown as GameState;
+    enterScene({ campaign: c, ruleset }, state, sceneId, []);
+    const fila = abrir.filter((a) => !cura(a)); // cura quem decide a hora é a tática
     for (; state.combat && rodadas < 1e9; rodadas++) {
-      const pode = combatActions({ campaign: c, ruleset }, state);
-      const mal = state.hero.hp <= state.hero.maxHp * 0.4;
-      const acao = fila.shift() ?? (mal ? (curas.shift() ?? (pode.includes("pocao") ? "pocao" : "atacar")) : "atacar");
+      const acao = fila.shift() ?? jogarBem({ campaign: c, ruleset }, state);
       state = combatAction({ campaign: c, ruleset }, state, acao).state;
     }
     if (state.sceneId === "venceu") vitorias++;

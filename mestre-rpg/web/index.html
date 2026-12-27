@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <title>A Mina Silenciosa · Mestre RPG</title>
   <meta name="description" content="Primeira versão jogável do Mestre RPG (teste de desenvolvimento).">
   <link rel="icon" href="data:,">
@@ -20,7 +20,6 @@
       <h1>A Mina Silenciosa</h1>
       <p class="ajuda">Versão de teste · desenvolvimento</p>
     </div>
-    <button id="botao-som" class="botao" type="button" aria-pressed="true">Som ligado</button>
   </header>
 
   <main>
@@ -31,7 +30,7 @@
       <img id="capa-inicio" class="capa" alt="">
       <p class="texto">Os mineiros de Pedravale não voltam da mina há duas noites. Alguém quebrou o que não devia, e algo no fundo da montanha acordou.</p>
       <button id="botao-jogar" class="botao primario largo" type="button">Jogar</button>
-      <p class="ajuda">Tudo roda no aparelho, sem internet. A partida é salva a cada jogada. Todas as classes e raças estão abertas para teste, e o Mestre das ações livres ainda responde de forma simulada.</p>
+      <p class="ajuda">Tudo roda no aparelho, sem internet. A partida é salva a cada jogada. Todas as classes e raças estão abertas para teste. Escreva o que quiser, quantas vezes quiser: não há limite de jogadas. Por enquanto o Mestre responde com frases prontas, ainda sem IA.</p>
     </section>
 
     <!-- Identificação (dev): só envia o cabeçalho x-user-id. Não é login. -->
@@ -61,90 +60,133 @@
       <iframe id="criador" title="Criador de personagem"></iframe>
     </section>
 
-    <!-- Jogo -->
+    <!-- Jogo: tela cheia. Em cima o herói, depois a cena, o texto com as sugestões e, fixo embaixo, a luta e o campo livre. -->
     <section id="sec-jogo" aria-label="Partida" hidden>
-      <figure class="cena-figura">
-        <div id="imagem" class="cena">
-          <img id="cena-fundo" class="cena-fundo" alt="">
-          <canvas id="cena-animada" class="cena-animada" role="img" hidden></canvas>
-          <div id="cena-pessoas"></div>
-          <div id="cena-heroi"></div>
+      <div id="fundo-tela" aria-hidden="true"></div>
+
+      <div class="hud">
+        <button id="botao-ficha" class="hud-heroi" type="button" aria-label="Abrir a ficha do herói">
+          <img id="hud-rosto" alt="">
+          <span id="hud-nivel" class="hud-nivel"></span>
+        </button>
+        <div class="hud-meio">
+          <p id="hud-lugar" class="hud-lugar"></p>
+          <div id="hud-vida"></div>
+          <span id="hud-ouro" class="hud-ouro"></span>
         </div>
-        <button id="botao-mapa" class="botao" type="button">Ver mapa</button>
-      </figure>
+        <button id="botao-mapa" class="botao" type="button">Mapa</button>
+        <button id="botao-menu" class="botao" type="button" aria-label="Menu">☰</button>
+      </div>
 
-      <article class="painel">
-        <p id="jogada" class="texto jogada" aria-live="polite" hidden></p>
-        <p id="cena-texto" class="texto"></p>
-      </article>
+      <div id="imagem" class="cena">
+        <img id="cena-fundo" class="cena-fundo" alt="">
+        <canvas id="cena-animada" class="cena-animada" role="img" hidden></canvas>
+        <div id="cena-pessoas"></div>
+        <div id="cena-heroi"></div>
+        <ol id="iniciativa" class="iniciativa" aria-label="Ordem da luta" hidden></ol>
+      </div>
 
-      <section id="combate" class="painel" aria-labelledby="titulo-combate" hidden>
-        <h3 id="titulo-combate">Combate</h3>
-        <ul id="inimigos" class="lista-simples"></ul>
-        <div id="combate-acoes" class="linha-botoes"></div>
-      </section>
+      <div id="rolagem" class="rolagem">
+        <button id="botao-nivel" class="botao subir" type="button" hidden>★ Você subiu de nível: escolha o que melhorar</button>
+        <div id="narrativa" class="narrativa" aria-live="polite"></div>
+        <section id="final" class="painel" aria-labelledby="final-titulo" hidden>
+          <h3 id="final-titulo"></h3>
+          <dl id="final-numeros" class="final-numeros"></dl>
+          <ul id="final-historia" class="final-historia"></ul>
+          <div class="linha-botoes">
+            <button id="botao-de-novo" class="botao primario" type="button"></button>
+            <button id="botao-outro-heroi" class="botao" type="button">Criar outro herói</button>
+          </div>
+        </section>
+        <div id="opcoes" class="opcoes" role="group" aria-label="Sugestões"></div>
+      </div>
 
-      <section id="final" class="painel" aria-labelledby="final-titulo" hidden>
-        <h3 id="final-titulo"></h3>
-        <dl id="final-numeros" class="final-numeros"></dl>
-        <ul id="final-historia" class="final-historia"></ul>
-        <div class="linha-botoes">
-          <button id="botao-de-novo" class="botao primario" type="button"></button>
-          <button id="botao-outro-heroi" class="botao" type="button">Criar outro herói</button>
-        </div>
-      </section>
-
-      <fieldset id="acoes" class="acoes">
-        <legend class="visualmente-oculto">Ações da cena</legend>
-
-        <div id="bloco-opcoes">
-          <h3>O que você faz?</h3>
-          <div id="opcoes" class="opcoes"></div>
-        </div>
-
-        <div id="bloco-livre" class="painel" hidden>
-          <h3>Ação livre</h3>
-          <form id="form-livre">
-            <label for="texto-livre">Descreva o que seu herói faz</label>
-            <textarea id="texto-livre" name="texto" rows="3" maxlength="400"
-                      aria-describedby="ajuda-livre"></textarea>
-            <p id="ajuda-livre" class="ajuda"></p>
-            <button id="botao-livre" class="botao primario" type="submit">Enviar ação</button>
-          </form>
-        </div>
-      </fieldset>
-
-      <section class="painel ficha" aria-labelledby="heroi-nome">
-        <img id="heroi-rosto" class="heroi-rosto" alt="">
-        <div class="ficha-dados">
-          <h2 id="heroi-nome"></h2>
-          <p id="heroi-tipo" class="ajuda"></p>
-          <div id="heroi-vida"></div>
-          <p id="heroi-ouro" class="ajuda"></p>
-          <p id="heroi-defesa" class="ajuda"></p>
-          <p id="heroi-ataque" class="ajuda"></p>
-          <button id="botao-roupa" class="botao" type="button">Trocar roupa</button>
-          <ul id="heroi-itens" class="itens" aria-label="Itens"></ul>
-        </div>
-      </section>
-
-      <section class="painel" aria-labelledby="titulo-registro">
-        <h3 id="titulo-registro">Registro</h3>
-        <ol id="registro" class="registro"></ol>
-      </section>
-
-      <footer class="rodape">
-        <p id="cota" class="ajuda" aria-live="polite"></p>
-        <div class="linha-botoes">
-          <button id="botao-recomecar" class="botao" type="button">Recomeçar aventura</button>
-          <button id="botao-novo-heroi" class="botao" type="button">Criar outro herói</button>
-          <button id="botao-recarregar" class="botao" type="button">Recarregar partida</button>
-          <a class="botao" href="/arte/biblioteca/" target="_blank" rel="noopener">Biblioteca de imagens e sons</a>
-          <button id="botao-trocar" class="botao" type="button">Trocar identificação</button>
-        </div>
-      </footer>
+      <div id="doca" class="doca">
+        <section id="combate" aria-label="Combate" hidden>
+          <ul id="inimigos" class="inimigos"></ul>
+          <p id="combate-efeitos" class="ajuda" hidden></p>
+          <div id="combate-acoes" class="combate-acoes"></div>
+        </section>
+        <form id="form-livre" class="livre">
+          <label for="texto-livre" class="visualmente-oculto">O que seu herói faz?</label>
+          <input id="texto-livre" name="texto" type="text" maxlength="400" autocomplete="off" enterkeyhint="send" placeholder="Ou escreva o que você faz…">
+          <button class="botao primario" type="submit" aria-label="Enviar ação">➤</button>
+        </form>
+      </div>
     </section>
   </main>
+
+  <dialog id="ficha" class="janela" aria-labelledby="heroi-nome">
+    <div class="ficha">
+      <img id="heroi-rosto" class="heroi-rosto" alt="">
+      <div>
+        <h2 id="heroi-nome"></h2>
+        <p id="heroi-tipo" class="ajuda"></p>
+        <div id="heroi-vida"></div>
+        <p id="heroi-xp" class="ajuda"></p>
+      </div>
+    </div>
+    <p id="heroi-defesa" class="ajuda"></p>
+    <p id="heroi-ataque" class="ajuda"></p>
+    <dl id="heroi-atributos" class="final-numeros"></dl>
+    <h3>Habilidades de luta</h3>
+    <ul id="heroi-habilidades" class="lista-simples"></ul>
+    <h3>Mochila</h3>
+    <ul id="heroi-itens" class="itens" aria-label="Itens"></ul>
+    <div class="linha-botoes">
+      <button id="botao-roupa" class="botao" type="button">Trocar roupa</button>
+      <button class="botao primario" type="button" data-fechar>Fechar</button>
+    </div>
+  </dialog>
+
+  <dialog id="menu" class="janela" aria-labelledby="titulo-menu">
+    <h2 id="titulo-menu">Menu</h2>
+    <div class="linha-botoes">
+      <button id="botao-som" class="botao" type="button" aria-pressed="true">Som ligado</button>
+      <button id="botao-dado" class="botao" type="button" aria-pressed="false">Dado: eu rolo</button>
+    </div>
+    <h3>Registro</h3>
+    <ol id="registro" class="registro"></ol>
+    <div class="linha-botoes">
+      <button id="botao-recomecar" class="botao" type="button">Recomeçar aventura</button>
+      <button id="botao-novo-heroi" class="botao" type="button">Criar outro herói</button>
+      <button id="botao-recarregar" class="botao" type="button">Recarregar partida</button>
+      <a class="botao" href="/arte/biblioteca/" target="_blank" rel="noopener">Biblioteca de imagens e sons</a>
+      <button id="botao-trocar" class="botao" type="button">Trocar identificação</button>
+    </div>
+    <button class="botao primario" type="button" data-fechar>Voltar ao jogo</button>
+  </dialog>
+
+  <dialog id="dado" class="dado" aria-labelledby="dado-titulo">
+    <h2 id="dado-titulo"></h2>
+    <p id="dado-alvo" class="ajuda"></p>
+    <button id="dado-rolar" type="button" class="dado-rolar" aria-label="Rolar o dado">
+      <svg viewBox="0 0 100 110" aria-hidden="true"><path class="face" d="M50 4 94 29v52L50 106 6 81V29z"/><path class="aresta" d="M50 4 22 40h56zM22 40 50 84 78 40zM6 29l16 11M94 29 78 40M6 81l44 3 44-3M50 84v22M22 40 6 81M78 40l16 41"/></svg>
+      <span id="dado-numero">?</span>
+    </button>
+    <p id="dado-conta" class="dado-conta" aria-live="assertive"></p>
+  </dialog>
+
+  <dialog id="vitoria" class="janela" aria-labelledby="vitoria-titulo">
+    <h2 id="vitoria-titulo">Vitória!</h2>
+    <p id="vitoria-quem" class="ajuda"></p>
+    <dl id="vitoria-numeros" class="final-numeros"></dl>
+    <p id="vitoria-ganhos" class="chips"></p>
+    <button class="botao primario largo" type="button" data-fechar>Continuar aventura</button>
+  </dialog>
+
+  <dialog id="nivel" class="janela" aria-labelledby="nivel-titulo">
+    <form id="form-nivel">
+      <h2 id="nivel-titulo"></h2>
+      <fieldset class="escolhas"><legend>Aumente um atributo</legend><div id="nivel-atributos" class="escolhas-grade"></div></fieldset>
+      <fieldset id="nivel-bloco" class="escolhas"><legend>Aprenda uma habilidade</legend><div id="nivel-habilidades" class="escolhas-lista"></div></fieldset>
+      <div class="linha-botoes">
+        <button class="botao primario" type="submit">Confirmar</button>
+        <button class="botao" type="button" data-fechar>Depois</button>
+      </div>
+    </form>
+  </dialog>
+
   <dialog id="guarda-roupa" aria-label="Guarda-roupa">
     <!-- O criador de novo, em modo roupa: só peças e cores. -->
     <iframe id="roupeiro" title="Guarda-roupa"></iframe>

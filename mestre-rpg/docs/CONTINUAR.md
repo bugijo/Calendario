@@ -1,6 +1,6 @@
 # Passagem de bastão (para a sessão local)
 
-Contexto: RPG de texto para celular com Mestre de IA (narrativa híbrida: roteiro pronto + texto livre limitado).
+Contexto: RPG de texto para celular com Mestre de IA (narrativa híbrida: roteiro pronto + texto livre).
 **Leia primeiro `docs/HISTORICO.md`** (toda a conversa e as decisões desde o começo), depois `docs/GDD.md` (design completo) e `docs/ARTE-teste-de-estilo.md` (teste de arte).
 
 ## Decisões e preferências do usuário (combinadas no chat anterior)
@@ -9,8 +9,8 @@ Contexto: RPG de texto para celular com Mestre de IA (narrativa híbrida: roteir
   bug de travar depois da batalha, conta perdida ao reinstalar.
 - Modelo de negócio: NÃO cobrar por clique. Jogo grátis generoso para criar vínculo (campanhas grátis
   curtas e completas). Receita principal = vender campanhas maiores; secundária = classes/raças premium,
-  pacotes de texto livre, ações especiais e +1 texto livre por anúncio recompensado (opcional, escolha do jogador).
-- Ações rápidas (botões) ilimitadas e sem IA; texto livre limitado (~15/dia, até 200 caracteres).
+  ações especiais.
+- **Decisão de 27/12/2026: não limitar jogadas.** Ações prontas e texto livre ilimitados.
 - Cuidado constante com custo de IA: o jogo grátis não pode virar prejuízo.
 - Tema 1: fantasia clássica (compatível com o SRD 5.x; nada fora do SRD, nem o nome D&D).
   Se der certo, outros temas (ex.: paranormal) com o mesmo motor, só trocando regras, histórias e arte.
@@ -50,7 +50,7 @@ Contexto: RPG de texto para celular com Mestre de IA (narrativa híbrida: roteir
 ## Estado do backend (20/12/2026)
 - Backend local pronto e testado com memória: `packages/backend` (30 testes com `npm test`, tipos com `npx tsc --noEmit`).
 - API HTTP local: `npm run servidor` (porta 8787, só 127.0.0.1). Contrato em `docs/BACKEND.md`.
-- Esquema Postgres e funções atômicas de cota em `supabase/migrations/0001_init.sql`: **não executados** (sem Postgres).
+- Esquema Postgres em `supabase/migrations/0001_init.sql`: **não executados** (sem Postgres).
 - Backlog e donos por tarefa: `docs/TAREFAS.md`. Bloqueios que pedem o seu "sim": projeto Supabase na nuvem, Docker/Postgres para validar o SQL, push.
 
 ## Estilo escolhido: A (pintura digital de fantasia sombria), decidido em 20/12/2026
@@ -83,4 +83,12 @@ Depois da escolha: fixar o guia de arte, a lista de imagens da campanha 1 e a or
 - `npm run apk` gera `dist/mestre-rpg-teste.apk` (fora do git; 29,5 MB, com as imagens recomprimidas em qualidade 75 só na cópia do APK; `QUALIDADE=90` melhora e aumenta). As rotas do servidor (`packages/backend/src/rotas.ts`) rodam dentro do WebView por `web/local.ts`; partida em `localStorage`. Todas as classes e raças abertas só nessa versão.
 - Assinatura: ver `cofre-claude/mestre-rpg-teste.jks` e `.senha`. Sem essa chave o Android recusa atualizar por cima.
 - Testado no Android 14 simulado (WebView 113). Falta: aparelho real, som ouvido por gente, Mestre de IA de verdade (ainda simulado).
-- Limite: no APK quem joga controla os próprios dados. A versão da loja precisa do servidor para compra, cota e IA.
+- Limite: no APK quem joga controla os próprios dados. A versão da loja precisa do servidor para compra e IA.
+
+## Tela, dado, turnos e nível (feito em 27/12/2026)
+- Baseado na jogabilidade estudada em `docs/REFERENCIA-JOGABILIDADE.md` (só mecânicas), itens 1, 2, 3 e 5 da proposta, sem limite de jogadas.
+- Tela cheia em `web/`: herói em cima, cena, texto com sugestões e campo livre fixo. Deitado, vira duas colunas.
+- Dado: o resultado já vem do motor (`dado` no evento); o toque só revela. No menu dá para deixar rolando sozinho.
+- Habilidade nova: uma entrada em `rules/fantasia-habilidades.ts`. Lugar da cena: `lugares` em `content/art/campanhas/`.
+- Partida antiga continua abrindo, até no meio de uma luta (testado em `turnos.test.ts`).
+- Falta: reequilibrar os monstros que não estão na Mina (GDD 5.4), Mestre com IA de verdade, companheiro e mural de missões (não aprovados ainda).

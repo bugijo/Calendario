@@ -2,7 +2,7 @@
  * As rotas do jogo, sem saber de rede: recebem o pedido já lido e devolvem o que responder.
  * Quem usa: http.ts (servidor) e web/local.ts (aplicativo, com o jogo inteiro dentro do celular).
  */
-import { GameError, type Aparencia } from "../../engine/src/index.ts";
+import { GameError, MAX_INPUT_CHARS, type Aparencia } from "../../engine/src/index.ts";
 import { NotFoundError, RegraError, type Backend } from "./service.ts";
 import { ConflictError } from "./store.ts";
 
@@ -82,9 +82,9 @@ async function rotear(backend: Backend, { metodo: m, caminho, userId, corpo }: P
   if (m === "POST" && partes.length === 4 && partes[1] === "partidas" && partes[3] === "escolha") {
     return { status: 200, corpo: publico(await backend.escolher(userId, partes[2]!, str(corpo.optionId, "optionId", 60), num(corpo.version, "version"))) };
   }
-  // POST /api/partidas/:campanha/combate   { acao, version }
+  // POST /api/partidas/:campanha/combate   { acao, alvo?, version }
   if (m === "POST" && partes.length === 4 && partes[1] === "partidas" && partes[3] === "combate") {
-    return { status: 200, corpo: publico(await backend.combater(userId, partes[2]!, str(corpo.acao, "acao", 30), num(corpo.version, "version"))) };
+    return { status: 200, corpo: publico(await backend.combater(userId, partes[2]!, str(corpo.acao, "acao", 60), num(corpo.version, "version"), corpo.alvo === undefined ? undefined : num(corpo.alvo, "alvo"))) };
   }
   // POST /api/partidas/:campanha/roupa   { aparencia, version }
   if (m === "POST" && partes.length === 4 && partes[1] === "partidas" && partes[3] === "roupa") {
@@ -94,19 +94,17 @@ async function rotear(backend: Backend, { metodo: m, caminho, userId, corpo }: P
   }
   // POST /api/partidas/:campanha/texto-livre   { texto, version }
   if (m === "POST" && partes.length === 4 && partes[1] === "partidas" && partes[3] === "texto-livre") {
-    const r = await backend.textoLivre(userId, partes[2]!, str(corpo.texto, "texto", 400), num(corpo.version, "version"));
+    const r = await backend.textoLivre(userId, partes[2]!, str(corpo.texto, "texto", MAX_INPUT_CHARS), num(corpo.version, "version"));
     return { status: 200, corpo: r.save ? { ...r, save: publico(r.save) } : r };
   }
   // POST /api/partidas/:campanha/recomecar   { version }
   if (m === "POST" && partes.length === 4 && partes[1] === "partidas" && partes[3] === "recomecar") {
     return { status: 201, corpo: publico(await backend.recomecar(userId, partes[2]!, semente(), num(corpo.version, "version"))) };
   }
-  // GET /api/quota  e  POST /api/anuncio
-  if (m === "GET" && partes.length === 2 && partes[1] === "quota") {
-    return { status: 200, corpo: await backend.quota(userId) };
-  }
-  if (m === "POST" && partes.length === 2 && partes[1] === "anuncio") {
-    return { status: 200, corpo: { concedido: await backend.anuncio(userId) } };
+  // POST /api/partidas/:campanha/nivel   { atributo, habilidade?, version }
+  if (m === "POST" && partes.length === 4 && partes[1] === "partidas" && partes[3] === "nivel") {
+    const escolha = { atributo: str(corpo.atributo, "atributo", 20), ...(corpo.habilidade !== undefined && { habilidade: str(corpo.habilidade, "habilidade", 60) }) };
+    return { status: 200, corpo: publico(await backend.subirNivel(userId, partes[2]!, escolha, num(corpo.version, "version"))) };
   }
   throw new HttpError(404, "Rota inexistente.");
 }

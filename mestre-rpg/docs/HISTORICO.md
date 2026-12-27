@@ -158,3 +158,6 @@ Alternativas citadas: pixel art 16-bit e anime.
 ## 9. Sugestão pendente
 Mudar o jogo para um **repositório próprio**. Hoje ele está dentro do repositório do calendário
 (`bugijo/calendario`, branch `claude/intelligent-newton-qwspe6`, pasta `mestre-rpg/`). O usuário ainda não respondeu.
+
+## 10. Jogabilidade nova (27/12/2026)
+O usuário jogou com o jogo de referência, viu a parada por falta de ações e decidiu: **"não limita jogadas"**. A cota diária, os bônus, o anúncio e o limite por cena, combinados antes neste histórico, deixaram de valer. No mesmo dia entraram tela cheia, dado na tela, combate por turnos com habilidades e subida de nível com escolha.

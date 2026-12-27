@@ -3,7 +3,7 @@ import type { GameState, Option, Scene } from "../types.ts";
 
 /**
  * DEGRAU 1: "encaixar" o texto livre numa opção já escrita.
- * Custo zero de IA e NÃO gasta o crédito de texto livre do jogador.
+ * Custo zero de IA.
  *
  * Esta versão é local (palavras + radicais). Em produção, dá para trocar por
  * embeddings (vetores) sem mudar quem chama: a interface é a mesma.

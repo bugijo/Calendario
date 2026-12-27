@@ -13,6 +13,7 @@ import {
   handleFreeText,
   newGame,
   roupaDe,
+  subirNivel,
   type Aparencia,
   type FreeTextOutcome,
   type GameContext,
@@ -21,10 +22,10 @@ import {
   type MestreCache,
   type MestreProvider,
   type MestrePrompt,
-  type QuotaService,
+  type TurnResult,
 } from "../../engine/src/index.ts";
 import { armadurasDeCampanha, campaigns } from "../../../content/index.ts";
-import type { AiUsageStore, QuotaRefund, SaveStore } from "./store.ts";
+import type { AiUsageStore, SaveStore } from "./store.ts";
 import { ConflictError } from "./store.ts";
 
 export class NotFoundError extends Error {}
@@ -44,11 +45,10 @@ export interface BackendConfig {
 
 export interface BackendDeps {
   saves: SaveStore;
-  /** `refund` é opcional: sem ele, a devolução de crédito após 409 não acontece (ver docs/BACKEND.md). */
-  quota: QuotaService & Partial<QuotaRefund>;
   cache: MestreCache;
   usage: AiUsageStore;
-  provider: MestreProvider;
+  /** IA do Mestre. Sem ela, o texto livre usa as frases locais do motor. */
+  provider?: MestreProvider;
   config: BackendConfig;
   /** Classes e raças pagas liberadas para todos (só a versão de teste usa). Ex.: "classe:bardo". */
   unlocks?: string[];
@@ -68,10 +68,9 @@ export interface MoveResult extends SaveView {
 }
 
 export interface TextoLivreResult {
-  /** "encaixe" e "mestre" gravam a partida; "recusado" não muda nada. */
+  /** Só "recusado" não muda a partida. */
   kind: FreeTextOutcome["kind"];
   message?: string;
-  fromCache?: boolean;
   save?: MoveResult;
 }
 
@@ -95,25 +94,32 @@ export function createBackend(deps: BackendDeps) {
   }
 
   /** Provedor que reserva o teto diário (atômico) antes de cada chamada e libera se falhar. */
-  function meteredProvider(userId: string, flags: { budgetHit: boolean }): MestreProvider {
+  function meteredProvider(userId: string, provider: MestreProvider): MestreProvider {
     return {
-      name: deps.provider.name,
+      name: provider.name,
       async complete(prompt: MestrePrompt) {
         const day = today();
         const custo = deps.config.costPerCallCents;
         const reservou = await deps.usage.reservar(userId, day, custo, deps.config.dailyAiBudgetCents);
-        if (!reservou) {
-          flags.budgetHit = true;
-          throw new BudgetError("Teto diário de IA atingido.");
-        }
+        if (!reservou) throw new BudgetError("Teto diário de IA atingido.");
         try {
-          return await deps.provider.complete(prompt);
+          return await provider.complete(prompt);
         } catch (e) {
           await deps.usage.liberar(userId, day, custo);
           throw e;
         }
       },
     };
+  }
+
+  /** Uma jogada: confere a versão, aplica a regra e grava. */
+  async function jogada(userId: string, campaignId: string, expectedVersion: number, regra: (ctx: GameContext, state: GameState) => TurnResult): Promise<MoveResult> {
+    const ctx = ctxOf(campaignId);
+    const save = await mustLoad(userId, campaignId);
+    if (save.version !== expectedVersion) throw new ConflictError(save.version);
+    const { state, events } = regra(ctx, save.state);
+    const version = await deps.saves.write(userId, campaignId, save.version, state);
+    return { ...toView(ctx, campaignId, version, state), events };
   }
 
   return {
@@ -146,21 +152,11 @@ export function createBackend(deps: BackendDeps) {
     },
 
     async escolher(userId: string, campaignId: string, optionId: string, expectedVersion: number): Promise<MoveResult> {
-      const ctx = ctxOf(campaignId);
-      const save = await mustLoad(userId, campaignId);
-      if (save.version !== expectedVersion) throw new ConflictError(save.version);
-      const { state, events } = chooseOption(ctx, save.state, optionId);
-      const version = await deps.saves.write(userId, campaignId, save.version, state);
-      return { ...toView(ctx, campaignId, version, state), events };
+      return jogada(userId, campaignId, expectedVersion, (ctx, state) => chooseOption(ctx, state, optionId));
     },
 
-    async combater(userId: string, campaignId: string, acao: string, expectedVersion: number): Promise<MoveResult> {
-      const ctx = ctxOf(campaignId);
-      const save = await mustLoad(userId, campaignId);
-      if (save.version !== expectedVersion) throw new ConflictError(save.version);
-      const { state, events } = combatAction(ctx, save.state, acao);
-      const version = await deps.saves.write(userId, campaignId, save.version, state);
-      return { ...toView(ctx, campaignId, version, state), events };
+    async combater(userId: string, campaignId: string, acao: string, expectedVersion: number, alvo?: number): Promise<MoveResult> {
+      return jogada(userId, campaignId, expectedVersion, (ctx, state) => combatAction(ctx, state, acao, { alvo }));
     },
 
     /**
@@ -191,102 +187,21 @@ export function createBackend(deps: BackendDeps) {
       return toView(ctx, campaignId, version, state);
     },
 
-    /**
-     * Texto livre em 3 degraus (engine). Antes de chamar a IA, confere cota e teto diário,
-     * porque o motor só checa a cota DEPOIS da chamada paga.
-     */
+    /** O jogador escolhe o que ganhou ao subir de nível. */
+    async subirNivel(userId: string, campaignId: string, escolha: { atributo: string; habilidade?: string }, expectedVersion: number): Promise<MoveResult> {
+      return jogada(userId, campaignId, expectedVersion, (ctx, state) => subirNivel(ctx, state, escolha));
+    },
+
+    /** Texto livre, sem limite de jogadas. O teto diário só protege o gasto com IA: acabou, responde o Mestre local. */
     async textoLivre(userId: string, campaignId: string, texto: string, expectedVersion: number): Promise<TextoLivreResult> {
       const ctx = ctxOf(campaignId);
       const save = await mustLoad(userId, campaignId);
       if (save.version !== expectedVersion) throw new ConflictError(save.version);
-
-      const flags = { budgetHit: false, semCredito: false };
-      const status = await deps.quota.status(userId);
-      const temCredito = status.dailyLeft + status.bonus > 0;
-
-      // Sem crédito, o encaixe e o cache continuam de graça; só a chamada à IA é barrada aqui.
-      const provider: MestreProvider = temCredito
-        ? meteredProvider(userId, flags)
-        : {
-            name: "sem-credito",
-            async complete() {
-              flags.semCredito = true;
-              throw new BudgetError("Sem crédito.");
-            },
-          };
-
-      // O motor consome a cota ANTES da gravação. Contamos o consumo para devolver se a partida não for gravada.
-      let consumidos = 0;
-      const quota: QuotaService = {
-        status: (u) => deps.quota.status(u),
-        consume: async (u) => {
-          const ok = await deps.quota.consume(u);
-          if (ok) consumidos++;
-          return ok;
-        },
-        grantAd: (u) => deps.quota.grantAd(u),
-        grantPurchase: (u, n) => deps.quota.grantPurchase(u, n),
-      };
-      const devolverCreditos = async () => {
-        const n = consumidos;
-        consumidos = 0;
-        const refund = deps.quota.refund?.bind(deps.quota);
-        if (!refund) {
-          console.error("[backend] crédito não devolvido: a cota não tem refund");
-          return;
-        }
-        for (let i = 0; i < n; i++) {
-          try {
-            await refund(userId);
-          } catch {
-            console.error("[backend] falha ao devolver crédito; revisar manualmente");
-          }
-        }
-      };
-
-      let outcome: FreeTextOutcome;
-      try {
-        outcome = await handleFreeText(ctx, save.state, texto, {
-          provider,
-          quota,
-          cache: deps.cache,
-          userId,
-        });
-      } catch (e) {
-        // Falhou depois do consumo (ex.: cache): nada foi gravado, então devolve.
-        await devolverCreditos();
-        throw e;
-      }
-
-      if (outcome.kind === "recusado") {
-        const message = flags.semCredito
-          ? "Suas ações livres de hoje acabaram. Escolha uma das opções."
-          : flags.budgetHit
-            ? "O Mestre está descansando por hoje. Tente amanhã ou jogue pelas opções."
-            : outcome.message;
-        return { kind: "recusado", message };
-      }
-
-      let version: number;
-      try {
-        version = await deps.saves.write(userId, campaignId, save.version, outcome.result.state);
-      } catch (e) {
-        // Só o conflito garante que a gravação NÃO aconteceu. Outros erros podem ter gravado
-        // (resultado incerto): nesses casos o crédito não é devolvido.
-        if (e instanceof ConflictError) await devolverCreditos();
-        throw e;
-      }
-      consumidos = 0; // gravou: o crédito fica gasto
-      const save2 = { ...toView(ctx, campaignId, version, outcome.result.state), events: outcome.result.events };
-      return { kind: outcome.kind, fromCache: outcome.kind === "mestre" ? outcome.fromCache : undefined, save: save2 };
-    },
-
-    async quota(userId: string) {
-      return deps.quota.status(userId);
-    },
-
-    async anuncio(userId: string) {
-      return deps.quota.grantAd(userId);
+      const outcome = await handleFreeText(ctx, save.state, texto, { provider: deps.provider && meteredProvider(userId, deps.provider), cache: deps.cache });
+      if (outcome.kind === "recusado") return { kind: "recusado", message: outcome.message };
+      const { state, events } = outcome.result;
+      const version = await deps.saves.write(userId, campaignId, save.version, state);
+      return { kind: outcome.kind, save: { ...toView(ctx, campaignId, version, state), events } };
     },
   };
 }
