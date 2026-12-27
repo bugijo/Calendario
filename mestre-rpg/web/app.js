@@ -316,11 +316,12 @@ const escolher = (op) => jogar("escolha", { optionId: op.id }, op.label);
 const combater = (acao) => jogar("combate", { acao, ...(estado.alvo !== undefined && { alvo: estado.alvo }) });
 
 /** Uma jogada: manda, mostra dado e golpes na ordem e só então a cena nova. Devolve se valeu. */
-async function jogar(rota, corpo, fala) {
+async function jogar(rota, corpo, fala, aoResponder) {
   ocupado(true);
   try {
     if (fala) falar(fala);
     const resposta = await api("POST", `/partidas/${CAMPANHA}/${rota}`, { ...corpo, version: estado.version });
+    aoResponder?.();
     if (resposta.kind === "recusado") {
       aviso(resposta.message || "Essa ação não foi aceita. Tente outra forma de escrever.", "erro");
       return false;
@@ -349,7 +350,11 @@ async function enviarTextoLivre(evento) {
   const campo = el("texto-livre"), texto = campo.value.trim();
   if (!texto || document.body.classList.contains("ocupado")) return;
   campo.blur(); // o teclado do celular sai da frente da cena
-  if (await jogar("texto-livre", { texto }, texto)) campo.value = "";
+  // Com IA a resposta pode demorar; a local sai antes disso e nem mostra o aviso.
+  const espera = setTimeout(() => { aviso("O Mestre está pensando…"); clearTimeout(estado.avisoSome); }, 700);
+  const jogada = jogar("texto-livre", { texto }, texto, () => clearTimeout(espera));
+  if (await jogada) campo.value = "";
+  clearTimeout(espera);
 }
 
 // ───────── Dado ─────────

@@ -91,4 +91,13 @@ Depois da escolha: fixar o guia de arte, a lista de imagens da campanha 1 e a or
 - Dado: o resultado já vem do motor (`dado` no evento); o toque só revela. No menu dá para deixar rolando sozinho.
 - Habilidade nova: uma entrada em `rules/fantasia-habilidades.ts`. Lugar da cena: `lugares` em `content/art/campanhas/`.
 - Partida antiga continua abrindo, até no meio de uma luta (testado em `turnos.test.ts`).
-- Falta: reequilibrar os monstros que não estão na Mina (GDD 5.4), Mestre com IA de verdade, companheiro e mural de missões (não aprovados ainda).
+- Falta: reequilibrar os monstros que não estão na Mina (GDD 5.4), companheiro e mural de missões (não aprovados ainda).
+
+## Mestre com IA grátis (27/12/2026)
+- Decisão do usuário: modelos grátis do OpenRouter. `npm run jogo-ia` abre o jogo em http://127.0.0.1:8788. Chave: ver `cofre-claude/openrouter.txt` (limite de gasto da chave: US$ 0).
+- `OpenRouterProvider` é uma fila (`MODELOS_GRATIS`): modelo ocupado passa a vez; em até 20 s sem resposta, entra o Mestre local.
+- Medido com ações a cada 20 s: 13 de 16 respondidas pela IA, a maioria em 2 a 7 s. No teste de tela, logo antes, 0 de 2. Varia com a lotação.
+- Limite da conta: 1.000 pedidos grátis por dia, **somando todos os jogadores**. Serve para teste, não para lançamento.
+- Alguns modelos grátis guardam os textos: avisar o jogador antes de abrir para outras pessoas.
+- O APK continua sem IA: precisa de servidor na internet (`docs/HOSPEDAGEM.md`), porque a chave não pode ir no aplicativo.
+- Alternativa paga pesquisada: Claude Haiku 5.5 ou GPT-6 Luna, US$ 0,10/0,50 por milhão de tokens (preço lido em 27/12/2026). Os termos do Gemini vetam apps que menores de 18 provavelmente acessem.

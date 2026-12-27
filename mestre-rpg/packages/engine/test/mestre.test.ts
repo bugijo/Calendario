@@ -12,6 +12,7 @@ import {
   chooseOption,
   type GameContext,
   type GameState,
+  OpenRouterProvider,
   type MestreProvider,
 } from "../src/index.ts";
 import { campaigns } from "../../../content/index.ts";
@@ -170,4 +171,36 @@ test("o prompt leva o ESTADO (acordos, relações) e esconde nada do que importa
   assert.match(p.user, /Marta.*relação com o herói: 15/);
   assert.match(p.system, /entrada-mina/);
   assert.match(p.user, /pergunto ao ferreiro sobre pegadas/);
+});
+
+test("o prompt diz o que o herói tem na mão", () => {
+  const state = start();
+  state.hero.aparencia = { pecas: { arma: Object.keys(fantasiaClassica.acervo!.armas).find((a) => !fantasiaClassica.acervo!.armas[a]!.duasMaos)!, escudo: Object.keys(fantasiaClassica.acervo!.escudos)[0]! } };
+  const escudo = Object.values(fantasiaClassica.acervo!.escudos)[0]!.nome;
+  assert.ok(buildPrompt(ctx, state, { dmNotes: "", returnTo: [] }, "olho em volta").user.includes(escudo));
+});
+
+test("OpenRouter: modelo ocupado passa a vez e descansa; sem ninguém, dá erro (e entra o Mestre local)", async () => {
+  const original = globalThis.fetch;
+  const pedidos: string[] = [];
+  let livre = "b:free";
+  globalThis.fetch = (async (_url: unknown, init: { body: string }) => {
+    const { model } = JSON.parse(init.body) as { model: string };
+    pedidos.push(model);
+    return model === livre
+      ? new Response(JSON.stringify({ choices: [{ message: { content: "{}" } }] }))
+      : new Response("ocupado", { status: 429 });
+  }) as unknown as typeof fetch;
+  try {
+    const p = new OpenRouterProvider("chave", ["a:free", "b:free"]);
+    assert.equal(p.gratis, true);
+    assert.equal(await p.complete({ system: "", user: "" }), "{}");
+    await p.complete({ system: "", user: "" });
+    assert.deepEqual(pedidos, ["a:free", "b:free", "b:free"]);
+    livre = "";
+    await assert.rejects(p.complete({ system: "", user: "" }));
+    assert.equal(new OpenRouterProvider("chave", ["pago"]).gratis, false);
+  } finally {
+    globalThis.fetch = original;
+  }
 });

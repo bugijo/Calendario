@@ -25,7 +25,8 @@ npm test                      # testes (inclui estresse de 400 partidas)
 Para usar uma IA de verdade no texto livre, defina **uma** das variáveis antes de jogar:
 
 ```bash
-OPENROUTER_API_KEY=... OPENROUTER_MODEL=<id terminado em :free> npm run jogar   # teste grátis
+npm run jogo-ia                             # no navegador, com IA grátis (chave: ver tools/jogar-com-ia.sh)
+OPENROUTER_API_KEY=... npm run jogar        # no terminal; OPENROUTER_MODEL=a,b troca a fila de modelos
 GEMINI_API_KEY=...    npm run jogar   # opcional: GEMINI_MODEL=<nome do modelo>
 ANTHROPIC_API_KEY=... npm run jogar   # opcional: ANTHROPIC_MODEL=<nome do modelo>
 ```

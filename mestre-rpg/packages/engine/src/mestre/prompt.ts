@@ -1,10 +1,20 @@
 import { textoDaCena, type GameContext } from "../engine.ts";
+import { equipamento, pecaDe } from "../hero.ts";
 import type { FreeTextConfig, GameState } from "../types.ts";
 import { LIMITS } from "./protocol.ts";
 
 export interface MestrePrompt {
   system: string;
   user: string;
+}
+
+/** Golpe, escudo e armadura que o herói está usando, pelo nome. */
+export function emUso({ campaign, ruleset }: GameContext, hero: GameState["hero"]): string {
+  const roupa = pecaDe(hero.aparencia, "roupa");
+  const armadura = roupa && Object.entries(campaign.items).find(([id, d]) => d.veste === roupa && hero.inventory.includes(id))?.[1].name;
+  const duasMaos = ruleset.acervo?.armas[pecaDe(hero.aparencia, "arma") ?? ""]?.duasMaos;
+  const escudo = duasMaos ? undefined : ruleset.acervo?.escudos[pecaDe(hero.aparencia, "escudo") ?? ""]?.nome;
+  return [`ataque com ${equipamento(campaign, ruleset, hero).nome}`, escudo ?? "sem escudo", armadura].filter(Boolean).join(", ");
 }
 
 /**
@@ -34,7 +44,7 @@ REGRAS DO MESTRE:
 2. Você NÃO decide se ações arriscadas dão certo: peça um TESTE (perícia + CD) e escreva os dois resultados, "sucesso" e "falha". O jogo rola o dado. CD: 8 fácil, 12 médio, 15 difícil, 18 muito difícil. Ações sem risco não têm teste: use "resultado".
 3. Falha muda a história, não a encerra.
 4. Respeite os ACORDOS ativos e as RELAÇÕES. NPCs lembram do que o herói fez.
-5. NÃO invente itens, ouro grande, aliados poderosos ou atalhos que pulem a história. NÃO revele segredos das notas do Mestre antes da hora.
+5. O herói só tem o que está em "Em uso" e no inventário, e o que está em uso não muda de dono: se o jogador quiser dar ou vender, quem recebe recusa de um jeito que combine com a cena. NÃO invente itens, ouro grande, aliados poderosos ou atalhos que pulem a história. NÃO revele segredos das notas do Mestre antes da hora.
 6. Recuse com bom humor, dentro da ficção, ações impossíveis ou fora do tom (sem conteúdo explícito).
 7. Em "proxima" use "ficar" (continua nesta cena)${freeText.returnTo.length ? ` ou, quando a ação levar para lá, um destes ids: ${freeText.returnTo.join(", ")}` : ""}. O jogador pode agir quantas vezes quiser: não o apresse, mas dê pistas do caminho da história.
 8. Termine a narração deixando claro o que o herói pode fazer em seguida.
@@ -69,6 +79,7 @@ Perícias (id): ${ruleset.skills.map((s) => s.id).join(", ")}.`;
 
 HERÓI: ${hero.name}, ${race?.name} ${cls?.name}, nível ${hero.level}. PV ${hero.hp}/${hero.maxHp}. Ouro ${hero.gold}.
 Perícias treinadas: ${hero.skills.join(", ")}.
+Em uso: ${emUso(ctx, hero)}.
 Inventário: ${inventory}.
 
 NPCS:

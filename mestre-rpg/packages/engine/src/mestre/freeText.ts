@@ -13,7 +13,7 @@ import type { FreeTextConfig, GameState, LogEntry } from "../types.ts";
 import type { MestreCache } from "./cache.ts";
 import { mestreLocal } from "./local.ts";
 import { matchOption, normalize, tokens } from "./matcher.ts";
-import { buildPrompt } from "./prompt.ts";
+import { buildPrompt, emUso } from "./prompt.ts";
 import { parseJson, validateResponse, type ValidatedResponse } from "./protocol.ts";
 import type { MestreProvider } from "./providers.ts";
 
@@ -35,6 +35,9 @@ export type FreeTextOutcome =
   | { kind: "mestre"; origem: "cache" | "ia" | "local"; result: TurnResult }
   /** Não executou: motivo para mostrar ao jogador. */
   | { kind: "recusado"; reason: "aventura_terminada" | "texto_vazio" | "texto_longo"; message: string };
+
+/** Passado isso, não vale fazer o jogador esperar outra tentativa: responde o Mestre local. */
+const NOVA_TENTATIVA_ATE_MS = 10_000;
 
 /**
  * Texto livre do jogador, sem limite de jogadas, do mais barato ao mais caro:
@@ -83,7 +86,8 @@ export async function handleFreeText(ctx: GameContext, state: GameState, rawInpu
     }
     // DEGRAU 3: IA (com 1 nova tentativa se vier lixo).
     const prompt = buildPrompt(ctx, state, freeText, input, deps.language);
-    for (let attempt = 0; attempt < 2 && !validated; attempt++) {
+    const inicio = Date.now();
+    for (let attempt = 0; attempt < 2 && !validated && Date.now() - inicio < NOVA_TENTATIVA_ATE_MS; attempt++) {
       try {
         raw = await deps.provider.complete(prompt);
         validated = validateResponse(parseJson(raw), validateCtx);
@@ -141,5 +145,5 @@ export function cacheKey(ctx: GameContext, state: GameState, input: string): str
   const intent = [...new Set(tokens(input))].sort().join("+");
   const flags = Object.keys(state.flags).filter((f) => state.flags[f]).sort().join(",");
   const agreements = state.agreements.filter((a) => a.status === "ativo").map((a) => a.id).sort().join(",");
-  return [ctx.campaign.id, state.sceneId, state.detourCount, state.hero.classId, state.hero.raceId, flags, agreements, intent].join("|");
+  return [ctx.campaign.id, state.sceneId, state.detourCount, state.hero.classId, state.hero.raceId, emUso(ctx, state.hero), flags, agreements, intent].join("|");
 }

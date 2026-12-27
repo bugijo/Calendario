@@ -25,7 +25,7 @@ const backend = createBackend({
   config: {
     dailyAiBudgetCents: Number(process.env.AI_BUDGET_DIARIO_CENTAVOS ?? 1000),
     // ESTIMATIVA placeholder: trocar pelo custo medido com a API escolhida.
-    costPerCallCents: Number(process.env.AI_CUSTO_CHAMADA_CENTAVOS ?? 10),
+    costPerCallCents: Number(process.env.AI_CUSTO_CHAMADA_CENTAVOS ?? (provider?.gratis ? 0 : 10)),
   },
 });
 

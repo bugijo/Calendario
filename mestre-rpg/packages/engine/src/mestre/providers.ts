@@ -11,6 +11,8 @@ import { tokens } from "./matcher.ts";
  */
 export interface MestreProvider {
   name: string;
+  /** Não custa nada: não entra no teto diário de gasto. */
+  gratis?: boolean;
   complete(prompt: MestrePrompt): Promise<string>;
 }
 
@@ -112,42 +114,99 @@ export class AnthropicProvider implements MestreProvider {
 // ───────────────────────── OpenRouter (vários modelos, inclusive grátis) ─────────────────────────
 
 /**
+ * Fila padrão, só de modelos grátis, na ordem do que respondeu melhor no teste de 27/12/2026.
+ * "openrouter/free" escolhe sozinho um modelo grátis que esteja livre.
+ * A lista atual fica em openrouter.ai/models (filtro "free").
+ */
+export const MODELOS_GRATIS = [
+  "prime-intellect/intellect-4:free",
+  "particle-ai/particle-1:free",
+  "z-ai/glm-5.3:free",
+  "google/gemma-4-31b-it:free",
+  "openrouter/free",
+];
+
+const ESPERA_MODELO_MS = 12_000;
+const ESPERA_TOTAL_MS = 20_000;
+/** Ocupado (429) costuma liberar em segundos; quem deu outro erro ou demorou fica mais tempo fora. */
+const DESCANSO_OCUPADO_MS = 2_000;
+const DESCANSO_ERRO_MS = 60_000;
+
+class ModeloOcupado extends Error {}
+
+/**
  * OpenRouter: uma chave dá acesso a muitos modelos. Os gratuitos terminam em ":free".
- * Atenção: modelos grátis têm limite de pedidos por minuto/dia, podem sair do ar
- * sem aviso e alguns guardam os textos enviados. Bom para TESTE, não para produção.
- * A lista atual de modelos grátis fica em openrouter.ai/models (filtro "free").
+ * Modelo grátis vive ocupado (429) e pode sair do ar sem aviso, então a ligação é uma FILA:
+ * quem falha descansa um pouco e o próximo tenta. Se nenhum responder a tempo, dá erro e quem
+ * chamou usa o Mestre local. O jogador nunca fica travado.
+ * Atenção: alguns modelos grátis guardam os textos enviados.
  */
 export class OpenRouterProvider implements MestreProvider {
   name = "openrouter";
+  readonly gratis: boolean;
+  /** Último modelo que respondeu (para diagnóstico). */
+  ultimo?: string;
+  private descanso = new Map<string, number>();
   constructor(
     private apiKey: string,
-    private model = process.env.OPENROUTER_MODEL ?? "",
+    private modelos = process.env.OPENROUTER_MODEL?.split(",").map((m) => m.trim()).filter(Boolean) ?? MODELOS_GRATIS,
   ) {
-    if (!this.model) {
-      throw new Error("Defina OPENROUTER_MODEL com o id de um modelo (ex.: um terminado em ':free' em openrouter.ai/models).");
-    }
+    if (!modelos.length) throw new Error("OPENROUTER_MODEL está vazio: informe um ou mais modelos, separados por vírgula.");
+    this.gratis = modelos.every((m) => m.endsWith(":free") || m === "openrouter/free");
   }
+
   async complete(prompt: MestrePrompt): Promise<string> {
+    const fim = Date.now() + ESPERA_TOTAL_MS;
+    let erro = "todos os modelos estão descansando";
+    // Até três voltas na fila: se alguém estava só ocupado, espera um instante e tenta de novo.
+    for (let volta = 0; volta < 3; volta++) {
+      let ocupados = false;
+      for (const modelo of this.modelos) {
+        const agora = Date.now();
+        if (agora >= fim) break;
+        if ((this.descanso.get(modelo) ?? 0) > agora) continue;
+        try {
+          const texto = await this.pedir(modelo, prompt, Math.min(ESPERA_MODELO_MS, fim - agora));
+          this.ultimo = modelo;
+          return texto;
+        } catch (e) {
+          erro = `${modelo}: ${(e as Error).message}`;
+          const ocupado = e instanceof ModeloOcupado;
+          ocupados ||= ocupado;
+          this.descanso.set(modelo, Date.now() + (ocupado ? DESCANSO_OCUPADO_MS : DESCANSO_ERRO_MS));
+        }
+      }
+      if (!ocupados || Date.now() + DESCANSO_OCUPADO_MS >= fim) break;
+      if (volta < 2) await new Promise((ok) => setTimeout(ok, DESCANSO_OCUPADO_MS + 100));
+    }
+    throw new Error(`OpenRouter: nenhum modelo respondeu (${erro})`);
+  }
+
+  private async pedir(model: string, prompt: MestrePrompt, limiteMs: number): Promise<string> {
     const res = await fetch("https://openrouter.ai/api/v1/chat/completions", {
       method: "POST",
-      headers: {
-        "content-type": "application/json",
-        authorization: `Bearer ${this.apiKey}`,
-        "X-Title": "mestre-rpg (teste)",
-      },
+      signal: AbortSignal.timeout(limiteMs),
+      headers: { "content-type": "application/json", authorization: `Bearer ${this.apiKey}` },
       body: JSON.stringify({
-        model: this.model,
-        max_tokens: 900,
-        temperature: 0.9,
+        model,
+        // O raciocínio do modelo também conta aqui: com 900 a resposta saía cortada.
+        max_tokens: 3000,
+        temperature: 0.8,
+        reasoning: { effort: "low" },
         messages: [
           { role: "system", content: prompt.system },
           { role: "user", content: prompt.user },
         ],
       }),
     });
-    if (!res.ok) throw new Error(`OpenRouter ${res.status}: ${(await res.text()).slice(0, 200)}`);
+    if (!res.ok) {
+      const motivo = `${res.status} ${(await res.text()).slice(0, 200)}`;
+      throw res.status === 429 ? new ModeloOcupado(motivo) : new Error(motivo);
+    }
     const data = (await res.json()) as { choices?: { message?: { content?: string } }[] };
-    return data.choices?.[0]?.message?.content ?? "";
+    const texto = data.choices?.[0]?.message?.content;
+    if (!texto) throw new Error("resposta vazia");
+    return texto;
   }
 }
 

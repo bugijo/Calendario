@@ -44,7 +44,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             if self.headers.get(nome):
                 req.add_header(nome, self.headers[nome])
         try:
-            with urllib.request.urlopen(req, timeout=15) as r:
+            with urllib.request.urlopen(req, timeout=60) as r:
                 status, dados, tipo = r.status, r.read(), r.headers.get("content-type")
         except urllib.error.HTTPError as e:
             status, dados, tipo = e.code, e.read(), e.headers.get("content-type")
