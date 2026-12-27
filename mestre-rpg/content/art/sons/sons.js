@@ -203,5 +203,7 @@ const Sons = (() => {
     for (const v of d) { if (Number.isNaN(v)) return { pico: NaN }; pico = Math.max(pico, Math.abs(v)); soma += v * v; }
     return { pico, media: Math.sqrt(soma / d.length) };
   }
+  /* Aplicativo minimizado ou aba escondida: silêncio, e volta de onde parou. */
+  if (typeof document !== "undefined") document.addEventListener("visibilitychange", () => ctx?.[document.hidden ? "suspend" : "resume"]());
   return { CRIATURAS, AMBIENTES, ACOES, ambienteDe, tocar, efeito, ambiente, parar, medir };
 })();

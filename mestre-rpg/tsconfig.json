@@ -12,5 +12,5 @@
     "noEmit": true,
     "types": ["node"]
   },
-  "include": ["packages", "cli", "content"]
+  "include": ["packages", "cli", "content", "web/local.ts"]
 }

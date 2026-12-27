@@ -1,106 +1,722 @@
 {
  "campanha": "a-mina-silenciosa",
  "nota": "Liga os ids da campanha a biblioteca de arte. Cada cena: imagem [tipo, id], som (ambiente), mapa e pessoas (ids de npcs ou enemies, so quando a imagem nao os traz desenhados). Onde cada um pisa: animacoes/palcos.json. fala: quem diz as falas da cena. vozes: [voz do criador, tom] de quem fala, so ruido.",
- "capa": ["cena", "entrada-mina"],
- "mapas": ["mapa-vila", "mapa-taverna", "mapa-mina-entrada", "mapa-mina-tuneis", "mapa-toca-goblin", "mapa-santuario"],
+ "capa": [
+  "cena",
+  "entrada-mina"
+ ],
+ "mapas": [
+  "mapa-vila",
+  "mapa-taverna",
+  "mapa-mina-entrada",
+  "mapa-mina-tuneis",
+  "mapa-toca-goblin",
+  "mapa-santuario",
+  "mapa-cripta"
+ ],
  "npcs": {
-  "marta": ["npc", "marta"],
-  "bruno": ["npc", "bruno"],
-  "grakk": ["monstro", "goblin-chefe"],
-  "tome": ["npc", "tome"]
+  "marta": [
+   "npc",
+   "marta"
+  ],
+  "bruno": [
+   "npc",
+   "bruno"
+  ],
+  "grakk": [
+   "monstro",
+   "goblin-chefe"
+  ],
+  "tome": [
+   "npc",
+   "tome"
+  ],
+  "ines": [
+   "npc",
+   "curandeira"
+  ],
+  "lia": [
+   "npc",
+   "crianca-menina"
+  ],
+  "osorio": [
+   "npc",
+   "capataz"
+  ],
+  "chico": [
+   "npc",
+   "fazendeiro"
+  ],
+  "musgo": [
+   "monstro",
+   "homem-cogumelo"
+  ],
+  "borin": [
+   "npc",
+   "anao-ferreiro"
+  ]
  },
- "vozes": {"marta": [0, 0.92], "bruno": [1, 0.85], "grakk": [6, 0.75], "tome": [4, 0.78], "goblin": [6, 1.1], "goblin-sentinela": [6, 1], "mineiro": [5, 1]},
+ "vozes": {
+  "marta": [
+   0,
+   0.92
+  ],
+  "bruno": [
+   1,
+   0.85
+  ],
+  "grakk": [
+   6,
+   0.75
+  ],
+  "tome": [
+   4,
+   0.78
+  ],
+  "goblin": [
+   6,
+   1.1
+  ],
+  "goblin-sentinela": [
+   6,
+   1
+  ],
+  "mineiro": [
+   5,
+   1
+  ],
+  "ines": [
+   0,
+   1.05
+  ],
+  "lia": [
+   0,
+   1.35
+  ],
+  "osorio": [
+   1,
+   0.95
+  ],
+  "chico": [
+   5,
+   0.95
+  ],
+  "musgo": [
+   6,
+   0.6
+  ],
+  "borin": [
+   1,
+   0.7
+  ],
+  "guardiao": [
+   6,
+   0.5
+  ]
+ },
  "enemies": {
-  "goblin-sentinela": ["monstro", "goblin-sentinela"],
-  "goblin": ["monstro", "goblin"],
-  "grakk": ["monstro", "goblin-chefe"],
-  "rastejante": ["monstro", "rastejante"]
+  "goblin-sentinela": [
+   "monstro",
+   "goblin-sentinela"
+  ],
+  "goblin": [
+   "monstro",
+   "goblin"
+  ],
+  "grakk": [
+   "monstro",
+   "goblin-chefe"
+  ],
+  "rastejante": [
+   "monstro",
+   "rastejante"
+  ],
+  "rato": [
+   "monstro",
+   "rato-gigante"
+  ],
+  "morcego": [
+   "monstro",
+   "morcego-gigante"
+  ],
+  "aranha": [
+   "monstro",
+   "aranha-gigante"
+  ],
+  "ossada": [
+   "monstro",
+   "esqueleto"
+  ],
+  "guardiao": [
+   "monstro",
+   "armadura-viva"
+  ],
+  "mimico": [
+   "monstro",
+   "mimico"
+  ]
  },
  "items": {
-  "pocao-cura": ["item", "pocao-cura"],
-  "mapa-mina": ["item", "mapa-mina"],
-  "amuleto-pedra": ["item", "amuleto-pedra"],
-  "couro-batido": ["armadura", "armadura-couro-batido"],
-  "sucata-goblin": ["armadura", "arm-goblin"],
-  "traje-mineiro": ["armadura", "arm-mineiro"],
-  "placas-santuario": ["armadura", "arm-santuario"]
+  "pocao-cura": [
+   "item",
+   "pocao-cura"
+  ],
+  "mapa-mina": [
+   "item",
+   "mapa-mina"
+  ],
+  "amuleto-pedra": [
+   "item",
+   "amuleto-pedra"
+  ],
+  "couro-batido": [
+   "armadura",
+   "armadura-couro-batido"
+  ],
+  "sucata-goblin": [
+   "armadura",
+   "arm-goblin"
+  ],
+  "traje-mineiro": [
+   "armadura",
+   "arm-mineiro"
+  ],
+  "placas-santuario": [
+   "armadura",
+   "arm-santuario"
+  ],
+  "fogo-alquimico": [
+   "item",
+   "fogo-alquimico"
+  ],
+  "antidoto": [
+   "item",
+   "antidoto"
+  ],
+  "erva-cura": [
+   "item",
+   "erva-cura"
+  ],
+  "kit-cura": [
+   "item",
+   "kit-cura"
+  ],
+  "pocao-cura-maior": [
+   "item",
+   "pocao-cura-maior"
+  ],
+  "pocao-forca": [
+   "item",
+   "pocao-forca"
+  ],
+  "agua-benta": [
+   "item",
+   "agua-benta"
+  ],
+  "pergaminho-magico": [
+   "item",
+   "pergaminho-magico"
+  ],
+  "corda": [
+   "item",
+   "corda"
+  ],
+  "apito": [
+   "item",
+   "apito"
+  ],
+  "diario": [
+   "item",
+   "diario"
+  ],
+  "minerio": [
+   "item",
+   "minerio"
+  ],
+  "cogumelo": [
+   "item",
+   "cogumelo"
+  ],
+  "cristal-azul": [
+   "item",
+   "cristal-azul"
+  ],
+  "espada-borin": [
+   "arma",
+   "espada-longa"
+  ],
+  "espada-cristal": [
+   "arma",
+   "espada-runas"
+  ],
+  "martelo-borin": [
+   "arma",
+   "martelo-guerra"
+  ],
+  "martelo-cristal": [
+   "arma",
+   "martelo-trovao"
+  ],
+  "arco-borin": [
+   "arma",
+   "arco-longo"
+  ],
+  "arco-cristal": [
+   "arma",
+   "arco-gelo"
+  ],
+  "cajado-borin": [
+   "arma",
+   "cajado-carvalho"
+  ],
+  "cajado-cristal": [
+   "arma",
+   "cajado-cristal"
+  ]
  },
  "scenes": {
   "taverna": {
-   "fala": "marta", "imagem": ["palco", "taverna-bebados"],
+   "fala": "marta",
+   "imagem": [
+    "palco",
+    "taverna-bebados"
+   ],
    "mapa": "mapa-taverna",
    "som": "taverna"
   },
   "vila": {
-   "fala": "bruno", "imagem": ["palco", "vila-bruno"],
+   "fala": "bruno",
+   "imagem": [
+    "palco",
+    "vila-bruno"
+   ],
    "mapa": "mapa-vila",
    "som": "cidade"
   },
   "entrada-mina": {
-   "fala": "goblin-sentinela", "imagem": ["palco", "entrada-sentinela"],
+   "fala": "goblin-sentinela",
+   "imagem": [
+    "palco",
+    "entrada-sentinela"
+   ],
    "mapa": "mapa-mina-entrada",
    "som": "mina"
   },
   "combate-sentinela": {
-   "imagem": ["palco", "entrada-luta"],
+   "imagem": [
+    "palco",
+    "entrada-luta"
+   ],
    "som": "batalha",
    "mapa": "mapa-mina-entrada"
   },
   "tunel": {
-   "imagem": ["palco", "tunel-divisao"],
+   "imagem": [
+    "palco",
+    "tunel-divisao"
+   ],
    "mapa": "mapa-mina-tuneis",
    "som": "mina"
   },
   "acampamento": {
-   "fala": "grakk", "imagem": ["palco", "galeria-grakk"],
+   "fala": "grakk",
+   "imagem": [
+    "palco",
+    "galeria-grakk"
+   ],
    "mapa": "mapa-toca-goblin",
    "som": "caverna"
   },
   "combate-chefe": {
-   "imagem": ["palco", "galeria-luta"],
+   "imagem": [
+    "palco",
+    "galeria-luta"
+   ],
    "som": "batalha",
    "mapa": "mapa-toca-goblin"
   },
   "acordo-grakk": {
-   "fala": "grakk", "imagem": ["palco", "poco-grakk"],
+   "fala": "grakk",
+   "imagem": [
+    "palco",
+    "poco-grakk"
+   ],
    "mapa": "mapa-mina-tuneis",
    "som": "mina"
   },
   "libertacao": {
-   "fala": "mineiro", "imagem": ["palco", "galeria-livres"],
+   "fala": "mineiro",
+   "imagem": [
+    "palco",
+    "galeria-livres"
+   ],
    "som": "mina",
    "mapa": "mapa-toca-goblin"
   },
   "capturado": {
-   "fala": "goblin", "imagem": ["palco", "canto-preso"],
+   "fala": "goblin",
+   "imagem": [
+    "palco",
+    "canto-preso"
+   ],
    "som": "masmorra",
    "mapa": "mapa-toca-goblin"
   },
   "santuario": {
-   "imagem": ["palco", "santuario-tome"],
+   "imagem": [
+    "palco",
+    "santuario-tome"
+   ],
    "mapa": "mapa-santuario",
    "som": "magico"
   },
   "combate-final": {
-   "imagem": ["palco", "santuario-luta"],
+   "imagem": [
+    "palco",
+    "santuario-luta"
+   ],
    "som": "caverna",
    "mapa": "mapa-santuario"
   },
   "final-heroico": {
-   "fala": "tome", "imagem": ["palco", "festa-taverna"],
+   "fala": "tome",
+   "imagem": [
+    "palco",
+    "festa-taverna"
+   ],
    "som": "taverna"
   },
   "final-fuga": {
-   "fala": "marta", "imagem": ["palco", "amanhecer-mina"],
+   "fala": "marta",
+   "imagem": [
+    "palco",
+    "amanhecer-mina"
+   ],
    "som": "mina"
   },
   "final-sombrio": {
-   "imagem": ["palco", "encosta-noite"],
+   "imagem": [
+    "palco",
+    "encosta-noite"
+   ],
    "som": "acampamento"
   },
   "final-incompleto": {
-   "imagem": ["palco", "porta-marta"],
+   "imagem": [
+    "palco",
+    "porta-marta"
+   ],
    "som": "noite"
+  },
+  "curandeira": {
+   "fala": "ines",
+   "imagem": [
+    "cena",
+    "laboratorio"
+   ],
+   "pessoas": [
+    "ines"
+   ],
+   "mapa": "mapa-vila",
+   "som": "taverna"
+  },
+  "menina": {
+   "fala": "lia",
+   "imagem": [
+    "cena",
+    "vila"
+   ],
+   "pessoas": [
+    "lia"
+   ],
+   "mapa": "mapa-vila",
+   "som": "cidade"
+  },
+  "capataz": {
+   "fala": "osorio",
+   "imagem": [
+    "cena",
+    "vila"
+   ],
+   "pessoas": [
+    "osorio"
+   ],
+   "mapa": "mapa-vila",
+   "som": "cidade"
+  },
+  "capataz-confessa": {
+   "fala": "osorio",
+   "imagem": [
+    "cena",
+    "vila"
+   ],
+   "pessoas": [
+    "osorio"
+   ],
+   "mapa": "mapa-vila",
+   "som": "cidade"
+  },
+  "deposito": {
+   "imagem": [
+    "cena",
+    "masmorra"
+   ],
+   "pessoas": [
+    "rato",
+    "rato"
+   ],
+   "mapa": "mapa-mina-tuneis",
+   "som": "mina"
+  },
+  "combate-ratos": {
+   "imagem": [
+    "cena",
+    "masmorra"
+   ],
+   "mapa": "mapa-mina-tuneis",
+   "som": "batalha"
+  },
+  "deposito-livre": {
+   "imagem": [
+    "cena",
+    "masmorra"
+   ],
+   "mapa": "mapa-mina-tuneis",
+   "som": "mina"
+  },
+  "toca": {
+   "imagem": [
+    "cena",
+    "camara-goblin"
+   ],
+   "mapa": "mapa-toca-goblin",
+   "som": "caverna"
+  },
+  "combate-mimico": {
+   "imagem": [
+    "cena",
+    "camara-goblin"
+   ],
+   "mapa": "mapa-toca-goblin",
+   "som": "batalha"
+  },
+  "ponte": {
+   "imagem": [
+    "cena",
+    "ponte-abismo"
+   ],
+   "mapa": "mapa-mina-tuneis",
+   "som": "caverna"
+  },
+  "combate-morcegos": {
+   "imagem": [
+    "cena",
+    "ponte-abismo"
+   ],
+   "mapa": "mapa-mina-tuneis",
+   "som": "batalha"
+  },
+  "lago": {
+   "fala": "musgo",
+   "imagem": [
+    "cena",
+    "caverna-lago"
+   ],
+   "pessoas": [
+    "musgo"
+   ],
+   "mapa": "mapa-mina-tuneis",
+   "som": "caverna"
+  },
+  "socorro": {
+   "fala": "musgo",
+   "imagem": [
+    "cena",
+    "caverna-lago"
+   ],
+   "pessoas": [
+    "musgo"
+   ],
+   "mapa": "mapa-mina-tuneis",
+   "som": "caverna"
+  },
+  "ninho": {
+   "imagem": [
+    "cena",
+    "tunel"
+   ],
+   "pessoas": [
+    "aranha"
+   ],
+   "mapa": "mapa-mina-tuneis",
+   "som": "mina"
+  },
+  "combate-aranha": {
+   "imagem": [
+    "cena",
+    "tunel"
+   ],
+   "mapa": "mapa-mina-tuneis",
+   "som": "batalha"
+  },
+  "casulo": {
+   "fala": "chico",
+   "imagem": [
+    "cena",
+    "tunel"
+   ],
+   "mapa": "mapa-mina-tuneis",
+   "som": "mina"
+  },
+  "cripta": {
+   "imagem": [
+    "cena",
+    "cripta"
+   ],
+   "mapa": "mapa-cripta",
+   "som": "cripta"
+  },
+  "combate-ossos": {
+   "imagem": [
+    "cena",
+    "cripta"
+   ],
+   "mapa": "mapa-cripta",
+   "som": "batalha"
+  },
+  "porta-guardiao": {
+   "fala": "guardiao",
+   "imagem": [
+    "cena",
+    "cripta"
+   ],
+   "pessoas": [
+    "guardiao"
+   ],
+   "mapa": "mapa-cripta",
+   "som": "cripta"
+  },
+  "combate-guardiao": {
+   "imagem": [
+    "cena",
+    "cripta"
+   ],
+   "mapa": "mapa-cripta",
+   "som": "batalha"
+  },
+  "forja-ana": {
+   "fala": "borin",
+   "imagem": [
+    "cidade",
+    "ferraria"
+   ],
+   "pessoas": [
+    "borin"
+   ],
+   "mapa": "mapa-cripta",
+   "som": "ferraria"
+  },
+  "forja-ferro": {
+   "fala": "borin",
+   "imagem": [
+    "cidade",
+    "ferraria"
+   ],
+   "pessoas": [
+    "borin"
+   ],
+   "mapa": "mapa-cripta",
+   "som": "ferraria"
+  },
+  "forja-cristal": {
+   "fala": "borin",
+   "imagem": [
+    "cidade",
+    "ferraria"
+   ],
+   "pessoas": [
+    "borin"
+   ],
+   "mapa": "mapa-cripta",
+   "som": "ferraria"
+  },
+  "cristal-calmo": {
+   "fala": "tome",
+   "imagem": [
+    "cena",
+    "santuario"
+   ],
+   "pessoas": [
+    "tome"
+   ],
+   "mapa": "mapa-santuario",
+   "som": "magico"
+  },
+  "cristal-escuro": {
+   "fala": "tome",
+   "imagem": [
+    "palco",
+    "santuario-luta"
+   ],
+   "mapa": "mapa-santuario",
+   "som": "magico"
+  },
+  "desabamento": {
+   "imagem": [
+    "cena",
+    "tunel"
+   ],
+   "pessoas": [
+    "tome"
+   ],
+   "mapa": "mapa-mina-tuneis",
+   "som": "caverna"
+  },
+  "saida": {
+   "imagem": [
+    "cena",
+    "saida-mina"
+   ],
+   "pessoas": [
+    "tome"
+   ],
+   "mapa": "mapa-mina-entrada",
+   "som": "mina"
+  },
+  "resgate-tardio": {
+   "fala": "grakk",
+   "imagem": [
+    "palco",
+    "galeria-grakk"
+   ],
+   "mapa": "mapa-toca-goblin",
+   "som": "caverna"
+  },
+  "final-paz": {
+   "imagem": [
+    "cena",
+    "vila"
+   ],
+   "pessoas": [
+    "grakk",
+    "marta"
+   ],
+   "som": "cidade"
+  },
+  "final-so-um": {
+   "fala": "bruno",
+   "imagem": [
+    "palco",
+    "porta-marta"
+   ],
+   "som": "noite"
+  },
+  "final-ganancia": {
+   "imagem": [
+    "cena",
+    "acampamento"
+   ],
+   "som": "acampamento"
   }
  },
  "nomes": {
@@ -110,13 +726,50 @@
   "tome": "Tomé",
   "goblin-sentinela": "Goblin sentinela",
   "goblin": "Goblin",
-  "rastejante": "Rastejante das Profundezas",
+  "rastejante": "Guardiã das Profundezas",
   "pocao-cura": "Poção de cura",
   "mapa-mina": "Mapa da mina",
   "amuleto-pedra": "Amuleto de pedra-viva",
   "couro-batido": "Couro batido",
   "sucata-goblin": "Armadura de sucata",
   "traje-mineiro": "Traje do mineiro",
-  "placas-santuario": "Armadura do santuário"
+  "placas-santuario": "Armadura do santuário",
+  "ines": "Inês",
+  "lia": "Lia",
+  "osorio": "Osório",
+  "chico": "Chico",
+  "musgo": "Velho Musgo",
+  "borin": "Borin",
+  "rato": "Rato gigante",
+  "morcego": "Morcego gigante",
+  "aranha": "Aranha gigante",
+  "ossada": "Guarda de ossos",
+  "guardiao": "Guardião de ferro",
+  "mimico": "Mímico",
+  "fogo-alquimico": "Fogo alquímico",
+  "antidoto": "Antídoto",
+  "erva-cura": "Erva de cura",
+  "kit-cura": "Kit de curandeiro",
+  "pocao-cura-maior": "Poção de cura maior",
+  "pocao-forca": "Poção de força",
+  "agua-benta": "Água benta",
+  "pergaminho-magico": "Pergaminho mágico",
+  "corda": "Corda",
+  "apito": "Apito de Lia",
+  "diario": "Diário do capataz",
+  "minerio": "Minério de ferro",
+  "cogumelo": "Cogumelo brilhante",
+  "cristal-azul": "Lasca do cristal",
+  "espada-borin": "Espada de Borin",
+  "espada-cristal": "Espada do cristal",
+  "martelo-borin": "Martelo de Borin",
+  "martelo-cristal": "Martelo do cristal",
+  "arco-borin": "Arco de Borin",
+  "arco-cristal": "Arco do cristal",
+  "cajado-borin": "Cajado de Borin",
+  "cajado-cristal": "Cajado do cristal"
+ },
+ "metros": {
+  "aranha": 1.0
  }
 }

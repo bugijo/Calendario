@@ -16,6 +16,8 @@ npm run jogar -- --desbloquear   # libera classes/raças premium para testar
 npm run jogar -- --continuar     # continua o último save
 npm run validar               # valida todas as campanhas
 npm run equilibrio            # simula lutas do acervo (cerca de 1 min)
+npm run percursos [n]         # joga n partidas ao acaso por classe: duração, finais, lutas e cenas pouco vistas
+npm run apk                   # monta dist/mestre-rpg-teste.apk (jogo inteiro no celular, sem servidor; ver tools/apk/montar.sh)
 npm run regras                # atualiza as frases de regra do criador
 npm test                      # testes (inclui estresse de 400 partidas)
 ```

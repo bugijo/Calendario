@@ -50,6 +50,8 @@ export interface BackendDeps {
   usage: AiUsageStore;
   provider: MestreProvider;
   config: BackendConfig;
+  /** Classes e raças pagas liberadas para todos (só a versão de teste usa). Ex.: "classe:bardo". */
+  unlocks?: string[];
   /** Dia de referência para o teto de IA (AAAA-MM-DD). Injetável para teste. */
   today?: () => string;
 }
@@ -115,19 +117,26 @@ export function createBackend(deps: BackendDeps) {
   }
 
   return {
-    /** Cria a partida do jogador numa campanha. Falha se já existir (use a partida salva). */
+    /** Cria a partida do jogador numa campanha. Se já existir uma, só troca quando vier a versão dela em `substituir`. */
     async criarPartida(
       userId: string,
-      input: { campaignId: string; name: string; classId: string; raceId: string; seed: number; aparencia?: Aparencia },
+      input: { campaignId: string; name: string; classId: string; raceId: string; seed: number; aparencia?: Aparencia; substituir?: number },
     ): Promise<SaveView> {
       const ctx = ctxOf(input.campaignId);
       const existente = await deps.saves.load(userId, input.campaignId);
-      if (existente) throw new ConflictError(existente.version);
+      if ((existente?.version ?? 0) !== (input.substituir ?? 0)) throw new ConflictError(existente?.version ?? 0);
       if (armadurasDeCampanha.has(roupaDe(input.aparencia) ?? "")) throw new RegraError("Essa armadura só se ganha na campanha.");
-      const hero = createHero(ctx.ruleset, { name: input.name, classId: input.classId, raceId: input.raceId, aparencia: input.aparencia });
+      const hero = createHero(ctx.ruleset, { name: input.name, classId: input.classId, raceId: input.raceId, aparencia: input.aparencia, unlocks: deps.unlocks });
       const { state } = newGame(ctx, hero, input.seed);
-      const version = await deps.saves.write(userId, input.campaignId, 0, state);
+      const version = await deps.saves.write(userId, input.campaignId, existente?.version ?? 0, state);
       return toView(ctx, input.campaignId, version, state);
+    },
+
+    /** Joga de novo com o mesmo herói, do começo: nível 1, sem os itens, com o visual em que foi criado. */
+    async recomecar(userId: string, campaignId: string, seed: number, expectedVersion: number): Promise<SaveView> {
+      const { state: { hero, visualInicial } } = await mustLoad(userId, campaignId);
+      if (hero.aparencia && !visualInicial) throw new RegraError("Esta partida é antiga e não guardou o visual inicial. Crie outro herói.");
+      return this.criarPartida(userId, { campaignId, name: hero.name, classId: hero.classId, raceId: hero.raceId, seed, aparencia: visualInicial, substituir: expectedVersion });
     },
 
     async obterPartida(userId: string, campaignId: string): Promise<SaveView> {

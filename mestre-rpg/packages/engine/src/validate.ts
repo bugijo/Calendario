@@ -56,6 +56,11 @@ export function validateCampaign(c: Campaign, r: Ruleset): ValidationReport {
     if (!sceneIds.has(o.goto)) errors.push(`${where}: vai para cena inexistente "${o.goto}"`);
     edges.get(from)!.add(o.goto);
     o.effects?.forEach((e) => checkEffect(where, e));
+    for (const d of o.desvios ?? []) {
+      if (!sceneIds.has(d.goto)) errors.push(`${where}: desvio para cena inexistente "${d.goto}"`);
+      edges.get(from)!.add(d.goto);
+      checkCondition(where, d.requires);
+    }
   };
 
   for (const [id, i] of Object.entries(c.items)) {
@@ -69,6 +74,7 @@ export function validateCampaign(c: Campaign, r: Ruleset): ValidationReport {
   for (const [id, s] of Object.entries(c.scenes)) {
     edges.set(id, new Set());
     s.onEnter?.forEach((e) => checkEffect(`${id}.onEnter`, e));
+    s.variacoes?.forEach((v) => checkCondition(`${id}.variacoes`, v.requires));
     if (s.ending) {
       endings++;
       if (s.options?.length || s.combat) warnings.push(`${id}: final com opções/combate (serão ignorados).`);

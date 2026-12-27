@@ -203,6 +203,8 @@ export interface SoproDef {
 export interface Scene {
   /** Texto da cena. Aceita {heroi}, {classe}, {raca}. */
   text: string;
+  /** Parágrafos que só aparecem quando a condição vale: é assim que a cena lembra do que o herói fez. */
+  variacoes?: { requires: Condition; text: string }[];
   onEnter?: Effect[];
   options?: Option[];
   /** Configuração do texto livre nesta cena. Sem isso: texto livre desligado. */
@@ -242,6 +244,8 @@ export interface Check {
 export interface Outcome {
   text?: string;
   effects?: Effect[];
+  /** Vale o primeiro desvio cuja condição bater, já com os efeitos aplicados; sem nenhum, vai para `goto`. */
+  desvios?: { requires: Condition; goto: string }[];
   goto: string;
 }
 
@@ -304,6 +308,19 @@ export interface GameState {
   /** Histórico curto para a IA e para o jogador reler. */
   log: LogEntry[];
   finished?: { kind: string; title: string };
+  /** Cenas por onde passou e lutas vencidas, para o resumo do final. Partida antiga pode não ter. */
+  visitadas?: string[];
+  vitorias?: number;
+  /** Visual com que o herói foi criado, para jogar de novo com ele. */
+  visualInicial?: Aparencia;
+}
+
+/** O que a tela final conta da partida. */
+export interface ResumoDaAventura {
+  numeros: [string, string][];
+  promessas: { texto: string; situacao: string }[];
+  opinioes: string[];
+  totalDeFinais: number;
 }
 
 export interface CombatState {
@@ -348,5 +365,5 @@ export interface SceneView {
   inventario: { id: string; nome: string; descricao: string; veste?: string; arma?: string }[];
   /** O golpe do herói com o que está na mão. */
   ataque: { nome: string; dano: string; acerto: number; tipo: TipoDano; nota?: string };
-  ending?: { kind: string; title: string };
+  ending?: { kind: string; title: string; resumo: ResumoDaAventura };
 }

@@ -9,6 +9,7 @@ import type {
   Lance,
   LogEntry,
   Outcome,
+  ResumoDaAventura,
   Ruleset,
   Scene,
   SceneView,
@@ -59,6 +60,9 @@ export function newGame(ctx: GameContext, hero: Hero, seed: number): TurnResult 
     detourCount: 0,
     rng: { seed: seed >>> 0, calls: 0 },
     log: [],
+    visitadas: [],
+    vitorias: 0,
+    ...(hero.aparencia && { visualInicial: structuredClone(hero.aparencia) }),
   };
   const events: LogEntry[] = [];
   enterScene(ctx, state, ctx.campaign.start, events);
@@ -74,7 +78,7 @@ export function getView(ctx: GameContext, state: GameState): SceneView {
   const maisDano = attributeModifier(state.hero.attributes[attack.attribute] ?? 10) + eq.maisDano;
   const view: SceneView = {
     sceneId: state.sceneId,
-    text: interpolate(ctx, state, scene.text),
+    text: textoDaCena(ctx, state, scene),
     options: [],
     freeTextAvailable: !!scene.freeText && !state.combat && !state.finished,
     defense: eq.defesa,
@@ -85,7 +89,7 @@ export function getView(ctx: GameContext, state: GameState): SceneView {
     ataque: { nome: eq.nome, dano: `${eq.dano}${maisDano ? formatModifier(maisDano) : ""}`, acerto: eq.acerto, tipo: eq.tipo, ...(eq.nota && { nota: eq.nota }) },
   };
   if (state.finished) {
-    view.ending = state.finished;
+    view.ending = { ...state.finished, resumo: resumoDaAventura(ctx, state) };
     return view;
   }
   if (state.combat) {
@@ -254,6 +258,7 @@ export function combatAction(ctx: GameContext, current: GameState, action: strin
   // Vitória?
   if (!vivos().length) {
     state.combat = undefined;
+    if (state.vitorias !== undefined) state.vitorias += 1;
     applyOutcome(ctx, state, def.onWin, events);
     return commit(state, events);
   }
@@ -340,10 +345,35 @@ export function performCheck(
   return success;
 }
 
+/** Texto da cena mais os parágrafos que dependem do que o herói já fez. */
+export function textoDaCena(ctx: GameContext, state: GameState, scene: Scene): string {
+  const partes = [scene.text, ...(scene.variacoes ?? []).filter((v) => evaluate(state, v.requires)).map((v) => v.text)];
+  return interpolate(ctx, state, partes.join("\n\n"));
+}
+
+const OPINIOES: [number, string][] = [[40, "daria a vida por você"], [15, "confia em você"], [1, "gosta de você"], [0, "não tem opinião sobre você"], [-14, "desconfia de você"], [-100, "não quer ver você nem de longe"]];
+
+/** O que a tela final mostra. Só fatos do estado, nada calculado por IA. */
+function resumoDaAventura(ctx: GameContext, state: GameState): ResumoDaAventura {
+  const { hero, visitadas } = state;
+  return {
+    numeros: [
+      ["Decisões tomadas", String(state.turn)],
+      ...(state.vitorias === undefined ? [] : [["Lutas vencidas", String(state.vitorias)] as [string, string]]),
+      ["Nível", String(hero.level)],
+      ["Ouro", String(hero.gold)],
+      ...(visitadas ? [["Cenas vistas", `${visitadas.length} de ${Object.keys(ctx.campaign.scenes).length}`] as [string, string]] : []),
+    ],
+    promessas: state.agreements.map((a) => ({ texto: a.text, situacao: a.status === "ativo" ? "em aberto" : a.status === "cumprido" ? "cumprida" : "quebrada" })),
+    opinioes: Object.entries(state.relations).filter(([, v]) => v).map(([npc, v]) => `${ctx.campaign.npcs[npc]?.name ?? npc} ${OPINIOES.find(([n]) => v >= n)![1]}.`),
+    totalDeFinais: Object.values(ctx.campaign.scenes).filter((s) => s.ending).length,
+  };
+}
+
 export function applyOutcome(ctx: GameContext, state: GameState, outcome: Outcome, events: LogEntry[]): void {
   if (outcome.text) events.push({ turn: state.turn, kind: "cena", text: interpolate(ctx, state, outcome.text) });
   for (const e of outcome.effects ?? []) applyEffect(ctx, state, e, events);
-  enterScene(ctx, state, outcome.goto, events);
+  enterScene(ctx, state, outcome.desvios?.find((d) => evaluate(state, d.requires))?.goto ?? outcome.goto, events);
 }
 
 export function enterScene(ctx: GameContext, state: GameState, sceneId: string, events: LogEntry[]): void {
@@ -351,7 +381,8 @@ export function enterScene(ctx: GameContext, state: GameState, sceneId: string, 
   state.sceneId = sceneId;
   state.detourCount = 0;
   for (const e of scene.onEnter ?? []) applyEffect(ctx, state, e, events);
-  events.push({ turn: state.turn, kind: "cena", text: interpolate(ctx, state, scene.text) });
+  if (state.visitadas && !state.visitadas.includes(sceneId)) state.visitadas.push(sceneId);
+  events.push({ turn: state.turn, kind: "cena", text: textoDaCena(ctx, state, scene) });
   if (scene.combat) {
     state.combat = {
       round: 0,

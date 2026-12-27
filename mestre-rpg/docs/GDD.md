@@ -106,6 +106,10 @@ Arquivo JSON (`content/campaigns/*.json`), com tipos em `packages/engine/src/typ
 
 **Item novo:** desenho na biblioteca + uma linha na tabela + `npm run regras` (frase do criador). O teste `acervo.test.ts` falha se faltar regra ou desenho.
 
+**Cena que lembra** (`variacoes`): parágrafos extras que só aparecem se a condição valer. **Resultado que desvia** (`desvios`): a primeira condição verdadeira troca o destino; é assim que a cena `saida` escolhe entre os finais. O validador confere os dois.
+
+**Fim de partida:** `view.ending.resumo` traz números, promessas e opiniões. Recomeçar (`POST /partidas/:campanha/recomecar`) usa o mesmo herói no nível 1, com o visual em que foi criado.
+
 **Equilíbrio** (`npm run equilibrio`, medido em 26/12/2026, 400 lutas por caso, herói do mesmo nível, sozinho e sem poção): vitória média de 91% no nível 1, 88% no 2, 79% no 3, 75% no 4, 79% no 5, 74% no 6, 34% no 7 e 5% no 8. Os níveis 7 e 8 são chefes: com armadura +3, arma +2 e quatro poções fortes, sobe para 63% a 100%. O herói vai só até o nível 6 e seu ataque não cresce com o nível.
 
 ## 6. O Mestre de IA

@@ -19,8 +19,10 @@ const REGEX_ID = /^[\w-]{3,64}$/;
 const MAX_REGISTRO = 30;
 
 // Só classes e raças grátis (ruleset fantasia-classica, tier "free").
-const CLASSES = [["guerreiro", "Guerreiro"], ["ladino", "Ladino"], ["mago", "Mago"], ["clerigo", "Clérigo"]];
-const RACAS = [["humano", "Humano"], ["anao", "Anão"], ["elfo", "Elfo"], ["halfling", "Halfling"]];
+/** Só no aplicativo (web/local.ts): o jogo inteiro roda no aparelho, sem servidor, com todas as classes e raças abertas para teste. */
+const LOCAL = window.MESTRE_LOCAL;
+const CLASSES = LOCAL?.classes ?? [["guerreiro", "Guerreiro"], ["ladino", "Ladino"], ["mago", "Mago"], ["clerigo", "Clérigo"]];
+const RACAS = LOCAL?.racas ?? [["humano", "Humano"], ["anao", "Anão"], ["elfo", "Elfo"], ["halfling", "Halfling"]];
 
 const ARTE = "/arte/";
 const CHAVE_SOM = "mestre-rpg.som";
@@ -52,6 +54,11 @@ class ErroApi extends Error {
 // ───────── Comunicação com a API ─────────
 
 async function api(metodo, caminho, corpo) {
+  if (LOCAL) {
+    const r = await LOCAL.atender(metodo, API + caminho, corpo);
+    if (r.status >= 400) throw new ErroApi(r.status, r.corpo.erro);
+    return r.corpo;
+  }
   const cabecalhos = { "x-user-id": estado.userId };
   const init = { method: metodo, headers: cabecalhos, cache: "no-store" };
   if (corpo !== undefined) {
@@ -79,11 +86,13 @@ async function api(metodo, caminho, corpo) {
 // ───────── Telas e avisos ─────────
 
 function mostrarTela(nome) {
+  el("sec-inicio").hidden = nome !== "inicio";
   el("sec-identificacao").hidden = nome !== "identificacao";
   el("sec-criar").hidden = nome !== "criar";
   el("sec-jogo").hidden = nome !== "jogo";
   document.body.classList.toggle("criando", nome === "criar");
   if (nome !== "jogo") ambiente(null);
+  el("botao-desistir").hidden = !estado.substituir;
   if (nome === "criar" && !el("criador").src) {
     const ids = (lista) => lista.map(([id]) => id).join(",");
     el("criador").src = `${ARTE}prototipo-camadas/?modo=jogo&especies=${ids(RACAS)}&classes=${ids(CLASSES)}`;
@@ -101,7 +110,7 @@ function aviso(texto, tipo = "info") {
 function ocupado(flag) {
   el("acoes").disabled = flag;
   el("botao-comecar").disabled = flag;
-  for (const b of el("combate-acoes").children) b.disabled = flag;
+  for (const b of [...el("combate-acoes").children, el("botao-de-novo"), el("botao-outro-heroi"), el("botao-novo-heroi"), el("botao-recomecar"), el("botao-jogar")]) b.disabled = flag;
   el("botao-recarregar").disabled = flag;
 }
 
@@ -126,7 +135,7 @@ async function iniciar() {
     if (!r.ok) throw new Error(r.status);
     estado.arte = await r.json();
     [estado.figuras, { palcos: estado.palcos }] = await Promise.all(["figuras", "palcos"].map(async (n) => (await fetch(`${ARTE}animacoes/${n}.json`)).json()));
-    el("capa").src = figura(estado.arte.capa);
+    el("capa").src = el("capa-inicio").src = figura(estado.arte.capa);
   } catch {
     aviso("As imagens não carregaram. Abra pelo web/dev-proxy.py (npm run jogo).", "erro");
   }
@@ -135,6 +144,19 @@ async function iniciar() {
   el("form-livre").addEventListener("submit", enviarTextoLivre);
   el("botao-recarregar").addEventListener("click", () => carregarPartida());
   el("botao-trocar").addEventListener("click", trocarIdentificacao);
+
+  el("botao-de-novo").addEventListener("click", jogarDeNovo);
+  el("botao-recomecar").addEventListener("click", () => confirm("Recomeçar a aventura do zero com o mesmo herói? A partida atual será apagada.") && jogarDeNovo());
+  for (const id of ["botao-outro-heroi", "botao-novo-heroi"]) el(id).addEventListener("click", criarOutro);
+  el("botao-desistir").addEventListener("click", () => { estado.substituir = null; carregarPartida(); });
+  if (LOCAL) {
+    // No aparelho não há contas: tela de início (o toque também libera o som) e direto para o jogo.
+    estado.userId = "jogador";
+    el("botao-trocar").hidden = true;
+    el("botao-jogar").addEventListener("click", () => carregarPartida());
+    mostrarTela("inicio");
+    return;
+  }
 
   // Dev: ?uid=... identifica direto (ver comentário no topo).
   const uidUrl = new URLSearchParams(location.search).get("uid");
@@ -229,7 +251,10 @@ async function enviarCriacao(evento) {
       classId: aparencia.classe,
       raceId: aparencia.especie,
       aparencia,
+      ...(estado.substituir && { version: estado.substituir }),
     });
+    estado.substituir = null;
+    estado.registro = [];
     guardarFoto(aparencia, await criador.fotos());
     aplicarPartida(partida);
     aviso("");
@@ -239,6 +264,31 @@ async function enviarCriacao(evento) {
   } finally {
     ocupado(false);
   }
+}
+
+/** Mesmo herói, do começo. Partida antiga não guardou o visual inicial: aí vai para o criador. */
+async function jogarDeNovo() {
+  ocupado(true);
+  try {
+    const partida = await api("POST", `/partidas/${CAMPANHA}/recomecar`, { version: estado.version });
+    estado.registro = [];
+    estado.cena = undefined;
+    aplicarPartida(partida);
+    aviso("");
+    scrollTo(0, 0);
+  } catch (e) {
+    if (e.status === 400) criarOutro();
+    else tratarErro(e);
+  } finally {
+    ocupado(false);
+  }
+}
+
+/** A partida atual só é trocada quando o herói novo fica pronto. */
+function criarOutro() {
+  estado.substituir = estado.version;
+  mostrarTela("criar");
+  scrollTo(0, 0);
 }
 
 const escolher = (op) => jogar("escolha", { optionId: op.id }, op.label);
@@ -332,7 +382,7 @@ function renderCena({ view, state }, eventos = [], animou = false) {
   const emCombate = !!view.combat;
 
   el("final").hidden = !fim;
-  if (fim) el("final-titulo").textContent = view.ending.title;
+  if (fim) renderFinal(view.ending, state.hero);
 
   el("combate").hidden = !emCombate;
   if (emCombate) {
@@ -373,6 +423,26 @@ function renderCena({ view, state }, eventos = [], animou = false) {
   el("bloco-livre").hidden = fim || emCombate || !view.freeTextAvailable;
   ajustarTextoLivre();
   renderRegistro();
+}
+
+/** Resumo da aventura, com os finais já vistos neste aparelho. */
+function renderFinal({ title, resumo }, heroi) {
+  const chave = `mestre-rpg.finais.${CAMPANHA}`;
+  const vistos = new Set(JSON.parse(localStorage.getItem(chave) ?? "[]")).add(title);
+  try {
+    localStorage.setItem(chave, JSON.stringify([...vistos]));
+  } catch {
+    /* sem espaço: só não lembra */
+  }
+  el("final-titulo").textContent = `Fim: ${title}`;
+  const linha = (tag, texto) => Object.assign(document.createElement(tag), { textContent: texto });
+  el("final-numeros").replaceChildren(...[...resumo.numeros, ["Finais descobertos", `${vistos.size} de ${resumo.totalDeFinais}`]].map(([nome, valor]) => {
+    const div = document.createElement("div");
+    div.append(linha("dt", nome), linha("dd", valor));
+    return div;
+  }));
+  el("final-historia").replaceChildren(...resumo.promessas.map((p) => linha("li", `Promessa ${p.situacao}: ${p.texto}`)), ...resumo.opinioes.map((o) => linha("li", o)));
+  el("botao-de-novo").textContent = `Jogar de novo com ${heroi.name}`;
 }
 
 /** Barra de vida com o número escrito. */

@@ -3,35 +3,135 @@
   "title": "A Mina Silenciosa",
   "rulesetId": "fantasia-classica",
   "tier": "free",
-  "summary": "Os mineiros de Pedravale não voltam da mina há duas noites. Entre eles está Tomé, irmão da dona da taverna. Algo no fundo da montanha acordou.",
+  "summary": "Os mineiros de Pedravale não voltam da mina há duas noites. Entre eles está Tomé, irmão da dona da taverna. Alguém quebrou o que não devia, e algo no fundo da montanha acordou.",
   "estimatedMinutes": 25,
   "start": "taverna",
   "npcs": {
     "marta": { "name": "Marta", "description": "Dona da taverna Caneca Rachada. Durona, mas desesperada pelo irmão Tomé." },
     "bruno": { "name": "Bruno", "description": "Ferreiro da vila, grandalhão de poucas palavras. Vende poções que a esposa prepara." },
     "grakk": { "name": "Grakk", "description": "Chefe de um bando de goblins. Esperto, covarde e apavorado com algo que vive no fundo da mina." },
-    "tome": { "name": "Tomé", "description": "Mineiro, irmão de Marta. Curioso demais para o próprio bem." }
+    "tome": { "name": "Tomé", "description": "Mineiro, irmão de Marta. Curioso demais para o próprio bem." },
+    "ines": {
+      "name": "Inês",
+      "description": "Curandeira da vila e esposa de Bruno. Prepara as poções. Prática, bondosa e sem paciência para herói que esconde ferimento."
+    },
+    "lia": { "name": "Lia", "description": "Filha do mineiro Chico, sete anos. Espera o pai na porta de casa abraçada a uma boneca de pano." },
+    "osorio": { "name": "Osório", "description": "Capataz da mina. Mandou cavar até o santuário anão e lascou o cristal. Orgulhoso, está se corroendo de culpa." },
+    "chico": { "name": "Chico", "description": "Mineiro, pai de Lia. Fugiu dos goblins e acabou preso na teia de uma aranha gigante." },
+    "musgo": {
+      "name": "Velho Musgo",
+      "description": "Homem-cogumelo que cuida do lago subterrâneo. Fala devagar, mede o tempo em gotas e chama a criatura de Guardiã."
+    },
+    "borin": {
+      "name": "Borin",
+      "description": "Eco de um ferreiro anão morto há três séculos. A luz do cristal ainda guarda a forma dele, e a forja o obedece."
+    }
   },
   "items": {
     "pocao-cura": { "base": "pocao-cura" },
     "mapa-mina": { "name": "Mapa da mina", "description": "Desenho do capataz mostrando um túnel de ventilação esquecido." },
     "amuleto-pedra": { "name": "Amuleto de pedra-viva", "description": "Fragmento do cristal do santuário, morno ao toque." },
     "couro-batido": { "name": "Couro batido", "description": "Armadura leve que Bruno curte e reforça com rebites.", "veste": "armadura-couro-batido", "defesa": 1 },
-    "sucata-goblin": { "name": "Armadura de sucata", "description": "Placas tortas de panela e pá, amarradas com corda. Era o orgulho de Grakk.", "veste": "arm-goblin", "defesa": 1 },
+    "sucata-goblin": {
+      "name": "Armadura de sucata",
+      "description": "Placas tortas de panela e pá, amarradas com corda. Era o orgulho de Grakk.",
+      "veste": "arm-goblin",
+      "defesa": 1
+    },
     "traje-mineiro": { "name": "Traje do mineiro", "description": "Roupa grossa e capacete, presente dos mineiros libertados.", "veste": "arm-mineiro", "defesa": 1 },
-    "placas-santuario": { "name": "Armadura do santuário", "description": "Placas anãs antigas com veios de cristal azul.", "veste": "arm-santuario", "defesa": 2 }
+    "placas-santuario": { "name": "Armadura do santuário", "description": "Placas anãs antigas com veios de cristal azul.", "veste": "arm-santuario", "defesa": 2 },
+    "fogo-alquimico": { "base": "fogo-alquimico" },
+    "antidoto": { "base": "antidoto" },
+    "erva-cura": { "base": "erva-cura" },
+    "kit-cura": { "base": "kit-cura" },
+    "pocao-cura-maior": { "base": "pocao-cura-maior" },
+    "pocao-forca": { "base": "pocao-forca" },
+    "agua-benta": { "base": "agua-benta" },
+    "pergaminho-magico": { "base": "pergaminho-magico" },
+    "corda": { "name": "Corda", "description": "Vinte metros de corda boa, do depósito da mina." },
+    "apito": { "name": "Apito de Lia", "description": "Um apito de lata, agudo de doer. Bicho de caverna detesta." },
+    "diario": { "name": "Diário do capataz", "description": "A última página diz: \"Osório, o que foi que você fez\"." },
+    "minerio": { "name": "Minério de ferro", "description": "Ferro puro, pesado. Um bom ferreiro faria uma arma com isto." },
+    "cogumelo": { "name": "Cogumelo brilhante", "description": "Presente do lago subterrâneo. Inês pagaria caro por um destes." },
+    "cristal-azul": { "name": "Lasca do cristal", "description": "O pedaço que Osório arrancou. Vibra de leve, como quem procura a nota certa." },
+    "espada-borin": {
+      "name": "Espada de Borin",
+      "description": "Forjada no ferro da montanha. Soma 1 no acerto e no dano de quem empunha.",
+      "arma": "espada-longa",
+      "bonus": 1
+    },
+    "espada-cristal": {
+      "name": "Espada do cristal",
+      "description": "A lasca do cristal vive dentro da arma. Soma 2 no acerto e no dano de quem empunha.",
+      "arma": "espada-runas",
+      "bonus": 2
+    },
+    "martelo-borin": {
+      "name": "Martelo de Borin",
+      "description": "Forjado no ferro da montanha. Soma 1 no acerto e no dano de quem empunha.",
+      "arma": "martelo-guerra",
+      "bonus": 1
+    },
+    "martelo-cristal": {
+      "name": "Martelo do cristal",
+      "description": "A lasca do cristal vive dentro da arma. Soma 2 no acerto e no dano de quem empunha.",
+      "arma": "martelo-trovao",
+      "bonus": 2
+    },
+    "arco-borin": {
+      "name": "Arco de Borin",
+      "description": "Forjado no ferro da montanha. Soma 1 no acerto e no dano de quem empunha.",
+      "arma": "arco-longo",
+      "bonus": 1
+    },
+    "arco-cristal": {
+      "name": "Arco do cristal",
+      "description": "A lasca do cristal vive dentro da arma. Soma 2 no acerto e no dano de quem empunha.",
+      "arma": "arco-gelo",
+      "bonus": 2
+    },
+    "cajado-borin": {
+      "name": "Cajado de Borin",
+      "description": "Forjado no ferro da montanha. Soma 1 no acerto e no dano de quem empunha.",
+      "arma": "cajado-carvalho",
+      "bonus": 1
+    },
+    "cajado-cristal": {
+      "name": "Cajado do cristal",
+      "description": "A lasca do cristal vive dentro da arma. Soma 2 no acerto e no dano de quem empunha.",
+      "arma": "cajado-cristal",
+      "bonus": 2
+    }
   },
   "aiAllowedFlags": ["sabe_da_criatura", "goblins_alertados"],
   "enemies": {
     "goblin-sentinela": { "base": "goblin-sentinela", "name": "Goblin sentinela", "hp": 7, "defense": 13, "attackBonus": 3, "damage": "1d6" },
     "goblin": { "base": "goblin", "name": "Goblin", "hp": 7, "defense": 12, "attackBonus": 3, "damage": "1d6" },
     "grakk": { "base": "goblin-chefe", "name": "Grakk, chefe goblin", "hp": 15, "defense": 14, "attackBonus": 4, "damage": "1d8" },
-    "rastejante": { "base": "rastejante", "resiste": [], "name": "Rastejante das Profundezas", "hp": 22, "defense": 12, "attackBonus": 4, "damage": "1d8+1" }
+    "rastejante": { "base": "rastejante", "resiste": [], "name": "Guardiã das Profundezas", "hp": 30, "defense": 13, "attackBonus": 5, "damage": "1d8+2" },
+    "rato": { "base": "rato-gigante", "name": "Rato gigante", "hp": 6, "defense": 12, "attackBonus": 3, "damage": "1d4" },
+    "morcego": { "base": "morcego-gigante", "name": "Morcego gigante", "hp": 5, "defense": 13, "attackBonus": 3, "damage": "1d4" },
+    "aranha": { "base": "aranha-gigante", "name": "Aranha gigante", "hp": 15, "defense": 13, "attackBonus": 4, "damage": "1d6" },
+    "ossada": { "base": "esqueleto", "name": "Guarda de ossos", "hp": 8, "defense": 12, "attackBonus": 3, "damage": "1d6" },
+    "guardiao": { "base": "armadura-viva", "name": "Guardião de ferro", "hp": 18, "defense": 14, "attackBonus": 4, "damage": "1d8" },
+    "mimico": { "base": "mimico", "name": "Mímico", "hp": 18, "defense": 11, "attackBonus": 4, "damage": "1d8" }
   },
   "scenes": {
     "taverna": {
       "text": "A Caneca Rachada está quase vazia. A lareira estala, mas ninguém ri. Marta, a dona, larga o pano no balcão e olha direto para você, {heroi}.\n\n— Você tem cara de quem sabe se virar. Os mineiros não voltam da mina há duas noites. Meu irmão, Tomé, está lá embaixo. Ninguém da vila tem coragem de descer.",
       "options": [
+        {
+          "id": "perguntar",
+          "label": "Perguntar o que houve na mina antes do sumiço",
+          "keywords": ["perguntar", "antes", "aconteceu", "mina", "sumico", "historia"],
+          "requires": { "notFlag": "perguntou_marta" },
+          "hideIfLocked": true,
+          "outcome": {
+            "text": "Marta baixa a voz. — O capataz Osório mandou cavar fundo demais. Os homens voltavam falando de uma cantoria dentro da pedra. Tomé achava bonito. Eu achava um aviso.",
+            "effects": [{"type": "flag", "flag": "perguntou_marta"}, {"type": "xp", "amount": 5}],
+            "goto": "taverna"
+          }
+        },
         {
           "id": "aceitar",
           "label": "Prometer trazer Tomé de volta",
@@ -73,7 +173,7 @@
         {
           "id": "abencoar",
           "label": "Abençoar Marta e prometer ajuda",
-          "requires": { "any": [{ "classIs": "clerigo" }, { "classIs": "paladino" }] },
+          "requires": { "any": [{"classIs": "clerigo"}, {"classIs": "paladino"}] },
           "outcome": {
             "text": "Você pousa a mão sobre a cabeça dela e murmura uma prece. Um calor suave preenche o salão. Marta respira fundo pela primeira vez em dois dias. — Que os deuses guiem seus passos.",
             "effects": [
@@ -91,15 +191,14 @@
         "maxDetour": 3
       }
     },
-
     "vila": {
-      "text": "Pedravale é uma rua de lama, meia dúzia de casas de pedra e a boca escura da mina na encosta. O martelo do ferreiro Bruno soa ao longe. A casa do capataz está trancada, com a janela dos fundos entreaberta.",
+      "text": "Pedravale é uma rua de lama, meia dúzia de casas de pedra e a boca escura da mina na encosta. O martelo do ferreiro Bruno soa ao longe. Sai fumaça da casa de Inês, a curandeira. A casa do capataz Osório está trancada, com a janela dos fundos entreaberta.",
       "options": [
         {
           "id": "comprar-pocao",
           "label": "Comprar uma poção com Bruno (10 de ouro)",
           "keywords": ["comprar", "pocao", "ferreiro", "bruno", "loja"],
-          "requires": { "all": [{ "goldAtLeast": 10 }, { "notFlag": "comprou_pocao" }] },
+          "requires": { "all": [{"goldAtLeast": 10}, {"notFlag": "comprou_pocao"}] },
           "outcome": {
             "text": "Bruno embrulha um frasco vermelho num pano. — Minha mulher que fez. Toma tudo de uma vez.",
             "effects": [
@@ -115,7 +214,7 @@
           "id": "comprar-couro",
           "label": "Comprar o couro batido de Bruno (10 de ouro)",
           "keywords": ["couro", "armadura", "batido", "protecao"],
-          "requires": { "all": [{ "goldAtLeast": 10 }, { "notFlag": "comprou_couro" }] },
+          "requires": { "all": [{"goldAtLeast": 10}, {"notFlag": "comprou_couro"}] },
           "outcome": {
             "text": "Bruno mede seus ombros com os olhos e tira da parede um couro batido, cheio de rebites. — Aguenta uma lança de goblin. Duas, se tiver sorte.",
             "effects": [
@@ -128,39 +227,98 @@
           }
         },
         {
+          "id": "comprar-fogo",
+          "label": "Comprar fogo alquímico com Bruno (15 de ouro)",
+          "keywords": ["fogo", "alquimico", "frasco"],
+          "requires": { "all": [{"goldAtLeast": 15}, {"notFlag": "comprou_fogo"}] },
+          "outcome": {
+            "text": "Bruno segura o frasco com a ponta dos dedos. — Joga longe. Bicho de casca racha com fogo e com martelo. Meu avô dizia.",
+            "effects": [
+              { "type": "gold", "amount": -15 },
+              { "type": "item", "item": "fogo-alquimico" },
+              { "type": "flag", "flag": "comprou_fogo" },
+              { "type": "relation", "npc": "bruno", "delta": 5 }
+            ],
+            "goto": "vila"
+          }
+        },
+        {
+          "id": "ines",
+          "label": "Visitar Inês, a curandeira",
+          "keywords": ["ines", "curandeira", "remedio", "cura", "erva"],
+          "outcome": { "goto": "curandeira" }
+        },
+        {
+          "id": "menina",
+          "label": "Falar com a menina da boneca",
+          "keywords": ["menina", "lia", "boneca", "crianca"],
+          "requires": { "notFlag": "falou_lia" },
+          "hideIfLocked": true,
+          "outcome": { "goto": "menina" }
+        },
+        {
           "id": "casa-capataz",
-          "label": "Vasculhar a casa do capataz",
+          "label": "Vasculhar a casa do capataz pela janela",
           "keywords": ["casa", "capataz", "janela", "vasculhar", "procurar", "mapa"],
           "requires": { "notFlag": "vasculhou_casa" },
           "check": {
             "skill": "investigacao",
             "dc": 12,
             "success": {
-              "text": "Sob uma tábua solta do assoalho você acha um pergaminho: um mapa da mina, com um túnel de ventilação marcado a carvão.",
-              "effects": [{ "type": "item", "item": "mapa-mina" }, { "type": "flag", "flag": "vasculhou_casa" }],
+              "text": "Sob uma tábua solta do assoalho você acha um mapa da mina, com um túnel de ventilação marcado a carvão, e um diário. A última página diz só: \"Osório, o que foi que você fez\".",
+              "effects": [
+                { "type": "item", "item": "mapa-mina" },
+                { "type": "item", "item": "diario" },
+                { "type": "flag", "flag": "vasculhou_casa" },
+                { "type": "xp", "amount": 10 }
+              ],
               "goto": "vila"
             },
             "failure": {
               "text": "Gavetas, armário, colchão... nada. Um vizinho te vê saindo pela janela e franze a testa.",
-              "effects": [{ "type": "flag", "flag": "vasculhou_casa" }],
+              "effects": [{"type": "flag", "flag": "vasculhou_casa"}],
               "goto": "vila"
             }
           }
         },
         {
+          "id": "bater-capataz",
+          "label": "Bater na porta do capataz Osório",
+          "keywords": ["bater", "porta", "osorio", "capataz", "falar"],
+          "requires": { "notFlag": "falou_osorio" },
+          "hideIfLocked": true,
+          "outcome": { "goto": "capataz" }
+        },
+        {
           "id": "ir-mina",
           "label": "Subir a encosta até a mina",
           "keywords": ["mina", "subir", "ir", "entrada", "partir", "seguir"],
-          "outcome": { "goto": "entrada-mina" }
+          "outcome": { "goto": "entrada-mina" },
+          "requires": { "notFlag": "entrou_mina" },
+          "hideIfLocked": true
+        },
+        {
+          "id": "voltar-mina",
+          "label": "Voltar para dentro da mina",
+          "keywords": ["mina", "voltar", "entrar", "tunel"],
+          "requires": { "flag": "entrou_mina" },
+          "hideIfLocked": true,
+          "outcome": { "text": "O sentinela sumiu da entrada. Você desce os trilhos outra vez.", "goto": "tunel" }
         }
       ],
       "freeText": {
-        "dmNotes": "Moradores assustados, ninguém quer ir junto. Bruno, se perguntado, diz que viu pegadas pequenas e descalças perto da mina (goblins). Não dê equipamentos de graça.",
-        "returnTo": ["entrada-mina"],
+        "dmNotes": "Moradores assustados, ninguém quer ir junto. Bruno, se perguntado, diz que viu pegadas pequenas e descalças perto da mina (goblins). Inês cuida de feridos e vende remédio. Lia espera o pai, Chico, que é mineiro. Osório, o capataz, esconde que lascou o cristal do santuário. Não dê equipamentos de graça.",
+        "returnTo": ["entrada-mina", "curandeira", "menina", "capataz"],
         "maxDetour": 3
-      }
+      },
+      "variacoes": [
+        { "requires": {"notFlag": "falou_lia"}, "text": "Uma menina abraçada a uma boneca de pano encara a entrada da mina sem piscar." },
+        {
+          "requires": { "flag": "mineiros_livres" },
+          "text": "Alguns mineiros já voltaram. Há portas abertas e gente chorando de alívio, mas Marta continua olhando para a encosta."
+        }
+      ]
     },
-
     "entrada-mina": {
       "text": "Trilhos enferrujados somem na escuridão. Ao lado da entrada, sentado num caixote, um goblin cochila abraçado a uma lança, babando no próprio ombro.",
       "options": [
@@ -173,12 +331,12 @@
             "dc": 12,
             "success": {
               "text": "Você passa a um palmo do goblin. Ele ronca, coça o nariz e continua dormindo.",
-              "effects": [{ "type": "flag", "flag": "entrou_escondido" }],
+              "effects": [{"type": "flag", "flag": "entrou_escondido"}],
               "goto": "tunel"
             },
             "failure": {
               "text": "Uma pedrinha rola sob sua bota. O goblin acorda num pulo, guinchando.",
-              "effects": [{ "type": "flag", "flag": "goblins_alertados" }],
+              "effects": [{"type": "flag", "flag": "goblins_alertados"}],
               "goto": "combate-sentinela"
             }
           }
@@ -198,14 +356,25 @@
             "dc": 13,
             "success": {
               "text": "O goblin derruba a lança e desata a falar: — Grakk manda cavar! Cavar pra cima! A Coisa lá do fundo come goblin! — E foge morro abaixo.",
-              "effects": [{ "type": "flag", "flag": "sabe_da_criatura" }],
+              "effects": [{"type": "flag", "flag": "sabe_da_criatura"}],
               "goto": "tunel"
             },
             "failure": {
               "text": "O goblin ri da sua cara, pega a lança e grita por ajuda.",
-              "effects": [{ "type": "flag", "flag": "goblins_alertados" }],
+              "effects": [{"type": "flag", "flag": "goblins_alertados"}],
               "goto": "combate-sentinela"
             }
+          }
+        },
+        {
+          "id": "subornar",
+          "label": "Oferecer 5 moedas ao goblin",
+          "keywords": ["subornar", "moeda", "ouro", "pagar", "oferecer"],
+          "requires": { "goldAtLeast": 5 },
+          "outcome": {
+            "text": "O goblin morde uma moeda, confere a outra e abre passagem com uma reverência torta. — Vai, vai! Mas não vai pro fundo. A Coisa do fundo não aceita moeda.",
+            "effects": [{"type": "gold", "amount": -5}, {"type": "flag", "flag": "sabe_da_criatura"}],
+            "goto": "tunel"
           }
         },
         {
@@ -214,9 +383,9 @@
           "requires": { "item": "mapa-mina" },
           "hideIfLocked": true,
           "outcome": {
-            "text": "Atrás de um arbusto, exatamente onde o mapa indica, há uma grade velha. Você se espreme por ela e desce, coberto de pó, direto para as galerias fundas.",
-            "effects": [{ "type": "xp", "amount": 15 }],
-            "goto": "santuario"
+            "text": "Atrás de um arbusto, exatamente onde o mapa indica, há uma grade velha. Você se espreme por ela e desce, coberto de pó, até sentir ar úmido e ver uma luz esverdeada.",
+            "effects": [{"type": "xp", "amount": 15}],
+            "goto": "lago"
           }
         },
         {
@@ -225,10 +394,11 @@
           "requires": { "raceIs": "halfling" },
           "outcome": {
             "text": "Uma fresta onde nenhum humano caberia. Para você, é praticamente uma porta. Você sai do outro lado sem que o goblin perceba nada.",
-            "effects": [{ "type": "flag", "flag": "entrou_escondido" }],
+            "effects": [{"type": "flag", "flag": "entrou_escondido"}],
             "goto": "tunel"
           }
-        }
+        },
+        { "id": "recuar", "label": "Voltar para a vila", "keywords": ["voltar", "vila", "recuar"], "outcome": {"goto": "vila"} }
       ],
       "freeText": {
         "dmNotes": "O sentinela é covarde e burro. Se subornado com comida ou ouro (pequena quantia), deixa passar e conta que o chefe Grakk mandou cavar para fugir de uma criatura do fundo (pode ligar a flag sabe_da_criatura). Barulho alto alerta os goblins.",
@@ -236,32 +406,62 @@
         "maxDetour": 2
       }
     },
-
     "combate-sentinela": {
       "text": "O goblin aponta a lança trêmula na sua direção.",
       "combat": {
         "enemies": ["goblin-sentinela"],
         "intro": "⚔️ Combate! O sentinela avança gritando.",
-        "onWin": { "text": "O goblin tomba. Lá dentro, ecos de picaretas continuam, ninguém ouviu nada... ou ouviu?", "effects": [{ "type": "xp", "amount": 25 }], "goto": "tunel" },
+        "onWin": {
+          "text": "O goblin tomba. Lá dentro, ecos de picaretas continuam, ninguém ouviu nada... ou ouviu?",
+          "effects": [{"type": "xp", "amount": 25}],
+          "goto": "tunel"
+        },
         "onLose": { "text": "Uma pancada na nuca e tudo escurece.", "goto": "capturado" },
         "onFlee": { "text": "Você desce a encosta correndo, com o coração na boca. Melhor se preparar e tentar de novo.", "goto": "vila" }
       }
     },
-
     "tunel": {
-      "text": "O túnel principal se divide. À esquerda, ecoam picaretas e vozes cansadas. À direita, o ar fica úmido e um brilho azulado pulsa ao longe, como uma respiração.",
+      "text": "O túnel principal se divide. À esquerda, uma galeria de tochas. À direita, o ar fica úmido e um brilho azulado pulsa ao longe, como uma respiração. Perto da bifurcação, uma grade antiga fecha o depósito da mina.",
       "options": [
         {
           "id": "esquerda",
           "label": "Seguir o som das picaretas (esquerda)",
           "keywords": ["esquerda", "picaretas", "vozes", "mineiros", "som"],
-          "outcome": { "goto": "acampamento" }
+          "outcome": { "goto": "acampamento" },
+          "requires": { "all": [{"notFlag": "mineiros_livres"}, {"notFlag": "pacto_grakk"}] },
+          "hideIfLocked": true
         },
         {
           "id": "direita",
           "label": "Seguir o brilho azul (direita)",
           "keywords": ["direita", "brilho", "azul", "luz", "umido"],
-          "outcome": { "goto": "santuario" }
+          "outcome": { "goto": "ponte" },
+          "requires": { "notFlag": "passou_ponte" },
+          "hideIfLocked": true
+        },
+        {
+          "id": "lago",
+          "label": "Descer até o lago (direita)",
+          "keywords": ["lago", "direita", "descer", "agua"],
+          "requires": { "flag": "passou_ponte" },
+          "hideIfLocked": true,
+          "outcome": { "goto": "lago" }
+        },
+        {
+          "id": "deposito",
+          "label": "Entrar no depósito da mina",
+          "keywords": ["deposito", "grade", "ferramentas"],
+          "requires": { "notFlag": "deposito_vazio" },
+          "hideIfLocked": true,
+          "outcome": { "goto": "deposito" }
+        },
+        {
+          "id": "toca",
+          "label": "Vasculhar a toca dos goblins",
+          "keywords": ["toca", "goblins", "vasculhar", "tesouro"],
+          "requires": { "all": [{"any": [{"flag": "mineiros_livres"}, {"flag": "pacto_grakk"}]}, {"notFlag": "toca_saqueada"}] },
+          "hideIfLocked": true,
+          "outcome": { "goto": "toca" }
         },
         {
           "id": "escutar",
@@ -273,37 +473,43 @@
             "dc": 11,
             "success": {
               "text": "Entre as picaretas, vozes goblins sussurram com medo: 'a Coisa', 'o brilho', 'cavar pra cima'. Eles não estão atacando a vila. Estão fugindo de algo.",
-              "effects": [{ "type": "flag", "flag": "sabe_da_criatura" }, { "type": "flag", "flag": "escutou_tunel" }],
+              "effects": [{"type": "flag", "flag": "sabe_da_criatura"}, {"type": "flag", "flag": "escutou_tunel"}],
               "goto": "tunel"
             },
-            "failure": {
-              "text": "Só o pinga-pinga da água e o seu próprio coração.",
-              "effects": [{ "type": "flag", "flag": "escutou_tunel" }],
-              "goto": "tunel"
-            }
+            "failure": { "text": "Só o pinga-pinga da água e o seu próprio coração.", "effects": [{"type": "flag", "flag": "escutou_tunel"}], "goto": "tunel" }
           }
         },
         {
           "id": "marcas-anas",
           "label": "Ler as runas anãs na parede",
-          "requires": { "raceIs": "anao" },
+          "requires": { "all": [{"raceIs": "anao"}, {"notFlag": "sabe_do_cristal"}] },
           "outcome": {
             "text": "Runas do seu povo, antigas: 'AQUI DORME O GUARDIÃO DO CRISTAL. NÃO DESPERTE O QUE O CRISTAL ACALMA.' Uma seta aponta para a direita. Alguém acordou o guardião.",
-            "effects": [{ "type": "flag", "flag": "sabe_da_criatura" }, { "type": "flag", "flag": "sabe_do_cristal" }, { "type": "xp", "amount": 15 }],
-            "goto": "santuario"
-          }
-        }
+            "effects": [{"type": "flag", "flag": "sabe_da_criatura"}, {"type": "flag", "flag": "sabe_do_cristal"}, {"type": "xp", "amount": 15}],
+            "goto": "tunel"
+          },
+          "hideIfLocked": true
+        },
+        { "id": "sair", "label": "Sair da mina e voltar à vila", "keywords": ["sair", "vila", "voltar"], "outcome": {"goto": "vila"} }
       ],
       "freeText": {
-        "dmNotes": "Os goblins (esquerda) mantêm os mineiros cavando um túnel de fuga. O brilho (direita) vem de um santuário anão antigo com um cristal; Tomé foi lá por curiosidade e está em transe. A criatura do fundo é atraída pelo cristal.",
-        "returnTo": ["acampamento", "santuario"],
+        "dmNotes": "Os goblins (esquerda) mantêm os mineiros cavando um túnel de fuga. O brilho (direita) vem de um santuário anão antigo com um cristal, depois de uma ponte, um lago e uma cripta; Tomé foi lá por curiosidade e está em transe. A criatura do fundo é atraída pelo cristal. O depósito tem ferramentas e ratos gigantes.",
+        "returnTo": ["acampamento", "ponte"],
         "maxDetour": 2
-      }
+      },
+      "variacoes": [
+        {
+          "requires": { "all": [{"notFlag": "mineiros_livres"}, {"notFlag": "pacto_grakk"}] },
+          "text": "Da esquerda vêm golpes de picareta e vozes cansadas."
+        },
+        { "requires": {"flag": "mineiros_livres"}, "text": "A galeria da esquerda está em silêncio. Só restou a toca abandonada dos goblins." },
+        { "requires": {"flag": "pacto_grakk"}, "text": "Na galeria da esquerda, goblins e mineiros esperam, olhando para você. O trato ainda vale." }
+      ],
+      "onEnter": [{"type": "flag", "flag": "entrou_mina"}]
     },
-
     "acampamento": {
       "text": "Uma galeria iluminada por tochas. Uma dúzia de mineiros cava, acorrentados pelos tornozelos, vigiados por goblins. Sobre um caixote, um goblin maior, de colar de dentes, bate o pé: Grakk.\n\n— Cava! Cava mais rápido! — Ele te vê e arregala os olhos. — Humano! Não chega perto!",
-      "onEnter": [{ "type": "flag", "flag": "viu_acampamento" }],
+      "onEnter": [{"type": "flag", "flag": "viu_acampamento"}],
       "options": [
         {
           "id": "atacar-grakk",
@@ -321,13 +527,10 @@
             "dc": 10,
             "success": {
               "text": "Grakk coça o queixo. — Você mata a Coisa... e Grakk solta humanos. Trato! Mas se mentir, goblins comem você.",
-              "effects": [{ "type": "relation", "npc": "grakk", "delta": 20 }],
+              "effects": [{"type": "relation", "npc": "grakk", "delta": 20}],
               "goto": "acordo-grakk"
             },
-            "failure": {
-              "text": "— Ninguém mata a Coisa! Você é louco ou mentiroso! Pega ele!",
-              "goto": "combate-chefe"
-            }
+            "failure": { "text": "— Ninguém mata a Coisa! Você é louco ou mentiroso! Pega ele!", "goto": "combate-chefe" }
           }
         },
         {
@@ -339,7 +542,7 @@
             "dc": 15,
             "success": {
               "text": "Grakk hesita, olha para os lados e grunhe: — Tá bom, tá bom! Leva os humanos. Goblins cavam sozinhos.",
-              "effects": [{ "type": "relation", "npc": "grakk", "delta": 5 }],
+              "effects": [{"type": "relation", "npc": "grakk", "delta": 5}],
               "goto": "libertacao"
             },
             "failure": { "text": "— Humanos são de Grakk! Goblins, ataquem!", "goto": "combate-chefe" }
@@ -354,7 +557,7 @@
             "dc": 13,
             "success": {
               "text": "O pânico se espalha. Goblins largam tudo e somem pelos túneis. Grakk é o primeiro a correr. As chaves das correntes ficam para trás.",
-              "effects": [{ "type": "relation", "npc": "grakk", "delta": -10 }],
+              "effects": [{"type": "relation", "npc": "grakk", "delta": -10}],
               "goto": "libertacao"
             },
             "failure": { "text": "Grakk gargalha. — Barão não liga pra mineiro! Pega ele!", "goto": "combate-chefe" }
@@ -366,7 +569,7 @@
           "requires": { "classIs": "bardo" },
           "outcome": {
             "text": "Sua voz enche a galeria. Um a um, os goblins baixam as armas, piscando sonolentos. Grakk boceja e entrega as chaves sem perceber o que faz.",
-            "effects": [{ "type": "xp", "amount": 20 }, { "type": "relation", "npc": "grakk", "delta": 10 }],
+            "effects": [{"type": "xp", "amount": 20}, {"type": "relation", "npc": "grakk", "delta": 10}],
             "goto": "libertacao"
           }
         }
@@ -377,7 +580,6 @@
         "maxDetour": 3
       }
     },
-
     "combate-chefe": {
       "text": "Grakk pula do caixote, gritando ordens, e um goblin se coloca entre vocês.",
       "combat": {
@@ -385,27 +587,53 @@
         "intro": "⚔️ Combate! Os mineiros se encolhem contra a parede.",
         "onWin": {
           "text": "O último goblin foge guinchando. Os mineiros comemoram enquanto você pega as chaves das correntes. No chão ficou a armadura de sucata que era de Grakk.",
-          "effects": [{ "type": "xp", "amount": 50 }, { "type": "gold", "amount": 20 }, { "type": "item", "item": "sucata-goblin" }],
+          "effects": [
+            { "type": "xp", "amount": 50 },
+            { "type": "gold", "amount": 20 },
+            { "type": "item", "item": "sucata-goblin" },
+            { "type": "flag", "flag": "grakk_vencido" }
+          ],
           "goto": "libertacao"
         },
         "onLose": { "text": "São muitos. Uma rede cai sobre você.", "goto": "capturado" },
         "onFlee": { "text": "Você recua pelo túnel, perseguido por pedras e xingamentos.", "goto": "tunel" }
       }
     },
-
     "acordo-grakk": {
-      "text": "Grakk te leva até a beira de um poço que desce para a escuridão azulada. — A Coisa mora lá. Perto da pedra que brilha. Mata ela e os humanos são seus.",
-      "onEnter": [{ "type": "agreement", "id": "pacto-grakk", "npc": "grakk", "text": "Matar a Coisa do fundo; em troca, Grakk solta os mineiros." }],
+      "text": "Grakk te leva até a beira de um poço que desce para a escuridão azulada. — A Coisa mora lá. Perto da pedra que brilha. Mata ela, ou faz ela dormir, Grakk não liga. Aí os humanos são seus.",
+      "onEnter": [
+        { "type": "agreement", "id": "pacto-grakk", "npc": "grakk", "text": "Livrar os goblins da Coisa do fundo; em troca, Grakk solta os mineiros." },
+        { "type": "flag", "flag": "pacto_grakk" }
+      ],
       "options": [
-        { "id": "descer", "label": "Descer pelo poço", "keywords": ["descer", "poco", "ir"], "outcome": { "goto": "santuario" } }
+        {
+          "id": "descer",
+          "label": "Descer pelo poço",
+          "keywords": ["descer", "poco", "ir"],
+          "outcome": {
+            "goto": "cripta",
+            "text": "Você desce pela corda dos goblins, mão após mão, até pisar em pedra lavrada.",
+            "effects": [{"type": "flag", "flag": "passou_ponte"}]
+          }
+        },
+        {
+          "id": "preparar",
+          "label": "Voltar e se preparar antes",
+          "keywords": ["voltar", "preparar", "esperar"],
+          "outcome": { "text": "— Não demora! — grita Grakk. — Coisa tem fome!", "goto": "tunel" }
+        }
       ]
     },
-
     "libertacao": {
-      "text": "As correntes caem. Os mineiros te abraçam, choram, agradecem. Um deles faz questão de te dar o próprio traje reforçado. Mas você conta os rostos: Tomé não está entre eles.\n\n— Ele desceu atrás do brilho ontem — diz um velho mineiro. — Disse que ouvia alguém cantando lá embaixo. Não voltou.",
-      "onEnter": [{ "type": "flag", "flag": "mineiros_livres" }, { "type": "item", "item": "traje-mineiro" }],
+      "text": "As correntes caem. Os mineiros te abraçam, choram, agradecem. Um deles faz questão de te dar o próprio traje reforçado. Mas você conta os rostos, e falta gente.\n\n— Tomé desceu atrás do brilho ontem — diz um velho mineiro. — Disse que ouvia alguém cantando. E o Chico fugiu para o lado do lago quando os goblins cochilaram. Nenhum dos dois voltou.",
+      "onEnter": [{"type": "flag", "flag": "mineiros_livres"}, {"type": "item", "item": "traje-mineiro"}, {"type": "relation", "npc": "bruno", "delta": 10}],
       "options": [
-        { "id": "descer-tome", "label": "Descer atrás de Tomé", "keywords": ["descer", "tome", "brilho", "procurar"], "outcome": { "goto": "santuario" } },
+        {
+          "id": "descer-tome",
+          "label": "Mandar todos para casa e descer atrás de Tomé",
+          "keywords": ["descer", "tome", "brilho", "procurar"],
+          "outcome": { "text": "Os mineiros sobem em fila, de mãos dadas. Você desce na direção contrária.", "goto": "tunel" }
+        },
         {
           "id": "voltar",
           "label": "Levar os mineiros para fora e desistir de Tomé",
@@ -414,7 +642,6 @@
         }
       ]
     },
-
     "capturado": {
       "text": "Você acorda amarrado, com a cabeça latejando, num canto da galeria dos goblins. Um goblin magricela vigia, entediado, girando suas coisas nas mãos.",
       "options": [
@@ -425,11 +652,14 @@
           "check": {
             "skill": "acrobacia",
             "dc": 12,
-            "success": { "text": "Os nós cedem. Você recupera suas coisas, abre as correntes dos mineiros e todos escapam enquanto o vigia cochila.", "goto": "libertacao" },
+            "success": {
+              "text": "Os nós cedem. Você recupera suas coisas, abre as correntes dos mineiros e todos escapam enquanto o vigia cochila.",
+              "goto": "libertacao"
+            },
             "failure": {
-              "text": "O vigia percebe e chama Grakk. — Esse aí vai de presente pra Coisa! — Você é arrastado túnel abaixo, rumo ao brilho azul.",
-              "effects": [{ "type": "hp", "amount": -2 }],
-              "goto": "santuario"
+              "text": "O vigia percebe e chama Grakk. — Esse aí vai de presente pra Coisa! — Você é arrastado túnel abaixo. Na beira de um lago brilhante, um uivo sai do fundo da terra, e os goblins fogem largando você e suas coisas.",
+              "effects": [{"type": "hp", "amount": -2}],
+              "goto": "lago"
             }
           }
         },
@@ -442,22 +672,21 @@
             "dc": 12,
             "success": { "text": "Você jura que Grakk mandou te soltar. O vigia, confuso, obedece. Em minutos, os mineiros estão livres.", "goto": "libertacao" },
             "failure": {
-              "text": "O vigia ri e chama os outros. Você é arrastado túnel abaixo, rumo ao brilho azul, como oferenda.",
-              "effects": [{ "type": "hp", "amount": -2 }],
-              "goto": "santuario"
+              "text": "O vigia ri e chama os outros. Você é arrastado túnel abaixo como oferenda, até que um uivo sai do fundo da terra. Os goblins fogem e largam você e suas coisas na beira de um lago brilhante.",
+              "effects": [{"type": "hp", "amount": -2}],
+              "goto": "lago"
             }
           }
         }
       ],
       "freeText": {
-        "dmNotes": "O herói está amarrado; ações físicas são limitadas. O vigia é preguiçoso e guloso. Uma falha grave leva o herói a ser oferecido à Coisa (santuário).",
-        "returnTo": ["libertacao", "santuario"],
+        "dmNotes": "O herói está amarrado; ações físicas são limitadas. O vigia é preguiçoso e guloso. Uma falha grave leva o herói a ser oferecido à Coisa (lago subterrâneo).",
+        "returnTo": ["libertacao", "lago"],
         "maxDetour": 2
       }
     },
-
     "santuario": {
-      "text": "Uma caverna enorme, com colunas entalhadas por anões há séculos. No centro, um cristal do tamanho de um homem pulsa em azul. Diante dele, ajoelhado e de olhar vazio, está Tomé, cantarolando baixinho.\n\nAtrás do cristal, algo se mexe. Dezenas de patas estalam na pedra. Uma centopeia gigante ergue a cabeça, com mandíbulas do tamanho de foices.",
+      "text": "Uma caverna enorme, com colunas entalhadas por anões há séculos. No centro, um cristal do tamanho de um homem pulsa em azul, com uma falha recente no flanco. Diante dele, ajoelhado e de olhar vazio, está Tomé, cantarolando uma música torta.\n\nAtrás do cristal, algo se mexe. Dezenas de patas estalam na pedra. Uma criatura de casca clara ergue a cabeça, com mandíbulas do tamanho de foices. Ainda não te viu.",
       "options": [
         {
           "id": "lutar",
@@ -472,21 +701,25 @@
           "check": {
             "skill": "atletismo",
             "dc": 13,
-            "success": { "text": "Você joga Tomé no ombro e dispara. As mandíbulas fecham no ar, a um palmo das suas costas.", "goto": "final-fuga" },
+            "success": {
+              "text": "Você joga Tomé no ombro e dispara. As mandíbulas fecham no ar, a um palmo das suas costas.",
+              "goto": "desabamento",
+              "effects": [{"type": "flag", "flag": "guardia_viva"}, {"type": "xp", "amount": 30}]
+            },
             "failure": { "text": "Tomé resiste, preso ao transe. A criatura bloqueia a saída. Não há escolha.", "goto": "combate-final" }
           }
         },
         {
           "id": "cristal-arcano",
           "label": "Usar magia para acalmar o cristal",
-          "requires": { "any": [{ "classIs": "mago" }, { "classIs": "bruxo" }] },
+          "requires": { "any": [{"classIs": "mago"}, {"classIs": "bruxo"}] },
           "check": {
             "skill": "arcanismo",
             "dc": 13,
             "success": {
-              "text": "Você entende o padrão: o cristal estava desafinado, e é isso que enlouquece a criatura. Com um gesto, você devolve o ritmo antigo. A luz fica suave. A centopeia recua para as profundezas e Tomé pisca, acordando.",
-              "effects": [{ "type": "item", "item": "amuleto-pedra" }],
-              "goto": "final-heroico"
+              "text": "Você entende o padrão: o cristal está desafinado, e é isso que enlouquece a criatura. Com um gesto, você devolve o ritmo antigo. A luz fica suave. A Guardiã recua para o fundo da caverna e Tomé pisca, acordando.",
+              "effects": [{"type": "xp", "amount": 40}],
+              "goto": "cristal-calmo"
             },
             "failure": { "text": "O cristal reage com um estalo. A criatura investe!", "goto": "combate-final" }
           }
@@ -494,80 +727,165 @@
         {
           "id": "prece",
           "label": "Erguer o símbolo sagrado e expulsar a criatura",
-          "requires": { "any": [{ "classIs": "clerigo" }, { "classIs": "paladino" }] },
+          "requires": { "any": [{"classIs": "clerigo"}, {"classIs": "paladino"}] },
           "check": {
             "skill": "religiao",
             "dc": 13,
             "success": {
-              "text": "Uma luz dourada se derrama do seu símbolo. A criatura sibila, cega, e foge pelas fendas. O transe de Tomé se desfaz.",
-              "effects": [{ "type": "item", "item": "amuleto-pedra" }],
-              "goto": "final-heroico"
+              "text": "Uma luz dourada se derrama do seu símbolo. A criatura baixa a cabeça, como quem reconhece um hino, e se enrola no fundo da caverna. O transe de Tomé se desfaz.",
+              "effects": [{"type": "xp", "amount": 40}],
+              "goto": "cristal-calmo"
             },
             "failure": { "text": "A luz tremula e apaga. A criatura avança!", "goto": "combate-final" }
           }
         },
         {
           "id": "runas-cristal",
-          "label": "Recitar a canção anã das runas",
+          "label": "Cantar a música das runas",
           "requires": { "flag": "sabe_do_cristal" },
           "hideIfLocked": true,
           "outcome": {
-            "text": "Você recita as palavras gravadas no túnel. O cristal responde, a luz se acalma, e a criatura volta a dormir enrolada nas profundezas. Tomé desaba nos seus braços, acordado.",
-            "effects": [{ "type": "item", "item": "amuleto-pedra" }, { "type": "xp", "amount": 20 }],
-            "goto": "final-heroico"
+            "text": "Nota por nota, como estava gravado na pedra. O cristal responde, a luz se acalma, e a criatura se enrola no fundo da caverna. Tomé desaba nos seus braços, acordado.",
+            "effects": [{"type": "xp", "amount": 40}],
+            "goto": "cristal-calmo"
           }
+        },
+        {
+          "id": "cantiga",
+          "label": "Cantar a cantiga do Velho Musgo",
+          "keywords": ["cantar", "cantiga", "musica"],
+          "requires": { "flag": "cantiga" },
+          "hideIfLocked": true,
+          "check": {
+            "skill": "intuicao",
+            "dc": 9,
+            "success": {
+              "text": "Sua voz treme, mas acerta as três notas. A criatura para. Escuta. E deita, devagar, como um cachorro velho. Tomé acorda no meio do refrão.",
+              "effects": [{"type": "xp", "amount": 40}],
+              "goto": "cristal-calmo"
+            },
+            "failure": { "text": "Você erra a segunda nota. A criatura se vira para você com muita atenção.", "goto": "combate-final" }
+          }
+        },
+        {
+          "id": "encaixar",
+          "label": "Correr até o cristal e encaixar a lasca",
+          "keywords": ["lasca", "encaixar", "consertar"],
+          "requires": { "item": "cristal-azul" },
+          "hideIfLocked": true,
+          "check": {
+            "skill": "acrobacia",
+            "dc": 10,
+            "success": {
+              "text": "Você desliza por baixo das mandíbulas e aperta a lasca na falha. Um acorde limpo atravessa a montanha inteira. A criatura deita. Tomé acorda. O cristal está inteiro.",
+              "effects": [{"type": "item", "item": "cristal-azul", "remove": true}, {"type": "flag", "flag": "cristal_curado"}, {"type": "xp", "amount": 60}],
+              "goto": "cristal-calmo"
+            },
+            "failure": {
+              "text": "Seus dedos quase alcançam a falha, mas uma pata te joga longe. A lasca volta para a sua mão. A criatura, para cima de você.",
+              "goto": "combate-final"
+            }
+          }
+        },
+        {
+          "id": "recuar",
+          "label": "Recuar sem ser visto e se preparar",
+          "keywords": ["recuar", "voltar", "preparar", "sair"],
+          "outcome": { "goto": "cripta" }
         }
       ],
       "freeText": {
-        "dmNotes": "O cristal é um artefato anão que acalmava o Guardião (a centopeia). Uma rachadura nele o 'desafinou', enlouquecendo a criatura e enfeitiçando Tomé (que ouvia a canção). Barulho alto ou luz forte assustam a criatura por um instante. Acalmar o cristal (música, magia, conserto) resolve sem luta. Resolver tudo de graça não vale: exija teste ou leve à luta.",
-        "returnTo": ["combate-final", "final-fuga"],
+        "dmNotes": "O cristal é um artefato anão que acalma a Guardiã (a criatura). Osório, o capataz, lascou a pedra: a música ficou errada, enlouqueceu a criatura e enfeitiçou Tomé. Barulho alto ou luz forte assustam a criatura por um instante. Acalmar o cristal (música, magia, conserto) resolve sem luta. Resolver tudo de graça não vale: exija teste ou leve à luta.",
+        "returnTo": ["combate-final", "cristal-calmo"],
         "maxDetour": 3
-      }
+      },
+      "variacoes": [
+        { "requires": {"item": "cristal-azul"}, "text": "No seu bolso, a lasca começa a vibrar. A falha no cristal tem exatamente o formato dela." },
+        { "requires": {"flag": "cantiga"}, "text": "Você reconhece a melodia. É a cantiga do Velho Musgo, com três notas erradas." }
+      ]
     },
-
     "combate-final": {
-      "text": "O Rastejante das Profundezas avança, patas batendo como chuva de granizo.",
+      "text": "A Guardiã das profundezas avança, patas batendo como chuva de granizo.",
       "combat": {
         "enemies": ["rastejante"],
-        "intro": "⚔️ Combate final! Proteja Tomé!",
-        "onWin": { "text": "Com um último golpe, a criatura desaba e se contorce até parar. O cristal escurece. Tomé desperta, confuso, nos seus braços.", "effects": [{ "type": "xp", "amount": 40 }], "goto": "final-heroico" },
+        "intro": "⚔️ Combate final! Proteja Tomé! A casca dela racha com fogo e com martelo.",
+        "onWin": {
+          "text": "Com um último golpe, a criatura desaba e se contorce até parar. Tomé desperta, confuso, nos seus braços.",
+          "effects": [{"type": "xp", "amount": 60}, {"type": "flag", "flag": "guardia_morta"}],
+          "goto": "cristal-escuro"
+        },
         "onLose": { "text": "As mandíbulas te arremessam contra uma coluna. Tudo gira...", "goto": "final-sombrio" }
       }
     },
-
     "final-heroico": {
-      "text": "A porta da Caneca Rachada se abre e Tomé entra apoiado no seu ombro. Marta derruba uma bandeja inteira e corre para abraçá-lo. A vila inteira vem ver. Naquela noite, a cerveja é de graça, e o seu nome é cantado até de madrugada. Tomé te entrega um embrulho pesado: placas anãs que ele achou ao lado do cristal. — Isso esperou séculos por alguém como você.",
+      "text": "A porta da Caneca Rachada se abre e Tomé entra apoiado no seu ombro. Marta derruba uma bandeja inteira e corre para abraçá-lo. A vila toda vem ver. Naquela noite, a cerveja é de graça, e o seu nome é cantado até de madrugada.",
       "onEnter": [
         { "type": "resolveAgreement", "id": "trazer-tome", "status": "cumprido" },
         { "type": "resolveAgreement", "id": "pacto-grakk", "status": "cumprido" },
         { "type": "relation", "npc": "marta", "delta": 30 },
         { "type": "xp", "amount": 60 },
-        { "type": "gold", "amount": 25 },
-        { "type": "item", "item": "placas-santuario" }
+        { "type": "gold", "amount": 25 }
       ],
-      "ending": { "kind": "vitoria", "title": "O herói de Pedravale" }
+      "ending": { "kind": "vitoria", "title": "O herói de Pedravale" },
+      "variacoes": [
+        {
+          "requires": { "flag": "salvou_chico" },
+          "text": "Na porta da casa ao lado, Chico ergue Lia no colo. Ela conta nos dedos os jantares que ele deve."
+        },
+        {
+          "requires": { "all": [{"flag": "falou_lia"}, {"notFlag": "salvou_chico"}] },
+          "text": "Lia espera na rua até o último mineiro passar. Depois entra em casa, sozinha, com a boneca."
+        },
+        { "requires": {"flag": "osorio_denunciado"}, "text": "Osório deixou a vila antes do amanhecer. Na porta dele, alguém riscou uma picareta." },
+        {
+          "requires": { "all": [{"flag": "osorio_confessou"}, {"notFlag": "osorio_denunciado"}] },
+          "text": "Osório sobe numa mesa e conta a todos o que fez. Ninguém aplaude, mas alguém puxa uma cadeira para ele."
+        },
+        { "requires": {"flag": "cristal_curado"}, "text": "Do fundo da montanha, bem baixinho, vem uma música. Desta vez, ninguém tem medo dela." },
+        {
+          "requires": { "all": [{"flag": "guardia_morta"}, {"notFlag": "cristal_curado"}] },
+          "text": "A mina não canta mais. Ninguém comenta, mas todos repararam."
+        }
+      ]
     },
-
     "final-fuga": {
-      "text": "Você e Tomé saem da mina sob a luz do amanhecer. Ele está vivo, mas a criatura continua lá embaixo, e a mina, agora, está fechada para sempre. Marta chora de alívio. — Você trouxe ele de volta. É o que importa.",
+      "text": "Você e Tomé descem a encosta com a mina fechada para sempre às suas costas. Ele está vivo. A criatura também, em algum lugar embaixo dos seus pés. Marta chora de alívio. — Você trouxe ele de volta. É o que importa.",
       "onEnter": [
         { "type": "resolveAgreement", "id": "trazer-tome", "status": "cumprido" },
+        { "type": "resolveAgreement", "id": "pacto-grakk", "status": "cumprido" },
         { "type": "relation", "npc": "marta", "delta": 20 },
         { "type": "xp", "amount": 50 },
         { "type": "gold", "amount": 15 }
       ],
-      "ending": { "kind": "vitoria", "title": "Vivos, por um fio" }
+      "ending": { "kind": "vitoria", "title": "Vivos, por um fio" },
+      "variacoes": [
+        {
+          "requires": { "flag": "salvou_chico" },
+          "text": "Na porta da casa ao lado, Chico ergue Lia no colo. Ela conta nos dedos os jantares que ele deve."
+        },
+        {
+          "requires": { "all": [{"flag": "falou_lia"}, {"notFlag": "salvou_chico"}] },
+          "text": "Lia espera na rua até o último mineiro passar. Depois entra em casa, sozinha, com a boneca."
+        },
+        { "requires": {"flag": "osorio_denunciado"}, "text": "Osório deixou a vila antes do amanhecer. Na porta dele, alguém riscou uma picareta." },
+        {
+          "requires": { "all": [{"flag": "osorio_confessou"}, {"notFlag": "osorio_denunciado"}] },
+          "text": "Osório sobe numa mesa e conta a todos o que fez. Ninguém aplaude, mas alguém puxa uma cadeira para ele."
+        }
+      ]
     },
-
     "final-sombrio": {
-      "text": "Você acorda na encosta, sob as estrelas. Tomé está ao seu lado, sangrando, mas vivo: foi ele quem te arrastou para fora quando o transe se quebrou. A criatura ainda reina lá embaixo. Pedravale vai precisar de mais heróis... e você vai voltar mais forte.",
-      "onEnter": [
-        { "type": "resolveAgreement", "id": "trazer-tome", "status": "cumprido" },
-        { "type": "xp", "amount": 30 }
-      ],
-      "ending": { "kind": "neutro", "title": "Salvo por quem você veio salvar" }
+      "text": "Você acorda na encosta, sob as estrelas. Tomé está ao seu lado, sangrando, mas vivo: foi ele quem te arrastou para fora quando o transe se quebrou. A Guardiã ainda reina lá embaixo, e a música continua errada. Pedravale vai precisar de heróis... e você sabe o caminho.",
+      "onEnter": [{"type": "resolveAgreement", "id": "trazer-tome", "status": "cumprido"}, {"type": "xp", "amount": 30}],
+      "ending": { "kind": "neutro", "title": "Salvo por quem você veio salvar" },
+      "variacoes": [
+        {
+          "requires": { "flag": "salvou_chico" },
+          "text": "Na porta da casa ao lado, Chico ergue Lia no colo. Ela conta nos dedos os jantares que ele deve."
+        },
+        { "requires": {"flag": "mineiros_livres"}, "text": "Ao menos os outros mineiros estão em casa. Por sua causa." }
+      ]
     },
-
     "final-incompleto": {
       "text": "Você guia os mineiros para fora. A vila comemora... até Marta perceber quem falta. Ela não diz nada. Apenas fecha a porta da taverna. Às vezes, à noite, dizem que se ouve uma cantoria vinda do fundo da mina.",
       "onEnter": [
@@ -575,7 +893,1221 @@
         { "type": "relation", "npc": "marta", "delta": -40 },
         { "type": "xp", "amount": 40 }
       ],
-      "ending": { "kind": "neutro", "title": "A promessa quebrada" }
+      "ending": { "kind": "neutro", "title": "A promessa quebrada" },
+      "variacoes": [
+        {
+          "requires": { "flag": "salvou_chico" },
+          "text": "Na porta da casa ao lado, Chico ergue Lia no colo. Ela conta nos dedos os jantares que ele deve."
+        },
+        {
+          "requires": { "all": [{"flag": "falou_lia"}, {"notFlag": "salvou_chico"}] },
+          "text": "Lia espera na rua até o último mineiro passar. Depois entra em casa, sozinha, com a boneca."
+        }
+      ]
+    },
+    "curandeira": {
+      "text": "A casa de Inês cheira a hortelã e fumaça. Vidros coloridos borbulham sobre a bancada. Ela te olha de cima a baixo antes de dizer bom-dia.\n\n— Senta. Herói que manca não salva ninguém.",
+      "variacoes": [
+        {
+          "requires": { "all": [{"notFlag": "comprou_antidoto"}, {"notFlag": "entrou_mina"}] },
+          "text": "— Se encontrar um cogumelo que brilha lá embaixo, me traz um. Faço valer a pena."
+        }
+      ],
+      "options": [
+        {
+          "id": "cuidar",
+          "label": "Pedir que ela cuide dos ferimentos (3 de ouro)",
+          "keywords": ["cuidar", "ferimento", "curar", "tratar"],
+          "requires": { "goldAtLeast": 3 },
+          "outcome": {
+            "text": "Inês limpa, costura e enfaixa. Arde, mas funciona.",
+            "effects": [{"type": "gold", "amount": -3}, {"type": "hp", "amount": 99}],
+            "goto": "curandeira"
+          }
+        },
+        {
+          "id": "antidoto",
+          "label": "Comprar um antídoto (8 de ouro)",
+          "keywords": ["antidoto", "veneno"],
+          "requires": { "all": [{"goldAtLeast": 8}, {"notFlag": "comprou_antidoto"}] },
+          "outcome": {
+            "text": "— Tem aranha grande naquela mina. Bebe antes, não depois.",
+            "effects": [{"type": "gold", "amount": -8}, {"type": "item", "item": "antidoto"}, {"type": "flag", "flag": "comprou_antidoto"}],
+            "goto": "curandeira"
+          }
+        },
+        {
+          "id": "erva",
+          "label": "Comprar ervas de cura (4 de ouro)",
+          "keywords": ["erva", "ervas", "folhas"],
+          "requires": { "goldAtLeast": 4 },
+          "outcome": {
+            "text": "Ela amarra um maço de folhas com barbante. — Mastiga e aguenta o gosto.",
+            "effects": [{"type": "gold", "amount": -4}, {"type": "item", "item": "erva-cura"}],
+            "goto": "curandeira"
+          }
+        },
+        {
+          "id": "dar-cogumelo",
+          "label": "Entregar o cogumelo brilhante",
+          "keywords": ["cogumelo", "entregar", "brilhante"],
+          "requires": { "item": "cogumelo" },
+          "hideIfLocked": true,
+          "outcome": {
+            "text": "Inês fica muda pela primeira vez. Em minutos, o cogumelo vira um frasco vermelho-escuro, quase quente. — Isso levanta até defunto. Leva. É seu por direito.",
+            "effects": [
+              { "type": "item", "item": "cogumelo", "remove": true },
+              { "type": "item", "item": "pocao-cura-maior" },
+              { "type": "relation", "npc": "ines", "delta": 20 },
+              { "type": "xp", "amount": 15 }
+            ],
+            "goto": "curandeira"
+          }
+        },
+        { "id": "sair", "label": "Voltar para a rua", "keywords": ["sair", "rua", "voltar", "vila"], "outcome": {"goto": "vila"} }
+      ],
+      "freeText": {
+        "dmNotes": "Inês é a curandeira, casada com Bruno. Sabe de ferimentos, venenos e ervas. Já tratou mineiros com zumbido no ouvido depois de ouvirem a cantoria. Quer um cogumelo brilhante do lago subterrâneo. Não dá remédio de graça.",
+        "returnTo": ["vila"],
+        "maxDetour": 2
+      }
+    },
+    "menina": {
+      "text": "A menina tem uns sete anos e segura a boneca com as duas mãos.\n\n— Meu pai é o Chico. Ele disse que voltava antes do jantar. — Ela conta nos dedos. — Já foram seis jantares... não, dois. Você vai lá buscar ele?",
+      "options": [
+        {
+          "id": "prometer",
+          "label": "Prometer trazer o pai dela",
+          "keywords": ["prometo", "sim", "trazer", "pai", "buscar"],
+          "outcome": {
+            "text": "Lia tira do pescoço um apito de lata. — É pra ele me achar quando eu me perco. Agora é pra você achar ele. E os bichos da mina odeiam.",
+            "effects": [
+              { "type": "agreement", "id": "pai-lia", "npc": "lia", "text": "Trazer Chico, o pai de Lia, de volta para casa." },
+              { "type": "item", "item": "apito" },
+              { "type": "relation", "npc": "lia", "delta": 20 },
+              { "type": "flag", "flag": "falou_lia" }
+            ],
+            "goto": "vila"
+          }
+        },
+        {
+          "id": "verdade",
+          "label": "Dizer a verdade: você não sabe se ele está vivo",
+          "keywords": ["verdade", "sei", "talvez", "vivo"],
+          "check": {
+            "skill": "intuicao",
+            "dc": 11,
+            "success": {
+              "text": "Você se abaixa até a altura dela e diz que não sabe, mas que vai procurar. Ela pensa, funga e te entrega um apito de lata. — Gente que mente promete mais rápido. Leva. Os bichos odeiam.",
+              "effects": [
+                { "type": "agreement", "id": "pai-lia", "npc": "lia", "text": "Procurar Chico, o pai de Lia." },
+                { "type": "item", "item": "apito" },
+                { "type": "relation", "npc": "lia", "delta": 30 },
+                { "type": "flag", "flag": "falou_lia" },
+                { "type": "xp", "amount": 10 }
+              ],
+              "goto": "vila"
+            },
+            "failure": {
+              "text": "As palavras saem erradas. O queixo dela treme, e ela corre para dentro de casa.",
+              "effects": [{"type": "relation", "npc": "lia", "delta": -10}, {"type": "flag", "flag": "falou_lia"}],
+              "goto": "vila"
+            }
+          }
+        },
+        {
+          "id": "passar",
+          "label": "Seguir caminho sem prometer nada",
+          "keywords": ["seguir", "sair", "nada"],
+          "outcome": {
+            "text": "Você sente o olhar dela nas suas costas até a esquina.",
+            "effects": [{"type": "flag", "flag": "falou_lia"}, {"type": "relation", "npc": "lia", "delta": -5}],
+            "goto": "vila"
+          }
+        }
+      ]
+    },
+    "capataz": {
+      "text": "A porta abre um palmo. Osório tem o bigode despenteado e olheiras fundas. Um capacete de mineiro pende da mão dele, como se tivesse saído e desistido no caminho.\n\n— A mina está fechada. Não tenho nada para dizer.",
+      "options": [
+        {
+          "id": "mostrar-diario",
+          "label": "Mostrar o diário dele",
+          "keywords": ["diario", "mostrar", "pagina"],
+          "requires": { "item": "diario" },
+          "hideIfLocked": true,
+          "outcome": {
+            "text": "Osório lê a própria letra e murcha como um saco vazio.",
+            "effects": [{"type": "item", "item": "diario", "remove": true}, {"type": "xp", "amount": 10}],
+            "goto": "capataz-confessa"
+          }
+        },
+        {
+          "id": "pressionar",
+          "label": "Encostar o pé na porta e exigir a verdade",
+          "keywords": ["exigir", "verdade", "pressionar", "ameacar", "porta"],
+          "check": {
+            "skill": "intimidacao",
+            "dc": 12,
+            "success": { "text": "Você não levanta a voz. Não precisa. Osório larga a maçaneta.", "goto": "capataz-confessa" },
+            "failure": {
+              "text": "— Fora da minha casa! — A porta bate, e a tranca corre duas vezes.",
+              "effects": [{"type": "flag", "flag": "falou_osorio"}, {"type": "relation", "npc": "osorio", "delta": -10}],
+              "goto": "vila"
+            }
+          }
+        },
+        {
+          "id": "ouvir",
+          "label": "Dizer que ainda dá tempo de consertar",
+          "keywords": ["consertar", "tempo", "calma", "ajudar", "conversar"],
+          "check": {
+            "skill": "persuasao",
+            "dc": 12,
+            "success": {
+              "text": "Ele respira fundo, uma, duas vezes. — Entra. Antes que eu mude de ideia.",
+              "effects": [{"type": "relation", "npc": "osorio", "delta": 10}],
+              "goto": "capataz-confessa"
+            },
+            "failure": {
+              "text": "— Consertar? Você não faz ideia. — Ele fecha a porta devagar, o que é pior do que bater.",
+              "effects": [{"type": "flag", "flag": "falou_osorio"}],
+              "goto": "vila"
+            }
+          }
+        },
+        { "id": "sair", "label": "Deixar o homem em paz", "keywords": ["sair", "paz", "embora"], "outcome": {"goto": "vila"} }
+      ],
+      "freeText": {
+        "dmNotes": "Osório mandou cavar até uma porta anã e bateu com a picareta no cristal para levar uma lasca. Desde então a pedra canta desafinada e os homens sumiram. Ele tem a lasca em casa. Só confessa se for pressionado com jeito ou se virem o diário.",
+        "returnTo": ["vila"],
+        "maxDetour": 2
+      }
+    },
+    "capataz-confessa": {
+      "text": "Osório abre uma gaveta e desembrulha um pano. Dentro, uma lasca azul do tamanho de um dedo pulsa devagar.\n\n— Achamos uma porta de anão no fundo. Atrás dela, um cristal que cantava. Eu quis um pedaço. Bati com a picareta. — A voz dele falha. — Desde então a música ficou errada. E o que dormia ali não dorme mais.",
+      "options": [
+        {
+          "id": "levar",
+          "label": "Levar a lasca para devolver ao cristal",
+          "keywords": ["levar", "lasca", "devolver", "cristal"],
+          "outcome": {
+            "text": "— Se ela couber de volta, talvez a música se acerte. — Osório aperta sua mão com as duas dele. — Diga aos homens que a culpa foi minha.",
+            "effects": [
+              { "type": "item", "item": "cristal-azul" },
+              { "type": "flag", "flag": "falou_osorio" },
+              { "type": "flag", "flag": "sabe_da_criatura" },
+              { "type": "flag", "flag": "osorio_confessou" },
+              { "type": "relation", "npc": "osorio", "delta": 15 },
+              { "type": "xp", "amount": 20 }
+            ],
+            "goto": "vila"
+          }
+        },
+        {
+          "id": "denunciar",
+          "label": "Levar a lasca e contar tudo a Marta",
+          "keywords": ["denunciar", "contar", "marta", "culpa"],
+          "outcome": {
+            "text": "Marta escuta sem piscar. Depois atravessa a rua, e a vila inteira ouve o tapa. Osório não se defende.",
+            "effects": [
+              { "type": "item", "item": "cristal-azul" },
+              { "type": "flag", "flag": "falou_osorio" },
+              { "type": "flag", "flag": "sabe_da_criatura" },
+              { "type": "flag", "flag": "osorio_confessou" },
+              { "type": "flag", "flag": "osorio_denunciado" },
+              { "type": "relation", "npc": "osorio", "delta": -30 },
+              { "type": "relation", "npc": "marta", "delta": 10 },
+              { "type": "xp", "amount": 20 }
+            ],
+            "goto": "vila"
+          }
+        }
+      ]
+    },
+    "deposito": {
+      "text": "O depósito é mais velho que a mina: pedra lavrada por anões, com grades onde os mineiros guardam ferramenta. O cheiro é horrível. Entre os sacos rasgados, dois ratos do tamanho de cachorros erguem a cabeça.",
+      "options": [
+        { "id": "lutar", "label": "Enfrentar os ratos", "keywords": ["lutar", "atacar", "ratos", "matar"], "outcome": {"goto": "combate-ratos"} },
+        {
+          "id": "apitar",
+          "label": "Soprar o apito de Lia",
+          "keywords": ["apito", "soprar", "assobiar"],
+          "requires": { "item": "apito" },
+          "hideIfLocked": true,
+          "outcome": {
+            "text": "O som corta a sala como faca. Os ratos se atropelam por um buraco na parede, guinchando mais alto que o apito.",
+            "effects": [{"type": "xp", "amount": 20}],
+            "goto": "deposito-livre"
+          }
+        },
+        {
+          "id": "fininho",
+          "label": "Pegar o que der sem fazer barulho",
+          "keywords": ["silencio", "fininho", "pegar", "furtar"],
+          "check": {
+            "skill": "furtividade",
+            "dc": 13,
+            "success": {
+              "text": "Um passo de cada vez. Os ratos voltam a roer, e você fecha a grade entre eles e as prateleiras.",
+              "effects": [{"type": "xp", "amount": 20}],
+              "goto": "deposito-livre"
+            },
+            "failure": { "text": "Uma pá escorrega da parede. Claro que escorrega.", "goto": "combate-ratos" }
+          }
+        },
+        { "id": "voltar", "label": "Fechar a grade e voltar", "keywords": ["voltar", "fechar", "sair"], "outcome": {"goto": "tunel"} }
+      ]
+    },
+    "combate-ratos": {
+      "text": "Os ratos avançam pelos dois lados, com os dentes amarelos à mostra.",
+      "combat": {
+        "enemies": ["rato", "rato"],
+        "intro": "⚔️ Combate! Dois ratos gigantes.",
+        "onWin": {
+          "text": "O último rato para de se mexer. Agora dá para respirar. Pela boca.",
+          "effects": [{"type": "xp", "amount": 25}],
+          "goto": "deposito-livre"
+        },
+        "onLose": { "text": "Suas pernas falham. A última coisa que você sente é alguém pequeno e úmido te puxando pelos pés.", "goto": "socorro" },
+        "onFlee": { "text": "Você sai de costas e bate a grade na cara deles.", "goto": "tunel" }
+      }
+    },
+    "deposito-livre": {
+      "text": "Com a sala livre, dá para ver o que sobrou: corda boa, um bloco de minério de ferro que ninguém carregou e a caixinha do pagamento da semana. No fundo, um armário trancado com o símbolo de Inês.",
+      "onEnter": [
+        { "type": "flag", "flag": "deposito_vazio" },
+        { "type": "item", "item": "corda" },
+        { "type": "item", "item": "minerio" },
+        { "type": "gold", "amount": 10 }
+      ],
+      "options": [
+        {
+          "id": "gazua",
+          "label": "Abrir a fechadura do armário com jeito",
+          "keywords": ["fechadura", "abrir", "gazua", "destrancar"],
+          "check": {
+            "skill": "ladinagem",
+            "dc": 11,
+            "success": {
+              "text": "A tranca cede com um estalo educado. Lá dentro, um kit de primeiros socorros e um frasco que é melhor não sacudir.",
+              "effects": [{"type": "item", "item": "kit-cura"}, {"type": "item", "item": "fogo-alquimico"}],
+              "goto": "tunel"
+            },
+            "failure": { "text": "A gazua quebra lá dentro. O armário continua fechado, agora para sempre.", "goto": "tunel" }
+          }
+        },
+        {
+          "id": "forca",
+          "label": "Arrombar o armário",
+          "keywords": ["arrombar", "forca", "quebrar", "chutar"],
+          "check": {
+            "skill": "atletismo",
+            "dc": 12,
+            "success": {
+              "text": "A porta sai inteira, com dobradiça e tudo. Um kit de primeiros socorros cai no seu colo. Um frasco de fogo alquímico quase cai no chão. Quase.",
+              "effects": [{"type": "item", "item": "kit-cura"}, {"type": "item", "item": "fogo-alquimico"}],
+              "goto": "tunel"
+            },
+            "failure": {
+              "text": "A porta abre, mas o frasco lá dentro quebra e pega fogo. Você salva o kit e perde a sobrancelha.",
+              "effects": [{"type": "item", "item": "kit-cura"}, {"type": "hp", "amount": -3}],
+              "goto": "tunel"
+            }
+          }
+        },
+        { "id": "ir", "label": "Deixar o armário e seguir", "keywords": ["seguir", "sair", "voltar", "tunel"], "outcome": {"goto": "tunel"} }
+      ]
+    },
+    "toca": {
+      "text": "A toca dos goblins é um ninho de coisas roubadas: panelas, botas sem par, sacos de moeda e ossos que você prefere não identificar. Um baú bonito demais descansa junto da parede, com o ferrolho aberto.",
+      "options": [
+        {
+          "id": "sacos",
+          "label": "Pegar só as moedas espalhadas",
+          "keywords": ["moedas", "sacos", "ouro", "pegar"],
+          "outcome": {
+            "text": "Você enche o bolso e não olha para trás. O baú parece... decepcionado.",
+            "effects": [{"type": "gold", "amount": 15}, {"type": "flag", "flag": "toca_saqueada"}],
+            "goto": "tunel"
+          }
+        },
+        {
+          "id": "examinar",
+          "label": "Examinar o baú antes de tocar",
+          "keywords": ["examinar", "bau", "olhar", "investigar"],
+          "check": {
+            "skill": "percepcao",
+            "dc": 11,
+            "success": {
+              "text": "O baú está respirando. Você acerta um chute nele antes que ele acerte você.",
+              "effects": [{"type": "xp", "amount": 15}, {"type": "flag", "flag": "toca_saqueada"}],
+              "goto": "combate-mimico"
+            },
+            "failure": {
+              "text": "Parece um baú comum. Aí a tampa mostra os dentes e fecha no seu braço.",
+              "effects": [{"type": "hp", "amount": -3}, {"type": "flag", "flag": "toca_saqueada"}],
+              "goto": "combate-mimico"
+            }
+          }
+        },
+        { "id": "voltar", "label": "Sair sem mexer em nada", "keywords": ["voltar", "sair"], "outcome": {"goto": "tunel"} }
+      ]
+    },
+    "combate-mimico": {
+      "text": "O baú se levanta sobre quatro patas roxas. A língua dele é maior que você.",
+      "combat": {
+        "enemies": ["mimico"],
+        "intro": "⚔️ Combate! O baú era um mímico.",
+        "onWin": {
+          "text": "O bicho cospe tudo que engoliu nos últimos anos: ouro, uma poção de força e um pergaminho mágico, só um pouco babado.",
+          "effects": [
+            { "type": "xp", "amount": 40 },
+            { "type": "gold", "amount": 25 },
+            { "type": "item", "item": "pocao-forca" },
+            { "type": "item", "item": "pergaminho-magico" }
+          ],
+          "goto": "tunel"
+        },
+        "onLose": {
+          "text": "A tampa fecha. Está escuro, úmido e apertado. Depois de um tempo, ele te cospe: aparentemente, você não é gostoso.",
+          "goto": "socorro"
+        },
+        "onFlee": { "text": "Baú não corre muito. Você corre.", "goto": "tunel" }
+      }
+    },
+    "ponte": {
+      "text": "O túnel termina num abismo. Uma ponte de corda balança sozinha, sem vento nenhum. Do outro lado, a luz azul fica mais forte. No teto, dezenas de pontinhos vermelhos piscam aos pares.",
+      "options": [
+        {
+          "id": "atravessar",
+          "label": "Atravessar com cuidado",
+          "keywords": ["atravessar", "cuidado", "ponte", "passar"],
+          "check": {
+            "skill": "acrobacia",
+            "dc": 11,
+            "success": {
+              "text": "Uma tábua por vez, sem olhar para baixo. Os pontinhos vermelhos continuam piscando, sonolentos.",
+              "effects": [{"type": "xp", "amount": 15}],
+              "goto": "lago"
+            },
+            "failure": {
+              "text": "Uma tábua se parte. O estalo ecoa no abismo, e o teto inteiro acorda.",
+              "effects": [{"type": "hp", "amount": -2}],
+              "goto": "combate-morcegos"
+            }
+          }
+        },
+        {
+          "id": "corda",
+          "label": "Prender a corda na cintura e atravessar",
+          "keywords": ["corda", "prender", "amarrar"],
+          "requires": { "item": "corda" },
+          "hideIfLocked": true,
+          "outcome": { "text": "Com a corda firme, até o tropeço no meio do caminho vira só um susto.", "effects": [{"type": "xp", "amount": 15}], "goto": "lago" }
+        },
+        {
+          "id": "apitar",
+          "label": "Soprar o apito e correr",
+          "keywords": ["apito", "soprar", "correr"],
+          "requires": { "item": "apito" },
+          "hideIfLocked": true,
+          "outcome": {
+            "text": "Centenas de asas explodem para longe do som. Você cruza a ponte no meio da ventania.",
+            "effects": [{"type": "xp", "amount": 20}],
+            "goto": "lago"
+          }
+        },
+        { "id": "voltar", "label": "Voltar pelo túnel", "keywords": ["voltar", "recuar", "tunel"], "outcome": {"goto": "tunel"} }
+      ],
+      "freeText": {
+        "dmNotes": "Ponte de corda velha sobre um abismo, com morcegos gigantes dormindo no teto. Barulho comum acorda os morcegos; som muito agudo espanta. Do outro lado fica o lago subterrâneo.",
+        "returnTo": ["lago", "combate-morcegos"],
+        "maxDetour": 2
+      }
+    },
+    "combate-morcegos": {
+      "text": "Dois morcegos enormes mergulham na sua direção enquanto a ponte balança.",
+      "combat": {
+        "enemies": ["morcego", "morcego"],
+        "intro": "⚔️ Combate! Morcegos gigantes sobre o abismo.",
+        "onWin": {
+          "text": "O último morcego some no escuro. Você termina a travessia de quatro, sem nenhuma vergonha.",
+          "effects": [{"type": "xp", "amount": 25}],
+          "goto": "lago"
+        },
+        "onLose": { "text": "A ponte vira. Você cai, cai, cai... e bate em água gelada.", "goto": "socorro" },
+        "onFlee": { "text": "Você se joga de volta para a beirada e corre pelo túnel.", "goto": "tunel" }
+      }
+    },
+    "lago": {
+      "text": "A galeria se abre num lago subterrâneo. Cogumelos do tamanho de árvores iluminam tudo de azul e verde. Uma criatura baixa, de chapéu vermelho pintado de branco, molha os pés na beira da água.",
+      "variacoes": [
+        { "requires": {"notFlag": "falou_musgo"}, "text": "— Mais um — diz ele, sem se virar. — Vocês pingam muito." },
+        { "requires": {"flag": "cantiga"}, "text": "O Velho Musgo cantarola baixinho, corrigindo o seu tom." },
+        { "requires": {"notFlag": "salvou_chico"}, "text": "De um corredor coberto de teias grossas vem um gemido abafado." }
+      ],
+      "onEnter": [{"type": "flag", "flag": "passou_ponte"}, {"type": "flag", "flag": "entrou_mina"}],
+      "options": [
+        {
+          "id": "conversar",
+          "label": "Sentar ao lado dele e puxar conversa",
+          "keywords": ["conversar", "falar", "sentar", "musgo"],
+          "requires": { "notFlag": "falou_musgo" },
+          "hideIfLocked": true,
+          "check": {
+            "skill": "intuicao",
+            "dc": 10,
+            "success": {
+              "text": "Você senta e espera. Muitas gotas depois, ele fala. — Todo mundo corre. Você sentou. Então escuta: a Guardiã não é má. É a música que quebrou. Eu canto, mas minha voz é pequena. — E ensina a cantiga, três vezes, até você acertar.",
+              "effects": [
+                { "type": "flag", "flag": "falou_musgo" },
+                { "type": "flag", "flag": "cantiga" },
+                { "type": "flag", "flag": "sabe_da_criatura" },
+                { "type": "relation", "npc": "musgo", "delta": 25 },
+                { "type": "xp", "amount": 20 }
+              ],
+              "goto": "lago"
+            },
+            "failure": {
+              "text": "— Fala rápido. Pensa rápido. Morre rápido — diz o cogumelo, e volta a olhar a água.",
+              "effects": [{"type": "flag", "flag": "falou_musgo"}],
+              "goto": "lago"
+            }
+          }
+        },
+        {
+          "id": "cogumelo",
+          "label": "Pedir um cogumelo brilhante",
+          "keywords": ["cogumelo", "pedir", "brilhante"],
+          "requires": { "notFlag": "pegou_cogumelo" },
+          "hideIfLocked": true,
+          "outcome": {
+            "text": "Ele pensa por três gotas e arranca um da própria sombra. — Para curar? Então cura.",
+            "effects": [{"type": "item", "item": "cogumelo"}, {"type": "flag", "flag": "pegou_cogumelo"}, {"type": "relation", "npc": "musgo", "delta": 5}],
+            "goto": "lago"
+          }
+        },
+        {
+          "id": "descansar",
+          "label": "Descansar à beira do lago",
+          "keywords": ["descansar", "dormir", "recuperar"],
+          "requires": { "notFlag": "descansou" },
+          "hideIfLocked": true,
+          "outcome": {
+            "text": "A água é morna. Você fecha os olhos por um instante e acorda inteiro, sem saber quanto tempo passou.",
+            "effects": [{"type": "hp", "amount": 99}, {"type": "flag", "flag": "descansou"}],
+            "goto": "lago"
+          }
+        },
+        {
+          "id": "teias",
+          "label": "Investigar o corredor cheio de teias",
+          "keywords": ["teias", "teia", "corredor", "aranha"],
+          "requires": { "notFlag": "salvou_chico" },
+          "hideIfLocked": true,
+          "outcome": { "goto": "ninho" }
+        },
+        {
+          "id": "cripta",
+          "label": "Seguir a luz azul por uma escadaria antiga",
+          "keywords": ["luz", "azul", "escada", "escadaria", "seguir", "cripta"],
+          "outcome": { "goto": "cripta" }
+        },
+        { "id": "voltar", "label": "Voltar para o túnel principal", "keywords": ["voltar", "tunel"], "outcome": {"goto": "tunel"} }
+      ],
+      "freeText": {
+        "dmNotes": "O Velho Musgo é um homem-cogumelo calmo e literal. Sabe que a criatura é a Guardiã do cristal, que a música quebrou quando lascaram a pedra e que a cantiga antiga a acalma. Não gosta de pressa. No corredor de teias há uma aranha gigante e um mineiro preso, Chico. A escadaria leva à cripta dos anões.",
+        "returnTo": ["cripta", "ninho"],
+        "maxDetour": 3
+      }
+    },
+    "socorro": {
+      "text": "Você acorda à beira de um lago que brilha. Uma criatura de chapéu vermelho aperta folhas molhadas contra o seu peito.\n\n— Quase virou adubo — diz ela, sem maldade. — Ainda não. Levanta quando a gota cair.",
+      "onEnter": [{"type": "hp", "amount": 12}, {"type": "gold", "amount": -5}, {"type": "flag", "flag": "passou_ponte"}],
+      "options": [{"id": "levantar", "label": "Esperar a gota e levantar", "keywords": ["levantar", "esperar", "acordar"], "outcome": {"goto": "lago"}}]
+    },
+    "ninho": {
+      "text": "As teias engolem o som dos seus passos. No fundo do corredor há um casulo do tamanho de um homem, e o casulo se mexe. Acima dele, oito olhos acompanham você.",
+      "variacoes": [{"requires": {"flag": "viu_acampamento"}, "text": "Um capacete de mineiro caído no chão tem um nome riscado: CHICO."}],
+      "options": [
+        { "id": "lutar", "label": "Atacar a aranha", "keywords": ["atacar", "lutar", "aranha", "matar"], "outcome": {"goto": "combate-aranha"} },
+        {
+          "id": "queimar",
+          "label": "Jogar fogo alquímico nas teias",
+          "keywords": ["fogo", "queimar", "frasco", "jogar"],
+          "requires": { "item": "fogo-alquimico" },
+          "hideIfLocked": true,
+          "outcome": {
+            "text": "As teias viram cortinas de fogo. A aranha some por uma fenda com as patas em chamas, e você corta o casulo antes que o calor chegue nele.",
+            "effects": [{"type": "item", "item": "fogo-alquimico", "remove": true}, {"type": "xp", "amount": 30}],
+            "goto": "casulo"
+          }
+        },
+        {
+          "id": "cortar",
+          "label": "Rastejar até o casulo e cortar em silêncio",
+          "keywords": ["rastejar", "cortar", "casulo", "silencio"],
+          "check": {
+            "skill": "furtividade",
+            "dc": 14,
+            "success": {
+              "text": "Fio por fio, sem fazer a teia tremer. A aranha ainda está olhando para onde você estava.",
+              "effects": [{"type": "xp", "amount": 35}],
+              "goto": "casulo"
+            },
+            "failure": { "text": "Um fio vibra. Só um. Basta.", "goto": "combate-aranha" }
+          }
+        },
+        { "id": "voltar", "label": "Voltar para o lago", "keywords": ["voltar", "lago", "recuar"], "outcome": {"goto": "lago"} }
+      ]
+    },
+    "combate-aranha": {
+      "text": "A aranha desce por um fio, sem pressa, pingando veneno.",
+      "combat": {
+        "enemies": ["aranha"],
+        "intro": "⚔️ Combate! Uma aranha gigante.",
+        "onWin": {
+          "text": "A aranha se encolhe, com as patas para cima. Você abre o casulo com as mãos.",
+          "effects": [{"type": "xp", "amount": 40}],
+          "goto": "casulo"
+        },
+        "onLose": { "text": "Suas pernas falham. A última coisa que você sente é alguém pequeno e úmido te puxando pelos pés.", "goto": "socorro" },
+        "onFlee": { "text": "Você sai arrancando teia do cabelo, com o casulo ainda gemendo lá atrás.", "goto": "lago" }
+      }
+    },
+    "casulo": {
+      "text": "Dentro do casulo há um homem pálido, vivo, que ri e chora ao mesmo tempo.\n\n— Chico. Meu nome é Chico. Tem uma menina lá em cima esperando para jantar.",
+      "variacoes": [{"requires": {"item": "apito"}, "text": "Ele reconhece o apito no seu pescoço e não consegue mais falar."}],
+      "onEnter": [
+        { "type": "flag", "flag": "salvou_chico" },
+        { "type": "resolveAgreement", "id": "pai-lia", "status": "cumprido" },
+        { "type": "relation", "npc": "chico", "delta": 40 },
+        { "type": "relation", "npc": "lia", "delta": 40 }
+      ],
+      "options": [
+        {
+          "id": "mandar",
+          "label": "Mostrar o caminho de volta para casa",
+          "keywords": ["casa", "caminho", "mostrar", "mandar"],
+          "outcome": {
+            "text": "Chico te dá tudo o que tem nos bolsos: um antídoto que nunca teve tempo de beber e algumas moedas. Depois sobe, cambaleando e assobiando.",
+            "effects": [{"type": "item", "item": "antidoto"}, {"type": "gold", "amount": 8}, {"type": "xp", "amount": 15}],
+            "goto": "lago"
+          }
+        }
+      ]
+    },
+    "cripta": {
+      "text": "A escadaria termina numa cripta de anões. Velas que ninguém acendeu queimam entre os sarcófagos. No fundo, uma porta de pedra treme no ritmo da luz azul. À direita, um arco leva a um lugar quente, com cheiro de metal.",
+      "variacoes": [{"requires": {"notFlag": "abriu_tumba"}, "text": "O maior dos sarcófagos tem uma coroa esculpida na tampa."}],
+      "options": [
+        {
+          "id": "ler",
+          "label": "Ler a inscrição da porta",
+          "keywords": ["ler", "inscricao", "porta", "runas"],
+          "requires": { "all": [{"notFlag": "leu_porta"}, {"notFlag": "sabe_do_cristal"}] },
+          "hideIfLocked": true,
+          "check": {
+            "skill": "historia",
+            "dc": 11,
+            "success": {
+              "text": "\"AQUI DORME A GUARDIÃ DO CRISTAL. SE A MÚSICA SE PERDER, CANTE.\" Abaixo, as notas, gravadas uma a uma. Você decora todas.",
+              "effects": [{"type": "flag", "flag": "leu_porta"}, {"type": "flag", "flag": "sabe_do_cristal"}, {"type": "xp", "amount": 20}],
+              "goto": "cripta"
+            },
+            "failure": {
+              "text": "Letras demais, ângulos demais. Você entende \"dorme\", \"cristal\" e o que pode ser uma receita de cerveja.",
+              "effects": [{"type": "flag", "flag": "leu_porta"}],
+              "goto": "cripta"
+            }
+          }
+        },
+        {
+          "id": "respeito",
+          "label": "Ajoelhar e pedir licença ao rei anão",
+          "keywords": ["respeito", "rezar", "ajoelhar", "licenca"],
+          "requires": { "notFlag": "abriu_tumba" },
+          "hideIfLocked": true,
+          "check": {
+            "skill": "religiao",
+            "dc": 12,
+            "success": {
+              "text": "As velas se inclinam para você. A tampa do maior sarcófago desliza sozinha, só o bastante. Sobre o peito do rei, uma armadura com veios azuis, estendida como um presente.",
+              "effects": [
+                { "type": "item", "item": "placas-santuario" },
+                { "type": "item", "item": "agua-benta" },
+                { "type": "flag", "flag": "abriu_tumba" },
+                { "type": "xp", "amount": 35 }
+              ],
+              "goto": "cripta"
+            },
+            "failure": { "text": "Você erra o nome do rei. Dá para saber, porque dois guardas mortos se levantam para corrigir.", "goto": "combate-ossos" }
+          }
+        },
+        {
+          "id": "abrir",
+          "label": "Forçar a tampa do sarcófago do rei",
+          "keywords": ["forcar", "abrir", "sarcofago", "tampa", "saquear"],
+          "requires": { "notFlag": "abriu_tumba" },
+          "hideIfLocked": true,
+          "outcome": {
+            "text": "A tampa cai com estrondo. Dois guardas de ossos se levantam dos sarcófagos vizinhos, com a paciência de quem esperou três séculos por isso.",
+            "goto": "combate-ossos"
+          }
+        },
+        {
+          "id": "forja",
+          "label": "Passar pelo arco quente",
+          "keywords": ["forja", "arco", "quente", "metal"],
+          "requires": { "notFlag": "forjou" },
+          "hideIfLocked": true,
+          "outcome": { "goto": "forja-ana" }
+        },
+        {
+          "id": "porta",
+          "label": "Aproximar-se da porta que treme",
+          "keywords": ["porta", "santuario", "aproximar", "entrar"],
+          "requires": { "notFlag": "guardiao_fora" },
+          "hideIfLocked": true,
+          "outcome": { "goto": "porta-guardiao" }
+        },
+        {
+          "id": "santuario",
+          "label": "Entrar no santuário",
+          "keywords": ["santuario", "entrar", "porta"],
+          "requires": { "flag": "guardiao_fora" },
+          "hideIfLocked": true,
+          "outcome": { "goto": "santuario" }
+        },
+        { "id": "voltar", "label": "Subir de volta ao lago", "keywords": ["voltar", "lago", "subir"], "outcome": {"goto": "lago"} }
+      ],
+      "freeText": {
+        "dmNotes": "Cripta de um rei anão. A porta do fundo leva ao santuário e é guardada por uma armadura encantada. As runas da porta ensinam a música que acalma a Guardiã. No sarcófago do rei há uma armadura; quem pede licença é bem recebido, quem saqueia enfrenta dois esqueletos. O arco leva à forja do eco de Borin.",
+        "returnTo": ["porta-guardiao", "forja-ana"],
+        "maxDetour": 2
+      }
+    },
+    "combate-ossos": {
+      "text": "Os guardas batem as espadas nos escudos, no mesmo compasso.",
+      "combat": {
+        "enemies": ["ossada", "ossada"],
+        "intro": "⚔️ Combate! Impacto quebra ossos melhor que lâmina.",
+        "onWin": {
+          "text": "Os ossos se desmontam e, por educação, se empilham. No sarcófago aberto há uma armadura com veios de cristal azul e um punhado de moedas antigas.",
+          "effects": [
+            { "type": "xp", "amount": 40 },
+            { "type": "gold", "amount": 15 },
+            { "type": "item", "item": "placas-santuario" },
+            { "type": "flag", "flag": "abriu_tumba" }
+          ],
+          "goto": "cripta"
+        },
+        "onLose": { "text": "Suas pernas falham. A última coisa que você sente é alguém pequeno e úmido te puxando pelos pés.", "goto": "socorro" },
+        "onFlee": { "text": "Você sobe a escadaria de três em três degraus. Eles não passam da porta.", "goto": "lago" }
+      }
+    },
+    "porta-guardiao": {
+      "text": "Diante da porta, uma armadura vazia levanta a cabeça. Não há rosto no elmo, só duas luzes azuis.\n\n— Senha — diz uma voz de sino rachado.",
+      "options": [
+        {
+          "id": "senha",
+          "label": "Cantar as notas gravadas na pedra",
+          "keywords": ["senha", "cantar", "notas", "runas"],
+          "requires": { "any": [{"flag": "sabe_do_cristal"}, {"flag": "cantiga"}] },
+          "hideIfLocked": true,
+          "outcome": {
+            "text": "A armadura escuta até o fim, dá um passo para o lado e abaixa a cabeça. A porta se abre sozinha.",
+            "effects": [{"type": "flag", "flag": "guardiao_fora"}, {"type": "xp", "amount": 35}],
+            "goto": "santuario"
+          }
+        },
+        { "id": "lutar", "label": "Atacar o guardião", "keywords": ["atacar", "lutar", "guardiao"], "outcome": {"goto": "combate-guardiao"} },
+        {
+          "id": "enganar",
+          "label": "Dizer com firmeza: \"Inspeção da mina\"",
+          "keywords": ["enganar", "mentir", "inspecao", "blefar"],
+          "check": {
+            "skill": "enganacao",
+            "dc": 14,
+            "success": {
+              "text": "As luzes piscam. — Inspeção... — A armadura parece procurar isso numa lista muito antiga. — ...atrasada. Passe.",
+              "effects": [{"type": "flag", "flag": "guardiao_fora"}, {"type": "xp", "amount": 35}],
+              "goto": "santuario"
+            },
+            "failure": { "text": "— Senha incorreta — diz o sino. A espada sai da bainha.", "goto": "combate-guardiao" }
+          }
+        },
+        { "id": "voltar", "label": "Recuar para a cripta", "keywords": ["voltar", "recuar"], "outcome": {"goto": "cripta"} }
+      ]
+    },
+    "combate-guardiao": {
+      "text": "O guardião ocupa a porta inteira. A espada dele não tem um grão de ferrugem.",
+      "combat": {
+        "enemies": ["guardiao"],
+        "intro": "⚔️ Combate! Lâminas escorregam no ferro; impacto amassa.",
+        "onWin": {
+          "text": "O elmo rola pelo chão e as luzes se apagam. A porta, sem ninguém para segurá-la, se abre.",
+          "effects": [{"type": "xp", "amount": 45}, {"type": "flag", "flag": "guardiao_fora"}],
+          "goto": "santuario"
+        },
+        "onLose": { "text": "Suas pernas falham. A última coisa que você sente é alguém pequeno e úmido te puxando pelos pés.", "goto": "socorro" },
+        "onFlee": { "text": "Você recua. O guardião volta ao lugar, exatamente ao lugar.", "goto": "cripta" }
+      }
+    },
+    "forja-ana": {
+      "text": "Atrás do arco, uma forja acesa há trezentos anos. Um anão de barba vermelha bate num ferro que não está lá. Quando a luz azul pisca, ele pisca junto.\n\n— Borin. Morto, sim, obrigado por reparar — resmunga. — Trouxe material ou veio atrapalhar?",
+      "variacoes": [
+        {
+          "requires": { "item": "cristal-azul" },
+          "text": "Ele para o martelo no ar e aponta para o seu bolso. — Isso aí é do cristal. Eu faria uma lenda com isso. Mas pensa bem: pedaço que vira arma não volta a cantar."
+        }
+      ],
+      "options": [
+        {
+          "id": "ferro",
+          "label": "Entregar o minério de ferro",
+          "keywords": ["minerio", "ferro", "entregar"],
+          "requires": { "item": "minerio" },
+          "outcome": { "goto": "forja-ferro" }
+        },
+        {
+          "id": "cristal",
+          "label": "Entregar a lasca do cristal",
+          "keywords": ["lasca", "cristal", "entregar"],
+          "requires": { "item": "cristal-azul" },
+          "hideIfLocked": true,
+          "outcome": { "goto": "forja-cristal" }
+        },
+        {
+          "id": "guardia",
+          "label": "Perguntar sobre a criatura do santuário",
+          "keywords": ["criatura", "guardia", "perguntar", "fraqueza"],
+          "requires": { "notFlag": "perguntou_borin" },
+          "hideIfLocked": true,
+          "outcome": {
+            "text": "— A Guardiã? Cutuquei muito aquela casca. Martelo racha. Fogo racha. Flecha faz cócega. — Ele cospe no fogo. — Mas ela só ataca quando a música está errada. Conserte a música, e nem precisa de arma.",
+            "effects": [{"type": "flag", "flag": "perguntou_borin"}, {"type": "flag", "flag": "sabe_da_criatura"}, {"type": "xp", "amount": 10}],
+            "goto": "forja-ana"
+          }
+        },
+        { "id": "voltar", "label": "Voltar para a cripta", "keywords": ["voltar", "cripta", "sair"], "outcome": {"goto": "cripta"} }
+      ],
+      "freeText": {
+        "dmNotes": "Borin é o eco de um ferreiro anão, rabugento e orgulhoso do ofício. Forja uma arma só, com minério de ferro ou com a lasca do cristal. Se usar a lasca, não dá mais para consertar o cristal. Sabe que martelo e fogo racham a casca da Guardiã.",
+        "returnTo": ["cripta"],
+        "maxDetour": 2
+      }
+    },
+    "forja-ferro": {
+      "text": "Borin pesa o minério na mão e, pela primeira vez, sorri. — Ferro honesto. O que vai ser?",
+      "options": [
+        {
+          "id": "espada",
+          "label": "Uma espada",
+          "keywords": ["espada"],
+          "outcome": {
+            "text": "O martelo de Borin canta por uma hora que parece um minuto. A arma sai da água já fria, com o peso exato da sua mão. — Pronto. Não me envergonhe.",
+            "effects": [
+              { "type": "item", "item": "minerio", "remove": true },
+              { "type": "item", "item": "espada-borin" },
+              { "type": "flag", "flag": "forjou" },
+              { "type": "relation", "npc": "borin", "delta": 20 },
+              { "type": "xp", "amount": 15 }
+            ],
+            "goto": "cripta"
+          }
+        },
+        {
+          "id": "martelo",
+          "label": "Um martelo",
+          "keywords": ["martelo"],
+          "outcome": {
+            "text": "O martelo de Borin canta por uma hora que parece um minuto. A arma sai da água já fria, com o peso exato da sua mão. — Pronto. Não me envergonhe.",
+            "effects": [
+              { "type": "item", "item": "minerio", "remove": true },
+              { "type": "item", "item": "martelo-borin" },
+              { "type": "flag", "flag": "forjou" },
+              { "type": "relation", "npc": "borin", "delta": 20 },
+              { "type": "xp", "amount": 15 }
+            ],
+            "goto": "cripta"
+          }
+        },
+        {
+          "id": "arco",
+          "label": "Um arco",
+          "keywords": ["arco"],
+          "outcome": {
+            "text": "O martelo de Borin canta por uma hora que parece um minuto. A arma sai da água já fria, com o peso exato da sua mão. — Pronto. Não me envergonhe.",
+            "effects": [
+              { "type": "item", "item": "minerio", "remove": true },
+              { "type": "item", "item": "arco-borin" },
+              { "type": "flag", "flag": "forjou" },
+              { "type": "relation", "npc": "borin", "delta": 20 },
+              { "type": "xp", "amount": 15 }
+            ],
+            "goto": "cripta"
+          }
+        },
+        {
+          "id": "cajado",
+          "label": "Um cajado",
+          "keywords": ["cajado"],
+          "outcome": {
+            "text": "O martelo de Borin canta por uma hora que parece um minuto. A arma sai da água já fria, com o peso exato da sua mão. — Pronto. Não me envergonhe.",
+            "effects": [
+              { "type": "item", "item": "minerio", "remove": true },
+              { "type": "item", "item": "cajado-borin" },
+              { "type": "flag", "flag": "forjou" },
+              { "type": "relation", "npc": "borin", "delta": 20 },
+              { "type": "xp", "amount": 15 }
+            ],
+            "goto": "cripta"
+          }
+        },
+        { "id": "pensar", "label": "Pensar melhor", "keywords": ["pensar", "voltar", "desistir"], "outcome": {"goto": "forja-ana"} }
+      ]
+    },
+    "forja-cristal": {
+      "text": "Borin segura a lasca contra o fogo, e a forja inteira fica azul. — Última chance de mudar de ideia. O que vai ser?",
+      "options": [
+        {
+          "id": "espada",
+          "label": "Uma espada",
+          "keywords": ["espada"],
+          "outcome": {
+            "text": "A lasca some dentro do metal com um último acorde, triste e bonito. A arma brilha por dentro. — A melhor coisa que já fiz — diz Borin, baixinho. — E a pior.",
+            "effects": [
+              { "type": "item", "item": "cristal-azul", "remove": true },
+              { "type": "item", "item": "espada-cristal" },
+              { "type": "flag", "flag": "forjou" },
+              { "type": "relation", "npc": "borin", "delta": 20 },
+              { "type": "xp", "amount": 15 }
+            ],
+            "goto": "cripta"
+          }
+        },
+        {
+          "id": "martelo",
+          "label": "Um martelo",
+          "keywords": ["martelo"],
+          "outcome": {
+            "text": "A lasca some dentro do metal com um último acorde, triste e bonito. A arma brilha por dentro. — A melhor coisa que já fiz — diz Borin, baixinho. — E a pior.",
+            "effects": [
+              { "type": "item", "item": "cristal-azul", "remove": true },
+              { "type": "item", "item": "martelo-cristal" },
+              { "type": "flag", "flag": "forjou" },
+              { "type": "relation", "npc": "borin", "delta": 20 },
+              { "type": "xp", "amount": 15 }
+            ],
+            "goto": "cripta"
+          }
+        },
+        {
+          "id": "arco",
+          "label": "Um arco",
+          "keywords": ["arco"],
+          "outcome": {
+            "text": "A lasca some dentro do metal com um último acorde, triste e bonito. A arma brilha por dentro. — A melhor coisa que já fiz — diz Borin, baixinho. — E a pior.",
+            "effects": [
+              { "type": "item", "item": "cristal-azul", "remove": true },
+              { "type": "item", "item": "arco-cristal" },
+              { "type": "flag", "flag": "forjou" },
+              { "type": "relation", "npc": "borin", "delta": 20 },
+              { "type": "xp", "amount": 15 }
+            ],
+            "goto": "cripta"
+          }
+        },
+        {
+          "id": "cajado",
+          "label": "Um cajado",
+          "keywords": ["cajado"],
+          "outcome": {
+            "text": "A lasca some dentro do metal com um último acorde, triste e bonito. A arma brilha por dentro. — A melhor coisa que já fiz — diz Borin, baixinho. — E a pior.",
+            "effects": [
+              { "type": "item", "item": "cristal-azul", "remove": true },
+              { "type": "item", "item": "cajado-cristal" },
+              { "type": "flag", "flag": "forjou" },
+              { "type": "relation", "npc": "borin", "delta": 20 },
+              { "type": "xp", "amount": 15 }
+            ],
+            "goto": "cripta"
+          }
+        },
+        { "id": "pensar", "label": "Pensar melhor", "keywords": ["pensar", "voltar", "desistir"], "outcome": {"goto": "forja-ana"} }
+      ]
+    },
+    "cristal-calmo": {
+      "text": "O santuário está em paz. A Guardiã dorme enrolada nas sombras, e cada respiração dela move o ar da caverna. Tomé olha em volta como se tivesse acordado na casa de um estranho.\n\n— Eu ouvia minha mãe cantando — diz. — Foi você que cantou por cima?",
+      "variacoes": [{"requires": {"flag": "cristal_curado"}, "text": "O cristal está inteiro. A música que sai dele agora é tão bonita que dá vontade de ficar."}],
+      "options": [
+        {
+          "id": "partir",
+          "label": "Ajudar Tomé a levantar e sair em silêncio",
+          "keywords": ["sair", "partir", "levantar", "tome", "casa"],
+          "outcome": {
+            "text": "Antes de sair, Tomé recolhe uma pedrinha morna que o cristal deixou cair, e põe na sua mão. — Acho que é um obrigado.",
+            "effects": [{"type": "item", "item": "amuleto-pedra"}],
+            "goto": "saida"
+          }
+        },
+        {
+          "id": "consertar",
+          "label": "Encaixar a lasca na falha do cristal",
+          "keywords": ["lasca", "encaixar", "consertar"],
+          "requires": { "item": "cristal-azul" },
+          "hideIfLocked": true,
+          "outcome": {
+            "text": "A lasca entra na falha como se nunca tivesse saído. Um acorde limpo atravessa a montanha inteira.",
+            "effects": [{"type": "item", "item": "cristal-azul", "remove": true}, {"type": "flag", "flag": "cristal_curado"}, {"type": "xp", "amount": 30}],
+            "goto": "cristal-calmo"
+          }
+        },
+        {
+          "id": "roubar",
+          "label": "Arrancar um bloco do cristal para vender",
+          "keywords": ["arrancar", "roubar", "vender", "cristal", "bloco"],
+          "outcome": {
+            "text": "O bloco se solta com um grito que não é seu. A Guardiã abre os olhos. A montanha também.",
+            "effects": [
+              { "type": "gold", "amount": 60 },
+              { "type": "flag", "flag": "roubou_cristal" },
+              { "type": "flag", "flag": "guardia_viva" },
+              { "type": "relation", "npc": "tome", "delta": -30 }
+            ],
+            "goto": "desabamento"
+          }
+        }
+      ]
+    },
+    "cristal-escuro": {
+      "text": "Sem a Guardiã, o cristal pisca fraco, como vela no fim. Pedrinhas caem do teto. Tomé se apoia em você.\n\n— Era ela que segurava isto aqui de pé? — pergunta, olhando para cima.",
+      "options": [
+        { "id": "partir", "label": "Agarrar Tomé e correr", "keywords": ["correr", "sair", "fugir", "tome"], "outcome": {"goto": "desabamento"} },
+        {
+          "id": "acender",
+          "label": "Encaixar a lasca para acender o cristal",
+          "keywords": ["lasca", "encaixar", "acender", "consertar"],
+          "requires": { "item": "cristal-azul" },
+          "hideIfLocked": true,
+          "outcome": {
+            "text": "A lasca entra na falha. A luz volta, firme, e o tremor para na hora. Não há mais quem guarde o cristal, mas ele ainda sabe cantar. Vocês saem andando.",
+            "effects": [{"type": "item", "item": "cristal-azul", "remove": true}, {"type": "flag", "flag": "cristal_curado"}, {"type": "xp", "amount": 30}],
+            "goto": "saida"
+          }
+        },
+        {
+          "id": "roubar",
+          "label": "Arrancar um bloco do cristal antes de sair",
+          "keywords": ["arrancar", "roubar", "vender", "bloco"],
+          "outcome": {
+            "text": "O bloco sai fácil demais. A luz se apaga de vez, e o teto começa a descer.",
+            "effects": [{"type": "gold", "amount": 60}, {"type": "flag", "flag": "roubou_cristal"}, {"type": "relation", "npc": "tome", "delta": -30}],
+            "goto": "desabamento"
+          }
+        }
+      ]
+    },
+    "desabamento": {
+      "text": "A montanha ruge. Colunas racham, a escadaria se dobra, e o túnel à frente começa a fechar como uma boca. Tomé tropeça ao seu lado.",
+      "options": [
+        {
+          "id": "correr",
+          "label": "Carregar Tomé e correr",
+          "keywords": ["correr", "carregar", "tome"],
+          "check": {
+            "skill": "atletismo",
+            "dc": 12,
+            "success": {
+              "text": "Você passa pelo último arco com Tomé no ombro e a poeira nos calcanhares.",
+              "effects": [{"type": "xp", "amount": 20}],
+              "goto": "saida"
+            },
+            "failure": {
+              "text": "Uma viga acerta suas costas, mas você não solta Tomé. Os dois rolam para a luz.",
+              "effects": [{"type": "hp", "amount": -6}],
+              "goto": "saida"
+            }
+          }
+        },
+        {
+          "id": "saltar",
+          "label": "Achar o caminho entre as pedras que caem",
+          "keywords": ["saltar", "desviar", "pedras"],
+          "check": {
+            "skill": "acrobacia",
+            "dc": 12,
+            "success": {
+              "text": "Esquerda, abaixa, pula, puxa Tomé. Vocês saem sem um arranhão e sem acreditar.",
+              "effects": [{"type": "xp", "amount": 20}],
+              "goto": "saida"
+            },
+            "failure": {
+              "text": "Você acerta quase todos os passos. O que errou vai deixar cicatriz.",
+              "effects": [{"type": "hp", "amount": -6}],
+              "goto": "saida"
+            }
+          }
+        },
+        {
+          "id": "ventilacao",
+          "label": "Usar o túnel de ventilação do mapa",
+          "keywords": ["mapa", "ventilacao", "tunel"],
+          "requires": { "item": "mapa-mina" },
+          "hideIfLocked": true,
+          "outcome": {
+            "text": "O mapa do capataz serve para alguma coisa boa, afinal. Vocês sobem pela ventilação enquanto o resto vem abaixo.",
+            "effects": [{"type": "xp", "amount": 20}],
+            "goto": "saida"
+          }
+        }
+      ]
+    },
+    "saida": {
+      "text": "Amanhece. O vale inteiro está coberto de névoa dourada, e o ar tem gosto de capim molhado. Tomé cai de joelhos e ri.",
+      "variacoes": [
+        {
+          "requires": { "all": [{"notFlag": "mineiros_livres"}, {"notFlag": "pacto_grakk"}] },
+          "text": "Do lado de dentro ainda se ouvem picaretas. Os mineiros continuam presos com os goblins."
+        },
+        {
+          "requires": { "flag": "pacto_grakk" },
+          "text": "Grakk cumpriu a palavra: os mineiros saem em fila atrás de vocês, com os goblins espiando de longe."
+        },
+        { "requires": {"flag": "mineiros_livres"}, "text": "Os mineiros esperam na encosta. Quando veem Tomé, o grito acorda a vila." }
+      ],
+      "options": [
+        {
+          "id": "vila",
+          "label": "Descer com Tomé até a vila",
+          "keywords": ["vila", "descer", "casa", "marta"],
+          "outcome": {
+            "desvios": [
+              { "requires": {"flag": "roubou_cristal"}, "goto": "final-ganancia" },
+              { "requires": {"all": [{"notFlag": "mineiros_livres"}, {"notFlag": "pacto_grakk"}]}, "goto": "final-so-um" },
+              { "requires": {"flag": "guardia_viva"}, "goto": "final-fuga" },
+              { "requires": {"all": [{"flag": "cristal_curado"}, {"notFlag": "guardia_morta"}, {"notFlag": "grakk_vencido"}]}, "goto": "final-paz" }
+            ],
+            "goto": "final-heroico"
+          }
+        },
+        {
+          "id": "mineiros",
+          "label": "Voltar para buscar os mineiros",
+          "keywords": ["mineiros", "voltar", "buscar", "soltar"],
+          "requires": { "all": [{"notFlag": "mineiros_livres"}, {"notFlag": "pacto_grakk"}] },
+          "hideIfLocked": true,
+          "outcome": { "goto": "resgate-tardio" }
+        }
+      ]
+    },
+    "resgate-tardio": {
+      "text": "Grakk te vê entrar coberto de pó azul e recua até bater na parede.\n\n— Você foi no fundo. E voltou. Ninguém volta. — Os goblins largam as lanças, uma por uma.",
+      "options": [
+        {
+          "id": "soltar",
+          "label": "Dizer que o fundo está quieto e que ele pode soltar todos",
+          "keywords": ["soltar", "quieto", "livre"],
+          "outcome": {
+            "text": "— Quieto? Quieto mesmo? — Grakk joga as chaves para você e senta no chão, como quem não dorme há um mês. — Leva. Leva tudo.",
+            "effects": [{"type": "flag", "flag": "mineiros_livres"}, {"type": "relation", "npc": "grakk", "delta": 15}, {"type": "xp", "amount": 25}],
+            "goto": "saida"
+          }
+        },
+        {
+          "id": "ouro",
+          "label": "Exigir também o ouro dele",
+          "keywords": ["ouro", "exigir", "ameacar"],
+          "check": {
+            "skill": "intimidacao",
+            "dc": 12,
+            "success": {
+              "text": "Grakk esvazia os bolsos, as botas e o elmo. Os mineiros saem rindo dele.",
+              "effects": [
+                { "type": "flag", "flag": "mineiros_livres" },
+                { "type": "gold", "amount": 20 },
+                { "type": "relation", "npc": "grakk", "delta": -20 },
+                { "type": "xp", "amount": 25 }
+              ],
+              "goto": "saida"
+            },
+            "failure": {
+              "text": "— Ouro não! Humanos sim, ouro não! — Ele joga as chaves e some por um buraco, abraçado ao saco.",
+              "effects": [{"type": "flag", "flag": "mineiros_livres"}, {"type": "relation", "npc": "grakk", "delta": -5}, {"type": "xp", "amount": 20}],
+              "goto": "saida"
+            }
+          }
+        }
+      ]
+    },
+    "final-paz": {
+      "text": "Demora uma semana para a vila acreditar. A mina reabre, com humanos de dia e goblins à noite. Grakk ganha um capacete e não tira nem para dormir. No fundo, a Guardiã ressona, e o cristal inteiro canta tão certo que os mineiros trabalham no ritmo.\n\nNa Caneca Rachada, Marta põe na parede um prego com o seu nome: a caneca de {heroi}, que ninguém mais pode usar.",
+      "variacoes": [
+        {
+          "requires": { "flag": "salvou_chico" },
+          "text": "Na porta da casa ao lado, Chico ergue Lia no colo. Ela conta nos dedos os jantares que ele deve."
+        },
+        {
+          "requires": { "all": [{"flag": "falou_lia"}, {"notFlag": "salvou_chico"}] },
+          "text": "Lia espera na rua até o último mineiro passar. Depois entra em casa, sozinha, com a boneca."
+        },
+        { "requires": {"flag": "osorio_denunciado"}, "text": "Osório deixou a vila antes do amanhecer. Na porta dele, alguém riscou uma picareta." },
+        {
+          "requires": { "all": [{"flag": "osorio_confessou"}, {"notFlag": "osorio_denunciado"}] },
+          "text": "Osório sobe numa mesa e conta a todos o que fez. Ninguém aplaude, mas alguém puxa uma cadeira para ele."
+        },
+        {
+          "requires": { "flag": "cantiga" },
+          "text": "Às vezes, um chapéu vermelho aparece na beira da estrada, escuta um pouco e vai embora satisfeito."
+        }
+      ],
+      "onEnter": [
+        { "type": "resolveAgreement", "id": "trazer-tome", "status": "cumprido" },
+        { "type": "resolveAgreement", "id": "pacto-grakk", "status": "cumprido" },
+        { "type": "relation", "npc": "marta", "delta": 40 },
+        { "type": "relation", "npc": "grakk", "delta": 40 },
+        { "type": "xp", "amount": 100 },
+        { "type": "gold", "amount": 40 }
+      ],
+      "ending": { "kind": "vitoria", "title": "A montanha volta a cantar" }
+    },
+    "final-so-um": {
+      "text": "Marta abraça Tomé por tanto tempo que ele reclama de ar. Mas as outras portas da rua continuam abertas, e em cada uma há alguém olhando para a encosta, esperando mais gente descer.\n\n— E os outros? — pergunta Bruno, sem conseguir te encarar.",
+      "variacoes": [
+        {
+          "requires": { "flag": "salvou_chico" },
+          "text": "Na porta da casa ao lado, Chico ergue Lia no colo. Ela conta nos dedos os jantares que ele deve."
+        },
+        {
+          "requires": { "all": [{"flag": "falou_lia"}, {"notFlag": "salvou_chico"}] },
+          "text": "Lia espera na rua até o último mineiro passar. Depois entra em casa, sozinha, com a boneca."
+        },
+        { "requires": {"flag": "osorio_denunciado"}, "text": "Osório deixou a vila antes do amanhecer. Na porta dele, alguém riscou uma picareta." },
+        {
+          "requires": { "all": [{"flag": "osorio_confessou"}, {"notFlag": "osorio_denunciado"}] },
+          "text": "Osório sobe numa mesa e conta a todos o que fez. Ninguém aplaude, mas alguém puxa uma cadeira para ele."
+        }
+      ],
+      "onEnter": [
+        { "type": "resolveAgreement", "id": "trazer-tome", "status": "cumprido" },
+        { "type": "relation", "npc": "marta", "delta": 15 },
+        { "type": "relation", "npc": "bruno", "delta": -20 },
+        { "type": "xp", "amount": 40 },
+        { "type": "gold", "amount": 10 }
+      ],
+      "ending": { "kind": "neutro", "title": "Só um voltou" }
+    },
+    "final-ganancia": {
+      "text": "O bloco de cristal rende mais ouro do que Pedravale vê em um ano. O comprador não pergunta de onde veio, e você não conta. Na estrada, à noite, ele ainda pulsa dentro do saco, cantando a música errada.\n\nDizem que a vila esvaziou no inverno. Dizem que o chão treme por lá. Você troca de assunto.",
+      "variacoes": [{"requires": {"flag": "guardia_viva"}, "text": "Atrás de você, longe, dezenas de patas estalam na pedra. Mais perto do que ontem."}],
+      "onEnter": [
+        { "type": "resolveAgreement", "id": "trazer-tome", "status": "cumprido" },
+        { "type": "relation", "npc": "marta", "delta": -30 },
+        { "type": "xp", "amount": 30 }
+      ],
+      "ending": { "kind": "neutro", "title": "O preço do cristal" }
     }
   }
 }

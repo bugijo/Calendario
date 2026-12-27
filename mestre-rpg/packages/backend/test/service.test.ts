@@ -298,3 +298,18 @@ test("devolução é por usuário: o 409 de u1 não mexe na cota de u2", async (
   assert.equal((await quota.status("u1")).dailyLeft, 15);
   assert.equal((await quota.status("u2")).dailyLeft, 14, "u2 continua com o crédito que gastou");
 });
+
+test("jogar de novo: mesmo herói do começo, com o visual inicial, e só com a versão certa", async () => {
+  const { backend } = montar();
+  const aparencia = { pecas: { roupa: "roupa-ladino", arma: "adaga" } };
+  let p = await backend.criarPartida("u1", { campaignId: CAMPANHA, name: "Lia", classId: "ladino", raceId: "elfo", seed: 7, aparencia });
+  p = await backend.escolher("u1", CAMPANHA, "aceitar", p.version);
+  p = await backend.vestir("u1", CAMPANHA, { pecas: { arma: "rapieira" } }, p.version);
+  await assert.rejects(backend.recomecar("u1", CAMPANHA, 8, 1), ConflictError);
+  const nova = await backend.recomecar("u1", CAMPANHA, 8, p.version);
+  assert.equal(nova.version, p.version + 1);
+  assert.deepEqual([nova.state.sceneId, nova.state.turn, nova.state.hero.name, nova.state.hero.aparencia], ["taverna", 0, "Lia", aparencia]);
+  const outro = { campaignId: CAMPANHA, name: "Zé", classId: "mago", raceId: "humano", seed: 9 };
+  await assert.rejects(backend.criarPartida("u1", outro), ConflictError);
+  assert.equal((await backend.criarPartida("u1", { ...outro, substituir: nova.version })).state.hero.name, "Zé");
+});

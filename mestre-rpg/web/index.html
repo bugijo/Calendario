@@ -7,6 +7,7 @@
   <meta name="description" content="Primeira versão jogável do Mestre RPG (teste de desenvolvimento).">
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="estilo.css">
+  <script src="local.js" defer></script>
   <script src="/arte/sons/sons.js" defer></script>
   <script src="/arte/prototipo-camadas/vozes.js" defer></script>
   <script src="/arte/animacoes/animador.js" defer></script>
@@ -24,6 +25,14 @@
 
   <main>
     <p id="aviso" class="aviso" role="status" hidden></p>
+
+    <!-- Início (só no aplicativo) -->
+    <section id="sec-inicio" aria-label="Início" hidden>
+      <img id="capa-inicio" class="capa" alt="">
+      <p class="texto">Os mineiros de Pedravale não voltam da mina há duas noites. Alguém quebrou o que não devia, e algo no fundo da montanha acordou.</p>
+      <button id="botao-jogar" class="botao primario largo" type="button">Jogar</button>
+      <p class="ajuda">Tudo roda no aparelho, sem internet. A partida é salva a cada jogada. Todas as classes e raças estão abertas para teste, e o Mestre das ações livres ainda responde de forma simulada.</p>
+    </section>
 
     <!-- Identificação (dev): só envia o cabeçalho x-user-id. Não é login. -->
     <section id="sec-identificacao" aria-labelledby="titulo-identificacao" hidden>
@@ -46,6 +55,7 @@
         <label for="nome-heroi">Nome do herói</label>
         <input id="nome-heroi" name="nome" type="text" required maxlength="24" autocomplete="off">
         <button id="botao-comecar" class="botao primario" type="submit">Começar partida</button>
+        <button id="botao-desistir" class="botao" type="button" hidden>Voltar à partida</button>
       </form>
       <!-- O criador é a mesma página de content/art/prototipo-camadas, aberta em modo jogo. -->
       <iframe id="criador" title="Criador de personagem"></iframe>
@@ -76,7 +86,12 @@
 
       <section id="final" class="painel" aria-labelledby="final-titulo" hidden>
         <h3 id="final-titulo"></h3>
-        <p class="ajuda">A partida terminou nesta versão de teste.</p>
+        <dl id="final-numeros" class="final-numeros"></dl>
+        <ul id="final-historia" class="final-historia"></ul>
+        <div class="linha-botoes">
+          <button id="botao-de-novo" class="botao primario" type="button"></button>
+          <button id="botao-outro-heroi" class="botao" type="button">Criar outro herói</button>
+        </div>
       </section>
 
       <fieldset id="acoes" class="acoes">
@@ -121,6 +136,8 @@
       <footer class="rodape">
         <p id="cota" class="ajuda" aria-live="polite"></p>
         <div class="linha-botoes">
+          <button id="botao-recomecar" class="botao" type="button">Recomeçar aventura</button>
+          <button id="botao-novo-heroi" class="botao" type="button">Criar outro herói</button>
           <button id="botao-recarregar" class="botao" type="button">Recarregar partida</button>
           <a class="botao" href="/arte/biblioteca/" target="_blank" rel="noopener">Biblioteca de imagens e sons</a>
           <button id="botao-trocar" class="botao" type="button">Trocar identificação</button>

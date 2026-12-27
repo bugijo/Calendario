@@ -1,4 +1,4 @@
-import { interpolate, type GameContext } from "../engine.ts";
+import { textoDaCena, type GameContext } from "../engine.ts";
 import type { FreeTextConfig, GameState } from "../types.ts";
 import { LIMITS } from "./protocol.ts";
 
@@ -81,7 +81,7 @@ ${agreements}
 FATOS JÁ ACONTECIDOS (flags): ${flags}
 
 CENA ATUAL:
-${interpolate(ctx, state, scene.text)}
+${textoDaCena(ctx, state, scene)}
 
 NOTAS DO MESTRE (secretas):
 ${freeText.dmNotes}

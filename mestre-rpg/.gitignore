@@ -3,3 +3,4 @@ node_modules/
 .claude-backup/
 __pycache__/
 .claude-backup/
+dist/

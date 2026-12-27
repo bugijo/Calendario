@@ -310,3 +310,11 @@ button:disabled {
   main { padding: 24px; }
   .topo { padding: 24px 24px 12px; }
 }
+
+/* Início e final */
+.largo { width: 100%; font-size: 1.15rem; min-height: 56px; margin-top: 12px; }
+.final-numeros { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; margin: 0; }
+.final-numeros div { background: var(--entrada); border: 1px solid var(--borda); border-radius: 6px; padding: 8px 10px; }
+.final-numeros dt { color: var(--texto-suave); font-size: 0.85rem; }
+.final-numeros dd { margin: 0; font-size: 1.25rem; font-weight: 700; color: var(--destaque); }
+.final-historia { margin: 0; padding-left: 20px; }

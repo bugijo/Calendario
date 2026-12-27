@@ -52,7 +52,7 @@ alto("npc/crianca-menina", "npc/anao-ferreiro", "npc/bruno", "monstro/troll", "m
 // Cenários vivos
 const cenario = readFileSync(new URL("../../content/art/animacoes/cenario.js", import.meta.url), "utf8"), Cenario = new Function(cenario + ";return Cenario")();
 const { imagens } = ler("animacoes/cenarios.json"), pct = (n, o) => assert.ok(n >= 0 && n <= 100, `${o}: ${n}`);
-assert.deepEqual(Object.keys(imagens).sort(), ["cena", "palco"].flatMap((t) => ids(t).map((i) => `${t}/${i}`)).sort());
+assert.deepEqual(Object.keys(imagens).sort(), [...["cena", "palco"].flatMap((t) => ids(t).map((i) => `${t}/${i}`)), "cidade/ferraria"].sort());
 for (const [k, d] of Object.entries(imagens)) {
   assert.ok((d.mexe ?? []).length <= 24 && (d.luz ?? []).length <= 16, `${k}: passa do limite do desenho`);
   for (const m of d.mexe ?? []) { m.slice(0, 6).forEach((n) => pct(n, k)); assert.ok(m[2] && m[3] && m[7], k); if (m[10]) assert.ok(d.fala?.[m[10]] || k === "palco/festa-taverna" || k === "palco/encosta-noite" || k === "palco/porta-marta", `${k}: ${m[10]} sem boca`); }
