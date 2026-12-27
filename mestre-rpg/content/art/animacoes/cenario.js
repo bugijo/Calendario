@@ -58,8 +58,17 @@ const Cenario = (() => {
     for (const c of [ar, canvas]) { c.className = "cenario-vivo"; c.setAttribute("aria-hidden", "true"); Object.assign(c.style, { position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", pointerEvents: "none" }); c.hidden = true; img.after(c); }
     let atual = null, soltas = [], falas = {}, relogio = Math.random() * 50, antes = 0, vez = 0, girando = false;
 
+    let qual;
+    /** O fundo antigo, com a gente pintada nele, derrete no novo em vez de sumir de uma vez. */
+    function despedir() {
+      if (!atual || calmo.matches || canvas.hidden) return;
+      const foto = Object.assign(document.createElement("canvas"), { className: "cenario-saindo", width: canvas.width, height: canvas.height }), q = foto.getContext("2d");
+      pintar(0); q.drawImage(canvas, 0, 0); q.drawImage(ar, 0, 0); foto.style.cssText = canvas.style.cssText; ar.after(foto);
+      foto.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 900, easing: "ease-in-out", fill: "forwards" }).finished.catch(() => {}).then(() => foto.remove());
+    }
     async function mostrar(chave) {
-      const minha = ++vez; atual = null; canvas.hidden = ar.hidden = true;
+      if (atual && chave === qual) return;  // mesma imagem: o fundo não pisca
+      const minha = ++vez; despedir(); qual = chave; atual = null; canvas.hidden = ar.hidden = true;
       const d = dados.imagens[chave]; if (!d) return;
       await img.decode().catch(() => {}); if (minha !== vez || !img.naturalWidth) return;
       canvas.width = ar.width = img.naturalWidth; canvas.height = ar.height = img.naturalHeight;

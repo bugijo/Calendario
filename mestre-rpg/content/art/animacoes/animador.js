@@ -300,16 +300,40 @@ const Animador = (() => {
 
     /** Põe as figuras no lugar. Chamadas seguidas: só a última vale. */
     async function cena(novoPalco, lista) {
-      const minha = ++vez, chave = f => [f.id, !!f.luta, f.src].join("|"), velhas = new Map(figuras.map(f => [chave(f), f]));
-      const novas = await Promise.all(lista.map(d => { const v = velhas.get(chave(d)); return v ? { ...v, ...d, molde: v.molde, acoes: v.acoes.filter(x => !x.mov.fica) } : montar(d); }));
+      const minha = ++vez, chave = f => [f.id, !!f.luta, f.src].join("|"), mudou = palco && palco.de !== novoPalco, fica = new Set(lista.map(d => d.id));
+      const saida = rodando ? Math.max(0, ...figuras.filter(f => mudou || !fica.has(f.id)).map(sair)) : 0, velhas = new Map(figuras.map(f => [chave(f), f]));
+      const novas = await Promise.all(lista.map(d => { const v = velhas.get(chave(d)); return v ? { ...v, ...d, molde: v.molde, acoes: v.acoes.filter(x => !x.mov.fica && !x.mov.passa), rumo: null } : montar(d); }));
+      if (minha === vez && saida) await esperar(saida);
       if (minha !== vez) return false;
+      const antes = new Map(figuras.map(f => [f.id, f]));
       const ficam = new Set(novas.map(f => f.partes));
       figuras.filter(f => !ficam.has(f.partes)).forEach(soltar);
       novas.filter(f => !f.partes[0].vao).forEach(f => f.partes.forEach(subir));
-      const lugares = distribuir(novoPalco, novas); novas.forEach((f, i) => { [f.pos, f.perto] = lugares[i]; });
-      figuras = novas.sort((a, b) => a.pos[1] - b.pos[1]); baloes = []; palco = { ...novoPalco, claro: cor(novoPalco.luz[1]), escuro: cor(novoPalco.luz[2]) }; particulas = [];
+      const lugares = distribuir(novoPalco, novas); novas.forEach((f, i) => {
+        const v = !mudou && antes.get(f.id); [f.pos, f.perto] = lugares[i]; f.alvo = null;
+        if (v) { f.alvo = [f.pos, f.perto]; f.pos = [...v.pos]; f.perto = v.perto; } else entrar(f);  // quem já estava desliza até o lugar novo; quem chega entra andando
+      });
+      figuras = novas.sort((a, b) => a.pos[1] - b.pos[1]); baloes = []; palco = { ...novoPalco, de: novoPalco, claro: cor(novoPalco.luz[1]), escuro: cor(novoPalco.luz[2]) }; particulas = [];
       canvas.setAttribute("aria-label", figuras.map(f => f.nome).join(", "));
       acordar(); quadro(performance.now()); return true;
+    }
+
+    /** Sai de cena: uns passos para o lado mais perto, sumindo aos poucos. Quem já caiu só some. Devolve quanto falta, em segundos. */
+    const lado = f => (f.pos[0] < 50 ? -1 : 1);
+    function andando(de, ate, dura, some, corpo) {
+      const n = 3, anda = [[0, de, 0]], poses = [];
+      for (let i = 1; i <= n * 2; i++) { const u = i / (n * 2), k = i % 4 < 2 ? 1 : -1; anda.push([dura * u, de + (ate - de) * u, i % 2 ? .035 * corpo : 0]); if (i < n * 2) poses.push([dura * u, i % 2 ? { "coxa-e": 13 * k, "coxa-d": -13 * k, "perna-e": -7, "perna-d": -7, "braco-escudo": -5 * k, raiz: 2 * k, passos: 1 } : { raiz: 0, passos: 1 }]); }
+      return { dura, anda, some, poses };
+    }
+    function sair(f) {
+      const indo = f.acoes.find(x => x.mov.sai); if (indo) return Math.max(0, indo.inicio + indo.mov.dura - relogio);
+      const fim = f.acoes.find(x => x.mov.fica); if (fim?.mov.some) return Math.max(0, fim.inicio + fim.mov.dura - relogio);
+      const some = [[0, 1], [.2, 1], [.8, 0]]; f.rumo = null; f.fala[1] = Math.min(f.fala[1], relogio);
+      f.acoes.push({ mov: { ...(fim ? { dura: .8, some, poses: [] } : andando(0, 1.1 * Math.sqrt(f.porte), .8, some, f.porte)), sai: true, fica: true }, inicio: relogio, avanco: lado(f) }); return .8;
+    }
+    function entrar(f) {
+      if (calmo.matches) return;
+      f.acoes.push({ mov: { ...andando(.9 * Math.sqrt(f.porte), 0, .75, [[0, 0], [.55, 1]], f.porte), passa: true }, inicio: relogio, avanco: lado(f) });
     }
 
     const escala = f => f.perto * canvas.clientHeight;  // pixels por metro naquela distância
@@ -408,24 +432,24 @@ const Animador = (() => {
     }
     /** Balão com rabiscos no lugar de letras: o texto de verdade está embaixo da cena. */
     function desenharBalao(g, b, W, H) {
-      const [x, y] = b.onde(), t = relogio - b.inicio, u = Math.min(1, t / .18, (b.fim - relogio) / .18), w = Math.max(54, W * .115), h = w * .56, r = h * .42;
+      const [x, y] = b.onde(), t = relogio - b.inicio, u = Math.min(1, t / .18, (b.fim - relogio) / .18) * Math.min(1, (b.dono?.pose?.some ?? 1) * 1.5), w = Math.max(54, W * .115), h = w * .56, r = h * .42;
       const acima = y - h * 1.35 > 2, bx = limitar(acima ? x + w * .3 : x + (x < W / 2 ? 1 : -1) * w * 1.05, w / 2 + 4, W - w / 2 - 4), by = acima ? y - h * .85 : Math.max(h / 2 + 4, y + h * .35);
       const px = limitar(x, bx - w * .75, bx + w * .75), py = acima ? y - h * .08 : by + h * .1, lado = px < bx ? -1 : 1;
       g.save(); g.translate(px, py); g.scale(u, u); g.translate(-px, -py); g.lineJoin = g.lineCap = "round"; g.fillStyle = "#fffdf5"; g.strokeStyle = "#2a1d16"; g.lineWidth = Math.max(1.6, w * .028);
       const X = bx - w / 2, Y = by - h / 2, rabo = () => { g.beginPath(); if (acima) { const q = limitar(px + w * .1, X + r, X + w - r); g.moveTo(q - w * .07, Y + h - 1); g.lineTo(px, py); g.lineTo(q + w * .08, Y + h - 1); } else { const q = bx + lado * w / 2; g.moveTo(q - lado * 2, by - h * .1); g.lineTo(px, py); g.lineTo(q - lado * 2, by + h * .2); } };
       g.beginPath(); g.roundRect(X, Y, w, h, r); g.fill(); g.stroke(); rabo(); g.fill(); g.stroke(); g.save(); g.lineWidth *= 1.6; g.strokeStyle = "#fffdf5"; g.beginPath(); if (acima) { const q = limitar(px + w * .1, X + r, X + w - r); g.moveTo(q - w * .05, Y + h - 1); g.lineTo(q + w * .06, Y + h - 1); } else { const q = bx + lado * w / 2; g.moveTo(q, by - h * .06); g.lineTo(q, by + h * .16); } g.stroke(); g.restore();
       const frase = Math.floor(t / 1.5), v = Math.min(1, (t % 1.5) / 1.1), sinal = b.sinais[frase % b.sinais.length];
-      if (sinal && t % 1.5 > .95) { g.fillStyle = "#2a1d16"; g.font = `800 ${h * .8}px Georgia, serif`; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(sinal, bx, by + h * .03); }
+      if (sinal && (b.grito || t % 1.5 > .95)) { g.fillStyle = "#2a1d16"; g.font = `800 ${h * .8}px Georgia, serif`; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(sinal, bx, by + h * .03); }
       else for (let l = 0; l < 2; l++) {
         const a = X + w * .17, larg = w * (l ? .42 + .2 * Math.abs(Math.sin(frase * 2.3 + 1)) : .66), ate = limitar(v * 2 - l, 0, 1) * larg, yy = by + (l - .5) * h * .34; if (ate <= 0) continue;
         g.beginPath(); for (let k = 0; k <= ate; k += 1.5) { const z = yy + Math.sin(k / w * 60 + frase + l) * h * .06 * (1 + .6 * Math.sin(k / w * 23 + frase * 3)); k ? g.lineTo(a + k, z) : g.moveTo(a, z); } g.lineWidth = Math.max(1.4, w * .026); g.strokeStyle = "#4a3a30"; g.stroke();
       }
       g.restore();
     }
-    const balao = (onde, segundos, texto = "") => { const f = typeof onde === "function" ? onde : () => [onde[0] / 100 * canvas.clientWidth, onde[1] / 100 * canvas.clientHeight]; const sinais = (texto.match(/[.!?…]+/g) ?? ["."]).map(q => q.includes("?") ? "?" : q.includes("!") ? "!" : ""); baloes.push({ onde: f, inicio: relogio, fim: relogio + segundos, sinais }); };
+    const balao = (onde, segundos, texto = "", dono) => { const f = typeof onde === "function" ? onde : () => [onde[0] / 100 * canvas.clientWidth, onde[1] / 100 * canvas.clientHeight]; const sinais = (texto.match(/[.!?…]+/g) ?? ["."]).map(q => q.includes("?") ? "?" : q.includes("!") ? "!" : ""); baloes.push({ onde: f, inicio: relogio, fim: relogio + segundos, sinais, dono, grito: texto === "!" }); };
     function quadro(agora) {
       const dt = Math.min(Math.max(agora - antes, 0) / 1000, .25); antes = agora; relogio += dt * ritmo;
-      for (const f of figuras) { f.piscar = Math.max(0, f.piscar - dt * 5); viver(f); }
+      for (const f of figuras) { f.piscar = Math.max(0, f.piscar - dt * 5); viver(f); if (f.alvo) { const k = 1 - Math.exp(-dt * ritmo * 6), [p, e] = f.alvo; f.pos = [f.pos[0] + (p[0] - f.pos[0]) * k, f.pos[1] + (p[1] - f.pos[1]) * k]; f.perto += (e - f.perto) * k; if (Math.hypot(p[0] - f.pos[0], p[1] - f.pos[1]) < .05) { [f.pos, f.perto] = f.alvo; f.alvo = null; } } }
       tremor = tremor < .2 ? 0 : tremor * Math.exp(-dt * 10);
       if (!gl.isContextLost()) pintar();
       if (rodando) requestAnimationFrame(quadro);
@@ -450,7 +474,7 @@ const Animador = (() => {
     }
 
     /* ---------- golpes ---------- */
-    const agir = (f, nome, quando, avanco = 1) => { const mov = f.movs[nome]; if (mov) { f.acoes = f.acoes.filter(x => !x.mov.fica); for (const x of f.acoes) if (x.gesto) x.corta ??= quando; f.fala[1] = Math.min(f.fala[1], quando); f.acoes.push({ mov, inicio: quando, avanco }); } return mov; };
+    const agir = (f, nome, quando, avanco = 1) => { const mov = f.movs[nome]; if (mov) { f.acoes = f.acoes.filter(x => !x.mov.fica && !x.mov.passa); if (f.alvo) { [f.pos, f.perto] = f.alvo; f.alvo = null; } for (const x of f.acoes) if (x.gesto) x.corta ??= quando; f.fala[1] = Math.min(f.fala[1], quando); f.acoes.push({ mov, inicio: quando, avanco }); } return mov; };
     const meio = f => { const [x, y] = lugar(f); return [x, y - f.alto * .5 * escala(f)]; };
     function numero(f, texto, cor, inicio) {
       const [x, y] = lugar(f), e = escala(f), alto = y - f.alto * .92 * e, tam = Math.max(18, canvas.clientHeight * .075);
@@ -492,7 +516,7 @@ const Animador = (() => {
       const a = achar(de), b = achar(em);
       if (!a || !b || !rodando) return;
       const agora = relogio + .02, vao = Math.abs(lugar(b)[0] - lugar(a)[0]) / escala(a), sinal = Math.sign(lugar(b)[0] - lugar(a)[0]);
-      const halito = sopro && a.movs.sopro && HALITO[a.figura?.sopro];
+      const halito = sopro && a.movs.sopro && HALITO[HALITO[sopro] ? sopro : a.figura?.sopro];
       const longe = magia || halito; a.rumo = longe ? null : { x: lugar(b)[0], y: lugar(b)[1], e: escala(b) }; b.rumo = null;
       const mov = agir(a, halito ? "sopro" : magia ? a.arco ? "tiro" : "magia" : "golpe", agora, longe ? sinal : sinal * Math.max(.12, vao - alcance(a, b))), voo = magia ? .28 : 0, toque = mov.toque + voo;
       if (magia) { const [x, y] = meio(a), e = escala(a); raio([x + sinal * .55 * e, y - .35 * e], meio(b), agora + mov.toque, voo, magia); }
@@ -522,7 +546,7 @@ const Animador = (() => {
     const congelar = (id, nome, t, avanco = 1) => { rodando = false; const f = achar(id); f.acoes = nome ? [{ mov: f.movs[nome], inicio: relogio - t, avanco }] : []; pintar(); };
     /** Acelera (toque na cena) e volta ao normal. */
     const pressa = sim => { ritmo = sim ? 4 : 1; };
-    const falar = (id, segundos, texto) => { const f = achar(id); if (!f) return; f.fala = [relogio, relogio + segundos]; const c = f.ossos.find(o => o.k === "cabeca"); balao(() => (c ? naTela(f, [c.x + c.dx * c.n, c.y + c.dy * c.n], "cabeca") : naTela(f, [0, f.alto], "tronco")), segundos, texto); };
+    const falar = (id, segundos, texto) => { const f = achar(id); if (!f) return; f.fala = [relogio, relogio + segundos]; const c = f.ossos.find(o => o.k === "cabeca"); balao(() => (c ? naTela(f, [c.x + c.dx * c.n, c.y + c.dy * c.n], "cabeca") : naTela(f, [0, f.alto], "tronco")), segundos, texto, f); };
     /** Para teste: figuras paradas num instante de fala, piscada ou gesto. */
     const posicao = (id, { gesto, t = .5, fala, fechado } = {}) => { rodando = false; const f = achar(id); f.acoes = gesto ? [{ mov: f.movs[gesto], inicio: relogio - t, avanco: 0 }] : []; if (fala) relogio = 20.06; f.fala = fala ? [relogio - 9, relogio + 9] : [0, 0]; f.fechado = fechado ?? 0; pintar(); };
     return { cena, pressa, golpe, falar, balao, posicao, agir: agirSo, congelar, acordar, get figuras() { return figuras; }, get ativo() { return rodando; } };

@@ -25,6 +25,7 @@ const RACAS = [["humano", "Humano"], ["anao", "Anão"], ["elfo", "Elfo"], ["half
 const ARTE = "/arte/";
 const CHAVE_SOM = "mestre-rpg.som";
 const CHAVE_FOTO = "mestre-rpg.foto";
+const SOM_SOPRO = { gelo: "magia-gelo", raio: "magia-raio" };
 const ACOES_COMBATE = { atacar: "Atacar", pocao: "Beber poção de cura", fugir: "Fugir" };
 const SOM_ATAQUE = { mago: "magia-fogo", clerigo: "impacto", bruxo: "magia-raio", patrulheiro: "flecha" }; // resto: espada
 const COR_TIRO = { mago: "#ff8a3c", bruxo: "#9a7cff", patrulheiro: "#e8d9a8" }; // quem ataca de longe; o resto vai até o inimigo
@@ -333,6 +334,7 @@ function renderCena({ view, state }, eventos = [], animou = false) {
       ...[...state.combat.enemies, state.hero].map((quem) => {
         const li = document.createElement("li");
         li.append(vida(quem.name, quem.hp, quem.maxHp));
+        if (quem.soproPronto && quem.hp > 0) li.append(Object.assign(document.createElement("strong"), { className: "aviso-sopro", textContent: "Encheu o peito: vai soprar!" }));
         return li;
       }),
     );
@@ -509,8 +511,14 @@ async function animarLances(eventos, classe) {
         await anim.agir("heroi", "cura", `+${l.quanto}`);
       } else if (l.tipo === "fuga") {
         if (l.ok) await anim.agir("heroi", "foge");
+      } else if (l.tipo === "folego") {
+        const bicho = estado.pessoas.find((p) => p.id === quem(l.de));
+        if (bicho) efeito("criatura", bicho.molde, 0);
+        anim.falar(quem(l.de), 1.5, "!");
+        await anim.agir(quem(l.de), "gesto-ameaca");
       } else {
         const alvo = estado.pessoas.find((p) => p.id === quem(l.em));
+        if (l.sopro) efeito("acao", SOM_SOPRO[l.sopro] ?? "magia-fogo", 0.75);
         await anim.golpe({ ...l, de: quem(l.de), em: quem(l.em), caiu: l.hp === 0, magia: l.de === "heroi" ? COR_TIRO[classe] : undefined }, (som) => {
           if (som === "ataque" && l.de === "heroi") efeito("acao", SOM_ATAQUE[classe] ?? "espada", 0);
           if (som === "dano") { efeito("acao", "impacto", 0); barra(l.em, l.hp); }

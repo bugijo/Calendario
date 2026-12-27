@@ -73,4 +73,6 @@ Depois da escolha: fixar o guia de arte, a lista de imagens da campanha 1 e a or
 - Limites: desenho de frente não vira de lado; a corda do arco não estica; letras da roupa ficam espelhadas na luta; franja de cor em `tigre-dente-sabre`, `dragao-esqueleto`, `elemental-ar`; o texto da taverna diz "ninguém ri" e um freguês ri.
 - Acesso por fora (só aparelhos do Tailscale), com `npm run jogo` rodando: `HOST=$(tailscale ip -4) python3 web/dev-proxy.py`, porta 8788; provador em `/arte/animacoes/`.
 - Correção no mesmo dia: boca desenhada trocada por balão e ruído; punho fechado na arma; sopro só no ataque de sopro; pés no chão livre de cada fundo (`palcos.json`). Regras no fim de `docs/GUIA-ARTE.md`.
-- Falta: a regra do jogo ainda não tem ataque de sopro (a campanha não tem dragão). O efeito existe e aparece no provador, botão "Sopro".
+- Sopro nas regras: `sopro: { tipo, dano, cd }` no inimigo da campanha. Ele enche o peito numa rodada (aviso) e sopra na seguinte; Acrobacia contra `cd` corta o dano pela metade; depois recarrega com 5 ou 6 no d6. A campanha da Mina não tem inimigo que sopra.
+- Entrada e saída: ao trocar de cena, as figuras dão uns passos e somem, o fundo derrete no novo e quem chega entra andando. Quem cai some em 0,8 s.
+- Arte pronta sem regra: a campanha usa 4 dos 107 monstros e 7 itens. Poção só a de cura; arma e escudo são só visual (não mudam dano nem Defesa).

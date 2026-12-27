@@ -12,6 +12,7 @@ import type {
   Ruleset,
   Scene,
   SceneView,
+  TipoDeSopro,
 } from "./types.ts";
 
 /**
@@ -34,6 +35,7 @@ export interface TurnResult {
 }
 
 const LOG_LIMIT = 60;
+const NOME_DO_SOPRO: Record<TipoDeSopro, string> = { fogo: "fogo", gelo: "gelo", raio: "raios", veneno: "veneno", acido: "ácido", sombra: "sombras" };
 
 export class GameError extends Error {}
 
@@ -192,6 +194,17 @@ export function combatAction(ctx: GameContext, current: GameState, action: strin
   for (const enemy of combat.enemies.filter((e) => e.hp > 0)) {
     const edef = ctx.campaign.enemies[enemy.id]!;
     const lance = { tipo: "golpe", de: combat.enemies.indexOf(enemy), em: "heroi" } as const;
+    if (edef.sopro && enemy.soproPronto) {
+      const { tipo, dano, cd } = edef.sopro;
+      enemy.soproPronto = false;
+      const cheio = Math.max(1, roll(state.rng, dano).total);
+      const escapou = performCheck(ctx, state, "acrobacia", cd, events);
+      const dmg = escapou ? Math.max(1, Math.floor(cheio / 2)) : cheio;
+      hero.hp = Math.max(0, hero.hp - dmg);
+      log(`${enemy.name} sopra ${NOME_DO_SOPRO[tipo]}! ${escapou ? "Você se joga para o lado e leva metade" : "O sopro pega você em cheio"}: ${dmg} de dano. (PV ${hero.hp}/${hero.maxHp})`, { ...lance, acertou: true, dano: dmg, critico: false, hp: hero.hp, sopro: tipo });
+      if (hero.hp === 0) break;
+      continue;
+    }
     const d20 = rollDie(state.rng, 20);
     const total = d20 + edef.attackBonus;
     if (d20 === 20 || (d20 !== 1 && total >= defesa)) {
@@ -202,6 +215,10 @@ export function combatAction(ctx: GameContext, current: GameState, action: strin
       log(`${enemy.name} ataca: ${total} contra sua Defesa ${defesa} → você desvia.`, { ...lance, acertou: false, dano: 0, critico: false, hp: hero.hp });
     }
     if (hero.hp === 0) break;
+    if (edef.sopro && (combat.round === 1 || rollDie(state.rng, 6) >= 5)) {
+      enemy.soproPronto = true;
+      log(`${enemy.name} enche o peito. O sopro vem na próxima rodada!`, { tipo: "folego", de: lance.de, sopro: edef.sopro.tipo });
+    }
   }
 
   // Derrota não é fim de jogo: a história continua (com consequência).

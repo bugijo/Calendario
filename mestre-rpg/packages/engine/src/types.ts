@@ -104,6 +104,22 @@ export interface EnemyDef {
   defense: number;
   attackBonus: number;
   damage: string;
+  /** Ataque de sopro (dragões e afins). Sem isso: só golpe comum. */
+  sopro?: SoproDef;
+}
+
+export const TIPOS_DE_SOPRO = ["fogo", "gelo", "raio", "veneno", "acido", "sombra"] as const;
+export type TipoDeSopro = (typeof TIPOS_DE_SOPRO)[number];
+
+/**
+ * Regra do sopro: o inimigo enche o peito numa rodada (aviso) e sopra na seguinte, no lugar do golpe.
+ * Não olha a Defesa: o herói testa Acrobacia contra `cd` e, se passar, leva metade.
+ * Enche o peito na 1ª rodada; depois de soprar, só quando tirar 5 ou 6 no d6.
+ */
+export interface SoproDef {
+  tipo: TipoDeSopro;
+  dano: string;
+  cd: number;
 }
 
 export interface Scene {
@@ -213,13 +229,14 @@ export interface GameState {
 }
 
 export interface CombatState {
-  enemies: { id: string; name: string; hp: number; maxHp: number }[];
+  enemies: { id: string; name: string; hp: number; maxHp: number; /** Encheu o peito: sopra na próxima vez dele. */ soproPronto?: boolean }[];
   round: number;
 }
 
 /** O que aconteceu no combate, em dados, para a tela animar. "heroi" ou a posição do inimigo na lista. */
 export type Lance =
-  | { tipo: "golpe"; de: "heroi" | number; em: "heroi" | number; acertou: boolean; dano: number; critico: boolean; hp: number }
+  | { tipo: "golpe"; de: "heroi" | number; em: "heroi" | number; acertou: boolean; dano: number; critico: boolean; hp: number; sopro?: TipoDeSopro }
+  | { tipo: "folego"; de: number; sopro: TipoDeSopro }
   | { tipo: "cura"; quanto: number; hp: number }
   | { tipo: "fuga"; ok: boolean };
 

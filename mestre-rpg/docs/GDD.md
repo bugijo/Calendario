@@ -89,6 +89,8 @@ Arquivo JSON (`content/campaigns/*.json`), com tipos em `packages/engine/src/typ
 
 **Fluxo de criação:** roteiro em tópicos → a IA rascunha as cenas no formato JSON (custo único) → revisão humana → validador → teste de estresse → publicação.
 
+**Inimigo com sopro** (dragão, cão infernal, quimera): `"sopro": { "tipo": "fogo", "dano": "2d4", "cd": 12 }`. Tipos: fogo, gelo, raio, veneno, acido, sombra. Não olha a Defesa; o validador confere tipo, dado e CD.
+
 ## 6. O Mestre de IA
 
 ### 6.1 Os 3 degraus do texto livre

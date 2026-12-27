@@ -1,4 +1,5 @@
-import type { Campaign, Condition, Effect, Outcome, Ruleset } from "./types.ts";
+import { roll } from "./dice.ts";
+import { TIPOS_DE_SOPRO, type Campaign, type Condition, type Effect, type Outcome, type Ruleset } from "./types.ts";
 
 /**
  * Validador de campanha: roda ANTES de publicar. Pega na hora do build os
@@ -26,6 +27,16 @@ export function validateCampaign(c: Campaign, r: Ruleset): ValidationReport {
 
   if (c.rulesetId !== r.id) errors.push(`Campanha usa o tema "${c.rulesetId}", validada com "${r.id}".`);
   if (!sceneIds.has(c.start)) errors.push(`Cena inicial inexistente: ${c.start}`);
+
+  for (const [id, { sopro, damage }] of Object.entries(c.enemies)) {
+    const dado = (onde: string, notacao: string) => { try { roll({ seed: 1, calls: 0 }, notacao); } catch { errors.push(`inimigo ${id}: ${onde} inválido "${notacao}"`); } };
+    dado("dano", damage);
+    if (!sopro) continue;
+    dado("dano do sopro", sopro.dano);
+    if (!TIPOS_DE_SOPRO.includes(sopro.tipo)) errors.push(`inimigo ${id}: tipo de sopro desconhecido "${sopro.tipo}"`);
+    if (!(sopro.cd >= 5 && sopro.cd <= 25)) errors.push(`inimigo ${id}: CD do sopro precisa ficar entre 5 e 25.`);
+    if (!skills.has("acrobacia")) errors.push(`inimigo ${id}: o sopro pede a perícia "acrobacia" no tema.`);
+  }
 
   const checkEffect = (where: string, e: Effect) => {
     if (e.type === "item" && !c.items[e.item]) errors.push(`${where}: item desconhecido "${e.item}"`);

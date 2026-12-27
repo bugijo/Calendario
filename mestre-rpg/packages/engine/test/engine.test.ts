@@ -185,3 +185,30 @@ test("armadura de campanha soma na Defesa só quando está no inventário e vest
   comOutraRoupa.hero.inventory.push("couro-batido");
   assert.equal(getView(ctx, comOutraRoupa).defense, base);
 });
+
+test("sopro: avisa numa rodada, sopra na seguinte e o teste de Acrobacia corta o dano pela metade", () => {
+  const campanha = structuredClone(ctx.campaign);
+  campanha.enemies["rastejante"] = { name: "Dragão", hp: 300, defense: 12, attackBonus: -20, damage: "1d4", sopro: { tipo: "fogo", dano: "1d2+7", cd: 12 } };
+  assert.deepEqual(validateCampaign(campanha, fantasiaClassica).errors, []);
+  const comDragao = { ...ctx, campaign: campanha };
+  const danos = new Set<number>();
+  for (let seed = 1; seed <= 30; seed++) {
+    let { state } = newGame(comDragao, { ...hero("guerreiro", "humano"), hp: 500, maxHp: 500 }, seed);
+    state = chooseOption(comDragao, { ...state, sceneId: "santuario" }, "lutar").state;
+    let avisado = false;
+    for (let rodada = 1; rodada <= 12 && state.combat; rodada++) {
+      const r = combatAction(comDragao, state, "atacar");
+      const lances = r.events.flatMap((e) => e.lance ?? []);
+      const sopros = lances.filter((l) => l.tipo === "golpe" && l.sopro);
+      assert.equal(sopros.length, avisado ? 1 : 0, "só sopra depois do aviso");
+      for (const l of sopros) if (l.tipo === "golpe") danos.add(l.dano);
+      avisado = lances.some((l) => l.tipo === "folego");
+      if (rodada === 1) assert.ok(avisado, "a primeira rodada sempre avisa");
+      assert.ok(!(avisado && sopros.length), "não enche o peito na mesma rodada em que sopra");
+      state = r.state;
+    }
+  }
+  assert.deepEqual([...danos].sort((a, b) => a - b), [4, 8, 9]);
+  campanha.enemies["rastejante"]!.sopro = { tipo: "lava" as never, dano: "muito", cd: 40 };
+  assert.equal(validateCampaign(campanha, fantasiaClassica).errors.length, 3);
+});
