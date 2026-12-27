@@ -27,3 +27,8 @@ Não jogado: tela de missão concluída, outra missão, cooperativo, loja de ite
 
 Manter: cenário por cena, criador visual, animação, finais escritos, sem limite nas ações prontas.
 Estado: proposta aguardando aprovação; nenhum código mudou.
+
+## Visto depois, sem gastar ações (27/12/2026)
+- Descansar no Quarto: de graça, conta uns segundos, recupera vida, habilidades e companheiros.
+- Evento por temporada: trilha de prêmios por ações feitas (item, fama; +15 ações aos 50), com coluna paga ao lado.
+- Ao acabar as ações: assinatura em tela cheia no meio da cena e, ao fechar, um pacote pago. O botão de assinar diz "Resgatar presente" e tocar no contador abre a compra. Não copiar isso.
