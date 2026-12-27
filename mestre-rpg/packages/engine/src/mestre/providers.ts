@@ -129,6 +129,8 @@ export const MODELOS_GRATIS = [
 const ESPERA_MODELO_MS = 12_000;
 const ESPERA_TOTAL_MS = 20_000;
 /** Ocupado (429) costuma liberar em segundos; quem deu outro erro ou demorou fica mais tempo fora. */
+/** Com a IA local de reserva não compensa esperar tanto. */
+const ESPERA_COM_RESERVA_MS = 8_000;
 const DESCANSO_OCUPADO_MS = 2_000;
 const DESCANSO_ERRO_MS = 60_000;
 
@@ -150,13 +152,14 @@ export class OpenRouterProvider implements MestreProvider {
   constructor(
     private apiKey: string,
     private modelos = process.env.OPENROUTER_MODEL?.split(",").map((m) => m.trim()).filter(Boolean) ?? MODELOS_GRATIS,
+    private esperaTotalMs = ESPERA_TOTAL_MS,
   ) {
     if (!modelos.length) throw new Error("OPENROUTER_MODEL está vazio: informe um ou mais modelos, separados por vírgula.");
     this.gratis = modelos.every((m) => m.endsWith(":free") || m === "openrouter/free");
   }
 
   async complete(prompt: MestrePrompt): Promise<string> {
-    const fim = Date.now() + ESPERA_TOTAL_MS;
+    const fim = Date.now() + this.esperaTotalMs;
     let erro = "todos os modelos estão descansando";
     // Até três voltas na fila: se alguém estava só ocupado, espera um instante e tenta de novo.
     for (let volta = 0; volta < 3; volta++) {
@@ -242,34 +245,52 @@ export class IaLocalProvider implements MestreProvider {
   }
 }
 
-/** Tenta um provedor de cada vez, na ordem. */
+/** Quanto o próximo da fila espera antes de começar também. */
+const VANTAGEM_MS = 3_000;
+
+/** O primeiro sai na frente; se falhar ou demorar, o próximo começa também. Vale a primeira resposta que chegar. */
 export class FilaProvider implements MestreProvider {
   readonly name: string;
   readonly gratis: boolean;
+  /** Quem deu a última resposta (para diagnóstico). */
+  ultimo?: string;
   constructor(private provedores: MestreProvider[]) {
     this.name = provedores.map((p) => p.name).join("+");
     this.gratis = provedores.every((p) => p.gratis);
   }
   async complete(prompt: MestrePrompt): Promise<string> {
-    let erro: unknown;
-    for (const p of this.provedores) {
-      try {
-        return await p.complete(prompt);
-      } catch (e) {
-        erro = e;
-      }
-    }
-    throw erro;
+    let respondido = false;
+    let anterior: Promise<unknown> | undefined;
+    const tentativas = this.provedores.map((p) => {
+      const vez = anterior;
+      const tentativa = (async () => {
+        if (vez) {
+          // Só libera antes da hora se o anterior falhou.
+          await new Promise<void>((ok) => {
+            const relogio = setTimeout(ok, VANTAGEM_MS);
+            vez.catch(() => { clearTimeout(relogio); ok(); });
+          });
+          if (respondido) throw new Error("já respondido");
+        }
+        const texto = await p.complete(prompt);
+        if (!respondido) this.ultimo = p.name;
+        respondido = true;
+        return texto;
+      })();
+      anterior = tentativa;
+      return tentativa;
+    });
+    return Promise.any(tentativas);
   }
 }
 
 /**
  * Escolhe o provedor pelas variáveis de ambiente; sem nenhuma, `undefined`: responde o Mestre local (frases prontas).
- * IA_LOCAL_URL entra como reserva da IA da internet. Fica desligada por padrão: ver docs/IA-LOCAL.md.
+ * IA_LOCAL_URL entra como reserva da IA da internet. Ver docs/IA-LOCAL.md.
  */
 export function providerFromEnv(): MestreProvider | undefined {
   const { OPENROUTER_API_KEY, GEMINI_API_KEY, ANTHROPIC_API_KEY, IA_LOCAL_URL } = process.env;
-  const internet = OPENROUTER_API_KEY ? new OpenRouterProvider(OPENROUTER_API_KEY)
+  const internet = OPENROUTER_API_KEY ? new OpenRouterProvider(OPENROUTER_API_KEY, undefined, IA_LOCAL_URL ? ESPERA_COM_RESERVA_MS : undefined)
     : GEMINI_API_KEY ? new GeminiProvider(GEMINI_API_KEY)
     : ANTHROPIC_API_KEY ? new AnthropicProvider(ANTHROPIC_API_KEY)
     : undefined;

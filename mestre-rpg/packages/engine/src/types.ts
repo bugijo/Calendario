@@ -234,6 +234,8 @@ export interface Scene {
   text: string;
   /** Parágrafos que só aparecem quando a condição vale: é assim que a cena lembra do que o herói fez. */
   variacoes?: { requires: Condition; text: string }[];
+  /** Ids de quem o texto cita, mas não está aqui: o Mestre não pode fazer a pessoa falar nem aparecer. */
+  longe?: string[];
   onEnter?: Effect[];
   options?: Option[];
   /** O que o Mestre de IA sabe desta cena. Sem isso ele improvisa só com o texto dela. */

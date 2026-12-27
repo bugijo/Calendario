@@ -44,13 +44,16 @@ export interface MatchResult {
 }
 
 export function matchOption(scene: Scene, state: GameState, input: string): MatchResult | null {
-  const inputTokens = [...new Set(tokens(input))];
+  // "sem acordar o goblin" não é pedir para acordar o goblin.
+  const inputTokens = [...new Set(tokens(normalize(input).replace(/\b(sem|nao) \w+/g, "")))];
   if (inputTokens.length === 0) return null;
 
   const scored: MatchResult[] = [];
   for (const option of scene.options ?? []) {
     if (option.requires && !evaluate(state, option.requires)) continue;
-    const vocab = new Set(tokens([option.label, ...(option.keywords ?? [])].join(" ")));
+    // "converso com o Tomé" não é "prometer trazer Tomé": o nome de quem está longe só vale se for palavra-chave.
+    const longe = new Set((scene.longe ?? []).flatMap(tokens));
+    const vocab = new Set([...tokens(option.label).filter((t) => !longe.has(t)), ...tokens((option.keywords ?? []).join(" "))]);
     const hits = inputTokens.filter((t) => vocab.has(t)).length;
     if (hits === 0) continue;
     // Quanto do que o jogador escreveu é explicado pela opção.

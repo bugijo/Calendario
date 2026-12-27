@@ -49,6 +49,19 @@ test("degrau 1: texto livre que equivale a uma opção vira a opção, sem IA", 
   assert.equal(provider.calls, 0);
 });
 
+test("matcher: negação não vira a ação negada", () => {
+  assert.equal(matchOption(campaign.scenes["entrada-mina"]!, start("entrada-mina"), "roubo o caixote do goblin sem acordar ele"), null);
+});
+
+test("quem está longe não responde nem aparece como presente", async () => {
+  const { curto } = buildPrompt(ctx, start(), { dmNotes: "", returnTo: [] }, "chamo o Tomé para beber");
+  const pedido = curto!.mensagens.at(-1)!.content;
+  assert.match(pedido, /LONGE DAQUI.*Tomé/);
+  assert.doesNotMatch(pedido, /Tomé: Mineiro/);
+  const saida = await handleFreeText(ctx, start(), "converso com o Tomé");
+  assert.ok(saida.kind === "mestre" && !saida.result.events.some((e) => e.text.includes("Tomé ouve") || e.text.includes("Tomé balança")));
+});
+
 test("matcher: ambíguo ou sem relação não encaixa", () => {
   const scene = campaign.scenes["tunel"]!;
   assert.equal(matchOption(scene, start("tunel"), "danço uma valsa com a sombra"), null);

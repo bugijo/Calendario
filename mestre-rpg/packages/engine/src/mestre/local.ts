@@ -44,7 +44,7 @@ const JEITOS: Jeito[] = [
   { pistas: ["amea", "intim", "grita", "grito", "assus"], pericia: "intimidacao", sucesso: ["Sua voz enche o lugar, e tudo em volta parece encolher."], falha: ["Sua voz ecoa e volta sozinha. Não assustou nem a poeira."] },
   { pistas: ["conve", "pedir", "peco", "negoc", "acalm", "prome", "pergu", "falar", "falo", "digo", "dizer", "cumpr", "agrad"], pericia: "persuasao", sucesso: ["Você escolhe bem as palavras, e elas caem bem."], falha: ["As palavras saem tortas. Melhor recomeçar de outro jeito."] },
   { pistas: ["exami", "inves", "analis", "estud", "pista", "revist", "vascu", "abrir", "abro"], pericia: "investigacao", sucesso: ["Você olha com calma, canto por canto. Nada de escondido escapou: o que importa aqui está à vista.", "Você junta os detalhes e fica com uma ideia clara do lugar."], falha: ["Você revira tudo e só acha poeira. Se há algo aqui, não quer ser achado."] },
-  { pistas: ["olha", "olho", "escut", "ouvir", "ouco", "procu", "obser", "vigia", "espi"], pericia: "percepcao", sucesso: ["Você para e presta atenção. Agora conhece os sons do lugar, e saberia se algum mudasse.", "Seus olhos se acostumam, e o lugar perde um pouco do mistério."], falha: ["Você se concentra, mas só ouve a própria respiração."] },
+  { pistas: ["olha", "olho", "escut", "ouvir", "ouco", "procu", "obser", "vigia", "espio", "espia"], pericia: "percepcao", sucesso: ["Você para e presta atenção. Agora conhece os sons do lugar, e saberia se algum mudasse.", "Seus olhos se acostumam, e o lugar perde um pouco do mistério."], falha: ["Você se concentra, mas só ouve a própria respiração."] },
   { pistas: ["magia", "feiti", "runa", "arcan", "encan", "conju"], pericia: "arcanismo", sucesso: ["O ar formiga entre os seus dedos e responde. Há magia velha por perto, e ela notou você."], falha: ["Uma faísca, um cheiro de queimado e mais nada."] },
   { pistas: ["curar", "curo", "ferid", "trata", "bande"], pericia: "medicina", sucesso: ["Você limpa, aperta e amarra com mão firme. Vai aguentar até a próxima parada."], falha: ["O curativo escorrega. Vai ter de servir assim mesmo."] },
   { pistas: ["rezar", "rezo", "orar", "ora", "deus", "prece"], pericia: "religiao", sucesso: ["Você fecha os olhos por um instante, e o peso no peito diminui."], falha: ["Você reza, mas a cabeça está em outro lugar."] },
@@ -58,8 +58,9 @@ const PREMIADAS = 2;
 
 export function mestreLocal(ctx: GameContext, state: GameState, input: string): ValidatedResponse {
   const palavras = normalize(input).split(" ");
-  const texto = normalize(textoDaCena(ctx, state, getScene(ctx, state.sceneId)));
-  const [npc, pessoa] = Object.entries(ctx.campaign.npcs).find(([, { name }]) => { const [primeiro] = normalize(name).split(" "); return palavras.includes(primeiro!) && texto.includes(primeiro!); }) ?? [];
+  const cena = getScene(ctx, state.sceneId);
+  const texto = normalize(textoDaCena(ctx, state, cena));
+  const [npc, pessoa] = Object.entries(ctx.campaign.npcs).find(([id, { name }]) => { if (cena.longe?.includes(id)) return false; const [primeiro] = normalize(name).split(" "); return palavras.includes(primeiro!) && texto.includes(primeiro!); }) ?? [];
   const jeito = JEITOS.find((j) => palavras.some((p) => j.pistas.some((pista) => p.startsWith(pista))));
   const escolher = (frases: string[]) => frases[(state.turn + input.length) % frases.length]!;
   const premia = state.detourCount < PREMIADAS;

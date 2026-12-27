@@ -108,7 +108,7 @@ FATOS JÁ ACONTECIDOS (flags): ${flags}
 
 CENA ATUAL:
 ${textoDaCena(ctx, state, scene)}
-
+${linhaLonge(ctx, state)}
 NOTAS DO MESTRE (secretas):
 ${freeText.dmNotes}
 
@@ -121,6 +121,12 @@ AÇÃO LIVRE DO JOGADOR:
   return { system, user, curto: promptCurto(ctx, state, input) };
 }
 
+/** Quem é citado na cena, mas não está nela. */
+function linhaLonge(ctx: GameContext, state: GameState): string {
+  const nomes = ctx.campaign.scenes[state.sceneId]!.longe?.map((id) => ctx.campaign.npcs[id]!.name);
+  return nomes?.length ? `LONGE DAQUI (não aparecem, não falam, não respondem): ${nomes.join(", ")}.\n` : "";
+}
+
 const EXEMPLOS: [string, string][] = [
   ["Ação do herói: pulo do telhado batendo os braços para voar\nEscreva: resultado", '{"resultado":"Você salta, bate os braços duas vezes e despenca em cima de um monte de feno. As galinhas saem correndo. Um velho tira o cachimbo da boca: — Bonito. De novo. Você cospe a palha e se levanta, com os pés bem firmes no chão."}'],
   ["Ação do herói: ofereço minha espada como pagamento\nEscreva: resultado", '{"resultado":"Você põe a espada em cima da mesa. O homem olha para a lâmina, depois para você, e a empurra de volta com um dedo. — E vai lutar com o quê, com a colher? Guarde isso. A dívida pode esperar."}'],
@@ -131,21 +137,22 @@ function promptCurto(ctx: GameContext, state: GameState, input: string): PromptC
   const { check, success, failure } = mestreLocal(ctx, state, input);
   const cena = textoDaCena(ctx, state, ctx.campaign.scenes[state.sceneId]!);
   const lida = normalize(cena).split(" ");
-  const presentes = Object.values(ctx.campaign.npcs).filter((n) => lida.includes(normalize(n.name).split(" ")[0]!)).map((n) => `${n.name}: ${n.description}`).join("\n");
+  const { longe = [] } = ctx.campaign.scenes[state.sceneId]!;
+  const presentes = Object.entries(ctx.campaign.npcs).filter(([id]) => !longe.includes(id)).map(([, n]) => n).filter((n) => lida.includes(normalize(n.name).split(" ")[0]!)).map((n) => `${n.name}: ${n.description}`).join("\n");
   const campos: PromptCurto["campos"] = check ? ["sucesso", "falha"] : ["resultado"];
   const antes = state.log.filter((l) => l.kind === "mestre").slice(-1).map((l) => l.text.slice(0, 300)).join("");
   const system = `Você narra um RPG de fantasia em português do Brasil. Conte o que acontece logo depois da ação do herói.
 - Fale com o jogador por "você". Use 2 ou 3 frases curtas: o que o herói faz e como alguém da cena reage.
-- O mundo é realista: ninguém voa nem faz o impossível. O herói não ganha nem perde objetos.
+- O mundo é realista: ninguém voa nem faz o impossível. O herói não ganha nem perde objetos: se ele oferecer o que usa, a pessoa recusa e devolve.
 - Ninguém sai da cena e nada importante da história se resolve agora.
 - Só aparecem as PESSOAS listadas e gente sem nome. Não invente monstros, parentes, segredos nem fatos: se perguntarem algo que não está na CENA, a pessoa diz que não sabe.
-- Responda à ação escrita, com detalhes dela, sem repetir frases anteriores.`;
+- Responda à ação escrita, com detalhes dela, sem repetir frases nem gestos anteriores (nada de balançar a cabeça ou suspirar).`;
   const user = `CENA:
 ${cena}
 
 PESSOAS:
 ${presentes || "ninguém importante"}
-
+${linhaLonge(ctx, state)}
 O herói usa: ${emUso(ctx, state.hero)}.
 ${antes && `Já foi narrado (não repita): ${antes}\n`}
 Ação do herói: ${input}

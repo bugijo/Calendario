@@ -118,6 +118,7 @@
   },
   "scenes": {
     "taverna": {
+      "longe": ["tome"],
       "text": "A Caneca Rachada está quase vazia. A lareira estala, mas ninguém ri. Marta, a dona, larga o pano no balcão e olha direto para você, {heroi}.\n\n— Você tem cara de quem sabe se virar. Os mineiros não voltam da mina há duas noites. Meu irmão, Tomé, está lá embaixo. Ninguém da vila tem coragem de descer.",
       "options": [
         {
@@ -191,6 +192,7 @@
       }
     },
     "vila": {
+      "longe": ["osorio", "ines"],
       "text": "Pedravale é uma rua de lama, meia dúzia de casas de pedra e a boca escura da mina na encosta. O martelo do ferreiro Bruno soa ao longe. Sai fumaça da casa de Inês, a curandeira. A casa do capataz Osório está trancada, com a janela dos fundos entreaberta.",
       "options": [
         {
@@ -620,6 +622,7 @@
       ]
     },
     "libertacao": {
+      "longe": ["tome", "chico"],
       "text": "As correntes caem. Os mineiros te abraçam, choram, agradecem. Um deles faz questão de te dar o próprio traje reforçado. Mas você conta os rostos, e falta gente.\n\n— Tomé desceu atrás do brilho ontem — diz um velho mineiro. — Disse que ouvia alguém cantando. E o Chico fugiu para o lado do lago quando os goblins cochilaram. Nenhum dos dois voltou.",
       "onEnter": [{"type": "flag", "flag": "mineiros_livres"}, {"type": "item", "item": "traje-mineiro"}, {"type": "relation", "npc": "bruno", "delta": 10}],
       "options": [
@@ -965,6 +968,7 @@
       }
     },
     "menina": {
+      "longe": ["chico"],
       "text": "A menina tem uns sete anos e segura a boneca com as duas mãos.\n\n— Meu pai é o Chico. Ele disse que voltava antes do jantar. — Ela conta nos dedos. — Já foram seis jantares... não, dois. Você vai lá buscar ele?",
       "options": [
         {
@@ -1165,6 +1169,7 @@
       }
     },
     "deposito-livre": {
+      "longe": ["ines"],
       "text": "Com a sala livre, dá para ver o que sobrou: corda boa, um bloco de minério de ferro que ninguém carregou e a caixinha do pagamento da semana. No fundo, um armário trancado com o símbolo de Inês.",
       "onEnter": [
         { "type": "flag", "flag": "deposito_vazio" },

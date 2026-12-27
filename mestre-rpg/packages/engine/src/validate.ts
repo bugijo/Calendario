@@ -120,6 +120,7 @@ export function validateCampaign(c: Campaign, r: Ruleset): ValidationReport {
         errors.push(`${where}: opção sem resultado.`);
       }
     }
+    s.longe?.forEach((n) => { if (!c.npcs[n]) errors.push(`${id}: longe cita NPC inexistente "${n}".`); });
     if (s.freeText) {
       freeTextScenes++;
       if (!s.freeText.returnTo.length) errors.push(`${id}: texto livre sem cena de retorno.`);
