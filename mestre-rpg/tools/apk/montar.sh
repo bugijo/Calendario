@@ -2,6 +2,7 @@
 # Monta o APK de teste: o jogo inteiro dentro do celular, sem servidor e sem internet.
 # Uso: npm run apk            -> dist/mestre-rpg-teste.apk
 #      DEPURAR=1 npm run apk  -> dist/mestre-rpg-depurar.apk (inspecionável por adb; não distribuir)
+#      QUALIDADE=90 npm run apk -> imagens melhores, arquivo maior (padrão 75, para caber em 30 MB)
 # Precisa de Java 17, Android SDK (build-tools 36.1.0, platform 34), Python com Pillow (PYTHON=...) e npm ci.
 # A chave que assina fica fora do projeto. Perdeu a chave: o Android recusa atualizar, só desinstalando (e a partida salva some).
 set -euo pipefail
@@ -21,6 +22,7 @@ cp web/index.html web/app.js web/estilo.css "$A/web/"
 npx esbuild web/local.ts --bundle --format=iife --minify --target=chrome90 --outfile="$A/web/local.js" --log-level=warning
 # Arte: só o que o jogo abre (ver tools/apk/arte.py)
 python3 tools/apk/arte.py | tar -C content/art -cf - -T - | tar -C "$A/arte" -xf -
+"${PYTHON:-python3}" tools/apk/comprimir.py "$A/arte" "${QUALIDADE:-75}"
 
 # Ícone, saído da própria arte
 mkdir -p "$T/res/mipmap-xxxhdpi" "$T/res/mipmap-anydpi-v26" "$T/res/values"

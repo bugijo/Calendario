@@ -80,7 +80,7 @@ Depois da escolha: fixar o guia de arte, a lista de imagens da campanha 1 e a or
 
 ## Mina completa e APK de teste (feito em 26/12/2026)
 - A Mina Silenciosa: 47 cenas e 7 finais (eram 16 e 4). Ids antigos mantidos, partidas salvas continuam abrindo.
-- `npm run apk` gera `dist/mestre-rpg-teste.apk` (fora do git). As rotas do servidor (`packages/backend/src/rotas.ts`) rodam dentro do WebView por `web/local.ts`; partida em `localStorage`. Todas as classes e raças abertas só nessa versão.
+- `npm run apk` gera `dist/mestre-rpg-teste.apk` (fora do git; 29,5 MB, com as imagens recomprimidas em qualidade 75 só na cópia do APK; `QUALIDADE=90` melhora e aumenta). As rotas do servidor (`packages/backend/src/rotas.ts`) rodam dentro do WebView por `web/local.ts`; partida em `localStorage`. Todas as classes e raças abertas só nessa versão.
 - Assinatura: ver `cofre-claude/mestre-rpg-teste.jks` e `.senha`. Sem essa chave o Android recusa atualizar por cima.
 - Testado no Android 14 simulado (WebView 113). Falta: aparelho real, som ouvido por gente, Mestre de IA de verdade (ainda simulado).
 - Limite: no APK quem joga controla os próprios dados. A versão da loja precisa do servidor para compra, cota e IA.
