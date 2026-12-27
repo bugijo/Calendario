@@ -19,6 +19,44 @@ export interface Ruleset {
   races: RaceDef[];
   /** Bônus de proficiência para perícias treinadas. */
   proficiencyBonus: number;
+  /** Fichas prontas do tema: monstros, armas, escudos e itens. Os ids são os mesmos da arte. */
+  acervo?: Acervo;
+}
+
+export interface Acervo {
+  monstros: Record<string, EnemyDef>;
+  armas: Record<string, ArmaDef>;
+  escudos: Record<string, EscudoDef>;
+  itens: Record<string, ItemDef>;
+}
+
+export interface ArmaDef {
+  nome: string;
+  dano: string;
+  tipo: TipoDano;
+  acerto?: number;
+  /** Crítico a partir deste número no d20 (padrão 20). */
+  critico?: number;
+  /** Soma no acerto contra Defesa 15 ou mais. */
+  furaDefesa?: number;
+  /** Soma na Defesa de quem segura. */
+  defesa?: number;
+  /** Ocupa as duas mãos: o que estiver na esquerda não conta. */
+  duasMaos?: boolean;
+  longe?: boolean;
+  /** Bônus na mão de quem usa magia; aí o dano é o da classe e o tipo é o da arma. */
+  foco?: { acerto?: number; dano?: number };
+  nota: string;
+}
+
+/** Mão esquerda: escudo, instrumento, orbe, símbolo ou luz. */
+export interface EscudoDef {
+  nome: string;
+  defesa: number;
+  acerto?: number;
+  resiste?: TipoDano[];
+  /** Só estas classes ganham o bônus. */
+  classes?: string[];
 }
 
 export interface ClassDef {
@@ -29,7 +67,7 @@ export interface ClassDef {
   hitDie: number;
   skills: string[];
   /** Ataque padrão no combate. */
-  attack: { name: string; attribute: string; damage: string };
+  attack: { name: string; attribute: string; damage: string; /** Usa magia: o golpe é da classe, e a arma serve de foco. */ magico?: boolean; tipo?: TipoDano };
   description: string;
 }
 
@@ -77,6 +115,37 @@ export interface ItemDef {
   veste?: string;
   /** Armadura: soma na Defesa enquanto estiver vestida. */
   defesa?: number;
+  /** Armadura: corta pela metade o dano destes tipos enquanto estiver vestida. */
+  resiste?: TipoDano[];
+  /** Arma especial da campanha: id da arma. Na mão de quem tem o item, soma `bonus` no acerto e no dano. */
+  arma?: string;
+  bonus?: number;
+  /** Dá para usar no combate; gasta o item e a vez. */
+  uso?: UsoDef;
+}
+
+export interface UsoDef {
+  verbo: "beber" | "usar" | "jogar" | "passar" | "ler";
+  cura?: string;
+  dano?: string;
+  tipo?: TipoDano;
+  /** O dano pega todos os inimigos. */
+  todos?: boolean;
+  efeito?: EfeitoDef;
+  soMagia?: boolean;
+}
+
+export interface EfeitoDef {
+  rodadas: number;
+  acerto?: number;
+  dano?: number;
+  defesa?: number;
+  /** Ataques a mais por rodada. */
+  golpes?: number;
+  /** Soma no teste de Acrobacia contra sopro. */
+  esquiva?: number;
+  resiste?: TipoDano[] | "tudo";
+  anulaSopro?: boolean;
 }
 
 export interface Campaign {
@@ -104,12 +173,21 @@ export interface EnemyDef {
   defense: number;
   attackBonus: number;
   damage: string;
+  /** Força do bicho: um herói deste nível, sozinho, costuma vencer. */
+  nivel?: number;
+  tipoDano?: TipoDano;
+  /** Sofre uma vez e meia o dano destes tipos. */
+  fraco?: TipoDano[];
+  /** Sofre metade do dano destes tipos. */
+  resiste?: TipoDano[];
   /** Ataque de sopro (dragões e afins). Sem isso: só golpe comum. */
   sopro?: SoproDef;
 }
 
 export const TIPOS_DE_SOPRO = ["fogo", "gelo", "raio", "veneno", "acido", "sombra"] as const;
 export type TipoDeSopro = (typeof TIPOS_DE_SOPRO)[number];
+export const TIPOS_DE_DANO = [...TIPOS_DE_SOPRO, "corte", "perfuracao", "impacto", "sagrado"] as const;
+export type TipoDano = (typeof TIPOS_DE_DANO)[number];
 
 /**
  * Regra do sopro: o inimigo enche o peito numa rodada (aviso) e sopra na seguinte, no lugar do golpe.
@@ -231,11 +309,14 @@ export interface GameState {
 export interface CombatState {
   enemies: { id: string; name: string; hp: number; maxHp: number; /** Encheu o peito: sopra na próxima vez dele. */ soproPronto?: boolean }[];
   round: number;
+  /** O que o herói bebeu ou usou e ainda vale. */
+  efeitos?: (EfeitoDef & { nome: string; restam: number })[];
 }
 
 /** O que aconteceu no combate, em dados, para a tela animar. "heroi" ou a posição do inimigo na lista. */
 export type Lance =
-  | { tipo: "golpe"; de: "heroi" | number; em: "heroi" | number; acertou: boolean; dano: number; critico: boolean; hp: number; sopro?: TipoDeSopro }
+  | { tipo: "golpe"; de: "heroi" | number; em: "heroi" | number; acertou: boolean; dano: number; critico: boolean; hp: number; sopro?: TipoDeSopro; /** Tipo do dano. */ dor?: TipoDano; longe?: boolean }
+  | { tipo: "item"; item: string; verbo: UsoDef["verbo"] }
   | { tipo: "folego"; de: number; sopro: TipoDeSopro }
   | { tipo: "cura"; quanto: number; hp: number }
   | { tipo: "fuga"; ok: boolean };
@@ -254,8 +335,18 @@ export interface SceneView {
   text: string;
   options: { id: string; label: string; locked: boolean; lockReason?: string; check?: string }[];
   freeTextAvailable: boolean;
-  /** Defesa do herói já com a armadura vestida. */
+  /** Defesa do herói já com armadura, arma e escudo. */
   defense: number;
-  combat?: { enemies: { name: string; hp: number; maxHp: number }[]; actions: string[] };
+  combat?: {
+    enemies: { name: string; hp: number; maxHp: number; fraco?: TipoDano[]; resiste?: TipoDano[] }[];
+    actions: string[];
+    /** Itens que dá para usar agora (a ação também está em `actions`). */
+    itens: { acao: string; nome: string; descricao: string; quantos: number }[];
+    efeitos: string[];
+  };
+  /** Itens do herói, na ordem do inventário. `veste` e `arma` são peças do criador. */
+  inventario: { id: string; nome: string; descricao: string; veste?: string; arma?: string }[];
+  /** O golpe do herói com o que está na mão. */
+  ataque: { nome: string; dano: string; acerto: number; tipo: TipoDano; nota?: string };
   ending?: { kind: string; title: string };
 }

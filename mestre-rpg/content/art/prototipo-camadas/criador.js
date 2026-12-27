@@ -29,6 +29,7 @@ const PARTES = [ // parte do rosto, rótulo, opções, controles que aparecem ju
   ["presas", "Presas", Rosto.PRESAS, []], ["barba", "Barba", Rosto.BARBAS, []]];
 const MARGEM = 170, LT = 1000, MAO = 838, METRO = 760;  // folga em cima (altos e chifrudos) e largura da tela do corpo
 let cat, L, A, PASSO, conjuntos = {}, e, aba = ABAS[0][0], filtroRoupa = "todas", agendado = false, quadro = 0, linhas = [];
+let regras = {};  // frase de regra por peça; sem o arquivo, o criador segue sem elas
 let passado = [], futuro = [], ultimo = "";
 
 const por = (lista, id) => cat[lista].find(x => x.id === id);
@@ -357,11 +358,14 @@ const faixasNaTela = () => { for (const f in FAIXAS) { const i = $("f-" + f); if
 function pecas(t) {
   const g = el("div", { className: "grade" }), por1 = (id, nome, mini) => {
     const b = botao("", (e.pecas[t.id] ?? null) === id, () => { e.pecas[t.id] = id; mudou(); }, { className: "peca" });
+    if (regras[id]) b.title = regras[id];
     b.append(mini ? el("img", { src: RAIZ + mini, alt: "", loading: "lazy" }) : el("span", { textContent: "∅" }), el("span", { textContent: nome }));
     g.append(b);
   };
   if (t.opcional) por1(null, "Nenhum", null);
   visiveis(t).forEach(p => por1(p.id, p.nome, p.mini));
+  const regra = regras[e.pecas[t.id]];  // o que a arma ou o escudo escolhido faz na luta
+  if (regra) g.prepend(el("p", { className: "regra", textContent: regra }));
   return g;
 }
 function miniaturas(k, total) {
@@ -495,6 +499,7 @@ async function boneco() {
 }
 async function iniciar() {
   cat = await (await fetch(RAIZ + "catalogo/catalogo.json")).json();
+  regras = await fetch(RAIZ + "catalogo/regras.json").then(r => r.ok ? r.json() : {}).catch(() => ({}));
   await Promise.all(cat.corpos.map(async c => { const j = await (await fetch(`${RAIZ}${c.pasta}marcas.json`)).json(); L = j.largura; A = j.altura; PASSO = j.passo; conjuntos[c.id] = j.marcas; }));
   let salvo = null; try { salvo = JSON.parse(localStorage.getItem(CHAVE)); } catch { /* começa do zero */ }
   if (salvo && !(livre("especies", salvo.especie) && livre("classes", salvo.classe))) salvo = null;

@@ -13,7 +13,7 @@
     "tome": { "name": "Tomé", "description": "Mineiro, irmão de Marta. Curioso demais para o próprio bem." }
   },
   "items": {
-    "pocao-cura": { "name": "Poção de cura", "description": "Recupera 2d4+2 PV. Pode ser usada em combate." },
+    "pocao-cura": { "base": "pocao-cura" },
     "mapa-mina": { "name": "Mapa da mina", "description": "Desenho do capataz mostrando um túnel de ventilação esquecido." },
     "amuleto-pedra": { "name": "Amuleto de pedra-viva", "description": "Fragmento do cristal do santuário, morno ao toque." },
     "couro-batido": { "name": "Couro batido", "description": "Armadura leve que Bruno curte e reforça com rebites.", "veste": "armadura-couro-batido", "defesa": 1 },
@@ -23,10 +23,10 @@
   },
   "aiAllowedFlags": ["sabe_da_criatura", "goblins_alertados"],
   "enemies": {
-    "goblin-sentinela": { "name": "Goblin sentinela", "hp": 7, "defense": 13, "attackBonus": 3, "damage": "1d6" },
-    "goblin": { "name": "Goblin", "hp": 7, "defense": 12, "attackBonus": 3, "damage": "1d6" },
-    "grakk": { "name": "Grakk, chefe goblin", "hp": 15, "defense": 14, "attackBonus": 4, "damage": "1d8" },
-    "rastejante": { "name": "Rastejante das Profundezas", "hp": 22, "defense": 12, "attackBonus": 4, "damage": "1d8+1" }
+    "goblin-sentinela": { "base": "goblin-sentinela", "name": "Goblin sentinela", "hp": 7, "defense": 13, "attackBonus": 3, "damage": "1d6" },
+    "goblin": { "base": "goblin", "name": "Goblin", "hp": 7, "defense": 12, "attackBonus": 3, "damage": "1d6" },
+    "grakk": { "base": "goblin-chefe", "name": "Grakk, chefe goblin", "hp": 15, "defense": 14, "attackBonus": 4, "damage": "1d8" },
+    "rastejante": { "base": "rastejante", "resiste": [], "name": "Rastejante das Profundezas", "hp": 22, "defense": 12, "attackBonus": 4, "damage": "1d8+1" }
   },
   "scenes": {
     "taverna": {

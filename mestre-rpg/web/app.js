@@ -26,9 +26,15 @@ const ARTE = "/arte/";
 const CHAVE_SOM = "mestre-rpg.som";
 const CHAVE_FOTO = "mestre-rpg.foto";
 const SOM_SOPRO = { gelo: "magia-gelo", raio: "magia-raio" };
-const ACOES_COMBATE = { atacar: "Atacar", pocao: "Beber poção de cura", fugir: "Fugir" };
-const SOM_ATAQUE = { mago: "magia-fogo", clerigo: "impacto", bruxo: "magia-raio", patrulheiro: "flecha" }; // resto: espada
-const COR_TIRO = { mago: "#ff8a3c", bruxo: "#9a7cff", patrulheiro: "#e8d9a8" }; // quem ataca de longe; o resto vai até o inimigo
+const ACOES_COMBATE = { atacar: "Atacar", fugir: "Fugir" };
+// Tipo do dano: nome na tela, som do golpe e cor de quem ataca de longe.
+const DANO = {
+  corte: ["corte", "espada", "#e8d9a8"], perfuracao: ["perfuração", "espada", "#e8d9a8"], impacto: ["impacto", "impacto", "#d8c7ff"],
+  fogo: ["fogo", "magia-fogo", "#ff8a3c"], gelo: ["gelo", "magia-gelo", "#8fdcff"], raio: ["raio", "magia-raio", "#ffe76a"],
+  acido: ["ácido", "magia-gelo", "#b6e34a"], veneno: ["veneno", "magia-gelo", "#7fce5a"], sombra: ["sombra", "magia-raio", "#9a7cff"], sagrado: ["sagrado", "magia-raio", "#fff0b0"],
+};
+const somDoGolpe = ({ dor, longe }) => (longe && (dor === "perfuracao" || dor === "corte") ? "flecha" : DANO[dor]?.[1] ?? "espada");
+const tiposDeDano = (lista) => lista.map((t) => DANO[t]?.[0] ?? t).join(", ");
 
 const HUMANO = 1.75; // metros: altura de um humano em pé
 const PALCO_COMUM = { horizonte: 40, chao: [[[4, 86], [96, 86], [98, 98], [2, 98]]], luz: ["esquerda", "#fff", "#b5aca6"] };
@@ -245,7 +251,7 @@ async function jogar(rota, corpo, fala) {
     const resposta = await api("POST", `/partidas/${CAMPANHA}/${rota}`, { ...corpo, version: estado.version });
     estado.version = resposta.version;
     registrar(resposta.events);
-    renderCena(resposta, resposta.events, await animarLances(resposta.events, resposta.state.hero.classId));
+    renderCena(resposta, resposta.events, await animarLances(resposta.events));
     aviso("");
   } catch (e) {
     tratarErro(e);
@@ -319,7 +325,7 @@ function renderCena({ view, state }, eventos = [], animou = false) {
   renderImagem(view, state);
   if (!view.combat) mostrarFala([[jogada.join("\n"), antes], [view.text, view.sceneId]]);
   estado.emCombate = !!view.combat;
-  renderHeroi(state.hero, view.defense);
+  renderHeroi(state.hero, view);
   sonsDaJogada(view, state, animou ? eventos.filter((ev) => ev.kind !== "combate") : eventos, chegou, eventos.length > 0);
 
   const fim = !!view.ending;
@@ -331,10 +337,13 @@ function renderCena({ view, state }, eventos = [], animou = false) {
   el("combate").hidden = !emCombate;
   if (emCombate) {
     el("inimigos").replaceChildren(
-      ...[...state.combat.enemies, state.hero].map((quem) => {
+      ...[...state.combat.enemies, state.hero].map((quem, i) => {
         const li = document.createElement("li");
         li.append(vida(quem.name, quem.hp, quem.maxHp));
         if (quem.soproPronto && quem.hp > 0) li.append(Object.assign(document.createElement("strong"), { className: "aviso-sopro", textContent: "Encheu o peito: vai soprar!" }));
+        const { fraco, resiste } = view.combat.enemies[i] ?? {};
+        const dicas = quem === state.hero ? view.combat.efeitos : [fraco && `Fraco contra ${tiposDeDano(fraco)}`, resiste && `Resiste a ${tiposDeDano(resiste)}`].filter(Boolean);
+        if (dicas.length) li.append(Object.assign(document.createElement("p"), { className: "ajuda", textContent: dicas.join(". ") + "." }));
         return li;
       }),
     );
@@ -343,7 +352,15 @@ function renderCena({ view, state }, eventos = [], animou = false) {
         const botao = document.createElement("button");
         botao.type = "button";
         botao.className = acao === "atacar" ? "botao primario" : "botao";
-        botao.textContent = ACOES_COMBATE[acao] ?? acao;
+        const item = view.combat.itens.find((i) => i.acao === acao);
+        if (item) {
+          const id = acao === "pocao" ? "pocao-cura" : acao.slice("item:".length);
+          const ref = estado.arte?.items[id] ?? ["item", id]; // o acervo e a arte usam o mesmo id
+          botao.classList.add("usar-item");
+          const texto = document.createElement("span");
+          texto.append(item.quantos > 1 ? `${item.nome} (${item.quantos})` : item.nome, Object.assign(document.createElement("small"), { textContent: item.descricao }));
+          botao.append(Object.assign(new Image(), { src: figura(ref), alt: "" }), texto);
+        } else botao.textContent = ACOES_COMBATE[acao] ?? acao;
         botao.addEventListener("click", () => combater(acao));
         return botao;
       }),
@@ -386,10 +403,10 @@ function renderImagem(view, state) {
   el("cena-fundo").src = figura(cena.imagem);
   // Em combate aparecem os inimigos vivos, cada um no seu lugar; fora dele, quem a imagem não traz desenhado.
   const quem = state.combat ? state.combat.enemies : (cena.pessoas ?? []).map((id) => ({ id, hp: 1 }));
-  estado.pessoas = quem.flatMap(({ id, hp }, i) => {
+  estado.pessoas = quem.flatMap(({ id, hp, name }, i) => {
     if (hp <= 0) return [];
-    const ref = arte.enemies[id] ?? arte.npcs[id];
-    return [{ id: `${state.combat ? "inimigo" : id}-${i}`, molde: ref[1], src: figura(ref), nome: arte.nomes[id], figura: estado.figuras?.[ref[0]]?.[ref[1]], corpo: arte.metros?.[id], inimigo: !!state.combat }];
+    const ref = arte.enemies[id] ?? arte.npcs[id] ?? ["monstro", id];
+    return [{ id: `${state.combat ? "inimigo" : id}-${i}`, molde: ref[1], src: figura(ref), nome: arte.nomes[id] ?? name, figura: estado.figuras?.[ref[0]]?.[ref[1]], corpo: arte.metros?.[id], inimigo: !!state.combat }];
   });
   estado.montagem = Promise.all([montarCena(), cenario().then((c) => c?.mostrar(cena.imagem.join("/")))]).catch((e) => console.error("[cena]", e));
   el("botao-mapa").hidden = !cena.mapa;
@@ -495,7 +512,7 @@ function animador() {
 }
 
 /** Mostra os golpes da rodada, um por um, antes de escrever o resultado. Devolve false se não deu para animar. */
-async function animarLances(eventos, classe) {
+async function animarLances(eventos) {
   const lances = eventos.flatMap((ev) => ev.lance ?? []);
   const anim = lances.length ? await animador() : null;
   if (!anim?.ativo) return false;
@@ -509,6 +526,11 @@ async function animarLances(eventos, classe) {
         efeito("acao", "pocao", 0);
         barra("heroi", l.hp);
         await anim.agir("heroi", "cura", `+${l.quanto}`);
+      } else if (l.tipo === "item") {
+        // Jogar e ler viram golpe no lance seguinte; o resto é bebido ou passado na arma.
+        if (l.verbo === "jogar" || l.verbo === "ler") continue;
+        efeito("acao", "pocao", 0);
+        await anim.agir("heroi", "cura");
       } else if (l.tipo === "fuga") {
         if (l.ok) await anim.agir("heroi", "foge");
       } else if (l.tipo === "folego") {
@@ -519,8 +541,8 @@ async function animarLances(eventos, classe) {
       } else {
         const alvo = estado.pessoas.find((p) => p.id === quem(l.em));
         if (l.sopro) efeito("acao", SOM_SOPRO[l.sopro] ?? "magia-fogo", 0.75);
-        await anim.golpe({ ...l, de: quem(l.de), em: quem(l.em), caiu: l.hp === 0, magia: l.de === "heroi" ? COR_TIRO[classe] : undefined }, (som) => {
-          if (som === "ataque" && l.de === "heroi") efeito("acao", SOM_ATAQUE[classe] ?? "espada", 0);
+        await anim.golpe({ ...l, de: quem(l.de), em: quem(l.em), caiu: l.hp === 0, magia: l.de === "heroi" && l.longe ? DANO[l.dor]?.[2] ?? "#e8d9a8" : undefined }, (som) => {
+          if (som === "ataque" && l.de === "heroi") efeito("acao", somDoGolpe(l), 0);
           if (som === "dano") { efeito("acao", "impacto", 0); barra(l.em, l.hp); }
           if (som === "erro" && l.em === "heroi") efeito("acao", "bloqueio", 0);
           if (som === "cai" && alvo) efeito("criatura", alvo.molde, 0);
@@ -538,29 +560,34 @@ async function animarLances(eventos, classe) {
   }
 }
 
-function renderHeroi(heroi, defesa) {
-  estado.heroi = heroi;
+function renderHeroi(heroi, { defense: defesa, ataque, inventario }) {
+  Object.assign(estado, { heroi, inventario });
   const nome = (lista, id) => lista.find(([x]) => x === id)?.[1] ?? id;
   el("heroi-nome").textContent = heroi.name;
   el("heroi-tipo").textContent = `${nome(RACAS, heroi.raceId)} · ${nome(CLASSES, heroi.classId)} · nível ${heroi.level}`;
   el("heroi-vida").replaceChildren(vida("Vida", heroi.hp, heroi.maxHp));
   el("heroi-ouro").textContent = `Ouro: ${heroi.gold}`;
   const bonus = defesa - heroi.defense;
-  el("heroi-defesa").textContent = `Defesa: ${defesa}${bonus ? ` (+${bonus} da armadura)` : ""}`;
+  el("heroi-defesa").textContent = `Defesa: ${defesa}${bonus ? ` (+${bonus} de armadura, arma e escudo)` : ""}`;
+  el("heroi-ataque").textContent = `Ataque: ${ataque.nome}, ${ataque.dano} de ${tiposDeDano([ataque.tipo])}, +${ataque.acerto} para acertar`;
+  el("heroi-ataque").title = ataque.nota ?? "";
   el("botao-roupa").disabled = estado.emCombate;
   el("heroi-itens").replaceChildren(
-    ...heroi.inventory.map((id) => {
+    ...inventario.map(({ id, nome: nomeDoItem, descricao, veste, arma }) => {
       const li = document.createElement("li");
-      const ref = estado.arte?.items[id];
-      if (ref) li.append(Object.assign(new Image(), { src: figura(ref), alt: "" }));
-      li.append(estado.arte?.nomes[id] ?? id);
-      if (ref?.[0] === "armadura") {
-        const vestida = heroi.aparencia?.pecas?.roupa === ref[1];
+      const ref = estado.arte?.items[id] ?? (veste ? ["armadura", veste] : arma ? ["arma", arma] : ["item", id]); // o acervo e a arte usam o mesmo id
+      const desenho = Object.assign(new Image(), { src: figura(ref), alt: "" });
+      desenho.addEventListener("error", () => desenho.remove());
+      li.title = descricao;
+      li.append(desenho, nomeDoItem);
+      const peca = { armadura: "roupa", arma: "arma", escudo: "escudo" }[ref[0]];
+      if (peca) {
+        const vestida = heroi.aparencia?.pecas?.[peca] === ref[1];
         const botao = Object.assign(document.createElement("button"), {
-          type: "button", className: "botao", textContent: vestida ? "Vestida" : "Vestir", disabled: vestida || estado.emCombate,
+          type: "button", className: "botao", textContent: peca === "roupa" ? (vestida ? "Vestida" : "Vestir") : vestida ? "Na mão" : "Usar", disabled: vestida || estado.emCombate,
         });
-        botao.setAttribute("aria-label", `${botao.textContent}: ${estado.arte.nomes[id]}`);
-        botao.addEventListener("click", () => vestirArmadura(ref[1]));
+        botao.setAttribute("aria-label", `${botao.textContent}: ${nomeDoItem}`);
+        botao.addEventListener("click", () => vestirPeca(peca, ref[1]));
         li.append(botao);
       }
       return li;
@@ -612,7 +639,7 @@ async function mostrarFoto(heroi) {
 
 // ───────── Guarda-roupa ─────────
 
-const armadurasGanhas = () => estado.heroi.inventory.map((id) => estado.arte?.items[id]).filter((ref) => ref?.[0] === "armadura").map((ref) => ref[1]);
+const armadurasGanhas = () => estado.inventario.flatMap(({ veste }) => veste ?? []);
 const visualDe = (Criador, heroi) => heroi.aparencia ?? Criador.basico(heroi.raceId, heroi.classId);
 
 async function abrirGuardaRoupa() {
@@ -653,13 +680,13 @@ async function vestirDoGuardaRoupa() {
   }
 }
 
-/** Botão ao lado do item: veste direto, com a cor original da armadura. */
-async function vestirArmadura(roupa) {
+/** Botão ao lado do item: veste ou empunha direto, com a cor original da peça. */
+async function vestirPeca(peca, id) {
   const { aparencia } = estado.heroi;
   if (!aparencia) return abrirGuardaRoupa(); // partida antiga: o visual nasce no guarda-roupa
   ocupado(true);
   try {
-    mostrarRoupa(await salvarRoupa({ pecas: { roupa }, cores: { roupa: null } }));
+    mostrarRoupa(await salvarRoupa({ pecas: { [peca]: id }, cores: { [peca]: null } }));
   } catch (e) {
     tratarErro(e);
   } finally {
@@ -671,7 +698,7 @@ const salvarRoupa = (aparencia) => api("POST", `/partidas/${CAMPANHA}/roupa`, { 
 
 function mostrarRoupa({ version, state, view }) {
   estado.version = version;
-  renderHeroi(state.hero, view.defense);
+  renderHeroi(state.hero, view);
   efeito("acao", "bau", 0);
 }
 
@@ -765,11 +792,11 @@ function resmungar(id, texto, segundos) {
 }
 
 /** Que som cada linha do registro faz. A ordem importa: vale a primeira que combinar. */
-function somDoEvento(ev, classe) {
-  const ataque = SOM_ATAQUE[classe] ?? "espada";
+function somDoEvento(ev) {
+  const ataque = ev.lance?.de === "heroi" ? somDoGolpe(ev.lance) : "espada";
   const regras = {
     rolagem: [[/./, "dado"]],
-    combate: [[/ ataca: .*você desvia/, "bloqueio"], [/ ataca: /, "impacto"], [/ACERTO|errou/, ataque], [/bebe a poção/, "pocao"]],
+    combate: [[/ ataca: .*você desvia/, "bloqueio"], [/ ataca: /, "impacto"], [/ACERTO|errou/, ataque], [/^Você (bebe|usa|passa)/, "pocao"]],
     sistema: [[/^\+?-?\d+ de ouro/, "moedas"], [/^\+\d+ PV/, "cura"], [/Subiu para o nível/, "subir-nivel"], [/^\+ /, "bau"]],
   };
   return regras[ev.kind]?.find(([r]) => r.test(ev.text))?.[1];
@@ -782,12 +809,13 @@ function sonsDaJogada(view, state, eventos, chegou, jogou) {
   if (!jogou) return; // recarregou a página: só o ambiente
   let espera = 0;
   const tocar = (tipo, id, passo = 0.55) => { efeito(tipo, id, espera); espera += passo; };
-  const bicho = (id) => { const ref = estado.arte.enemies[id]; if (ref) tocar("criatura", ref[1], 0.8); };
+  const bicho = (id) => { tocar("criatura", estado.arte.enemies[id]?.[1] ?? id, 0.8); };
   for (const ev of eventos) {
-    const som = somDoEvento(ev, state.hero.classId);
+    const som = somDoEvento(ev);
     if (som) tocar("acao", som);
     const caiu = ev.kind === "combate" && /^(.+) cai\.$/.exec(ev.text)?.[1];
-    if (caiu) bicho(Object.keys(estado.arte.enemies).find((id) => estado.arte.nomes[id] === caiu));
+    const quemCaiu = caiu && (Object.keys(estado.arte.enemies).find((id) => estado.arte.nomes[id] === caiu));
+    if (quemCaiu) bicho(quemCaiu);
   }
   if (chegou && state.combat) state.combat.enemies.forEach((i) => bicho(i.id));
   if (view.ending) tocar("acao", view.ending.kind === "derrota" ? "derrota" : "vitoria");

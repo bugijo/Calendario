@@ -1,4 +1,5 @@
 import type { Ruleset } from "../types.ts";
+import { acervoFantasia } from "./fantasia-acervo.ts";
 
 /**
  * Tema 1: Fantasia Clássica. Compatível com o SRD 5.x (CC-BY-4.0).
@@ -11,6 +12,7 @@ export const fantasiaClassica: Ruleset = {
   id: "fantasia-classica",
   name: "Fantasia Clássica",
   proficiencyBonus: 2,
+  acervo: acervoFantasia,
   attributes: [
     { id: "FOR", name: "Força" },
     { id: "DES", name: "Destreza" },
@@ -52,7 +54,7 @@ export const fantasiaClassica: Ruleset = {
     {
       id: "mago", name: "Mago", tier: "free", hitDie: 6,
       skills: ["arcanismo", "historia", "investigacao"],
-      attack: { name: "Raio de fogo", attribute: "INT", damage: "1d10" },
+      attack: { name: "Raio de fogo", attribute: "INT", damage: "1d10", magico: true, tipo: "fogo" },
       description: "Estudioso das artes arcanas. Frágil, mas resolve problemas que espadas não resolvem.",
     },
     {
@@ -64,7 +66,7 @@ export const fantasiaClassica: Ruleset = {
     {
       id: "bruxo", name: "Bruxo", tier: "premium", hitDie: 8,
       skills: ["arcanismo", "enganacao", "intimidacao"],
-      attack: { name: "Rajada sombria", attribute: "CAR", damage: "1d10" },
+      attack: { name: "Rajada sombria", attribute: "CAR", damage: "1d10", magico: true, tipo: "sombra" },
       description: "Fez um pacto com um patrono. Poder em troca de favores e consequências.",
     },
     {
@@ -82,7 +84,7 @@ export const fantasiaClassica: Ruleset = {
     {
       id: "bardo", name: "Bardo", tier: "premium", hitDie: 8,
       skills: ["persuasao", "enganacao", "historia", "intuicao"],
-      attack: { name: "Nota cortante", attribute: "CAR", damage: "1d6" },
+      attack: { name: "Nota cortante", attribute: "CAR", damage: "1d8", magico: true, tipo: "impacto" },
       description: "Artista e contador de histórias. Convence qualquer um de quase qualquer coisa.",
     },
   ],

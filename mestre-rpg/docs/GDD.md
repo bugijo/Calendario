@@ -91,6 +91,23 @@ Arquivo JSON (`content/campaigns/*.json`), com tipos em `packages/engine/src/typ
 
 **Inimigo com sopro** (dragão, cão infernal, quimera): `"sopro": { "tipo": "fogo", "dano": "2d4", "cd": 12 }`. Tipos: fogo, gelo, raio, veneno, acido, sombra. Não olha a Defesa; o validador confere tipo, dado e CD.
 
+### 5.4 Acervo de regras (tudo que tem desenho tem ficha)
+
+`packages/engine/src/rules/fantasia-acervo.ts`: 107 monstros, 92 armas, 32 peças de mão esquerda, 60 armaduras e 18 itens de combate, com o mesmo id da arte. A campanha só cita: `"grakk": { "base": "goblin-chefe", "name": "Grakk", "hp": 15 }` (o que vier escrito vence a ficha).
+
+| Peça | Regra |
+|---|---|
+| Monstro | nível 1 a 8 e papel (comum, bruto, ágil, couraça, mágico) dão os números; família dá fraqueza (x1,5) e resistência (metade) |
+| Arma | leve acerta mais; machado e pesada batem mais e erram mais; as de esmagar furam Defesa alta; haste dá +1 de Defesa; duas mãos anula o escudo |
+| Quem usa magia | o dano é o da classe; cajado e varinha mudam o tipo e dão bônus |
+| Escudo | +1 de Defesa; os pesados +2 e -1 no acerto; instrumento e orbe dão +1 no acerto só à classe certa |
+| Arma especial | item da campanha com `"arma": "<id>", "bonus": 2`; sem o item, a peça vale o comum |
+| Item | `uso`: cura, dano (um ou todos) ou efeito por rodadas; gasta a vez |
+
+**Item novo:** desenho na biblioteca + uma linha na tabela + `npm run regras` (frase do criador). O teste `acervo.test.ts` falha se faltar regra ou desenho.
+
+**Equilíbrio** (`npm run equilibrio`, medido em 26/12/2026, 400 lutas por caso, herói do mesmo nível, sozinho e sem poção): vitória média de 91% no nível 1, 88% no 2, 79% no 3, 75% no 4, 79% no 5, 74% no 6, 34% no 7 e 5% no 8. Os níveis 7 e 8 são chefes: com armadura +3, arma +2 e quatro poções fortes, sobe para 63% a 100%. O herói vai só até o nível 6 e seu ataque não cresce com o nível.
+
 ## 6. O Mestre de IA
 
 ### 6.1 Os 3 degraus do texto livre

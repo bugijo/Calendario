@@ -6,6 +6,8 @@
   "description": "RPG de texto com Mestre de IA: motor de narrativa híbrida (roteiro + IA).",
   "scripts": {
     "jogar": "tsx cli/play.ts",
+    "equilibrio": "tsx cli/equilibrio.ts",
+    "regras": "tsx cli/regras-criador.ts",
     "validar": "tsx cli/validate.ts",
     "test": "tsx --test packages/engine/test/*.test.ts packages/backend/test/*.test.ts",
     "typecheck": "tsc --noEmit",

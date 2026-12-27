@@ -140,7 +140,7 @@ async function main() {
     if (view.combat) {
       console.log(c.red(`\n${view.combat.enemies.map((e) => `${e.name} [${"█".repeat(Math.ceil((e.hp / e.maxHp) * 10)).padEnd(10, "░")}] ${e.hp}/${e.maxHp}`).join("   ")}`));
       console.log(`Você: ${state.hero.hp}/${state.hero.maxHp} PV`);
-      view.combat.actions.forEach((a, i) => console.log(`  ${i + 1}. ${{ atacar: "⚔️  Atacar", pocao: "🧪 Beber poção", fugir: "🏃 Fugir" }[a] ?? a}`));
+      view.combat.actions.forEach((a, i) => console.log(`  ${i + 1}. ${{ atacar: "⚔️  Atacar", pocao: "🧪 Beber poção", fugir: "🏃 Fugir" }[a] ?? `🎒 ${view.combat!.itens.find((i) => i.acao === a)?.nome ?? a}`}`));
     } else {
       console.log("");
       view.options.forEach((o, i) => {

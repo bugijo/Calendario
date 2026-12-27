@@ -1,5 +1,5 @@
 import { roll } from "./dice.ts";
-import { TIPOS_DE_SOPRO, type Campaign, type Condition, type Effect, type Outcome, type Ruleset } from "./types.ts";
+import { TIPOS_DE_DANO, TIPOS_DE_SOPRO, type Campaign, type Condition, type Effect, type Outcome, type Ruleset } from "./types.ts";
 
 /**
  * Validador de campanha: roda ANTES de publicar. Pega na hora do build os
@@ -28,11 +28,13 @@ export function validateCampaign(c: Campaign, r: Ruleset): ValidationReport {
   if (c.rulesetId !== r.id) errors.push(`Campanha usa o tema "${c.rulesetId}", validada com "${r.id}".`);
   if (!sceneIds.has(c.start)) errors.push(`Cena inicial inexistente: ${c.start}`);
 
-  for (const [id, { sopro, damage }] of Object.entries(c.enemies)) {
-    const dado = (onde: string, notacao: string) => { try { roll({ seed: 1, calls: 0 }, notacao); } catch { errors.push(`inimigo ${id}: ${onde} inválido "${notacao}"`); } };
-    dado("dano", damage);
+  const dado = (onde: string, notacao: string) => { try { roll({ seed: 1, calls: 0 }, notacao); } catch { errors.push(`${onde} inválido "${notacao}"`); } };
+  const tipos = (onde: string, lista: readonly string[]) => lista.forEach((t) => (TIPOS_DE_DANO as readonly string[]).includes(t) || errors.push(`${onde}: tipo de dano desconhecido "${t}"`));
+  for (const [id, { sopro, damage, tipoDano, fraco = [], resiste = [] }] of Object.entries(c.enemies)) {
+    dado(`inimigo ${id}: dano`, damage);
+    tipos(`inimigo ${id}`, [...(tipoDano ? [tipoDano] : []), ...fraco, ...resiste]);
     if (!sopro) continue;
-    dado("dano do sopro", sopro.dano);
+    dado(`inimigo ${id}: dano do sopro`, sopro.dano);
     if (!TIPOS_DE_SOPRO.includes(sopro.tipo)) errors.push(`inimigo ${id}: tipo de sopro desconhecido "${sopro.tipo}"`);
     if (!(sopro.cd >= 5 && sopro.cd <= 25)) errors.push(`inimigo ${id}: CD do sopro precisa ficar entre 5 e 25.`);
     if (!skills.has("acrobacia")) errors.push(`inimigo ${id}: o sopro pede a perícia "acrobacia" no tema.`);
@@ -55,6 +57,14 @@ export function validateCampaign(c: Campaign, r: Ruleset): ValidationReport {
     edges.get(from)!.add(o.goto);
     o.effects?.forEach((e) => checkEffect(where, e));
   };
+
+  for (const [id, i] of Object.entries(c.items)) {
+    if (i.uso?.cura) dado(`item ${id}: cura`, i.uso.cura);
+    if (i.uso?.dano) dado(`item ${id}: dano`, i.uso.dano);
+    tipos(`item ${id}`, [...(i.resiste ?? []), ...(i.uso?.tipo ? [i.uso.tipo] : []), ...(Array.isArray(i.uso?.efeito?.resiste) ? i.uso.efeito.resiste : [])]);
+    if (i.arma && !r.acervo?.armas[i.arma]) errors.push(`item ${id}: arma "${i.arma}" não existe no acervo.`);
+    if (i.uso && !i.uso.cura && !i.uso.dano && !i.uso.efeito) errors.push(`item ${id}: uso sem efeito.`);
+  }
 
   for (const [id, s] of Object.entries(c.scenes)) {
     edges.set(id, new Set());

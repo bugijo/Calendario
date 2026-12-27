@@ -15,6 +15,8 @@ npm run jogar                 # joga no terminal (Mestre simulado, sem custo)
 npm run jogar -- --desbloquear   # libera classes/raças premium para testar
 npm run jogar -- --continuar     # continua o último save
 npm run validar               # valida todas as campanhas
+npm run equilibrio            # simula lutas do acervo (cerca de 1 min)
+npm run regras                # atualiza as frases de regra do criador
 npm test                      # testes (inclui estresse de 400 partidas)
 ```
 

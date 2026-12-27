@@ -1,4 +1,5 @@
 import type { Campaign, Ruleset } from "../packages/engine/src/types.ts";
+import { montarCampanha, type CampanhaCrua } from "../packages/engine/src/acervo.ts";
 import { fantasiaClassica } from "../packages/engine/src/rules/fantasia-classica.ts";
 import minaSilenciosa from "./campaigns/a-mina-silenciosa.json" with { type: "json" };
 
@@ -13,5 +14,5 @@ export const rulesets: Record<string, Ruleset> = {
 };
 
 export const campaigns: Record<string, Campaign> = {
-  [minaSilenciosa.id]: minaSilenciosa as Campaign,
+  [minaSilenciosa.id]: montarCampanha(minaSilenciosa as CampanhaCrua, fantasiaClassica),
 };

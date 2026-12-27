@@ -201,6 +201,10 @@ button:disabled {
 .barra-criar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 8px; }
 .barra-criar input { flex: 1 1 160px; width: auto; }
 #criador { display: block; width: 100%; height: calc(100dvh - 84px); min-height: 520px; border: 1px solid var(--borda); border-radius: 8px; background: #15181e; }
+#combate-acoes { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); }
+.usar-item { justify-content: flex-start; display: flex; align-items: center; gap: 8px; text-align: left; }
+.usar-item img { width: 36px; height: 36px; object-fit: contain; }
+.usar-item small { display: block; font-weight: 400; color: var(--texto-suave); }
 .fora-da-tela { position: fixed; left: -9999px; width: 900px; height: 900px; border: 0; }
 
 .itens .botao { padding: 4px 10px; }

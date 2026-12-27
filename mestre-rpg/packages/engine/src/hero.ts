@@ -1,5 +1,6 @@
+import { NOME_DO_DANO } from "./acervo.ts";
 import { attributeModifier } from "./dice.ts";
-import type { Aparencia, Campaign, Hero, Ruleset } from "./types.ts";
+import type { Aparencia, ArmaDef, Campaign, EscudoDef, Hero, Ruleset, TipoDano } from "./types.ts";
 
 /** Distribuição padrão de atributos (sem rolagem: nada de herói "azarado" na criação). */
 const STANDARD_ARRAY = [15, 14, 13, 12, 10, 8];
@@ -50,7 +51,8 @@ export function createHero(ruleset: Ruleset, input: HeroInput): Hero {
   const con = attributeModifier(attributes.CON ?? 10);
   const maxHp = cls.hitDie + con + 4; // um pouco mais de vida no nível 1: menos frustração no início
   const des = attributeModifier(attributes.DES ?? 10);
-  const armor = cls.id === "guerreiro" || cls.id === "paladino" ? 16 : 12;
+  // Armadura de saída: placas (15), malha do clérigo (13) ou roupa leve (12 + Destreza). O escudo soma por fora, em equipamento().
+  const placas = { guerreiro: 15, paladino: 15, clerigo: 13 }[cls.id];
 
   return {
     name,
@@ -62,26 +64,69 @@ export function createHero(ruleset: Ruleset, input: HeroInput): Hero {
     skills: [...new Set([...cls.skills, ...(race.skills ?? [])])],
     maxHp,
     hp: maxHp,
-    defense: armor + (armor === 16 ? 0 : des),
+    defense: placas ?? 12 + des,
     gold: 10,
     inventory: [],
     ...(input.aparencia ? { aparencia: input.aparencia } : {}),
   };
 }
 
-/** Id da roupa que o herói está usando, se o visual disser. */
-export function roupaDe(aparencia: Aparencia | undefined): string | undefined {
+/** Id da peça que o herói está usando, se o visual disser. */
+export function pecaDe(aparencia: Aparencia | undefined, tipo: "roupa" | "arma" | "escudo"): string | undefined {
   const pecas = aparencia?.pecas;
-  const roupa = pecas && typeof pecas === "object" ? pecas.roupa : undefined;
-  return typeof roupa === "string" ? roupa : undefined;
+  const peca = pecas && typeof pecas === "object" ? pecas[tipo] : undefined;
+  return typeof peca === "string" ? peca : undefined;
+}
+export const roupaDe = (aparencia: Aparencia | undefined) => pecaDe(aparencia, "roupa");
+
+export interface Equipamento {
+  /** Nome do golpe e números já somados (menos o modificador do atributo no dano). */
+  nome: string;
+  dano: string;
+  maisDano: number;
+  acerto: number;
+  tipo: TipoDano;
+  critico: number;
+  furaDefesa: number;
+  longe?: boolean;
+  nota?: string;
+  defesa: number;
+  resiste: TipoDano[];
 }
 
-/** Defesa com o bônus da armadura de campanha vestida (precisa estar no inventário). */
-export function defesaTotal(campaign: Campaign, hero: Hero): number {
+/** Tudo que o herói tem na mão e no corpo, em números. Sem visual (partida antiga), vale o golpe padrão da classe. */
+export function equipamento(campaign: Campaign, ruleset: Ruleset, hero: Hero): Equipamento {
+  const { attack } = ruleset.classes.find((c) => c.id === hero.classId)!;
+  const idArma = pecaDe(hero.aparencia, "arma");
+  const arma: ArmaDef | undefined = ruleset.acervo?.armas[idArma ?? ""];
+  const naEsquerda: EscudoDef | undefined = arma?.duasMaos ? undefined : ruleset.acervo?.escudos[pecaDe(hero.aparencia, "escudo") ?? ""];
+  const escudo = naEsquerda?.classes && !naEsquerda.classes.includes(hero.classId) ? undefined : naEsquerda;
+  const itens = hero.inventory.map((i) => campaign.items[i]);
   const roupa = roupaDe(hero.aparencia);
-  const item = roupa && hero.inventory.map((i) => campaign.items[i]).find((d) => d?.veste === roupa);
-  return hero.defense + ((item && item.defesa) || 0);
+  const armadura = roupa ? itens.find((d) => d?.veste === roupa) : undefined;
+  const especial = (idArma && itens.find((d) => d?.arma === idArma)?.bonus) || 0;
+  const foco = attack.magico ? arma?.foco : undefined;
+  // Quem usa magia ataca com a magia da classe, segure o que segurar; o cajado ou a varinha muda o tipo e dá bônus.
+  const daArma = !attack.magico && arma;
+  const maoVazia = !arma && !!hero.aparencia && !attack.magico;
+  const tipoDoFoco = foco && arma!.tipo !== attack.tipo ? arma!.tipo : undefined;
+  return {
+    nome: daArma ? daArma.nome : maoVazia ? "Soco" : tipoDoFoco ? `Magia (${NOME_DO_DANO[tipoDoFoco]})` : attack.name,
+    dano: daArma ? daArma.dano : maoVazia ? "1d4" : attack.damage,
+    maisDano: especial + (foco?.dano ?? 0),
+    acerto: attributeModifier(hero.attributes[attack.attribute] ?? 10) + ruleset.proficiencyBonus + especial + ((daArma ? daArma.acerto : foco?.acerto) ?? 0) + (escudo?.acerto ?? 0),
+    tipo: (daArma || foco ? arma?.tipo : undefined) ?? (maoVazia ? "impacto" : attack.tipo ?? "corte"),
+    critico: (daArma && daArma.critico) || 20,
+    furaDefesa: (daArma && daArma.furaDefesa) || 0,
+    ...((attack.magico || arma?.longe) && { longe: true }),
+    ...((daArma || foco) && arma && { nota: arma.nota }),
+    defesa: hero.defense + (armadura?.defesa ?? 0) + (arma?.defesa ?? 0) + (escudo?.defesa ?? 0),
+    resiste: [...(armadura?.resiste ?? []), ...(escudo?.resiste ?? [])],
+  };
 }
+
+/** Defesa com armadura de campanha (precisa estar no inventário), arma e escudo. */
+export const defesaTotal = (campaign: Campaign, ruleset: Ruleset, hero: Hero): number => equipamento(campaign, ruleset, hero).defesa;
 
 /** Bônus total de uma perícia: modificador do atributo + proficiência (se treinada). */
 export function skillBonus(ruleset: Ruleset, hero: Hero, skillId: string): number {

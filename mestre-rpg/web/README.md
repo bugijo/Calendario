@@ -27,6 +27,7 @@ O backend não envia cabeçalhos CORS, e o navegador bloqueia a chamada se a pá
 - **Cenas:** `content/art/campanhas/<campanha>.json` diz a imagem, o som, o mapa e as pessoas de cada cena. Mudar a arte de uma cena é mudar esse arquivo.
 - **Encaixe das figuras:** `animacoes/palcos.json` diz, por imagem, o horizonte, o chão livre (polígonos em %) e as cores da luz. `Animador.distribuir` põe os pés de cada um no chão livre e tira o tamanho da perspectiva e da altura real (`metros`). Sem WebGL2, as figuras ficam paradas, com sombra e luz em CSS (`.boneco`).
 - **Fala:** `fala` na cena diz quem fala; aparece um balão e um ruído (`vozes`), e o texto se lê embaixo.
+- **Armas, escudos e itens na luta:** a ficha mostra o ataque; o combate mostra fraquezas, efeitos ativos e um botão por item usável. Tudo vem do servidor (`view.ataque`, `view.inventario`, `view.combat.itens`); item sem arte na campanha usa o desenho do acervo com o mesmo id. O criador lê `content/art/catalogo/regras.json`.
 - **Armaduras de campanha:** item da campanha com `veste` (id da roupa no catálogo) e `defesa`. Quem tem o item pode vestir pelo botão ao lado dele ou em Trocar roupa (fora de combate). O servidor confere a posse por `content/armaduras-campanha.json`, gerado por `tools/arte/biblioteca.py`.
 - **Sons:** `content/art/sons/sons.js`. A tabela que liga cada acontecimento a um som está em `somDoEvento` no `app.js`.
 

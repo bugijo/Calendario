@@ -75,4 +75,5 @@ Depois da escolha: fixar o guia de arte, a lista de imagens da campanha 1 e a or
 - Correção no mesmo dia: boca desenhada trocada por balão e ruído; punho fechado na arma; sopro só no ataque de sopro; pés no chão livre de cada fundo (`palcos.json`). Regras no fim de `docs/GUIA-ARTE.md`.
 - Sopro nas regras: `sopro: { tipo, dano, cd }` no inimigo da campanha. Ele enche o peito numa rodada (aviso) e sopra na seguinte; Acrobacia contra `cd` corta o dano pela metade; depois recarrega com 5 ou 6 no d6. A campanha da Mina não tem inimigo que sopra.
 - Entrada e saída: ao trocar de cena, as figuras dão uns passos e somem, o fundo derrete no novo e quem chega entra andando. Quem cai some em 0,8 s.
-- Arte pronta sem regra: a campanha usa 4 dos 107 monstros e 7 itens. Poção só a de cura; arma e escudo são só visual (não mudam dano nem Defesa).
+- Acervo de regras pronto (GDD 5.4): monstros, armas, escudos, armaduras e poções têm ficha com o mesmo id da arte. A Mina ainda usa só 4 monstros e 7 itens; as poções novas não aparecem nela. Itens sem uso em combate (gemas, chaves...) são só desenho.
+- Armas elementais são livres no guarda-roupa: dá para trocar entre cenas conforme a fraqueza do inimigo. Se ficar fácil demais, exigir o item, como nas armaduras.

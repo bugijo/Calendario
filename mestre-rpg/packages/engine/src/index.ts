@@ -2,6 +2,7 @@ export * from "./types.ts";
 export * from "./dice.ts";
 export * from "./hero.ts";
 export * from "./engine.ts";
+export * from "./acervo.ts";
 export * from "./validate.ts";
 export * from "./mestre/matcher.ts";
 export * from "./mestre/protocol.ts";
