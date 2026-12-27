@@ -12,6 +12,8 @@ import {
   chooseOption,
   type GameContext,
   type GameState,
+  FilaProvider,
+  IaLocalProvider,
   OpenRouterProvider,
   type MestreProvider,
 } from "../src/index.ts";
@@ -200,6 +202,24 @@ test("OpenRouter: modelo ocupado passa a vez e descansa; sem ninguém, dá erro 
     livre = "";
     await assert.rejects(p.complete({ system: "", user: "" }));
     assert.equal(new OpenRouterProvider("chave", ["pago"]).gratis, false);
+  } finally {
+    globalThis.fetch = original;
+  }
+});
+
+test("IA local: o jogo decide o teste, a IA só escreve; entra quando a da internet falha", async () => {
+  const original = globalThis.fetch;
+  globalThis.fetch = (async (_url: unknown, init: { body: string }) => {
+    const { required } = (JSON.parse(init.body) as { response_format: { json_schema: { schema: { required: string[] } } } }).response_format.json_schema.schema;
+    return new Response(JSON.stringify({ choices: [{ message: { content: JSON.stringify(Object.fromEntries(required.map((c) => [c, `Texto de ${c}.`]))) } }] }));
+  }) as unknown as typeof fetch;
+  try {
+    const caida: MestreProvider = { name: "caida", complete: () => Promise.reject(new Error("fora do ar")) };
+    const saida = await handleFreeText(ctx, start(), "tento escutar a conversa dos homens no canto", deps(new FilaProvider([caida, new IaLocalProvider()])));
+    assert.ok(saida.kind === "mestre" && saida.origem === "ia");
+    const textos = saida.result.events.map((e) => e.text);
+    assert.ok(textos.some((t) => t.includes("CD 12")));
+    assert.ok(textos.some((t) => /^Texto de (sucesso|falha)\.$/.test(t)));
   } finally {
     globalThis.fetch = original;
   }

@@ -101,3 +101,4 @@ Depois da escolha: fixar o guia de arte, a lista de imagens da campanha 1 e a or
 - Alguns modelos grátis guardam os textos: avisar o jogador antes de abrir para outras pessoas.
 - O APK continua sem IA: precisa de servidor na internet (`docs/HOSPEDAGEM.md`), porque a chave não pode ir no aplicativo.
 - Alternativa paga pesquisada: Claude Haiku 5.5 ou GPT-6 Luna, US$ 0,10/0,50 por milhão de tokens (preço lido em 27/12/2026). Os termos do Gemini vetam apps que menores de 18 provavelmente acessem.
+- IA no próprio PC testada e reprovada na coerência; ligação pronta e desligada: `docs/IA-LOCAL.md`.

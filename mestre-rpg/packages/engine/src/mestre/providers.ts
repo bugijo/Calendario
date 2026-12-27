@@ -210,10 +210,69 @@ export class OpenRouterProvider implements MestreProvider {
   }
 }
 
-/** Escolhe o provedor pelas variáveis de ambiente; sem chave, `undefined`: responde o Mestre local. */
+// ───────────────────────── IA local (llama.cpp no próprio computador) ─────────────────────────
+
+/** Servidor local compatível com a API da OpenAI (llama-server). Sem chave, sem cota; atende um pedido por vez. */
+export class IaLocalProvider implements MestreProvider {
+  name = "ia-local";
+  readonly gratis = true;
+  constructor(private url = "http://127.0.0.1:8796") {}
+  async complete({ curto }: MestrePrompt): Promise<string> {
+    if (!curto) throw new Error("IA local: pedido sem a versão curta.");
+    // O llama.cpp só deixa sair JSON neste formato; modelo pequeno erraria sozinho.
+    const schema = {
+      type: "object",
+      properties: Object.fromEntries(curto.campos.map((c) => [c, { type: "string", minLength: 40, maxLength: 320 }])),
+      required: curto.campos,
+    };
+    const res = await fetch(`${this.url}/v1/chat/completions`, {
+      method: "POST",
+      signal: AbortSignal.timeout(45_000),
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({
+        max_tokens: 400,
+        temperature: 0.5,
+        response_format: { type: "json_schema", json_schema: { name: "narracao", schema } },
+        messages: curto.mensagens,
+      }),
+    });
+    if (!res.ok) throw new Error(`IA local ${res.status}: ${(await res.text()).slice(0, 200)}`);
+    const data = (await res.json()) as { choices?: { message?: { content?: string } }[] };
+    return JSON.stringify(curto.montar(JSON.parse(data.choices?.[0]?.message?.content ?? "{}") as Record<string, string>));
+  }
+}
+
+/** Tenta um provedor de cada vez, na ordem. */
+export class FilaProvider implements MestreProvider {
+  readonly name: string;
+  readonly gratis: boolean;
+  constructor(private provedores: MestreProvider[]) {
+    this.name = provedores.map((p) => p.name).join("+");
+    this.gratis = provedores.every((p) => p.gratis);
+  }
+  async complete(prompt: MestrePrompt): Promise<string> {
+    let erro: unknown;
+    for (const p of this.provedores) {
+      try {
+        return await p.complete(prompt);
+      } catch (e) {
+        erro = e;
+      }
+    }
+    throw erro;
+  }
+}
+
+/**
+ * Escolhe o provedor pelas variáveis de ambiente; sem nenhuma, `undefined`: responde o Mestre local (frases prontas).
+ * IA_LOCAL_URL entra como reserva da IA da internet. Fica desligada por padrão: ver docs/IA-LOCAL.md.
+ */
 export function providerFromEnv(): MestreProvider | undefined {
-  if (process.env.OPENROUTER_API_KEY) return new OpenRouterProvider(process.env.OPENROUTER_API_KEY);
-  if (process.env.GEMINI_API_KEY) return new GeminiProvider(process.env.GEMINI_API_KEY);
-  if (process.env.ANTHROPIC_API_KEY) return new AnthropicProvider(process.env.ANTHROPIC_API_KEY);
-  return undefined;
+  const { OPENROUTER_API_KEY, GEMINI_API_KEY, ANTHROPIC_API_KEY, IA_LOCAL_URL } = process.env;
+  const internet = OPENROUTER_API_KEY ? new OpenRouterProvider(OPENROUTER_API_KEY)
+    : GEMINI_API_KEY ? new GeminiProvider(GEMINI_API_KEY)
+    : ANTHROPIC_API_KEY ? new AnthropicProvider(ANTHROPIC_API_KEY)
+    : undefined;
+  const local = IA_LOCAL_URL ? new IaLocalProvider(IA_LOCAL_URL) : undefined;
+  return internet && local ? new FilaProvider([internet, local]) : internet ?? local;
 }
