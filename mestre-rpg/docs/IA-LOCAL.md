@@ -11,7 +11,7 @@ O jogo pergunta primeiro à IA grátis da internet. Se ela falha ou passa de 3 s
 
 Internet e Gemma juntos, uma ação a cada 12 s: 16 de 16 pela IA, de 2,5 a 9,6 s (9 pela internet, 7 pelo Gemma).
 
-- **Ligar:** `npm run jogo-ia` liga a reserva sozinho se os arquivos existirem. `SEM_IA_LOCAL=1` não liga. `IA_LOCAL_PASTA` muda a pasta.
+- **Ligar:** `tools/jogar-com-ia.sh` (ou `npm run jogo-ia`) liga a reserva sozinho se os arquivos existirem. `SEM_IA_LOCAL=1` não liga. `IA_LOCAL_PASTA` muda a pasta.
 - **Arquivos:** `~/.local/share/mestre-ia/` (fora do repositório). `gemma/` e `llama/` em uso; `modelo/` é o Tucano, sem uso.
 - **Pedido curto** (`promptCurto` em `mestre/prompt.ts`): o jogo decide teste e efeitos, a IA só narra. As notas secretas não vão para ela.
 - **Cena nova:** se o texto cita alguém que não está presente, pôr o id em `longe`. Sem isso, a IA faz a pessoa aparecer.

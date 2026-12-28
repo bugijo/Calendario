@@ -3,6 +3,12 @@
 # A chave fica fora do repositório: OPENROUTER_API_KEY, ou o arquivo em CHAVE_OPENROUTER.
 set -euo pipefail
 cd "$(dirname "$0")/.."
+# Terminal que não carrega o nvm: usa o Node mais novo instalado por ele.
+if ! command -v node >/dev/null; then
+  recente=$(ls -d "${NVM_DIR:-$HOME/.nvm}"/versions/node/*/bin 2>/dev/null | sort -V | tail -1)
+  [ -n "$recente" ] || { echo "Não achei o Node. Instale com o nvm." >&2; exit 1; }
+  PATH="$recente:$PATH"
+fi
 arquivo="${CHAVE_OPENROUTER:-$HOME/Documentos/cofre-claude/openrouter.txt}"
 if [ -z "${OPENROUTER_API_KEY:-}" ]; then
   OPENROUTER_API_KEY=$(grep -oEm1 'sk-or-[A-Za-z0-9_-]+' "$arquivo") || { echo "Não achei a chave do OpenRouter em $arquivo" >&2; exit 1; }
